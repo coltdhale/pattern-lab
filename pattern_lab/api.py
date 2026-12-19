@@ -6,36 +6,93 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from .core import Learner
+from .associations import Associations
 from .models import ModelChain
+from .live import LiveEngine
 from .store import connect
-learner=Learner(); chain=ModelChain(); db=connect(); state={'running':False,'started_at':None}; listeners=set()
+learner=Learner(); chain=ModelChain(); db=connect(); associations=Associations(db); state={'running':False,'started_at':None}; listeners=set()
 class Input(BaseModel):
     image: str | list[list[int]]
+
+class LiveInput(BaseModel):
+    image: str | list[list[int]] | None = None
+    text: str | None = Field(default=None, max_length=2000)
+    symbols: list[str] | None = Field(default=None, max_length=256)
+    outcome: int | None = Field(default=None, ge=0, le=1)
+    stream: str | None = Field(default=None, min_length=1, max_length=80)
+    sensors: list[float] | None = Field(default=None, min_length=1, max_length=64)
+
+class PairInput(BaseModel):
+    image: str | list[list[int]]
+    text: str = Field(min_length=1, max_length=2000)
 
 async def broadcast(event):
     for ws in tuple(listeners):
         try: await ws.send_json(event)
         except Exception: listeners.discard(ws)
+live=LiveEngine(db, associations, broadcast)
 @asynccontextmanager
 async def lifespan(app):
-    yield; db.close()
+    yield
+    await live.stop()
+    db.close()
 app=FastAPI(title='Pattern Lab',version='0.2.0',lifespan=lifespan)
 @app.get('/',response_class=HTMLResponse)
 async def panel(): return Path(__file__).with_name('panel.html').read_text()
+@app.post('/api/associations/train')
+async def train_pair(payload: PairInput):
+    if not state['running']: raise HTTPException(409, 'Lab is stopped')
+    try: result = associations.train(payload.image, payload.text)
+    except ValueError as exc: raise HTTPException(422, str(exc))
+    await broadcast({'type': 'association_training', **result})
+    return result
+
+@app.post('/api/associations/predict')
+async def predict_pair(payload: Input):
+    try: return associations.predict(payload.image)
+    except ValueError as exc: raise HTTPException(422, str(exc))
+
+@app.post('/api/live', status_code=202)
+async def live_input(payload: LiveInput):
+    if not state['running']: raise HTTPException(409, 'Lab is stopped')
+    try: return await live.submit(payload.image, payload.text, symbols=payload.symbols, outcome=payload.outcome, sensors=payload.sensors, stream=payload.stream)
+    except ValueError as exc: raise HTTPException(422, str(exc))
+    except OverflowError as exc: raise HTTPException(429, str(exc))
+
+@app.get('/api/live/events')
+async def live_history(after: int=0, limit: int=100):
+    if after < 0 or not 1 <= limit <= 500: raise HTTPException(400, 'Invalid cursor or limit')
+    rows=db.execute('SELECT id, kind, payload FROM live_events WHERE id>? ORDER BY id LIMIT ?', (after,limit)).fetchall()
+    return [{'id':r['id'],'type':r['kind'],**json.loads(r['payload'])} for r in rows]
+
+@app.get('/api/development')
+async def development():
+    sensory = live.sensory
+    return {
+        **sensory.status(),
+        'patterns_definitions': [{'inputs': list(pair), 'id': name}
+                                 for pair, name in sensory.lab.patterns.items()],
+        'chunk_definitions': [{'inputs': list(pair), 'id': name}
+                              for pair, name in sensory.byte_rules.items()],
+        'temporal_definitions': sensory.temporal.definitions(),
+        'archived_temporal_definitions': [{'id': name, **record} for name, record in sensory.temporal.archived.items()],
+    }
+
 @app.get('/api/status')
-async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules}
+async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
 @app.get('/api/models')
-async def models(): return {'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'description':'Each node receives the previous node output; non-firing nodes pass input through.'}
+async def models(): return {'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'description':'Primitive detectors evaluate the same image; composite discovery is experimental.'}
 @app.post('/api/start')
 async def start():
-    state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await broadcast({'type':'status',**state}); return state
+    state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await live.start(); await broadcast({'type':'status',**state}); return state
 @app.post('/api/stop')
 async def stop():
-    state.update(running=False); await broadcast({'type':'status',**state}); return state
+    state.update(running=False); await live.stop(); await broadcast({'type':'status',**state}); return state
 @app.post('/api/restart')
 async def restart():
+    await live.stop(); live.last_sent.clear()
     learner.rules.clear(); learner.events.clear(); learner.next_id=1
-    state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await broadcast({'type':'status',**state}); return state
+    state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await live.start(); await broadcast({'type':'status',**state}); return state
 async def accept(image,source):
     if not state['running']: raise HTTPException(409,'Lab is stopped; start it before submitting input')
     try: detected=chain.run(image)
@@ -55,7 +112,11 @@ async def websocket(ws:WebSocket):
     try:
         while True:
             data=await ws.receive_text()
-            try: await ws.send_json(await accept(Input.model_validate_json(data).image,'websocket'))
+            try:
+                payload=LiveInput.model_validate_json(data)
+                if not state['running']: raise ValueError('Lab is stopped')
+                event=await live.submit(payload.image,payload.text,'websocket',symbols=payload.symbols,outcome=payload.outcome, sensors=payload.sensors, stream=payload.stream)
+                await ws.send_json({'type':'accepted','observation_id':event['id']})
             except Exception as exc: await ws.send_json({'type':'error','detail':str(exc)})
     except WebSocketDisconnect: listeners.discard(ws)
 @app.get('/api/history')

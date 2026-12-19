@@ -3,10 +3,13 @@ services:
     build: .
     init: true
     ports: ["127.0.0.1:8000:8000"]
-    environment: {PATTERN_LAB_DB: /data/patterns.sqlite3}
+    environment:
+      PATTERN_LAB_DB: /data/patterns.sqlite3
+      PATTERN_LAB_OLLAMA_URL: http://ollama-gateway:8080
+      PATTERN_LAB_OLLAMA_MODEL: qwen2.5:0.5b
     volumes: [pattern-data:/data]
     read_only: true
-    tmpfs: [/tmp:size=16m,noexec,nosuid,nodev]
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     pids_limit: 128
@@ -14,7 +17,21 @@ services:
     cpus: 1.0
     restart: unless-stopped
     networks: [lab]
+  ollama-gateway:
+    build: .
+    command: ["python", "-m", "pattern_lab.ollama_gateway"]
+    environment:
+      OLLAMA_HOST: ${PATTERN_LAB_OLLAMA_HOST:-ollama}
+      OLLAMA_PORT: ${PATTERN_LAB_OLLAMA_PORT:-11434}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 32
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [lab, egress]
 networks:
   lab: {internal: true}
+  egress: {}
 volumes:
   pattern-data:

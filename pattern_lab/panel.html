@@ -1,1 +1,149 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Send a tiny binary image</h2><p>Use <code>#</code> for an active pixel and <code>.</code> for empty. Each base model has a stable ID; the learner discovers recurring ID sequences as composite models.</p><form id="form"><textarea id="value" rows="6" cols="16" placeholder=".###.&#10;.#.#.&#10;.#.#." required></textarea><button>Run base models</button></form><p>REST: <code>POST /api/input</code> JSON <code>{"image":".##.\n.#.."}</code> · inspect <code>GET /api/models</code></p><p>WebSocket: <code>ws://&lt;host&gt;/ws</code> send <code>{"image":".##.\n.#.."}</code></p></section><section class="card"><h2>Model firing stream and discovered composites</h2><pre id="models"></pre></section><script>const log=document.querySelector('#log');function write(x){log.textContent+=JSON.stringify(x)+'\n';log.scrollTop=log.scrollHeight;if(x.result)document.querySelector('#models').textContent=JSON.stringify({firing_ids:x.result.firing_ids,pattern_tokens:x.result.pattern_tokens,composites:x.result.composites},null,2)}async function refresh(){let x=await fetch('/api/status').then(r=>r.json());document.querySelector('#status').textContent=`${x.running?'RUNNING':'STOPPED'} · ${x.patterns} patterns · ${x.inputs} inputs`}async function act(a){let r=await fetch('/api/'+a,{method:'POST'});write(await r.json());refresh()}document.querySelector('#form').onsubmit=async e=>{e.preventDefault();let r=await fetch('/api/input',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:document.querySelector('#value').value})});write(await r.json());refresh()};let ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws`);ws.onmessage=e=>write(JSON.parse(e.data));ws.onopen=()=>write({connected:'live console'});refresh();setInterval(refresh,2000)</script></body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>For pattern experiments, POST JSON with <code>symbols</code> and a binary <code>outcome</code> to the live endpoint. Results appear as pattern_prediction events.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select id="outcome"><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Live events and outputs</h2><p id="journal-position">Loading journal…</p><pre id="log"></pre></section><script>
+const log = document.querySelector('#log');
+const position = document.querySelector('#journal-position');
+const lines = [];
+let cursor = 0;
+let refreshing = false;
+let scheduled = null;
+const displayLimit = 300;
+const characterLimit = 1000000;
+let displayedCharacters = 0;
+
+function renderLog() {
+    log.textContent = lines.join('\n') + '\n';
+    log.scrollTop = log.scrollHeight;
+}
+
+function write(event, render = true) {
+    let line = JSON.stringify(event);
+    if (line.length > 32000) {
+        const omitted = line.length - 32000;
+        line = line.slice(0, 32000) +
+            ` … [${omitted} characters omitted; full event ${event.id || 'in journal'}]`;
+    }
+    lines.push(line);
+    displayedCharacters += line.length;
+    while (lines.length > displayLimit || displayedCharacters > characterLimit) {
+        displayedCharacters -= lines.shift().length;
+    }
+    if (render) renderLog();
+}
+
+async function request(path, options) {
+    const response = await fetch(path, options);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail || response.statusText);
+    return result;
+}
+
+function scheduleRefresh(delay = 250) {
+    if (scheduled !== null) return;
+    scheduled = setTimeout(() => {
+        scheduled = null;
+        refresh();
+    }, delay);
+}
+
+async function refresh() {
+    if (refreshing) return;
+    refreshing = true;
+    let backlog = false;
+    try {
+        const status = await request('/api/status');
+        const d = status.development;
+        document.querySelector('#status').textContent =
+            `${status.running ? 'RUNNING' : 'STOPPED'} · ${status.patterns} patterns`;
+        document.querySelector('#development-status').textContent =
+            `${d.observations} observations · ${d.prototypes} prototypes · ${d.patterns} combinations · ${d.chunks} ordered chunks · ${d.temporal_models} temporal models · ${d.temporal_archived} archived · ${d.temporal_trials} temporal trials`;
+        // WebSocket and submission events are only wake-up signals. Advance
+        // the cursor through the ordered durable journal, including input rows.
+        for (let page = 0; page < 5; page++) {
+            const rows = await request('/api/live/events?after=' + cursor + '&limit=100');
+            for (const row of rows) {
+                if (row.id <= cursor) continue;
+                write(row, false);
+                cursor = row.id;
+            }
+            if (rows.length) renderLog();
+            backlog = rows.length === 100;
+            if (!backlog) break;
+        }
+        position.textContent = `Journal through event ${cursor} · showing up to ${displayLimit} recent entries · long entries shortened` +
+            (backlog ? ' · catching up' : '');
+    } catch (error) {
+        position.textContent = 'Journal unavailable: ' + error.message;
+    } finally {
+        refreshing = false;
+        if (backlog) scheduleRefresh(100);
+    }
+}
+
+async function act(action) {
+    try {
+        write(await request('/api/' + action, {method: 'POST'}));
+        scheduleRefresh(0);
+    } catch (error) {
+        write({type: 'error', detail: error.message});
+    }
+}
+
+async function send(body) {
+    const stream = document.querySelector('#stream').value.trim();
+    if (stream) body.stream = stream;
+    try {
+        await request('/api/live', {
+            method: 'POST',
+            headers: {'content-type': 'application/json'},
+            body: JSON.stringify(body)
+        });
+        scheduleRefresh(0);
+    } catch (error) {
+        write({type: 'error', detail: error.message});
+    }
+}
+
+document.querySelector('#form').onsubmit = async event => {
+    event.preventDefault();
+    const image = document.querySelector('#image').value;
+    const text = document.querySelector('#text').value;
+    const body = {};
+    if (image) body.image = image;
+    if (text) body.text = text;
+    await send(body);
+};
+
+document.querySelector('#pattern-form').onsubmit = async event => {
+    event.preventDefault();
+    const symbols = document.querySelector('#symbols').value.split(',').map(s => s.trim()).filter(Boolean);
+    const outcome = Number(document.querySelector('#outcome').value);
+    await send({symbols, outcome});
+};
+
+document.querySelector('#sensor-form').onsubmit = async event => {
+    event.preventDefault();
+    const raw = document.querySelector('#sensors').value.trim();
+    if (!raw) return;
+    const sensors = raw.split(',').map(value => value.trim() === '' ? NaN : Number(value.trim()));
+    if (sensors.some(value => !Number.isFinite(value) || value < 0 || value > 1)) {
+        write({type: 'error', detail: 'Readings must be between 0 and 1'});
+        return;
+    }
+    await send({sensors});
+};
+
+function connect() {
+    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const socket = new WebSocket(protocol + '//' + location.host + '/ws');
+    socket.onmessage = event => {
+        const message = JSON.parse(event.data);
+        if (message.id || message.type === 'status') scheduleRefresh();
+        else write(message);
+    };
+    socket.onopen = () => scheduleRefresh(0);
+    socket.onclose = () => setTimeout(connect, 2000);
+}
+
+connect();
+refresh();
+setInterval(refresh, 2000);
+</script></body></html>
