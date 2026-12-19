@@ -7,6 +7,7 @@ Definitions form a DAG, even when their occurrences span several observations.
 from collections import Counter, OrderedDict, deque
 from dataclasses import asdict, dataclass
 import random
+import heapq
 
 
 @dataclass
@@ -40,6 +41,10 @@ class TemporalStatistics:
     max_frame_ids = 768
     max_stats_ids = 768
     max_pairs = 4096
+    max_probation = 512
+    proposal_budget = 64
+    admission_budget = 12
+    admission_support = 2
     max_rules = 128
     max_archive = 128
     max_trials = 64
@@ -70,6 +75,7 @@ class TemporalStatistics:
         self.context_before = Counter({tuple(key): n for key, n in state.get('context_before', [])})
         self.context_after = Counter({tuple(key): n for key, n in state.get('context_after', [])})
         self.context_joints = Counter({tuple(key): n for key, n in state.get('context_joints', [])})
+        self.probation = OrderedDict((tuple(key), count) for key, count in state.get('probation', []))
         self.known_ids = set(state.get('known_ids', []))
         self.known_ids.update(name for _, name in self.before)
         self.known_ids.update(name for _, name in self.after)
@@ -174,13 +180,28 @@ class TemporalStatistics:
             }
         return None
 
-    def _update_counts(self, lag, previous, sampled):
+    def _update_counts(self, lag, previous, sampled, unseen, matches):
+        # Score each retained pair using its earlier counts. Marginals stay
+        # frozen until the entire frame's pairs have been evaluated.
+        for left in previous:
+            for right in sampled:
+                key = lag, left, right
+                match = None
+                if self.context_joints.get(key, 0) >= 4:
+                    match = self._match(key)
+                if match is None and self.joints.get(key, 0) >= 4:
+                    match = self._match(key, comparable=False)
+                if match:
+                    matches.append(match)
+                if key in self.context_joints:
+                    self.context_joints[key] += 1
+                else:
+                    unseen.append(key)
+                if key in self.joints:
+                    self.joints[key] += 1
         self.opportunities[lag] += 1
         self.before.update((lag, name) for name in previous)
         self.after.update((lag, name) for name in sampled)
-        pairs = [(lag, left, right) for left in previous for right in sampled]
-        self.joints.update(pairs)
-        self.context_joints.update(pairs)
 
         # Compare observations in which both participating channels were
         # represented. A sensor-only frame is not a missed visual occurrence.
@@ -192,6 +213,66 @@ class TemporalStatistics:
                                    for channel in right_channels)
         self.context_after.update((lag, channel, name) for channel in left_channels
                                   for name in sampled)
+
+    def _admit_pairs(self, unseen):
+        """Give recurring proposals a small separate probation pool.
+
+        Existing joint counts are updated regardless of proposal sampling.
+        Unknown pairs must be seen on separate observation ticks before they
+        compete for a slot. Discarded counts are lower bounds, so the full
+        marginal counts still provide conservative association scores.
+        """
+        seen = set(unseen)
+        fresh = []
+        eligible = []
+        for key in sorted(seen):
+            if key in self.probation:
+                support = self.probation.pop(key) + 1
+                self.probation[key] = support
+                if support >= self.admission_support:
+                    eligible.append((support, key))
+            else:
+                fresh.append(key)
+        if len(fresh) > self.proposal_budget:
+            self.stats['proposal_budget_skips'] += len(fresh) - self.proposal_budget
+            fresh = random.Random(self.steps ^ 0xC0FFEE).sample(fresh, self.proposal_budget)
+        for key in fresh:
+            self.probation[key] = 1
+        # Sort only the small probation pool. Existing definitions and
+        # confirmation trials retain their evidence when capacity is reached.
+        pinned = {rule.key for rule in self.rules.values()} | set(self.trials)
+        eligible.sort(key=lambda item: (-item[0], item[1]))
+        victims = []
+        free_slots = max(0, self.max_pairs - len(self.context_joints))
+        if len(eligible) > free_slots:
+            victims = heapq.nsmallest(self.admission_budget,
+                                      ((count, key) for key, count in self.context_joints.items()
+                                       if key not in pinned and count < eligible[0][0]))
+        for support, key in eligible[:self.admission_budget]:
+            if len(self.context_joints) >= self.max_pairs:
+                if not victims or support <= victims[0][0]:
+                    break
+                _, victim = victims.pop(0)
+                del self.context_joints[victim]
+                if victim in self.joints:
+                    del self.joints[victim]
+                    self.stats['pair_evictions'] += 1
+                self.stats['pair_evictions'] += 1
+            self.context_joints[key] = support
+            self.joints[key] = max(self.joints[key], support)
+            self.probation.pop(key, None)
+            self.stats['pair_admissions'] += 1
+        while len(self.probation) > self.max_probation:
+            self.probation.popitem(last=False)
+            self.stats['probation_evictions'] += 1
+        # Older checkpoints may have generic counts with no corresponding
+        # comparable counter. Prefer retaining tracked comparable keys.
+        excess = len(self.joints) - self.max_pairs
+        if excess > 0:
+            legacy = (key for key in self.joints if key not in self.context_joints)
+            for key in heapq.nsmallest(excess, legacy, key=lambda key: (self.joints[key], key)):
+                del self.joints[key]
+                self.stats['pair_evictions'] += 1
 
     def _signature_allowed(self, key):
         signature = self.signature(key)
@@ -225,7 +306,7 @@ class TemporalStatistics:
                                (self.context_before, 1), (self.context_after, 2)):
             for key in [key for key in counter if name == key[index]]:
                 del counter[key]
-        for mapping in (self.joints, self.context_joints, self.trials):
+        for mapping in (self.joints, self.context_joints, self.trials, self.probation):
             for key in [key for key in mapping if name in key[1:] or key == rule.key]:
                 del mapping[key]
         self.stats['retired'] += 1
@@ -278,6 +359,7 @@ class TemporalStatistics:
                 # evidence before another trial.
                 self.joints.pop(key, None)
                 self.context_joints.pop(key, None)
+                self.probation.pop(key, None)
                 continue
             if len(self.rules) >= self.max_rules:
                 self.stats['capacity_blocked'] += 1
@@ -343,7 +425,7 @@ class TemporalStatistics:
         # the retained pairs and making room for changes in the data stream.
         for counter in (self.opportunities, self.before, self.after, self.joints,
                         self.context_opportunities, self.context_before,
-                        self.context_after, self.context_joints):
+                        self.context_after, self.context_joints, self.probation):
             for key in list(counter):
                 counter[key] //= 2
                 if not counter[key]:
@@ -376,14 +458,9 @@ class TemporalStatistics:
                 rule.last_seen = self.steps
             sampled = self._sample(active)
             frames = self.history.get(stream, ())
+            unseen = []
             for lag, previous in enumerate(reversed(frames), 1):
-                for left in previous:
-                    for right in sampled:
-                        key = lag, left, right
-                        match = self._match(key) or self._match(key, comparable=False)
-                        if match:
-                            matches.append(match)
-                self._update_counts(lag, previous, sampled)
+                self._update_counts(lag, previous, sampled, unseen, matches)
 
             matches.sort(key=lambda item: (-item['lift'], -item['support'], item['lag'],
                                            item['before'], item['after']))
@@ -391,14 +468,12 @@ class TemporalStatistics:
             retired = self._retire_stale(active)
             self._propose(matches)
 
+            # Do not retain probes referencing a detector retired on this tick.
+            unseen = [key for key in unseen
+                      if all(not name.startswith('temporal:') or name in self.rules for name in key[1:])]
+            self._admit_pairs(unseen)
             if self.steps % self.decay_interval == 0:
                 self._decay()
-            for attribute in ('joints', 'context_joints'):
-                counter = getattr(self, attribute)
-                if len(counter) > self.max_pairs:
-                    removed = len(counter) - self.max_pairs
-                    setattr(self, attribute, Counter(dict(counter.most_common(self.max_pairs))))
-                    self.stats['pair_evictions'] += removed
             self._remember(self.history, stream, sampled)
         else:
             # An evaluation frame is not an independent training opportunity.
@@ -435,6 +510,7 @@ class TemporalStatistics:
             'context_before': list(self.context_before.items()),
             'context_after': list(self.context_after.items()),
             'context_joints': list(self.context_joints.items()),
+            'probation': list(self.probation.items()),
             'known_ids': sorted(self.known_ids),
             'steps': self.steps,
             'rules': [(name, asdict(rule)) for name, rule in self.rules.items()],

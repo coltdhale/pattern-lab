@@ -204,3 +204,52 @@ after 600 reversal-training episodes reached 483/500 (96.6%). Seed 0 failed
 reversal using the original sensory inputs; their representation IDs remained
 identical in every seed. This measures representation stability under control
 reversal, leaving broader memory retention and skill transfer for later tests.
+
+## Temporal proposal admission follow-up
+
+The room exposed expensive repeated insertion and removal of pairs in
+saturated statistic pools. Most novel pairs had little recurring evidence.
+The updated implementation scores retained pairs using earlier statistics
+and updates each observed retained pair even when the proposal budget is
+spent. A separate probation pool stores sampled unfamiliar pairs. Each
+observation proposes up to 64 new pairs to the 512-record pool and admits at
+most 12 recurring candidates to the comparable joint pool. Admission requires
+at least two observations and, at capacity, stronger support than an
+unpinned victim. Pending confirmations and active detector definitions are
+protected. All channel opportunity and marginal counters still update, so
+retained joint counts are conservative when new proposals are sampled.
+
+A controlled pressure test generated 800 frames of 24 IDs selected from
+128 IDs with seed 9. The previous image and updated source were run
+sequentially with the same isolated Docker CPU and memory limits.
+
+| Metric | Original implementation | Probation admission |
+| --- | ---: | ---: |
+| Elapsed seconds | 6.829 | 2.377 |
+| Retained comparable pairs | 4,096 | 4,096 |
+| Joint-pool evictions | 2,510,254 | 680 |
+| Probation evictions | 0 | 44,865 |
+
+The elapsed measurement is a single comparison on this host. The old eviction
+counter includes transient entries inserted and dropped on the same observation.
+The new joint-pool counter measures removal of retained records. Probation
+evictions record separate bounded candidate removals.
+
+Re-running the five movement seeds before the control reversal produced:
+
+| Seed | Original joint-pool evictions | Updated joint-pool evictions | Probation evictions |
+| --- | ---: | ---: | ---: |
+| 0 | 2,504,628 | 2,936 | 94,895 |
+| 1 | 2,099,660 | 2,198 | 83,663 |
+| 2 | 2,575,504 | 2,872 | 89,158 |
+| 3 | 2,207,120 | 1,996 | 87,692 |
+| 4 | 1,972,980 | 2,050 | 80,308 |
+
+Every initial movement score, reversal recovery episode, post-reversal score
+and representation-retention result matched the earlier experiment.
+The delayed cue/mark recognition test again reached 600/600 and the reward
+hierarchy reached 500/500, with their original ablation scores. This addresses
+a measured resource-pressure issue. Sampling can still miss rare useful
+relationships, and the active temporal detector limit remained saturated
+in some movement seeds. Further work on utility-based retirement and
+longer-term memory remains necessary.

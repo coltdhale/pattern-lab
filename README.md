@@ -156,7 +156,12 @@ of timed leaf occurrences compete for one identity.
 The learner samples up to 24 activations for proposals and evaluates existing
 detectors against a larger bounded history. Generic and comparable-channel
 joint statistics each retain at most 4,096 pairs, and old counts decay every
-256 learning observations. There are at most 64 pending confirmation trials,
+256 learning observations. Up to 64 unfamiliar pair proposals per observation
+enter a separate 512-record probation pool. A pair needs repeated observed
+support before competing for a main record. The learner admits at most 12
+such pairs per observation and protects the evidence of active definitions
+and pending confirmation trials. At capacity, stronger proposals can replace
+weaker unpinned records. There are at most 64 pending confirmation trials,
 128 active temporal detectors and 128 archived detectors. Stale leaves are
 archived after 512 learning observations without a firing. An archived
 definition requires fresh confirmation before restoring its original ID.
@@ -246,3 +251,13 @@ the ingress service relays that one application connection and supports
 WebSockets. The published port binds to the host loopback interface. Use an
 SSH local port forward to reach it from another computer on your private
 network. The room controls are available in the **Simulated room** section.
+
+
+The temporal admission follow-up is measured by
+`python -m examples.temporal_pressure`. This fixed 800-frame benchmark
+uses 24 sampled IDs per observation. In the isolated one-CPU configuration,
+the original joint updates took 6.829 seconds and the updated version took
+2.377 seconds in one sequential comparison. Larger room experiments also
+retained their movement and adaptation scores with far fewer tracked-pair
+evictions. The [experiment notes](docs/experiments.md) give the complete
+comparison and the remaining limits of this approach.

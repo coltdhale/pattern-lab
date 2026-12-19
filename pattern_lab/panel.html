@@ -60,7 +60,7 @@ async function refresh() {
         document.querySelector('#status').textContent =
             `${status.running ? 'RUNNING' : 'STOPPED'} · ${status.patterns} patterns`;
         document.querySelector('#development-status').textContent =
-            `${d.observations} observations · ${d.prototypes} prototypes · ${d.patterns} combinations · ${d.chunks} ordered chunks · ${d.temporal_models} temporal models · ${d.temporal_archived} archived · ${d.temporal_trials} temporal trials`;
+            `${d.observations} observations · ${d.prototypes} prototypes · ${d.patterns} combinations · ${d.chunks} ordered chunks · ${d.temporal_models} temporal models · ${d.temporal_archived} archived · ${d.temporal_trials} temporal trials · ${d.temporal_probation ?? 0} provisional pairs`;
         // WebSocket and submission events are only wake-up signals. Advance
         // the cursor through the ordered durable journal, including input rows.
         for (let page = 0; page < 5; page++) {

@@ -89,6 +89,7 @@ class SensoryLab:
             'temporal_archived': len(self.temporal.archived),
             'temporal_comparable_pairs': len(self.temporal.context_joints),
             'temporal_trials': len(self.temporal.trials),
+            'temporal_probation': len(self.temporal.probation),
             'temporal_stats': dict(self.temporal.stats),
             'recent_streams': len(self.temporal.history),
             'candidates': len(self.byte_pairs) + len(self.lab.candidates),

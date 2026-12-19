@@ -51,7 +51,7 @@ class TemporalTests(unittest.TestCase):
             result = restored.observe_frame('test', [symbol], learn=False)
         self.assertIn(name, result['active'])
         after = restored.snapshot()
-        for field in ('rules', 'trials', 'joints', 'context_joints', 'steps', 'stats'):
+        for field in ('rules', 'trials', 'joints', 'context_joints', 'probation', 'steps', 'stats'):
             self.assertEqual(before[field], after[field])
         restored.reset_stream('test')
         for symbol in 'abc':
@@ -119,7 +119,8 @@ class TemporalTests(unittest.TestCase):
         stats = TemporalStatistics(old)
         result = stats.observe_frame('room', ['vision:b'])
         self.assertEqual(result['matches'][0]['basis'], 'all_sampled_frames')
-        self.assertEqual(stats.context_joints[1, 'text:a', 'vision:b'], 1)
+        self.assertEqual(stats.context_joints[1, 'text:a', 'vision:b'], 0)
+        self.assertEqual(stats.probation[1, 'text:a', 'vision:b'], 1)
         self.assertFalse(stats.trials)
 
     def test_archived_dependencies_remain_valid(self):
@@ -154,4 +155,30 @@ class TemporalTests(unittest.TestCase):
         self.assertLessEqual(len(stats.joints), stats.max_pairs)
         self.assertLessEqual(len(stats.context_joints), stats.max_pairs)
         self.assertGreater(stats.stats['feature_limit_skips'], 0)
-        self.assertGreater(stats.stats['pair_evictions'], 0)
+        self.assertLessEqual(len(stats.probation), stats.max_probation)
+        self.assertEqual(stats.stats['pair_evictions'], 0)
+        self.assertGreater(stats.stats['proposal_budget_skips'], 0)
+
+    def test_recurrence_can_displace_a_weak_pair(self):
+        stats = TemporalStatistics()
+        stats.max_pairs = 1
+        for _ in range(2):
+            stats.reset_stream('room')
+            stats.observe_frame('room', ['a'])
+            stats.observe_frame('room', ['b'])
+        old = (1, 'a', 'b')
+        new = (1, 'c', 'd')
+        self.assertEqual(stats.context_joints[old], 2)
+        stats.reset_stream('room')
+        stats.observe_frame('room', ['c'])
+        stats.observe_frame('room', ['d'])
+        restored = TemporalStatistics(json.loads(json.dumps(stats.snapshot())))
+        restored.max_pairs = 1
+        for _ in range(2):
+            restored.reset_stream('room')
+            restored.observe_frame('room', ['c'])
+            restored.observe_frame('room', ['d'])
+        self.assertNotIn(old, restored.context_joints)
+        self.assertEqual(restored.context_joints[new], 3)
+        self.assertEqual(len(restored.context_joints), 1)
+        self.assertEqual(restored.stats['pair_evictions'], 2)
