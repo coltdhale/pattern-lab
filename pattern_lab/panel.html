@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>For pattern experiments, POST JSON with <code>symbols</code> and a binary <code>outcome</code> to the live endpoint. Results appear as pattern_prediction events.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select id="outcome"><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Live events and outputs</h2><p id="journal-position">Loading journal…</p><pre id="log"></pre></section><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>For pattern experiments, POST JSON with <code>symbols</code> and a binary <code>outcome</code> to the live endpoint. Results appear as pattern_prediction events.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select id="outcome"><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Simulated room</h2>
+<select id="room-mode" aria-label="Room mode"><option value="choice">Choose target / wait</option><option value="movement">Move and touch target</option><option value="hierarchy">Reward-learned detectors</option></select>
+<input id="room-episodes" type="number" min="1" max="20" value="10" aria-label="Episodes per batch">
+<label><input type="checkbox" id="room-reverse"> Reverse controls</label>
+<button id="room-train">Train batch</button><button id="room-evaluate">Evaluate frozen</button>
+<p id="room-status">Choose a room to inspect its memory.</p><pre id="room-trace"></pre>
+<p>REST: <code>POST /api/room/run</code> · <a id="room-inspect" href="/api/room/choice">Full room trace and action models (JSON)</a></p></section><section class="card"><h2>Live events and outputs</h2><p id="journal-position">Loading journal…</p><pre id="log"></pre></section><script>
 const log = document.querySelector('#log');
 const position = document.querySelector('#journal-position');
 const lines = [];
@@ -130,6 +136,57 @@ document.querySelector('#sensor-form').onsubmit = async event => {
     }
     await send({sensors});
 };
+
+const roomMode = document.querySelector('#room-mode');
+const roomStatus = document.querySelector('#room-status');
+const roomTrace = document.querySelector('#room-trace');
+const roomTrain = document.querySelector('#room-train');
+const roomEvaluate = document.querySelector('#room-evaluate');
+
+function showRoom(result) {
+    const run = result.last_run;
+    roomStatus.textContent = `${result.training_episodes} training episodes · ${result.action_model_count} learned action models` +
+        (run ? ` · last ${run.learn ? 'training' : 'frozen evaluation'}: ${run.success}/${run.episodes} successful · reward ${run.mean_reward}` : '');
+    if (run && run.interrupted) roomStatus.textContent += ' · paused at episode boundary';
+    roomTrace.textContent = run && run.last_episode ? JSON.stringify(run.last_episode, null, 2) : 'No recorded episode yet.';
+    document.querySelector('#room-inspect').href = '/api/room/' + result.mode;
+}
+
+async function refreshRoom() {
+    const mode = roomMode.value;
+    try {
+        const result = await request('/api/room/' + mode);
+        if (mode === roomMode.value) showRoom(result);
+    } catch (error) {
+        roomStatus.textContent = error.message;
+    }
+}
+
+async function runRoom(learn) {
+    roomTrain.disabled = roomEvaluate.disabled = roomMode.disabled = true;
+    roomStatus.textContent = 'Running bounded room batch…';
+    try {
+        const result = await request('/api/room/run', {
+            method: 'POST', headers: {'content-type': 'application/json'},
+            body: JSON.stringify({
+                mode: roomMode.value,
+                episodes: Number(document.querySelector('#room-episodes').value),
+                learn,
+                reverse_controls: document.querySelector('#room-reverse').checked
+            })
+        });
+        showRoom(result);
+    } catch (error) {
+        roomStatus.textContent = error.message;
+    } finally {
+        roomTrain.disabled = roomEvaluate.disabled = roomMode.disabled = false;
+    }
+}
+
+roomMode.onchange = refreshRoom;
+roomTrain.onclick = () => runRoom(true);
+roomEvaluate.onclick = () => runRoom(false);
+refreshRoom();
 
 function connect() {
     const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';

@@ -5,7 +5,7 @@ union of their primitive IDs identifies equivalent proposals across trees.
 """
 from collections import Counter, deque
 from dataclasses import dataclass, field
-from itertools import combinations, count
+from itertools import combinations
 import math
 import random
 
@@ -58,7 +58,7 @@ class Hierarchy:
         self.rng = random.Random(seed)
         self.baseline = Counter()
         self.step = 0
-        self.ids = count(1)
+        self.next_id = 1
         self.stats = Counter()
         # One record per semantic definition, including promoted models.
         self.candidates: dict[frozenset[Symbol], Candidate] = {}
@@ -222,7 +222,8 @@ class Hierarchy:
         if eligible:
             # Co-firing trials cannot all claim the same improvement.
             winner = max(eligible, key=lambda r: (r.confirmation_gain, r.gain, -len(r.leaves)))
-            winner.name = f'C{next(self.ids):04d}'
+            winner.name = f'C{self.next_id:04d}'
+            self.next_id += 1
             self.definitions[winner.name] = winner.parts
             self._models[winner.name] = winner
             self.stats['promoted'] += 1
@@ -232,3 +233,50 @@ class Hierarchy:
                     rec.confirmation = 0
         self.baseline[outcome] += 1
         self._maintain(proposals)
+
+    def snapshot(self):
+        """Serialize the bounded detector graph, including pending trials."""
+        return {
+            'version': 1,
+            'minimum': self.minimum, 'gain': self.gain, 'limit': self.limit,
+            'stale_after': self.stale_after, 'proposal_budget': self.proposal_budget,
+            'rng_state': self.rng.getstate(),
+            'baseline': list(self.baseline.items()), 'step': self.step,
+            'next_id': self.next_id, 'stats': dict(self.stats),
+            'candidates': [
+                {'parts': rec.parts, 'leaves': sorted(rec.leaves, key=repr),
+                 'admitted': rec.admitted, 'last_seen': rec.last_seen,
+                 'outcomes': list(rec.outcomes.items()), 'gain': rec.gain,
+                 'confirmation': rec.confirmation, 'confirmation_gain': rec.confirmation_gain,
+                 'name': rec.name}
+                for rec in self.candidates.values()
+            ],
+            'definition_order': list(self.definitions),
+            'recent': [sorted(frame, key=repr) for frame in self._recent],
+        }
+
+    @classmethod
+    def restore(cls, state):
+        if state['version'] != 1:
+            raise ValueError('unsupported hierarchy snapshot version')
+        fields = ('minimum', 'gain', 'limit', 'stale_after', 'proposal_budget')
+        model = cls(**{name: state[name] for name in fields})
+        version, internal, gaussian = state['rng_state']
+        model.rng.setstate((version, tuple(internal), gaussian))
+        model.baseline.update(dict(state['baseline']))
+        model.step = state['step']
+        model.next_id = state['next_id']
+        model.stats.update(state['stats'])
+        promoted = {}
+        for data in state['candidates']:
+            rec = Candidate(**{**data, 'parts': tuple(data['parts']),
+                               'leaves': frozenset(data['leaves']),
+                               'outcomes': Counter(dict(data['outcomes']))})
+            model.candidates[rec.leaves] = rec
+            if rec.name:
+                promoted[rec.name] = rec
+        for name in state['definition_order']:
+            model._models[name] = promoted[name]
+            model.definitions[name] = promoted[name].parts
+        model._recent.extend(frozenset(frame) for frame in state['recent'])
+        return model

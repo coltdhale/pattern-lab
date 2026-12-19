@@ -2,7 +2,6 @@ services:
   pattern-lab:
     build: .
     init: true
-    ports: ["127.0.0.1:8000:8000"]
     environment:
       PATTERN_LAB_DB: /data/patterns.sqlite3
       PATTERN_LAB_OLLAMA_URL: http://ollama-gateway:8080
@@ -17,6 +16,19 @@ services:
     cpus: 1.0
     restart: unless-stopped
     networks: [lab]
+  panel-gateway:
+    build: .
+    command: ["python", "-m", "pattern_lab.panel_gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [pattern-lab]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 32
+    mem_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+    networks: [lab, panel-access]
   ollama-gateway:
     build: .
     command: ["python", "-m", "pattern_lab.ollama_gateway"]
@@ -33,5 +45,6 @@ services:
 networks:
   lab: {internal: true}
   egress: {}
+  panel-access: {}
 volumes:
   pattern-data:

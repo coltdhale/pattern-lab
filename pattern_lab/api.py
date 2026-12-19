@@ -9,7 +9,9 @@ from .core import Learner
 from .associations import Associations
 from .models import ModelChain
 from .live import LiveEngine
-from .store import connect
+from .store import connect, DB_PATH
+from .room_lab import RoomLab
+from typing import Literal
 learner=Learner(); chain=ModelChain(); db=connect(); associations=Associations(db); state={'running':False,'started_at':None}; listeners=set()
 class Input(BaseModel):
     image: str | list[list[int]]
@@ -22,6 +24,13 @@ class LiveInput(BaseModel):
     stream: str | None = Field(default=None, min_length=1, max_length=80)
     sensors: list[float] | None = Field(default=None, min_length=1, max_length=64)
 
+class RoomRun(BaseModel):
+    mode: Literal['choice', 'movement', 'hierarchy'] = 'choice'
+    episodes: int = Field(default=10, ge=1, le=20)
+    learn: bool = True
+    reverse_controls: bool = False
+
+
 class PairInput(BaseModel):
     image: str | list[list[int]]
     text: str = Field(min_length=1, max_length=2000)
@@ -31,9 +40,11 @@ async def broadcast(event):
         try: await ws.send_json(event)
         except Exception: listeners.discard(ws)
 live=LiveEngine(db, associations, broadcast)
+room_lab=RoomLab(DB_PATH)
 @asynccontextmanager
 async def lifespan(app):
     yield
+    room_lab.cancel()
     await live.stop()
     db.close()
 app=FastAPI(title='Pattern Lab',version='0.2.0',lifespan=lifespan)
@@ -78,6 +89,21 @@ async def development():
         'archived_temporal_definitions': [{'id': name, **record} for name, record in sensory.temporal.archived.items()],
     }
 
+@app.get('/api/room/{mode}')
+def room_status(mode: Literal['choice', 'movement', 'hierarchy']):
+    return room_lab.status(mode)
+
+@app.post('/api/room/run')
+def room_run(payload: RoomRun):
+    if not state['running']:
+        raise HTTPException(409, 'Lab is stopped')
+    try:
+        return room_lab.run(payload.mode, payload.episodes, learn=payload.learn,
+                            reverse_controls=payload.reverse_controls,
+                            continue_running=lambda: state['running'])
+    except RuntimeError as exc:
+        raise HTTPException(409, str(exc))
+
 @app.get('/api/status')
 async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
 @app.get('/api/models')
@@ -87,9 +113,11 @@ async def start():
     state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await live.start(); await broadcast({'type':'status',**state}); return state
 @app.post('/api/stop')
 async def stop():
+    room_lab.cancel()
     state.update(running=False); await live.stop(); await broadcast({'type':'status',**state}); return state
 @app.post('/api/restart')
 async def restart():
+    room_lab.cancel()
     await live.stop(); live.last_sent.clear()
     learner.rules.clear(); learner.events.clear(); learner.next_id=1
     state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await live.start(); await broadcast({'type':'status',**state}); return state

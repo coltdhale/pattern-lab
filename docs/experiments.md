@@ -92,3 +92,115 @@ Increase stream lengths from 10,000 to 1 million and then 10 million events **on
 Test three kinds of damage on separate snapshots. Disable a dependency temporarily, rebuild from surviving records, then run a clean condition where the target knowledge and its indirect copies are excluded and must be learned again. Report the amount of surviving information. A recovered backup and a newly learned model answer different questions.
 
 Keep a machine-readable run record with seed, data split, learner revision, adapter versions, work limits, event ordering, metrics, resource use, exclusions and anonymized example traces. Every claimed improvement should be reproducible from that record.
+
+## Simulated room milestone
+
+The environment presents two familiar marks and an arbitrary cue, with balanced
+target identity and target side and a separately seeded order. The learner sees
+raw frames and the rewards of its selected actions. It does not receive a
+correct-action label. The sensory prototypes and activation combinations use
+the existing developmental learner. A room-specific adapter reads the center
+patch of each rendered mark and retains recent text activations until the
+episode ends. It derives a state from those model IDs and the position sensor.
+
+Three implementations are compared. The joint-context action-value model
+learns from the consequences of its actions using SARSA with eligibility
+traces. Single-feature and frequency models share the same action-value
+learning rule. A separate reward hierarchy uses the existing bounded
+supervised conjunction learner, with terminal success as its binary outcome
+and separate learned graphs for each available choice. The hierarchy
+experiment uses two terminal choices and complete cues.
+
+Each run has a private seeded schedule and hard episode and step budgets.
+Frozen evaluation changes only working memory. The action learners persist
+their weights, random state, and graph trials alongside the developmental
+memory at episode boundaries. The restart test checks identical actions,
+updates and model state against an uninterrupted run. The API and panel use
+separate SQLite files for each room mode, and an interrupted batch commits
+only completed episodes.
+
+### Choice experiment
+
+Across five seeds, each joint model received 400 balanced training episodes,
+including 100 episodes where a wait revealed the missing cue. Frozen
+evaluation used 100 episodes with 28 delayed cues. The controls received
+the same training schedule except the uniform random policy, which made
+untrained random choices. The action mapping was later reversed and learning
+continued for 240 episodes. Recovery is the first point at which the last
+50 training episodes contained at least 40 successes, including exploration.
+
+| Seed | Joint | Independent | Frequency | Random | Cue masked | Reversed before | Reversed after | Recovery episodes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 100 | 68 | 50 | 45 | 0 | 0 | 100 | 109 |
+| 1 | 100 | 50 | 50 | 48 | 0 | 0 | 100 | 126 |
+| 2 | 100 | 50 | 0 | 49 | 0 | 0 | 100 | 156 |
+| 3 | 93 | 32 | 50 | 50 | 25 | 7 | 100 | 105 |
+| 4 | 100 | 25 | 0 | 46 | 0 | 0 | 100 | 92 |
+
+Scores are successes out of 100. The joint policy reached 493/500 (98.6%).
+It succeeded on 133/140 delayed-cue trials and chose to wait on 126/140,
+with no extra waits in the 360 complete-cue trials. One seed sometimes
+guessed a target before receiving a delayed cue. Masking the cue led to
+repeated waiting and expiration, as well as occasional guesses. These scores
+measure task success, including the cost of waiting, rather than classification
+accuracy alone.
+
+The reward hierarchy was trained for 400 complete-cue choice episodes per
+seed and evaluated on 100 balanced new episodes. Disabling the promoted
+conjunction definitions preserved the action outcome frequency estimates.
+This control measures whether discovered combinations contributed to the
+decisions.
+
+| Seed | With learned hierarchy | Definitions disabled | Left/right models |
+| --- | ---: | ---: | --- |
+| 0 | 100 | 50 | 4 / 7 |
+| 1 | 100 | 50 | 4 / 3 |
+| 2 | 100 | 50 | 4 / 4 |
+| 3 | 100 | 50 | 4 / 5 |
+| 4 | 100 | 50 | 4 / 4 |
+
+This demonstrated that promoted action-outcome detectors were actually
+used for a bounded environmental choice. Their creation was driven by
+feedback from executed choices.
+
+### Movement experiment
+
+The movement world has five positions, two target pads and four available
+actions. Each learned policy was trained for 600 episodes with randomized
+target identity, arrangement and initial interior position. Its outcome
+gives +1 for touching the requested target, -1 for a failed touch or timeout,
+and a small negative cost for other steps. A frozen evaluation used 100 new
+episodes for each seed. A second phase reverses the meaning of the left and
+right movement controls and supplies another 600 training episodes.
+
+Before reversal the five learned policies succeeded in all 500 evaluation
+episodes, while the random policy succeeded in 64/500. Masking the text cue
+resulted in zero successes because the policies timed out without sufficient
+evidence for a choice. Each joint policy acquired 20 action contexts. These
+benchmarks use familiar shapes and a fixed sensor layout. They establish
+controlled action learning with rewards, leaving generalization to unfamiliar
+shapes, larger rooms, broader language and transferable skills as future tests.
+
+The resource counts reveal an unresolved scaling issue. Before reversal,
+the movement runs retained 39–128 temporal definitions and both joint
+statistic pools reached their 4,096-pair limits. They recorded approximately
+1.97–2.58 million pair evictions per seed across the two pools. The
+joint action-value learner needed only 20 contexts. Improving admission and
+retention of relevant sensory proposals is therefore an important part of the
+next iteration, alongside testing how the learned hierarchy transfers across
+tasks.
+
+| Seed | Movement successes | Random successes | Reversed before | Reversed after | Recovery episodes | Same representation IDs |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 0 | 100 | 11 | 0 | 83 | 91 | Yes |
+| 1 | 100 | 15 | 0 | 100 | 76 | Yes |
+| 2 | 100 | 10 | 0 | 100 | 90 | Yes |
+| 3 | 100 | 14 | 0 | 100 | 106 | Yes |
+| 4 | 100 | 14 | 0 | 100 | 94 | Yes |
+
+All five policies crossed the rolling 80% recovery criterion. Frozen evaluation
+after 600 reversal-training episodes reached 483/500 (96.6%). Seed 0 failed
+17 episodes. The four cue/arrangement states were probed before and after
+reversal using the original sensory inputs; their representation IDs remained
+identical in every seed. This measures representation stability under control
+reversal, leaving broader memory retention and skill transfer for later tests.

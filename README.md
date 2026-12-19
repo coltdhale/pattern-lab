@@ -195,3 +195,54 @@ but did not improve that recognition test. It remains a controlled
 experiment, and the live graph continues to use its existing patch
 prototypes. A further experiment should establish reliable recognition gains
 and a stable versioning mechanism for learned sensory representations.
+
+### Interactive simulated room
+
+The room is a bounded environment with two binary marks, an arbitrary
+single-character cue, a position reading and a small action vocabulary. The
+cue can arrive before the decision or after a wait. The environment keeps the
+target and control mapping private and returns only sensory frames and the
+reward for an action. In movement mode the agent can move left or right,
+wait or touch a target. Choice episodes allow at most three actions and
+movement episodes allow at most twelve.
+
+The room uses the same developmental sensory learner as the live text,
+image and sensor stream. Its experimental spatial adapter retains the most
+recent cue activations for the episode and samples the center patch of each
+visible target region. Two action learners are available. The finite action
+value learner builds joint contexts from these model IDs and updates them
+using SARSA with eligibility traces. The reward hierarchy creates and confirms
+composite detectors for terminal choices using observed success or failure.
+The latter is used for complete-cue, single-decision trials.
+
+Start the lab and select **Simulated room** in the web panel. Choose a task,
+run a training batch or frozen evaluation, and optionally reverse the
+controls. The panel displays the latest episode, observations, action values,
+selected actions and rewards. The room uses its own persistent experiment
+database for each task, separate from the main live learner. Each request is
+limited to 1–20 episodes, and Stop or Restart cancels the remaining batch
+at the next completed episode boundary.
+
+Programmatic access uses `POST /api/room/run` with a body such as
+
+~~~json
+{"mode":"movement","episodes":10,"learn":true,"reverse_controls":false}
+~~~
+
+Use `GET /api/room/choice`, `GET /api/room/movement`, or
+`GET /api/room/hierarchy` to inspect the saved policy and latest episode.
+The available modes are `choice`, `movement` and `hierarchy`.
+
+Run the reproducible benchmarks in the restricted container using
+`python -m examples.simulated_environment --mode both` and
+`python -m examples.simulated_environment --mode graph`.
+Per-seed results and limits are documented in [the experiments notes](docs/experiments.md).
+
+### Opening the panel
+
+Compose publishes the panel through a fixed-destination ingress service at
+`http://127.0.0.1:8000`. The learner remains on the internal lab network;
+the ingress service relays that one application connection and supports
+WebSockets. The published port binds to the host loopback interface. Use an
+SSH local port forward to reach it from another computer on your private
+network. The room controls are available in the **Simulated room** section.
