@@ -46,3 +46,17 @@ python labs/online_pattern_tools.py --digits 5000 --seconds 15 --damage-mode res
 ```
 
 Outputs go to `online_pattern_results/`. The default nodes detect question marks, greetings, digits, and approximate input length. The chain is a safe wiring prototype, not a generative model runtime. Pattern frequencies are exploratory signals, not statistical significance, prediction accuracy, or compression benchmarks.
+
+## Model-ID pattern learning
+
+The live input is now a small binary image, not a digit string. Send a rectangular ASCII grid where `#` (or `1`) is an active pixel and `.` (or `0`) is empty. The initial tiny primitive detectors have stable IDs (`M0001` dot, `M0002` horizontal line, `M0003` vertical line, diagonal and corner detectors). Every observation yields an ordered firing-ID stream. Repeated adjacent sequences are named as composite IDs (`C0001`, etc.) whose definitions refer to earlier model IDs. Use `GET /api/models` to inspect the current base and composite models.
+
+Example:
+
+```sh
+curl -X POST http://127.0.0.1:8000/api/start
+curl -X POST http://127.0.0.1:8000/api/input -H 'content-type: application/json' \\
+  -d '{"image":".###.\\n.#.#.\\n.#.#."}'
+```
+
+These primitives currently use transparent threshold rules over tiny grids, not trained neural weights. Composite discovery only sees stable firing order in the primitive detector list; it is an experimental route toward shape/letter units and later associations/output layers, not handwriting recognition yet.
