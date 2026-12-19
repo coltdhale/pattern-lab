@@ -6,8 +6,9 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from .core import Learner
+from .models import ModelChain
 from .store import connect
-learner=Learner(); db=connect(); state={'running':False,'started_at':None}; listeners=set()
+learner=Learner(); chain=ModelChain(); db=connect(); state={'running':False,'started_at':None}; listeners=set()
 class Input(BaseModel): text:str=Field(min_length=1,max_length=10000)
 async def broadcast(event):
     for ws in tuple(listeners):
@@ -16,11 +17,13 @@ async def broadcast(event):
 @asynccontextmanager
 async def lifespan(app):
     yield; db.close()
-app=FastAPI(title='Pattern Lab',version='0.1.0',lifespan=lifespan)
+app=FastAPI(title='Pattern Lab',version='0.2.0',lifespan=lifespan)
 @app.get('/',response_class=HTMLResponse)
 async def panel(): return Path(__file__).with_name('panel.html').read_text()
 @app.get('/api/status')
-async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0]}
+async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[n.name for n in chain.nodes]}
+@app.get('/api/models')
+async def models(): return {'models':[n.name for n in chain.nodes], 'description':'Each node receives the previous node output; non-firing nodes pass input through.'}
 @app.post('/api/start')
 async def start():
     state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await broadcast({'type':'status',**state}); return state
@@ -33,7 +36,9 @@ async def restart():
     state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await broadcast({'type':'status',**state}); return state
 async def accept(text,source):
     if not state['running']: raise HTTPException(409,'Lab is stopped; start it before submitting input')
-    result=learner.observe(text); db.execute('INSERT INTO inputs(source,text,result) VALUES(?,?,?)',(source,text,json.dumps(result))); db.commit()
+    final_output,activations=chain.run(text); result=learner.observe(activations)
+    result.update({'model_output':final_output,'activations':activations})
+    db.execute('INSERT INTO inputs(source,text,result) VALUES(?,?,?)',(source,text,json.dumps(result))); db.commit()
     event={'type':'output','source':source,'input':text,'result':result}; await broadcast(event); return event
 @app.post('/api/input')
 async def input_api(payload:Input): return await accept(payload.text,'rest')
