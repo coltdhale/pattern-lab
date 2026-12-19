@@ -1,0 +1,20 @@
+services:
+  pattern-lab:
+    build: .
+    init: true
+    ports: ["127.0.0.1:8000:8000"]
+    environment: {PATTERN_LAB_DB: /data/patterns.sqlite3}
+    volumes: [pattern-data:/data]
+    read_only: true
+    tmpfs: [/tmp:size=16m,noexec,nosuid,nodev]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+    networks: [lab]
+networks:
+  lab: {internal: true}
+volumes:
+  pattern-data:

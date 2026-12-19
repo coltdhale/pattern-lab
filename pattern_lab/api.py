@@ -1,0 +1,56 @@
+import json
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, Field
+from .core import Learner
+from .store import connect
+learner=Learner(); db=connect(); state={'running':False,'started_at':None}; listeners=set()
+class Input(BaseModel): text:str=Field(min_length=1,max_length=10000)
+async def broadcast(event):
+    for ws in tuple(listeners):
+        try: await ws.send_json(event)
+        except Exception: listeners.discard(ws)
+@asynccontextmanager
+async def lifespan(app):
+    yield; db.close()
+app=FastAPI(title='Pattern Lab',version='0.1.0',lifespan=lifespan)
+@app.get('/',response_class=HTMLResponse)
+async def panel(): return Path(__file__).with_name('panel.html').read_text()
+@app.get('/api/status')
+async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0]}
+@app.post('/api/start')
+async def start():
+    state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await broadcast({'type':'status',**state}); return state
+@app.post('/api/stop')
+async def stop():
+    state.update(running=False); await broadcast({'type':'status',**state}); return state
+@app.post('/api/restart')
+async def restart():
+    learner.rules.clear(); learner.events.clear(); learner.next_id=1
+    state.update(running=True,started_at=datetime.now(timezone.utc).isoformat()); await broadcast({'type':'status',**state}); return state
+async def accept(text,source):
+    if not state['running']: raise HTTPException(409,'Lab is stopped; start it before submitting input')
+    result=learner.observe(text); db.execute('INSERT INTO inputs(source,text,result) VALUES(?,?,?)',(source,text,json.dumps(result))); db.commit()
+    event={'type':'output','source':source,'input':text,'result':result}; await broadcast(event); return event
+@app.post('/api/input')
+async def input_api(payload:Input): return await accept(payload.text,'rest')
+@app.post('/api/input/{text}')
+async def input_path(text:str):
+    if len(text)>10000: raise HTTPException(413,'Input too long')
+    return await accept(text,'path')
+@app.websocket('/ws')
+async def websocket(ws:WebSocket):
+    await ws.accept(); listeners.add(ws)
+    try:
+        while True:
+            data=await ws.receive_text()
+            try: await ws.send_json(await accept(Input.model_validate_json(data).text,'websocket'))
+            except Exception as exc: await ws.send_json({'type':'error','detail':str(exc)})
+    except WebSocketDisconnect: listeners.discard(ws)
+@app.get('/api/history')
+async def history(limit:int=100):
+    if not 1<=limit<=500: raise HTTPException(400,'limit must be 1..500')
+    return [dict(r) for r in db.execute('SELECT * FROM inputs ORDER BY id DESC LIMIT ?', (limit,)).fetchall()]
