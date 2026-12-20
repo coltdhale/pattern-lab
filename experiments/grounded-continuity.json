@@ -1,0 +1,559 @@
+{
+  "uninterrupted": {
+    "steps": 10000,
+    "interruptions": 2,
+    "omissions": 0,
+    "p95_ms": 0.803,
+    "db_bytes": 3584000
+  },
+  "resumed": {
+    "steps": 10000,
+    "interruptions": 2,
+    "omissions": 0,
+    "p95_ms": 0.8,
+    "db_bytes": 3584000
+  },
+  "identical": true,
+  "transfer": [
+    {
+      "seed": 101,
+      "task": "select",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 101,
+      "task": "select",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 101,
+      "task": "select",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 101,
+      "task": "name",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 101,
+      "task": "name",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 101,
+      "task": "name",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 102,
+      "task": "select",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 102,
+      "task": "select",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 102,
+      "task": "select",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 102,
+      "task": "name",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 102,
+      "task": "name",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 102,
+      "task": "name",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "select",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "select",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "select",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "name",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "name",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "name",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 104,
+      "task": "select",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 104,
+      "task": "select",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 104,
+      "task": "select",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 104,
+      "task": "name",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 104,
+      "task": "name",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 104,
+      "task": "name",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 105,
+      "task": "select",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 105,
+      "task": "select",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 105,
+      "task": "select",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "seed": 105,
+      "task": "name",
+      "history": "fresh",
+      "initial": 0,
+      "demonstrations": 8,
+      "curve": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "seed": 105,
+      "task": "name",
+      "history": "related",
+      "initial": 8,
+      "demonstrations": 0,
+      "curve": [
+        8
+      ]
+    },
+    {
+      "seed": 105,
+      "task": "name",
+      "history": "unrelated",
+      "initial": 0,
+      "demonstrations": 16,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

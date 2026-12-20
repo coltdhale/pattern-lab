@@ -1,5 +1,7 @@
 # KEV development direction
 
+For work after the simulated room milestone, follow the [KEV development directive](development-directive.md). It builds on this design and starts with a controlled test of transfer to unseen combinations.
+
 **Build one continuously learning network that can acquire new abilities through experience.** Start with small models for local signals. Let the network discover which activations belong together, turn useful combinations into reusable models, and learn when to act from the consequences. A word, a moving shape, a sound and the effect of an action should all be able to participate in the same learned relationship.
 
 This document describes the proposed architecture and build order for `feature/developmental-learning`. Read it alongside the [mark and language experiment](live-learning.md), [runtime and storage design](runtime.md) and [experimental controls](experiments.md). The interfaces, world and milestones below are proposals.

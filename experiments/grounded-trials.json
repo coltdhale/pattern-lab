@@ -1,0 +1,1380 @@
+{
+  "runs": [
+    {
+      "seed": 101,
+      "split": "strict",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "split": "strict",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "split": "ordered",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "split": "ordered",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "split": "strict",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "split": "strict",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "split": "ordered",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "split": "ordered",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "split": "strict",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 40,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "split": "strict",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 40,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "split": "ordered",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 20,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "split": "ordered",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 20,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 20,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "split": "strict",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "split": "strict",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "split": "ordered",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "split": "ordered",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "split": "strict",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "split": "strict",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 0,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 0,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "split": "ordered",
+      "reverse": false,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 20,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 20,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "split": "ordered",
+      "reverse": true,
+      "scores": {
+        "familiar": {
+          "total": 640,
+          "describe": 640,
+          "baseline": 640,
+          "flat": 640,
+          "shuffled": 20,
+          "masked": 480,
+          "select": 640,
+          "listener": 640
+        },
+        "validation": {
+          "total": 160,
+          "describe": 160,
+          "baseline": 160,
+          "flat": 160,
+          "shuffled": 20,
+          "masked": 120,
+          "select": 160,
+          "listener": 160
+        },
+        "test": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "touching": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "relocated": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 320,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        },
+        "double": {
+          "total": 320,
+          "describe": 320,
+          "baseline": 0,
+          "flat": 320,
+          "shuffled": 0,
+          "masked": 240,
+          "select": 320,
+          "listener": 320
+        }
+      }
+    }
+  ],
+  "memory": [
+    {
+      "mode": "off",
+      "dream": null,
+      "adapted": false,
+      "retained": 7
+    },
+    {
+      "mode": "replay",
+      "dream": {
+        "session": "room",
+        "mode": "replay",
+        "accepted": true,
+        "before": 0,
+        "after": 8,
+        "checks": 8,
+        "revision": 417
+      },
+      "adapted": true,
+      "retained": 7
+    },
+    {
+      "mode": "structural",
+      "dream": {
+        "session": "room",
+        "mode": "structural",
+        "accepted": true,
+        "before": 0,
+        "after": 8,
+        "checks": 8,
+        "revision": 417
+      },
+      "adapted": true,
+      "retained": 7
+    }
+  ]
+}

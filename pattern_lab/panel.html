@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>For pattern experiments, POST JSON with <code>symbols</code> and a binary <code>outcome</code> to the live endpoint. Results appear as pattern_prediction events.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select id="outcome"><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Simulated room</h2>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>For pattern experiments, POST JSON with <code>symbols</code> and a binary <code>outcome</code> to the live endpoint. Results appear as pattern_prediction events.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select id="outcome"><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Grounded learning</h2>
+<form id="ground-form"><label>Session <input id="ground-session" value="room-demo" maxlength="80" required></label><br>
+<textarea id="ground-image" rows="4" placeholder="Binary image"></textarea>
+<input id="ground-caption" maxlength="256" placeholder="Caption or cue"><button>Send</button></form>
+<p>Pair a mark with a caption to teach its name. Show an image alone for a description. Send a text cue followed by an image to locate the named mark.</p>
+<p><code>POST /api/grounded</code> · <a id="ground-inspect" href="/api/grounded/room-demo">Inspect memory</a></p>
+<output id="ground-result"></output>
+<button id="ground-good" disabled>Useful decision</button><button id="ground-bad" disabled>Unhelpful decision</button></section><section class="card"><h2>Simulated room</h2>
 <select id="room-mode" aria-label="Room mode"><option value="choice">Choose target / wait</option><option value="movement">Move and touch target</option><option value="hierarchy">Reward-learned detectors</option></select>
 <input id="room-episodes" type="number" min="1" max="20" value="10" aria-label="Episodes per batch">
 <label><input type="checkbox" id="room-reverse"> Reverse controls</label>
@@ -41,6 +48,34 @@ async function request(path, options) {
     if (!response.ok) throw new Error(result.detail || response.statusText);
     return result;
 }
+
+let lastGroundDecision;
+async function groundFeedback(reward) {
+    if (!lastGroundDecision) return;
+    try {
+        await request('/api/grounded/feedback', {method:'POST', headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({...lastGroundDecision, reward})});
+        document.querySelector('#ground-good').disabled = document.querySelector('#ground-bad').disabled = true;
+    } catch (error) { document.querySelector('#ground-result').textContent = error.message; }
+}
+document.querySelector('#ground-good').onclick = () => groundFeedback(1);
+document.querySelector('#ground-bad').onclick = () => groundFeedback(-1);
+document.querySelector('#ground-form').onsubmit = async event => {
+    event.preventDefault();
+    const session = document.querySelector('#ground-session').value.trim();
+    const result = document.querySelector('#ground-result');
+    const body = {session, event_id: crypto.randomUUID(),
+                  image: document.querySelector('#ground-image').value.trim() || null,
+                  text: document.querySelector('#ground-caption').value.trim() || null};
+    try {
+        const decision = await request('/api/grounded', {method: 'POST',
+            headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        lastGroundDecision = {session, event_id:body.event_id};
+        document.querySelector('#ground-good').disabled = document.querySelector('#ground-bad').disabled = !decision.speech_context;
+        result.textContent = decision.text || (decision.action === 'select' ? 'Selected column ' + decision.x : 'Waiting');
+        document.querySelector('#ground-inspect').href = '/api/grounded/' + encodeURIComponent(session);
+    } catch (error) { result.textContent = error.message; }
+};
 
 function scheduleRefresh(delay = 250) {
     if (scheduled !== null) return;

@@ -2,6 +2,10 @@
 
 Pattern Lab explores how small detectors can learn useful relationships from a live stream. The current prototype learns image–word associations and retrieves repeated text continuations. The live worker and the early composite experiment are still separate.
 
+**Start here for the next phase.** The [KEV development directive](docs/development-directive.md) gives the implementation order, experiments and acceptance criteria for transfer, shared decisions, memory and DREAM, communication, a continuous world and learning across tasks.
+
+The [execution report](docs/execution.md) includes the grounded learning panel, feedback API, memory experiments and reproducible transfer results.
+
 ## Proposed architecture
 
 1. [How the model learns, composes and speaks](docs/live-learning.md) follows a pattern from its first occurrence to a reusable detector.

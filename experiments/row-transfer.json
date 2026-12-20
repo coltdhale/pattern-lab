@@ -1,0 +1,137 @@
+[
+  {
+    "seed": 101,
+    "counts": {
+      "total": 8,
+      "hierarchy": 8,
+      "masked": 4,
+      "lookup": 4
+    },
+    "definitions": {
+      "C0001": [
+        "row:0:r1",
+        "row:2:r3"
+      ],
+      "C0002": [
+        "row:0:r0",
+        "row:2:r2"
+      ],
+      "C0003": [
+        "row:0:r1",
+        "row:2:r2"
+      ],
+      "C0004": [
+        "row:0:r0",
+        "row:2:r3"
+      ]
+    }
+  },
+  {
+    "seed": 102,
+    "counts": {
+      "total": 8,
+      "hierarchy": 8,
+      "masked": 4,
+      "lookup": 4
+    },
+    "definitions": {
+      "C0001": [
+        "row:0:r1",
+        "row:2:r2"
+      ],
+      "C0002": [
+        "row:0:r1",
+        "row:2:r3"
+      ],
+      "C0003": [
+        "row:0:r0",
+        "row:2:r3"
+      ],
+      "C0004": [
+        "row:0:r0",
+        "row:2:r2"
+      ]
+    }
+  },
+  {
+    "seed": 103,
+    "counts": {
+      "total": 8,
+      "hierarchy": 8,
+      "masked": 4,
+      "lookup": 4
+    },
+    "definitions": {
+      "C0001": [
+        "row:0:r1",
+        "row:2:r2"
+      ],
+      "C0002": [
+        "row:0:r1",
+        "row:2:r3"
+      ],
+      "C0003": [
+        "row:0:r0",
+        "row:2:r2"
+      ],
+      "C0004": [
+        "row:0:r0",
+        "row:2:r3"
+      ]
+    }
+  },
+  {
+    "seed": 104,
+    "counts": {
+      "total": 8,
+      "hierarchy": 8,
+      "masked": 4,
+      "lookup": 4
+    },
+    "definitions": {
+      "C0001": [
+        "row:0:r0",
+        "row:2:r3"
+      ],
+      "C0002": [
+        "row:0:r1",
+        "row:2:r3"
+      ],
+      "C0003": [
+        "row:0:r1",
+        "row:2:r2"
+      ],
+      "C0004": [
+        "row:0:r0",
+        "row:2:r2"
+      ]
+    }
+  },
+  {
+    "seed": 105,
+    "counts": {
+      "total": 8,
+      "hierarchy": 8,
+      "masked": 4,
+      "lookup": 4
+    },
+    "definitions": {
+      "C0001": [
+        "row:0:r0",
+        "row:2:r3"
+      ],
+      "C0002": [
+        "row:0:r1",
+        "row:2:r2"
+      ],
+      "C0003": [
+        "row:0:r1",
+        "row:2:r3"
+      ],
+      "C0004": [
+        "row:0:r0",
+        "row:2:r2"
+      ]
+    }
+  }
+]

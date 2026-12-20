@@ -1,3 +1,4 @@
+import asyncio
 import json
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -11,6 +12,7 @@ from .models import ModelChain
 from .live import LiveEngine
 from .store import connect, DB_PATH
 from .room_lab import RoomLab
+from .grounded_session import GroundedSessions
 from typing import Literal
 learner=Learner(); chain=ModelChain(); db=connect(); associations=Associations(db); state={'running':False,'started_at':None}; listeners=set()
 class Input(BaseModel):
@@ -43,7 +45,31 @@ live=LiveEngine(db, associations, broadcast)
 room_lab=RoomLab(DB_PATH)
 @asynccontextmanager
 async def lifespan(app):
-    yield
+    async def idle():
+        while True:
+            await asyncio.sleep(.25)
+            if state['running']:
+                emitted = grounded.deliver(live.record)
+                if emitted:
+                    await broadcast(emitted)
+            if state['running'] and live.queue.empty() and asyncio.get_running_loop().time() - grounded_last_input >= 2:
+                pending = grounded.pending()
+                if pending:
+                    session, original = pending
+                    proposal = await asyncio.to_thread(grounded.propose, session, original, 'replay')
+                    if state['running'] and live.queue.empty():
+                        event = grounded.commit_proposal(session, original, proposal, live.record)
+                        if event:
+                            await broadcast(event)
+    worker = asyncio.create_task(idle())
+    try:
+        yield
+    finally:
+        worker.cancel()
+        try:
+            await worker
+        except asyncio.CancelledError:
+            pass
     room_lab.cancel()
     await live.stop()
     db.close()
@@ -151,3 +177,62 @@ async def websocket(ws:WebSocket):
 async def history(limit:int=100):
     if not 1<=limit<=500: raise HTTPException(400,'limit must be 1..500')
     return [dict(r) for r in db.execute('SELECT * FROM inputs ORDER BY id DESC LIMIT ?', (limit,)).fetchall()]
+
+# A dedicated experiment per session keeps the developmental room reproducible.
+
+grounded = GroundedSessions(db)
+grounded_last_input = 0.0
+
+
+class GroundedInput(BaseModel):
+    task: Literal['description', 'outcome'] = 'description'
+    outcome: Literal[0, 1] | None = None
+    session: str = Field(min_length=1, max_length=80)
+    event_id: str = Field(min_length=1, max_length=100)
+    image: str | None = Field(default=None, max_length=4160)
+    text: str | None = Field(default=None, min_length=1, max_length=256)
+
+
+@app.post('/api/grounded')
+async def grounded_input(payload: GroundedInput):
+    global grounded_last_input
+    grounded_last_input = asyncio.get_running_loop().time()
+    if not state['running']:
+        raise HTTPException(409, 'Lab is stopped')
+    try:
+        decision, events = grounded.step(payload.session, payload.event_id, payload.image,
+                                         payload.text, live.record, task=payload.task, outcome=payload.outcome)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    for event in events:
+        await broadcast(event)
+    return decision
+
+
+@app.get('/api/grounded/{session}')
+async def grounded_status(session: str):
+    return grounded.status(session)
+
+
+class GroundedFeedback(BaseModel):
+    session: str = Field(min_length=1, max_length=80)
+    event_id: str = Field(min_length=1, max_length=100)
+    reward: Literal[-1, 1]
+
+
+@app.post('/api/grounded/feedback')
+async def grounded_feedback(payload: GroundedFeedback):
+    if not state['running']:
+        raise HTTPException(409, 'Lab is stopped')
+    try:
+        return grounded.feedback(payload.session, payload.event_id, payload.reward)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.post('/api/grounded/{session}/rollback/{revision}')
+async def grounded_rollback(session: str, revision: int):
+    try:
+        return {'revision': grounded.rollback(session, revision)}
+    except ValueError as exc:
+        raise HTTPException(409, str(exc))

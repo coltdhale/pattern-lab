@@ -1,0 +1,9 @@
+{
+  "steps": 40000,
+  "interruptions": 2,
+  "omissions": 0,
+  "p95_ms": 1.224,
+  "db_bytes": 14352384,
+  "stop_reason": "session event limit reached",
+  "rejected_without_update": true
+}

@@ -1,5 +1,7 @@
 # Pattern Lab · Experiments and build order
 
+The [KEV development directive](development-directive.md) sets the next implementation order and acceptance criteria. Its first milestone uses both splits below.
+
 [Learning design](live-learning.md) · [Runtime and storage](runtime.md)
 
 These are proposed trials. No performance result below is claimed for the current branch. The first release should answer a narrow question before investing in a larger graph. **Can models discovered from primitive events improve future behavior on combinations the learner has never encountered?**
@@ -253,3 +255,21 @@ a measured resource-pressure issue. Sampling can still miss rare useful
 relationships, and the active temporal detector limit remained saturated
 in some movement seeds. Further work on utility-based retirement and
 longer-term memory remains necessary.
+
+## Preliminary grounded-pair prototype
+
+The experimental `examples.transfer_experiment` now compares full-scene lookup
+with `GroundedDescriptions`, which uses the existing `DevelopmentLab` visual
+prototype IDs. It learns visual-to-word counts from isolated examples and learns
+the order convention from paired captions. Five seeds on each pair split scored
+320/320 per seed. Masking one visual ID reduced every score to 240/320. The
+full-scene lookup scored 0/320 in the seed 0 strict trial.
+
+These are preliminary development results. The adapter assumes blank columns
+separate objects, each object occupies exactly nine cells, and whitespace gives
+word boundaries. The generator currently varies translation and spacing, with no
+scale variation or noise. This prototype has no learned hierarchy, live output,
+or comparison against a stronger compositional baseline. Its results demonstrate
+recombination under the supplied segmentation assumptions, and do not satisfy the
+transfer milestone's acceptance criteria. The test split has been observed during
+development and a new locked test family will be needed for a final claim.
