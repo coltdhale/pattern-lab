@@ -42,3 +42,32 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(learner.predict((1,)), 7)
         self.assertEqual(learner.predict((0,)), 0)
         self.assertEqual(learner.changes, 0)
+
+
+class CalibrationTests(unittest.TestCase):
+    def test_temporary_disagreement_increases_required_evidence(self):
+        from pattern_lab.model_reuse import CalibratedMemory
+        learner = CalibratedMemory(1)
+        for _ in range(30):
+            learner.observe((0,), 0)
+        for _ in range(4):
+            learner.observe((0,), 1)
+        self.assertEqual(learner.evidence_needed(), 3)
+        for _ in range(30):
+            learner.observe((0,), 0)
+        self.assertEqual(learner.evidence_needed(), 5)
+        changes = learner.changes
+        for _ in range(4):
+            learner.observe((0,), 1)
+        self.assertEqual(learner.changes, changes)
+        learner.observe((0,), 1)
+        self.assertEqual(learner.changes, changes + 1)
+
+    def test_persistent_change_does_not_raise_threshold(self):
+        from pattern_lab.model_reuse import CalibratedMemory
+        learner = CalibratedMemory(1)
+        for label in (0, 1):
+            for _ in range(40):
+                learner.observe((0,), label)
+        self.assertEqual(learner.evidence_needed(), 3)
+        self.assertEqual(learner.predict((0,)), 1)

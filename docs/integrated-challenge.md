@@ -190,3 +190,25 @@ The [full results](../experiments/integrated-challenge/memory-transfer.json) inc
 Change handling accounts for most of the improvement. The archive added 25 correct early predictions when original names returned. These are short deterministic tasks with direct feedback and deliberate spacing between corrupted labels. Bursts of noise could trigger false changes. A trusted table at capacity cannot add new keys, and a new task producing only unseen keys may escape contradiction detection. The thresholds and the archive's value under longer, noisier streams remain open questions.
 
 Run `python -m examples.memory_transfer` in the restricted container to reproduce.
+
+## Estimating how long to tolerate contradictory feedback
+
+The optional CalibratedMemory keeps a copy of a trusted mapping when a known prediction first fails. It continues checking the old mapping against incoming feedback even if the main learner has started over. Two consecutive matches end the check. The learner records how many misses preceded that recovery, including unknown keys. At 16 misses it records zero instead, treating the discrepancy as persistent. It requires one more contradiction than the largest recovered count in its last 16 checks, with a floor of three. The pending observation window allows two additional steps. This changes the threshold for restarting the whole mapping. The separate rule for revising a single key stays fixed.
+
+The [benchmark](../examples/memory_calibration.py) uses seeds 140–159. Two of four bits determine a label whose meaning rotates every block. Six blocks each contain 112 labeled observations and 32 frozen probes. The learner receives no change signal. During noisy runs three bursts per block shift feedback by one label, exactly mimicking the next convention. Scoring always uses clean labels before learning. The first 16 observations of each block are free of corruption. After inspecting the initial results we added a fixed seven-contradiction comparison and a longer burst condition. Seven exceeds every short burst by design.
+
+| Feedback | Threshold | During learning / 13,440 | First 16 after changes / 1,600 | Frozen / 3,840 | Restarts |
+|---|---|---:|---:|---:|---:|
+| Clean | 3 | 12932 | 1173 | 3840 | 100 |
+| Clean | 7 | 12627 | 868 | 3840 | 100 |
+| Clean | Adaptive | 12932 | 1173 | 3840 | 100 |
+| 3–6 wrong | 3 | 9451 | 796 | 3302 | 234 |
+| 3–6 wrong | 7 | 12627 | 868 | 3840 | 100 |
+| 3–6 wrong | Adaptive | 11398 | 739 | 3655 | 128 |
+| 7–10 wrong | 3 | 8499 | 741 | 3067 | 132 |
+| 7–10 wrong | 7 | 8745 | 704 | 3060 | 116 |
+| 7–10 wrong | Adaptive | 9652 | 570 | 3232 | 78 |
+
+The first-16 column is included in the learning total and excludes initial training. The adaptive version matched the faster fixed rule on clean inputs and led on longer bursts overall. It lost to seven on short bursts and reacted slowest immediately after real changes in both noisy conditions. There were 100 true changes across seeds. The 78 restarts with longer bursts illustrate why fewer restarts alone cannot establish improvement. We did not classify individual restarts as true or false. The maximum recovered count can make one unusual incident influential for many subsequent checks.
+
+Run `python -m examples.memory_calibration` in the offline restricted container. [Per-block scores and peak thresholds](../experiments/integrated-challenge/calibration.json)

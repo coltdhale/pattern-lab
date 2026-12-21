@@ -1,0 +1,8462 @@
+[
+  {
+    "seed": 140,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 85,
+          "frozen": 24,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 85,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 79,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 91,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 84,
+          "frozen": 29,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 85,
+          "frozen": 29,
+          "changes": 2,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 74,
+          "frozen": 19,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 71,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 71,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 73,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 80,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 77,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 77,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 77,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 77,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 68,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 72,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 74,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 72,
+          "frozen": 24,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 73,
+          "frozen": 24,
+          "changes": 4,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 3,
+          "total": 68,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 73,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 10,
+          "total": 73,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 67,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 67,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 141,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 82,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 84,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 4,
+          "total": 76,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 90,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 77,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 74,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 79,
+          "frozen": 27,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 71,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 75,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 71,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 70,
+          "frozen": 22,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 73,
+          "frozen": 22,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 95,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 74,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 74,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 74,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 74,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 70,
+          "frozen": 25,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 68,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 71,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 71,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 142,
+    "clean": [
+      {
+        "fixed": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 13,
+          "total": 73,
+          "frozen": 21,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 84,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 78,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 83,
+          "frozen": 29,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 85,
+          "frozen": 29,
+          "changes": 2,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 77,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 73,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 76,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 13,
+          "total": 72,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 13,
+          "total": 76,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 72,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 67,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 71,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 91,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 69,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 70,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 71,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 69,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 69,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 69,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 70,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 71,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 81,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 77,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 77,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 85,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 143,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 82,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 95,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 73,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 77,
+          "frozen": 23,
+          "changes": 3,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 82,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 82,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 84,
+          "frozen": 32,
+          "changes": 5,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 3,
+          "total": 70,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 81,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 97,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 83,
+          "frozen": 30,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 76,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 80,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 76,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 69,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 72,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 72,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 71,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 71,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 71,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 4,
+          "total": 63,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 4,
+          "total": 68,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 86,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 72,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 72,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 64,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 68,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 83,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 10
+        }
+      }
+    ]
+  },
+  {
+    "seed": 144,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 86,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 86,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 4
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 82,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 82,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 4
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 85,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 85,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 85,
+          "frozen": 19,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 89,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 102,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 80,
+          "frozen": 32,
+          "changes": 5,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 102,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 10
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 73,
+          "frozen": 22,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 77,
+          "frozen": 22,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 73,
+          "frozen": 22,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 74,
+          "frozen": 17,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 11,
+          "total": 74,
+          "frozen": 17,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 74,
+          "frozen": 17,
+          "changes": 0,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 70,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 73,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 81,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 79,
+          "frozen": 32,
+          "changes": 7,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 64,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 49,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 16
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 70,
+          "frozen": 26,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 10,
+          "total": 77,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 77,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 16
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 74,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 65,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 59,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 16
+        }
+      }
+    ]
+  },
+  {
+    "seed": 145,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 89,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 89,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 4
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 74,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 78,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 73,
+          "frozen": 18,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 87,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 79,
+          "frozen": 18,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 74,
+          "frozen": 25,
+          "changes": 5,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 97,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 81,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 98,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 75,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 79,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 75,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 66,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 68,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 77,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 66,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 70,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 85,
+          "frozen": 31,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 75,
+          "frozen": 22,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 79,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 70,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 60,
+          "frozen": 25,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 2,
+          "total": 64,
+          "frozen": 25,
+          "changes": 4,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 69,
+          "frozen": 25,
+          "changes": 2,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 72,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 72,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 146,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 83,
+          "frozen": 18,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 84,
+          "frozen": 18,
+          "changes": 2,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 76,
+          "frozen": 16,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 88,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 70,
+          "frozen": 28,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 75,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 77,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 81,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 92,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 68,
+          "frozen": 18,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 76,
+          "frozen": 18,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 73,
+          "frozen": 18,
+          "changes": 2,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 66,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 70,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 72,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 66,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 68,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 74,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 68,
+          "frozen": 24,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 72,
+          "frozen": 24,
+          "changes": 3,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 92,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 76,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 76,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 97,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 4,
+          "total": 60,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 4,
+          "total": 64,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 97,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 15
+        }
+      }
+    ]
+  },
+  {
+    "seed": 147,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 75,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 83,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 4,
+          "total": 66,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 102,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 16
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 73,
+          "frozen": 23,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 96,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 16
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 83,
+          "frozen": 30,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 92,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 16
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 75,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 96,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 16
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 76,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 70,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 74,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 70,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 68,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 72,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 100,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 70,
+          "frozen": 18,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 73,
+          "frozen": 18,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 78,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 78,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 73,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 11,
+          "total": 73,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 71,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 75,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 148,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 81,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 88,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 76,
+          "frozen": 23,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 75,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 74,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 95,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 87,
+          "frozen": 21,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 90,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 80,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 94,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 72,
+          "frozen": 17,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 79,
+          "frozen": 17,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 81,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 71,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 73,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 59,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 72,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 72,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 72,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 72,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 18,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 76,
+          "frozen": 18,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 79,
+          "frozen": 19,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 67,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 71,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 10
+        }
+      }
+    ]
+  },
+  {
+    "seed": 149,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 77,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 86,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 72,
+          "frozen": 25,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 78,
+          "frozen": 25,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 80,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 74,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 77,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 81,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 77,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 66,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 70,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 84,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 72,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 73,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 62,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 69,
+          "frozen": 22,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 69,
+          "frozen": 32,
+          "changes": 4,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 85,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 76,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 74,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 90,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 64,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 70,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 100,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 12
+        }
+      }
+    ]
+  },
+  {
+    "seed": 150,
+    "clean": [
+      {
+        "fixed": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 13,
+          "total": 80,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 13,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 80,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 77,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 95,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 75,
+          "frozen": 30,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 89,
+          "frozen": 30,
+          "changes": 2,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 80,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 94,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 85,
+          "frozen": 28,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 67,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 13,
+          "total": 69,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 13,
+          "total": 73,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 69,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 76,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 76,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 76,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 63,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 67,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 68,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 75,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 75,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 75,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 76,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 76,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 76,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 70,
+          "frozen": 28,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 68,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 102,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 10
+        }
+      }
+    ]
+  },
+  {
+    "seed": 151,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 83,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 91,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 74,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 82,
+          "frozen": 31,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 85,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 78,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 77,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 81,
+          "frozen": 26,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 84,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 67,
+          "frozen": 22,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 80,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 76,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 66,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 75,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 97,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 75,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 75,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 93,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 72,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 76,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 2,
+          "total": 98,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 62,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 64,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 2,
+          "total": 98,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 72,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 152,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 79,
+          "frozen": 25,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 77,
+          "frozen": 25,
+          "changes": 2,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 78,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 77,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 77,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 87,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 81,
+          "frozen": 27,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 82,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 80,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 8
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 76,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 80,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 76,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 70,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 70,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 71,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 75,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 10,
+          "total": 75,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 75,
+          "frozen": 23,
+          "changes": 0,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 75,
+          "frozen": 32,
+          "changes": 6,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 75,
+          "frozen": 32,
+          "changes": 6,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 101,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 73,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 73,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 100,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 75,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 75,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 100,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 12
+        }
+      }
+    ]
+  },
+  {
+    "seed": 153,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 82,
+          "frozen": 24,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 87,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 74,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 90,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 82,
+          "frozen": 24,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 80,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 94,
+          "frozen": 32,
+          "changes": 5,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 1,
+          "total": 72,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 69,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 73,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 69,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 76,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 76,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 76,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 74,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 74,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 74,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 4,
+          "total": 73,
+          "frozen": 32,
+          "changes": 6,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 4,
+          "total": 73,
+          "frozen": 32,
+          "changes": 6,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 4,
+          "total": 96,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 66,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 69,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 91,
+          "frozen": 21,
+          "changes": 2,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 2,
+          "total": 64,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 2,
+          "total": 68,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 2,
+          "total": 97,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 154,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 83,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 83,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 81,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 81,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 80,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 80,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 74,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 91,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 82,
+          "frozen": 32,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 81,
+          "frozen": 25,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 71,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 75,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 71,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 69,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 69,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 69,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 70,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 70,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 70,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 75,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 75,
+          "frozen": 24,
+          "changes": 0,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 65,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 71,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 73,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 70,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 73,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 88,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 155,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 80,
+          "frozen": 17,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 87,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 87,
+          "frozen": 30,
+          "changes": 2,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 83,
+          "frozen": 28,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 92,
+          "frozen": 29,
+          "changes": 0,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 79,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 82,
+          "frozen": 28,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 84,
+          "frozen": 28,
+          "changes": 6,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 73,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 77,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 73,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 63,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 66,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 92,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 67,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 71,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 2,
+          "total": 82,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 77,
+          "frozen": 32,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 77,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 0,
+          "total": 56,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 72,
+          "frozen": 31,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 73,
+          "frozen": 31,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 71,
+          "frozen": 31,
+          "changes": 0,
+          "peak": 14
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 64,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 66,
+          "frozen": 26,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 90,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 14
+        }
+      }
+    ]
+  },
+  {
+    "seed": 156,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 85,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 85,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 6
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 76,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 84,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 103,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 13
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 80,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 3,
+          "total": 99,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 13
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 85,
+          "frozen": 32,
+          "changes": 5,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 3,
+          "total": 99,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 13
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 75,
+          "frozen": 23,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 3,
+          "total": 92,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 13
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 72,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 76,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 72,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 10
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 67,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 69,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 72,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 71,
+          "frozen": 30,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 73,
+          "frozen": 30,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 55,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 75,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 75,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 71,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 71,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 71,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 75,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 75,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 75,
+          "frozen": 21,
+          "changes": 0,
+          "peak": 11
+        }
+      }
+    ]
+  },
+  {
+    "seed": 157,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 106,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 79,
+          "frozen": 20,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 90,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 29,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 82,
+          "frozen": 23,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 83,
+          "frozen": 32,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 104,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 85,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 82,
+          "frozen": 32,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 74,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 78,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 74,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 8
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 63,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 69,
+          "frozen": 27,
+          "changes": 2,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 76,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 65,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 68,
+          "frozen": 20,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 76,
+          "frozen": 17,
+          "changes": 1,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 75,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 80,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 80,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 75,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 4,
+          "total": 74,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 1,
+          "total": 71,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 68,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 71,
+          "frozen": 27,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 85,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 12
+        }
+      }
+    ]
+  },
+  {
+    "seed": 158,
+    "clean": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 76,
+          "frozen": 32,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 82,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 87,
+          "frozen": 28,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 78,
+          "frozen": 21,
+          "changes": 2,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 75,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 80,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 84,
+          "frozen": 32,
+          "changes": 4,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 12,
+          "total": 71,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 12,
+          "total": 75,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 71,
+          "frozen": 29,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 72,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 72,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 73,
+          "frozen": 25,
+          "changes": 1,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 78,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 78,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 78,
+          "frozen": 18,
+          "changes": 0,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 74,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 74,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 74,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 73,
+          "frozen": 15,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 73,
+          "frozen": 15,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 73,
+          "frozen": 15,
+          "changes": 0,
+          "peak": 12
+        }
+      },
+      {
+        "fixed": {
+          "early": 8,
+          "total": 72,
+          "frozen": 21,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 8,
+          "total": 82,
+          "frozen": 27,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 8,
+          "total": 80,
+          "frozen": 25,
+          "changes": 0,
+          "peak": 12
+        }
+      }
+    ]
+  },
+  {
+    "seed": 159,
+    "clean": [
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 13,
+          "total": 109,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      },
+      {
+        "fixed": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 12,
+          "total": 108,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 3
+        }
+      }
+    ],
+    "noisy": [
+      {
+        "fixed": {
+          "early": 11,
+          "total": 87,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 11,
+          "total": 107,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 87,
+          "frozen": 31,
+          "changes": 1,
+          "peak": 5
+        }
+      },
+      {
+        "fixed": {
+          "early": 9,
+          "total": 73,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 9,
+          "total": 67,
+          "frozen": 28,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 72,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 80,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 74,
+          "frozen": 32,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 2,
+          "total": 74,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 13,
+          "total": 85,
+          "frozen": 26,
+          "changes": 3,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 83,
+          "frozen": 32,
+          "changes": 0,
+          "peak": 11
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 76,
+          "frozen": 30,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 9,
+          "total": 105,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 101,
+          "frozen": 32,
+          "changes": 1,
+          "peak": 11
+        }
+      }
+    ],
+    "longer": [
+      {
+        "fixed": {
+          "early": 11,
+          "total": 73,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 11,
+          "total": 77,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 11,
+          "total": 73,
+          "frozen": 26,
+          "changes": 1,
+          "peak": 9
+        }
+      },
+      {
+        "fixed": {
+          "early": 10,
+          "total": 65,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 10,
+          "total": 71,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 10,
+          "total": 67,
+          "frozen": 24,
+          "changes": 1,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 7,
+          "total": 71,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 7,
+          "total": 71,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 7,
+          "total": 71,
+          "frozen": 28,
+          "changes": 0,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 66,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 66,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 66,
+          "frozen": 30,
+          "changes": 0,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 6,
+          "total": 77,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 6,
+          "total": 77,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 6,
+          "total": 77,
+          "frozen": 22,
+          "changes": 0,
+          "peak": 15
+        }
+      },
+      {
+        "fixed": {
+          "early": 5,
+          "total": 74,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 3
+        },
+        "cautious": {
+          "early": 5,
+          "total": 74,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 7
+        },
+        "calibrated": {
+          "early": 5,
+          "total": 74,
+          "frozen": 26,
+          "changes": 0,
+          "peak": 15
+        }
+      }
+    ]
+  }
+]

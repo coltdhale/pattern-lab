@@ -71,6 +71,9 @@ class AdaptiveMemory(ModelReuse):
         self.trusted = False
         self.changes = self.recalls = 0
 
+    def evidence_needed(self):
+        return 3
+
     def _recall(self):
         # Only use labels already received. Require a unique consistent map.
         if len(self.memory) < 5 or self.trusted:
@@ -107,7 +110,7 @@ class AdaptiveMemory(ModelReuse):
                 return
             if self.pending or wrong:
                 self.pending.append((tuple(state), label, prediction is not None and not correct))
-                if sum(row[2] for row in self.pending) >= 3:
+                if sum(row[2] for row in self.pending) >= self.evidence_needed():
                     snapshot = (self.selected, self.table.copy())
                     if snapshot in self.archive:
                         self.archive.remove(snapshot)
@@ -122,7 +125,7 @@ class AdaptiveMemory(ModelReuse):
                     for s, y, _ in pending:
                         super().observe(s, y)
                     self._recall()
-                elif len(self.pending) >= 5:
+                elif len(self.pending) >= self.evidence_needed() + 2:
                     self.pending.clear()
                 return
             if prediction is None and len(self.table) < self.memory.maxlen:
@@ -134,3 +137,40 @@ class AdaptiveMemory(ModelReuse):
         self._recall()
         if len(self.recent) == self.recent.maxlen and sum(self.recent) >= 14:
             self.trusted = True
+
+
+class CalibratedMemory(AdaptiveMemory):
+    """Estimate how long a temporary disagreement can last from past recoveries."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.recoveries = deque(maxlen=self.recent.maxlen)
+        self.probe = None
+
+    def evidence_needed(self):
+        return max(3, 1 + max(self.recoveries, default=0))
+
+    def observe(self, state, label):
+        # Follow the old prediction even after the foreground map changes.
+        # Two successive matches suggest that a discrepancy was temporary.
+        if self.probe is None and self.trusted:
+            prediction = self.predict(state)
+            if prediction is not None and prediction != label:
+                self.probe = (self.selected, self.table.copy(), 0, 0)
+        if self.probe is not None:
+            parts, table, misses, hits = self.probe
+            key = tuple(self.parts[p](state) for p in parts)
+            if key in table and table[key] == label:
+                hits += 1
+            else:
+                misses += 1
+                hits = 0
+            if hits >= 2:
+                self.recoveries.append(misses)
+                self.probe = None
+            elif misses >= self.recent.maxlen:
+                self.recoveries.append(0)
+                self.probe = None
+            else:
+                self.probe = (parts, table, misses, hits)
+        super().observe(state, label)
