@@ -30,7 +30,7 @@ class SignalAgent(Agent):
         return super().encode(observation, learn) + (self.world.signal,)
 
 
-def run(seed, triple=False):
+def run(seed, triple=False, dynamic=False):
     world = SignalRoom(seed, triple)
     source = SignalAgent(seed, world)
     for i in range(1000):
@@ -40,11 +40,14 @@ def run(seed, triple=False):
     modes = [('adaptive', AdaptivePlanner), ('fields', LearnedScope.from_source)]
     if triple:
         modes.append(('greedy', LearnedScope.from_source))
+    if dynamic:
+        modes = [('dynamic', LearnedScope.from_source)]
     for mode, factory in modes:
         agent = SignalAgent(seed, world)
         agent.policy = factory(source.policy)
-        if mode == 'greedy':
-            agent.policy.extend = True
+        if mode in ('fields', 'greedy'):
+            agent.policy.extend = mode == 'greedy'
+            agent.policy.history_limit = 32
         agent.sensory.lab = deepcopy(source.sensory.lab)
         agent.cache = deepcopy(source.cache)
         trials = [episode(world, agent, 12000000 + seed*100 + i, i < 40)['success']

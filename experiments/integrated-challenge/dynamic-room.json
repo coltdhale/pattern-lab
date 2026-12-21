@@ -1,0 +1,162 @@
+[
+  {
+    "seed": 100,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 101,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 102,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 103,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 104,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 105,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 106,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 107,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 108,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 109,
+    "results": {
+      "dynamic": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  }
+]

@@ -128,3 +128,23 @@ python -m examples.challenge_fields_check --triple
 python -c 'from examples.challenge_fields_check import run, json
 print(json.dumps([run(seed, triple=True) for seed in range(100,110)], indent=2))'
 ~~~
+
+## Growing and reusing a context model
+
+The three-map selector remains a comparison. The experimental agent accepts `representation='dynamic'` for a single LearnedScope map. Its default search can add fields until the observed conflicts are covered. A conflict differing on just one field forces that field into the solution. When more than two fields are forced, skip the small subset search and cover remaining conflicts greedily. New evidence can also shrink a rule. Historical comparisons explicitly retain the earlier settings.
+
+Each rule can now retain as many distinct witnesses as the map's configured entry limit (default 2,048). The number of rules is separately bounded by that limit. These are storage limits, and comparing witness pairs can become expensive. The search only considers supplied fields and recognized exchanges of two action effects. It does not invent new learning algorithms.
+
+The [transfer experiment](../examples/context_transfer.py) supplies a simple controlled test. A button reverses in the all-zero case. Changing any one relevant bit restores the original effect. An additional observation changes all irrelevant bits together without restoring the original effect. The learner gets no list of relevant fields. The exact contrasts make this an especially favorable test. An exported model selects the learned fields from a state of the same layout. It is a snapshot and does not include the action map.
+
+A separate naming task assigns shuffled labels to the zero and single-bit patterns and teaches each once. It then changes all distractors and tries to retrieve each label using the exported representation. The learner has seen each relevant pattern before. The evaluator intentionally makes the same fields useful in both tasks. This measures reuse under nuisance changes, with no claim of autonomous task selection, unseen combinations or language acquisition.
+
+Across seeds 110–119 and 1, 4, 8, 16, 40 and 64 relevant fields, the learner recovered the exact subset in 60/60 runs. [Label retrieval](../experiments/integrated-challenge/context-transfer.json) scored 1,390/1,390. Random same-size projections scored 6/1,390. Full observations and all varying source fields both scored zero because exact keys changed. A [room regression](../experiments/integrated-challenge/dynamic-room.json) on replication seeds 100–109 retained 400/400 learning and 400/400 frozen successes.
+
+Run in the offline restricted container.
+
+~~~sh
+python -m examples.context_transfer
+python -c 'from examples.challenge_fields_check import run,json
+print(json.dumps([run(i,True,True) for i in range(100,110)],indent=2))'
+~~~

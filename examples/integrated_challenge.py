@@ -1,7 +1,7 @@
 """Run the current room learner in a multi-stage switch-and-object challenge."""
 import argparse
 from copy import deepcopy
-from pattern_lab.transition_policy import AdaptivePlanner, TransitionPolicy
+from pattern_lab.transition_policy import AdaptivePlanner, LearnedScope, TransitionPolicy
 import json
 import sqlite3
 import time
@@ -15,7 +15,9 @@ class Agent:
     def __init__(self, seed, representation='joint'):
         self.db = sqlite3.connect(':memory:')
         self.sensory = SensoryLab(self.db)
-        if representation == 'planner':
+        if representation == 'dynamic':
+            self.policy = LearnedScope(ACTIONS, seed)
+        elif representation == 'planner':
             self.policy = TransitionPolicy(ACTIONS, seed)
         else:
             self.policy = ActionValues(ACTIONS, seed, representation=representation, max_models=2048)

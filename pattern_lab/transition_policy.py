@@ -172,13 +172,30 @@ class AdaptivePlanner:
             policy.observe(state, action, reward, successor)
 
 
+class ContextModel:
+    """Reusable projection of an observation onto learned context fields."""
+
+    def __init__(self, width, fields):
+        self.width = width
+        self.fields = tuple(fields)
+
+    def __call__(self, state):
+        if len(state) != self.width:
+            raise ValueError('context model requires the source observation layout')
+        return tuple(state[i] for i in self.fields)
+
+
 class LearnedScope(TransitionPolicy):
     """Find a small set of fields that separates conflicting action exchanges."""
 
     def __init__(self, actions, seed, limit=2048):
         super().__init__(actions, seed, limit, scoped=True)
         self.fields = {}
-        self.extend = False
+        self.extend = True
+        self.history_limit = limit
+
+    def models(self):
+        return {key: ContextModel(key[0], fields) for key, fields in self.fields.items()}
 
     @classmethod
     def from_source(cls, source):
@@ -199,15 +216,21 @@ class LearnedScope(TransitionPolicy):
         context = state[:index] + state[index + 1:]
         history.pop(context, None)
         history[context] = frozenset(expected.items())
-        if len(history) > 32:
+        if len(history) > self.history_limit:
             del history[next(iter(history))]
 
         # Each pair with opposing effects must differ on a selected field.
         columns = range(len(context))
         conflicts = {frozenset(i for i in columns if a[i] != b[i])
                      for (a, x), (b, y) in combinations(history.items(), 2) if x != y}
+        # A one-field contrast forces that field into every valid solution.
+        forced = {next(iter(diff)) for diff in conflicts if len(diff) == 1}
+        if self.extend and len(forced) > 2:
+            conflicts = {diff for diff in conflicts if diff.isdisjoint(forced)}
+        else:
+            forced = set()
         selected = tuple(columns)
-        for size in range(3):
+        for size in range(0 if forced else 3):
             match = next((subset for subset in combinations(columns, size)
                           if all(not diff.isdisjoint(subset) for diff in conflicts)), None)
             if match is not None:
@@ -217,7 +240,7 @@ class LearnedScope(TransitionPolicy):
             if self.extend:
                 # Avoid enumerating larger combinations. Cover the most
                 # unresolved disagreements per added observation field.
-                chosen = []
+                chosen = list(forced)
                 while conflicts:
                     best = max(columns, key=lambda i: sum(i in diff for diff in conflicts))
                     chosen.append(best)

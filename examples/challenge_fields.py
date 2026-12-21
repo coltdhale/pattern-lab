@@ -28,6 +28,9 @@ def run(seed):
         for mode, factory in [('adaptive', AdaptivePlanner), ('fields', LearnedScope.from_source)]:
             agent = Agent(seed)
             agent.policy = factory(source.policy)
+            if mode != 'adaptive':
+                agent.policy.extend = mode == 'greedy'
+                agent.policy.history_limit = 32
             agent.sensory.lab = deepcopy(source.sensory.lab)
             agent.cache = deepcopy(source.cache)
             blocks = []

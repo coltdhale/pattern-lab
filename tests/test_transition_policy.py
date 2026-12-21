@@ -109,3 +109,26 @@ class LearnedScopeTests(unittest.TestCase):
             effects = {'x': 1, 'y': -1} if bit == 4 else {'x': -1, 'y': 1}
             scope = policy._scope(state, 'x', 'y', 0, effects)
         self.assertEqual(scope, [None, {0}, {0}, {0}, {0}])
+
+    def test_transfer_beyond_old_history_and_preserve_exported_model(self):
+        from examples.context_transfer import run
+        result = run(123, 40)
+        self.assertTrue(result['exact'])
+        self.assertEqual(result['learned'], result['trials'])
+        self.assertEqual(result['varied'], 0)
+
+    def test_rule_can_shrink_when_conflicts_disappear(self):
+        from pattern_lab.transition_policy import LearnedScope
+        policy = LearnedScope(('x', 'y'), 1)
+        for bit in (0, 1):
+            policy.observe((bit, 1), 'x', 0, (bit, 2))
+            policy.observe((bit, 1), 'y', 0, (bit, 0))
+        policy.observe((0, 1), 'x', 0, (0, 0))
+        policy.observe((1, 1), 'x', 0, (1, 2))
+        old, = policy.models().values()
+        policy.observe((0, 1), 'x', 0, (0, 2))
+        new, = policy.models().values()
+        self.assertEqual(old((1, 1)), (1,))
+        self.assertEqual(new((1, 1)), ())
+        with self.assertRaises(ValueError):
+            old((1,))
