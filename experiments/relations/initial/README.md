@@ -1,0 +1,102 @@
+# Initial arithmetic prototype
+
+Run `python -m examples.relation_trials` in the restricted offline container.
+Twenty seeds each generate 100 training pairs and 100 frozen out-of-range pairs
+for each of addition and ordered subtraction. The evaluator supplies the two
+operand roles and target. The learner chooses between two registered operations
+and scores them against the previous target. The first prediction is made
+before each update. Results are development measurements, not the locked
+directive evaluation. Both conditions scored 2000/2000 held-out. Persistence
+scored 59/2000 for addition and 0/2000 for subtraction.
+
+The target channel, operands, available candidate operations, exact matching,
+and promotion threshold are supplied. This prototype does not discover
+arbitrary relationships, retain a graph, handle delayed feedback, integrate
+with the live worker, or implement the remaining directive milestones.
+
+## Composition and delayed feedback
+
+Run `python -m examples.relation_composition` in the same container. After
+100 addition examples per seed the selected operation becomes a named graph
+definition. A manually specified subtraction uses its output to compute
+remaining capacity on 100 new examples per seed. Across 20 seeds the graph
+scored 2,000/2,000. Masking the learned parent caused 2,000/2,000
+abstentions. Restoring it is automatic when the mask is removed.
+
+The selected parent participates in a later computation. The second definition,
+bindings, target and two possible initial operations are supplied. This is a
+mechanism test and does not establish autonomous composition or transfer
+advantage over a simpler baseline.
+
+`DelayedDiscovery` additionally stores each candidate forecast and its
+baseline before feedback arrives. Unit tests exercise out-of-order feedback
+and duplicate receipts. The graph and discovery receipts have fixed capacity
+and reject new entries rather than forget old receipt IDs. Neither implementation
+yet persists to SQLite. Promotion uses a fixed threshold without a separate
+confirmation window. Those directive requirements remain open.
+
+## Prospective confirmation and restart
+
+`python -m examples.relation_confirmation` exercises a separate SQLite-backed
+session. A candidate is nominated after eight comparable forecasts. A new
+generation begins. Only forecasts issued in that generation can count toward
+its 32-example confirmation window. The current check requires at most 10%
+exact prediction errors and a 5 percentage point improvement over persistence.
+The target arrives after the public prediction. Stale forecasts still resolve
+and update the latest observed baseline but do not count toward the new phase.
+
+The [development data](confirmation.json) uses seeds 200–219. In the stable
+condition all 20 runs promoted addition and scored 2,000/2,000 on frozen
+out-of-range sums. In the adversarial condition the evaluator changes from sum
+to subtraction during each confirmation window and returns to sum during
+nomination. All 20 initial confirmations were rejected. No run had a promoted
+model at the end of the 100-event budget. The same totals held on
+[replication seeds 220–239](confirmation-replication.json). This is a
+development test, and each session receives explicit operand roles and the
+target.
+
+We added the 10% error requirement after observing that four of the first 20
+adversarial runs promoted addition under a relative-gain-only rule. The
+replication seeds were run after that change. This remains a fixed engineering
+threshold, and 32 separate events need not have distinct operand tuples.
+The session compares only the persistence reference and does not yet implement
+all diversity, scope, coverage and promotion requirements in the specification.
+
+The session checkpoints pending forecasts, confirmation state and receipts in
+SQLite. The separate `GraphStore` checkpoints definitions, pending forecasts,
+and feedback receipts with revision checks. Tests close and reopen both stores,
+retry feedback and reject a stale graph checkpoint. These paths assume one
+serialized writer. They are not connected into one transactional graph/session
+or the live API. Graph checkpoints and session updates are separate operations.
+Receipts default to 4,096 per session and new forecasts are rejected at that
+limit. The single-process tests do not establish concurrent-writer safety.
+
+## Learning operand bindings and downstream expressions
+
+The binding experiment gives the search six anonymous scalar ports. It tries
+absolute value, addition and ordered subtraction on the available inputs and
+previously promoted models. A unique lowest-error candidate after at least
+eight examples enters a private 32-example confirmation window. Promotion
+requires at most three exact errors and at least two fewer errors than the
+last observed target. The experimenter supplies feedback for each target stage.
+
+On seeds 240–259, both source and downstream definitions scored 2,000/2,000
+on new operand ranges. Masking the first definition caused every downstream
+prediction to abstain. No model was promoted for random targets. The downstream
+operation and its parent were selected from candidates. The task was designed
+so an earlier subtotal was reusable. This measures execution and selection,
+not an advantage over other symbolic search algorithms.
+
+The separate five-port experiment generates a hidden sum relation plus
+distractors without labeling any target. It initially duplicates an operand
+on another port. The learner searches the supplied additive equation family,
+waits for ambiguity to clear and privately confirms on 32 later masked
+readings spanning all three roles. On seeds 260–279 it recovered 20/20
+equations and reconstructed 800/800 values per role on a new range.
+Independent random streams produced zero promotions in 20 runs. All values
+are exact scalar readings of the same unit. The inverse arithmetic is supplied.
+These discovery paths currently run offline in memory.
+
+Reproduce in the restricted container with `python -m examples.relation_binding`
+and `python -m examples.unlabeled_equations`. See [bindings](bindings.json)
+and [unlabeled equations](unlabeled.json) for per-seed results.

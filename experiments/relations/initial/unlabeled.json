@@ -1,0 +1,722 @@
+[
+  {
+    "seed": 260,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      9372,
+      27613,
+      53393
+    ],
+    "true_ports": [
+      27613,
+      9372,
+      53393
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 261,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      3969,
+      56804,
+      23002
+    ],
+    "true_ports": [
+      56804,
+      3969,
+      23002
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 262,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      41051,
+      99051,
+      70036
+    ],
+    "true_ports": [
+      41051,
+      99051,
+      70036
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 263,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      97270,
+      98967,
+      99888
+    ],
+    "true_ports": [
+      97270,
+      98967,
+      99888
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 264,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      81512,
+      88209,
+      38329
+    ],
+    "true_ports": [
+      81512,
+      88209,
+      38329
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 265,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      51411,
+      62660,
+      41170
+    ],
+    "true_ports": [
+      51411,
+      62660,
+      41170
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 266,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      9148,
+      71020,
+      89345
+    ],
+    "true_ports": [
+      9148,
+      71020,
+      89345
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 267,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      2868,
+      25910,
+      58301
+    ],
+    "true_ports": [
+      25910,
+      2868,
+      58301
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 268,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      70046,
+      99007,
+      73520
+    ],
+    "true_ports": [
+      99007,
+      70046,
+      73520
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 269,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      3453,
+      5227,
+      8677
+    ],
+    "true_ports": [
+      5227,
+      3453,
+      8677
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 270,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      23513,
+      46904,
+      10394
+    ],
+    "true_ports": [
+      23513,
+      46904,
+      10394
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 271,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      63382,
+      85844,
+      46597
+    ],
+    "true_ports": [
+      63382,
+      85844,
+      46597
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 272,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      47039,
+      62501,
+      8196
+    ],
+    "true_ports": [
+      62501,
+      47039,
+      8196
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 273,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      25173,
+      87248,
+      83008
+    ],
+    "true_ports": [
+      25173,
+      87248,
+      83008
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 274,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      18937,
+      60147,
+      48430
+    ],
+    "true_ports": [
+      18937,
+      60147,
+      48430
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 275,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      16271,
+      99568,
+      74809
+    ],
+    "true_ports": [
+      99568,
+      16271,
+      74809
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 276,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      9153,
+      48881,
+      25985
+    ],
+    "true_ports": [
+      48881,
+      9153,
+      25985
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 277,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      11686,
+      24511,
+      28428
+    ],
+    "true_ports": [
+      11686,
+      24511,
+      28428
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 278,
+    "independent": false,
+    "nominated": 14,
+    "equation": [
+      38473,
+      65232,
+      36442
+    ],
+    "true_ports": [
+      38473,
+      65232,
+      36442
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 279,
+    "independent": false,
+    "nominated": 13,
+    "equation": [
+      46551,
+      53797,
+      6834
+    ],
+    "true_ports": [
+      53797,
+      46551,
+      6834
+    ],
+    "correct": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "seed": 260,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      27613,
+      9372,
+      53393
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 261,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      56804,
+      3969,
+      23002
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 262,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      41051,
+      99051,
+      70036
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 263,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      97270,
+      98967,
+      99888
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 264,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      81512,
+      88209,
+      38329
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 265,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      51411,
+      62660,
+      41170
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 266,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      9148,
+      71020,
+      89345
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 267,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      25910,
+      2868,
+      58301
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 268,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      99007,
+      70046,
+      73520
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 269,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      5227,
+      3453,
+      8677
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 270,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      23513,
+      46904,
+      10394
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 271,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      63382,
+      85844,
+      46597
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 272,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      62501,
+      47039,
+      8196
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 273,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      25173,
+      87248,
+      83008
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 274,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      18937,
+      60147,
+      48430
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 275,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      99568,
+      16271,
+      74809
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 276,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      48881,
+      9153,
+      25985
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 277,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      11686,
+      24511,
+      28428
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 278,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      38473,
+      65232,
+      36442
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 279,
+    "independent": true,
+    "nominated": null,
+    "equation": null,
+    "true_ports": [
+      53797,
+      46551,
+      6834
+    ],
+    "correct": [
+      0,
+      0,
+      0
+    ]
+  }
+]

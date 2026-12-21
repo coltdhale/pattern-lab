@@ -2,6 +2,8 @@
 
 [The full KEV idea](docs/kev-idea.md) traces the project from digit patterns to a network that grows through experience, explains what makes the design distinctive, and separates demonstrated abilities from the long-term vision.
 
+[Abstract relationship discovery · Specification v1](.agents/specs/abstract-relationship-discovery/spec-v1.md) describes how KEV could discover equations such as `A + B = C`, reuse them inside later models and test whether they help it solve unfamiliar tasks.
+
 The [general intelligence research directive](docs/general-intelligence-directive.md) sets the next experiments and criteria for transfer across tasks.
 Pattern Lab explores how small detectors can learn useful relationships from a live stream. The current prototype learns image–word associations and retrieves repeated text continuations. The live worker and the early composite experiment are still separate.
 

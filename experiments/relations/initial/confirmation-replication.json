@@ -1,0 +1,402 @@
+[
+  {
+    "seed": 220,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 221,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 222,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 223,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 224,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 225,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 226,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 227,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 228,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 229,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 230,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 231,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 232,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 233,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 234,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 235,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 236,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 237,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 238,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 239,
+    "switch": false,
+    "nominated_at": 9,
+    "first_active": 41,
+    "first_confirmation": "active",
+    "selected": "add",
+    "frozen_correct": 100,
+    "conflicting_confirmation_events": 0
+  },
+  {
+    "seed": 220,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 221,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 222,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 223,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 224,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 225,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 226,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 227,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 228,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 229,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 230,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 231,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 232,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 233,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 234,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 235,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 236,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 237,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 238,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  },
+  {
+    "seed": 239,
+    "switch": true,
+    "nominated_at": 9,
+    "first_active": null,
+    "first_confirmation": "nominate",
+    "selected": null,
+    "frozen_correct": 0,
+    "conflicting_confirmation_events": 75
+  }
+]

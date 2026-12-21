@@ -1,0 +1,442 @@
+[
+  {
+    "seed": 0,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 16,
+      "b": 14,
+      "capacity": 44,
+      "forecast": 14,
+      "path": [
+        [
+          "learned",
+          30
+        ],
+        [
+          "remaining",
+          14
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 1,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 16,
+      "b": 19,
+      "capacity": 50,
+      "forecast": 15,
+      "path": [
+        [
+          "learned",
+          35
+        ],
+        [
+          "remaining",
+          15
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 2,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 16,
+      "b": 14,
+      "capacity": 56,
+      "forecast": 26,
+      "path": [
+        [
+          "learned",
+          30
+        ],
+        [
+          "remaining",
+          26
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 3,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 17,
+      "b": 14,
+      "capacity": 47,
+      "forecast": 16,
+      "path": [
+        [
+          "learned",
+          31
+        ],
+        [
+          "remaining",
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 4,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 16,
+      "b": 18,
+      "capacity": 46,
+      "forecast": 12,
+      "path": [
+        [
+          "learned",
+          34
+        ],
+        [
+          "remaining",
+          12
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 5,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 14,
+      "b": 17,
+      "capacity": 49,
+      "forecast": 18,
+      "path": [
+        [
+          "learned",
+          31
+        ],
+        [
+          "remaining",
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 6,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 17,
+      "b": 17,
+      "capacity": 40,
+      "forecast": 6,
+      "path": [
+        [
+          "learned",
+          34
+        ],
+        [
+          "remaining",
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 7,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 11,
+      "b": 11,
+      "capacity": 55,
+      "forecast": 33,
+      "path": [
+        [
+          "learned",
+          22
+        ],
+        [
+          "remaining",
+          33
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 8,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 18,
+      "b": 13,
+      "capacity": 50,
+      "forecast": 19,
+      "path": [
+        [
+          "learned",
+          31
+        ],
+        [
+          "remaining",
+          19
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 9,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 13,
+      "b": 12,
+      "capacity": 55,
+      "forecast": 30,
+      "path": [
+        [
+          "learned",
+          25
+        ],
+        [
+          "remaining",
+          30
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 10,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 11,
+      "b": 14,
+      "capacity": 54,
+      "forecast": 29,
+      "path": [
+        [
+          "learned",
+          25
+        ],
+        [
+          "remaining",
+          29
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 11,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 12,
+      "b": 17,
+      "capacity": 50,
+      "forecast": 21,
+      "path": [
+        [
+          "learned",
+          29
+        ],
+        [
+          "remaining",
+          21
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 12,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 11,
+      "b": 15,
+      "capacity": 46,
+      "forecast": 20,
+      "path": [
+        [
+          "learned",
+          26
+        ],
+        [
+          "remaining",
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 13,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 11,
+      "b": 15,
+      "capacity": 55,
+      "forecast": 29,
+      "path": [
+        [
+          "learned",
+          26
+        ],
+        [
+          "remaining",
+          29
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 14,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 19,
+      "b": 16,
+      "capacity": 54,
+      "forecast": 19,
+      "path": [
+        [
+          "learned",
+          35
+        ],
+        [
+          "remaining",
+          19
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 15,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 10,
+      "b": 14,
+      "capacity": 50,
+      "forecast": 26,
+      "path": [
+        [
+          "learned",
+          24
+        ],
+        [
+          "remaining",
+          26
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 16,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 19,
+      "b": 19,
+      "capacity": 46,
+      "forecast": 8,
+      "path": [
+        [
+          "learned",
+          38
+        ],
+        [
+          "remaining",
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 17,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 14,
+      "b": 11,
+      "capacity": 56,
+      "forecast": 31,
+      "path": [
+        [
+          "learned",
+          25
+        ],
+        [
+          "remaining",
+          31
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 18,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 15,
+      "b": 18,
+      "capacity": 55,
+      "forecast": 22,
+      "path": [
+        [
+          "learned",
+          33
+        ],
+        [
+          "remaining",
+          22
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 19,
+    "selected": "add",
+    "correct": 100,
+    "masked_abstentions": 100,
+    "trace": {
+      "a": 11,
+      "b": 19,
+      "capacity": 56,
+      "forecast": 26,
+      "path": [
+        [
+          "learned",
+          30
+        ],
+        [
+          "remaining",
+          26
+        ]
+      ]
+    }
+  }
+]

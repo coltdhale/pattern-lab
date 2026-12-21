@@ -1,0 +1,922 @@
+[
+  {
+    "seed": 240,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "961"
+            ],
+            [
+              "input",
+              "606"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "5175"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 241,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "1699"
+            ],
+            [
+              "input",
+              "8745"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "5801"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 242,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "5494"
+            ],
+            [
+              "input",
+              "449"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "8128"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 243,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "5143"
+            ],
+            [
+              "input",
+              "8612"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6953"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 244,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6699"
+            ],
+            [
+              "input",
+              "6289"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "9483"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 245,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "2061"
+            ],
+            [
+              "input",
+              "4707"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "7714"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 246,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "987"
+            ],
+            [
+              "input",
+              "8465"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6353"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 247,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "5538"
+            ],
+            [
+              "input",
+              "7508"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "346"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 248,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6814"
+            ],
+            [
+              "input",
+              "7823"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "3293"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 249,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "4441"
+            ],
+            [
+              "input",
+              "9548"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "9897"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 250,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6349"
+            ],
+            [
+              "input",
+              "6583"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "2574"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 251,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "6265"
+            ],
+            [
+              "input",
+              "7287"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "9469"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 252,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "265"
+            ],
+            [
+              "input",
+              "4783"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "8857"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 253,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "8719"
+            ],
+            [
+              "input",
+              "8817"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6252"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 254,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "6140"
+            ],
+            [
+              "input",
+              "8208"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "4111"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 255,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "5315"
+            ],
+            [
+              "input",
+              "906"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "9582"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 256,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "8009"
+            ],
+            [
+              "input",
+              "5084"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "7082"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 257,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "5194"
+            ],
+            [
+              "input",
+              "6738"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "1663"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 258,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "1194"
+            ],
+            [
+              "input",
+              "2532"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "8711"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  },
+  {
+    "seed": 259,
+    "results": [
+      {
+        "definition": {
+          "name": "r1",
+          "op": "add",
+          "arguments": [
+            [
+              "input",
+              "648"
+            ],
+            [
+              "input",
+              "9002"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": {
+          "name": "r2",
+          "op": "subtract",
+          "arguments": [
+            [
+              "input",
+              "1479"
+            ],
+            [
+              "model",
+              "r1"
+            ]
+          ]
+        },
+        "correct": 100,
+        "masked_correct": 0
+      },
+      {
+        "definition": null,
+        "correct": 0,
+        "masked_correct": 0
+      }
+    ]
+  }
+]
