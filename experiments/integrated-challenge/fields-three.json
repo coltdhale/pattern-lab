@@ -1,0 +1,392 @@
+[
+  {
+    "seed": 90,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 18,
+        "fields": []
+      },
+      "fields": {
+        "learning": 31,
+        "frozen": 38,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 91,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 30,
+        "fields": []
+      },
+      "fields": {
+        "learning": 37,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 92,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": []
+      },
+      "fields": {
+        "learning": 30,
+        "frozen": 35,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 93,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 36,
+        "fields": []
+      },
+      "fields": {
+        "learning": 31,
+        "frozen": 30,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 94,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 22,
+        "fields": []
+      },
+      "fields": {
+        "learning": 31,
+        "frozen": 31,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 95,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 17,
+        "fields": []
+      },
+      "fields": {
+        "learning": 37,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 96,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": []
+      },
+      "fields": {
+        "learning": 35,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 97,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 26,
+        "fields": []
+      },
+      "fields": {
+        "learning": 35,
+        "frozen": 36,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 98,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 17,
+        "fields": []
+      },
+      "fields": {
+        "learning": 36,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 99,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": []
+      },
+      "fields": {
+        "learning": 36,
+        "frozen": 37,
+        "fields": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      },
+      "greedy": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  }
+]

@@ -96,3 +96,35 @@ The [raw results](../experiments/integrated-challenge/adaptive.json) cover seeds
 The selector ended the first conditional block on scoped sharing in all 20 runs, switched to global in all 20 by the next checkpoint and returned to scoped in 19. All 44 final frozen failures came from three seeds. Seed 55 stayed global at every episode start in the last block and completed 19/40 probes. Seeds 52 and 53 finished on scoped sharing but still missed 11 and 12 probes. Choosing a strategy alone cannot guarantee an accurate map.
 
 The selector uses up to three times the transition storage and updates three maps. It scores only actions actually taken, so bad predictions on unexplored paths can go undetected. The window, scoring, starting preference and three options are programmed. These trials show adaptation within one room family. The default and live worker remain unchanged. Run `python -m examples.challenge_adaptive` in the restricted container to reproduce.
+
+## Discovering which observations distinguish conflicting rules
+
+The experimental `LearnedScope` uses one transition map. When two actions appear to exchange effects, it records the surrounding observations and the direction of the exchange. For each action pair, state length and affected field, it retains the last exchange in each of up to 32 distinct contexts. It compares examples with opposing directions. A usable set of clues must distinguish every conflicting pair. The learner tries zero, one and two fields in order. With no conflicts it shares globally. With several equally good candidates it takes the first in field order. The original fallback requires every surrounding field to match.
+
+The extension (`extend=True`) replaces that fallback. It repeatedly chooses the field separating the most unresolved conflicts until all are covered. This avoids exhaustively searching larger combinations. It can select redundant or coincidental clues. It uses exchange events only, so evidence can become stale and the affected field itself cannot serve as a clue.
+
+Each seed gets 1,000 source episodes, followed by 40 learning and 40 frozen episodes per block. Scores below are learning and frozen successes respectively. Each arm starts with the same source map. The previous adaptive planner maintains three maps. The evaluator determines movement direction from the parity of the named binary signals. No parity operation or clue indices are supplied to the policy.
+
+| Test | Previous adaptive | Learned fields | Extended search |
+|---|---:|---:|---:|
+| Word and mark order, 800 trials per phase | 797 / 568 | 800 / 800 | — |
+| Wider room with global reversal and swapped marks, 800 | 528 / 763 | 528 / 763 | — |
+| Word alone, 800 | 800 / 800 | 800 / 800 | — |
+| Then global reversal, 800 | 779 / 800 | 800 / 800 | — |
+| Then word and mark order, 800 | 798 / 415 | 800 / 800 | — |
+| Word and independent signal, 400 | 400 / 267 | 400 / 400 | — |
+| Word, mark order and independent signal, 400 | 400 / 286 | 339 / 367 | 400 / 400 |
+
+The [first cohort](../experiments/integrated-challenge/fields.json) used seeds 60–79. Its final three blocks share one policy per arm and seed. The word and mark order also determine the target side. To separate those factors the [second cohort](../experiments/integrated-challenge/fields-check.json) used seeds 80–89 and an extra visible bit randomized separately from target and layout. The learned indices changed from 0 and 2 (visual and text IDs) to 2 and 10 (text and extra bit) in every run. The [three-clue development cohort](../experiments/integrated-challenge/fields-three.json) used seeds 90–99. After seeing the two-field fallback fail, we developed the extension on those seeds.
+
+A [fresh replication](../experiments/integrated-challenge/fields-replication.json) on seeds 100–109 yielded 396 / 274 for the previous adaptive planner, 337 / 349 for the two-field search and 400 / 400 for the extension. The extension selected indices 0, 2 and 10 on all ten seeds. These are familiar binary combinations in the same deterministic simulator. The tests measure retention on new starts. They leave unseen combinations, noisy observations, larger worlds and transfer to different tasks open. The live worker and default planner are unchanged.
+
+Reproduce in the offline sandbox with the following commands.
+
+~~~sh
+python -m examples.challenge_fields
+python -m examples.challenge_fields_check
+python -m examples.challenge_fields_check --triple
+python -c 'from examples.challenge_fields_check import run, json
+print(json.dumps([run(seed, triple=True) for seed in range(100,110)], indent=2))'
+~~~

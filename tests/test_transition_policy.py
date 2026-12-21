@@ -82,3 +82,30 @@ class AdaptiveTests(unittest.TestCase):
         planner.choose((1,), False)
         planner.observe((1,), 'a', -1, None)
         self.assertEqual(before, pickle.dumps(planner))
+
+
+class LearnedScopeTests(unittest.TestCase):
+    def test_joint_effect_ignores_unrelated_feature_and_preserves_other_combinations(self):
+        from pattern_lab.transition_policy import LearnedScope
+        from itertools import product
+        policy = LearnedScope(('x', 'y'), 1)
+        for a, b, noise in product(range(2), repeat=3):
+            state = (noise, a, 1, b)
+            for action, pos in [('x', 2), ('y', 0)]:
+                policy.observe(state, action, 0, (noise, a, pos, b))
+        # The first exchange spreads everywhere. Opposing observations
+        # successively identify both relevant fields.
+        for a, b, pos in [(0, 0, 0), (0, 1, 2), (1, 0, 2), (1, 1, 0)]:
+            policy.observe((0, a, 1, b), 'x', 0, (0, a, pos, b))
+        for a, b in product(range(2), repeat=2):
+            self.assertEqual(policy.edges[(1, a, 1, b), 'x'][2], 2 if a != b else 0)
+
+    def test_extended_scope_separates_four_independent_conflicts(self):
+        from pattern_lab.transition_policy import LearnedScope
+        policy = LearnedScope(('x', 'y'), 1)
+        policy.extend = True
+        for bit in range(5):
+            state = (1, 'noise') + tuple(int(i == bit) for i in range(4))
+            effects = {'x': 1, 'y': -1} if bit == 4 else {'x': -1, 'y': 1}
+            scope = policy._scope(state, 'x', 'y', 0, effects)
+        self.assertEqual(scope, [None, {0}, {0}, {0}, {0}])

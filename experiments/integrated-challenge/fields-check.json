@@ -1,0 +1,202 @@
+[
+  {
+    "seed": 80,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 81,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 16,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 82,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 26,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 22,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 84,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 19,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 85,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 86,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 39,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 87,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 22,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 88,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 21,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "seed": 89,
+    "results": {
+      "adaptive": {
+        "learning": 40,
+        "frozen": 22,
+        "fields": []
+      },
+      "fields": {
+        "learning": 40,
+        "frozen": 40,
+        "fields": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    }
+  }
+]

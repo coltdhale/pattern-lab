@@ -195,3 +195,9 @@ Your original question was whether a machine could start with very little and **
 ## Follow-up — choosing among learning strategies
 
 KEV now has an experimental version of the strategy choice proposed above. Imagine three navigators who disagree about how many roads a new traffic rule affects. All see the same journey. KEV lets the navigator with the best recent predictions plan the next move. On the first cue-dependent test it retained 800 of 800 successful trips with learning switched off. After the controls changed twice, it retained 756 of 800. The [experiment and costs](integrated-challenge.md#choosing-how-far-to-share-a-correction) show both the value of keeping alternatives and the remaining risk of trusting one too long.
+
+## Follow-up — discovering which clues matter
+
+Imagine comparing two journeys where the same button did opposite things. What differed between them? Make a list. Compare another conflicting pair and make another list. KEV can now look for a small group of clues that explains a difference on every list. It uses those clues to decide where a correction should spread.
+
+In a [three-clue room](integrated-challenge.md#discovering-which-observations-distinguish-conflicting-rules), the learner picked a visual signal, a text signal and a separate indicator. It retained 400 of 400 trips on a fresh set of ten seeds. This brings the project back to the original idea of combining model firings. Here the combination controls which parts of a learned map are revised. Turning that combination into a reusable detector for another task remains open.

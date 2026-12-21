@@ -69,7 +69,7 @@ class TransitionPolicy:
                 continue
             if scope is not None:
                 context = origin[:index] + origin[index + 1:]
-                if any(value not in allowed for value, allowed in zip(context, scope)):
+                if any(allowed is not None and value not in allowed for value, allowed in zip(context, scope)):
                     continue
             first, second = (origin, action), (origin, other)
             targets = [self.edges[key] for key in (first, second) if key in self.edges]
@@ -170,3 +170,58 @@ class AdaptivePlanner:
                 self.switches += 1
         for policy in self.maps.values():
             policy.observe(state, action, reward, successor)
+
+
+class LearnedScope(TransitionPolicy):
+    """Find a small set of fields that separates conflicting action exchanges."""
+
+    def __init__(self, actions, seed, limit=2048):
+        super().__init__(actions, seed, limit, scoped=True)
+        self.fields = {}
+        self.extend = False
+
+    @classmethod
+    def from_source(cls, source):
+        from copy import deepcopy
+        policy = cls(source.actions, 0, source.limit)
+        policy.edges = deepcopy(source.edges)
+        policy.rng.setstate(source.rng.getstate())
+        return policy
+
+    def _scope(self, state, action, other, index, expected):
+        from itertools import combinations
+        key = (len(state), index, frozenset((action, other)))
+        if key not in self.witnesses and len(self.witnesses) >= self.limit:
+            oldest = next(iter(self.witnesses))
+            del self.witnesses[oldest]
+            self.fields.pop(oldest, None)
+        history = self.witnesses.setdefault(key, {})
+        context = state[:index] + state[index + 1:]
+        history.pop(context, None)
+        history[context] = frozenset(expected.items())
+        if len(history) > 32:
+            del history[next(iter(history))]
+
+        # Each pair with opposing effects must differ on a selected field.
+        columns = range(len(context))
+        conflicts = {frozenset(i for i in columns if a[i] != b[i])
+                     for (a, x), (b, y) in combinations(history.items(), 2) if x != y}
+        selected = tuple(columns)
+        for size in range(3):
+            match = next((subset for subset in combinations(columns, size)
+                          if all(not diff.isdisjoint(subset) for diff in conflicts)), None)
+            if match is not None:
+                selected = match
+                break
+        else:
+            if self.extend:
+                # Avoid enumerating larger combinations. Cover the most
+                # unresolved disagreements per added observation field.
+                chosen = []
+                while conflicts:
+                    best = max(columns, key=lambda i: sum(i in diff for diff in conflicts))
+                    chosen.append(best)
+                    conflicts = {diff for diff in conflicts if best not in diff}
+                selected = tuple(sorted(chosen))
+        self.fields[key] = tuple(i if i < index else i + 1 for i in selected)
+        return [{context[i]} if i in selected else None for i in columns]
