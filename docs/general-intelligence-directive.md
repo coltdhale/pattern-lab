@@ -6,7 +6,7 @@ Build toward a learner that can enter an unfamiliar environment, discover useful
 
 Keep tiny models, sparse firings, local updates, persistent memory and consequences for actions. A promoted pattern must run through the same interface as a primitive and be available to later models. Expose time, position, channel and provenance. Let experience determine which combinations, words and strategies acquire value. Document every operation and every piece of task information supplied by the designer.
 
-Start each experiment with counts, conditional frequencies, bounded queues and simple weighted sums. Compare against lookup, pair counts and the current learner. Add one mechanism at a time. Promote the cheapest implementation that reproduces the benefit on fresh worlds. Count all pretraining and idle replay in the cost.
+Start each experiment with counts, conditional frequencies, bounded queues and simple weighted sums. Compare against lookup, pair counts and the current learner. Add one mechanism at a time. Prefer simple arithmetic when it supports continued adaptation. Retain a mechanism that matches a simpler predictor on a stationary task if it demonstrably helps after a change, supports another task, or preserves an earlier skill. Count all pretraining and idle replay in the cost.
 
 ## Improve the network using local coordination
 
@@ -18,6 +18,12 @@ Borrow one idea from swarm models: many units can coordinate through limited int
 4. Keep multiple explanations alive under ambiguity. Test whether local voting improves accuracy, calibration or recovery after a sensor drops out. Include correlated distractors and duplicate messages. Compare independent units, local voting, and a single pooled predictor under matched update budgets. Disable local voting by default if its cost buys no repeatable benefit.
 
 **First implementation target.** Extend the existing hierarchy's proposal and retirement code behind an experiment switch. Repeat the two-, three- and four-input parity trials with probation alone, voting alone and both together. Compare a second curriculum that rewards intermediate skills explicitly. Include a full table, random features and shuffled outcomes. Record when a useful child first appears, its parents, held-out loss, memory and work. Mask and restore the claimed parent. Perfect recall on the full truth table is a mechanism check. For transfer, withhold whole combinations of familiar parts in a separate world with a learnable compositional rule.
+
+## Make adaptability the primary outcome
+
+A fixed policy continues to act on its old assumptions. A deterministic learning rule can change its policy after each observation or consequence while still allowing exact replay. Randomness can help exploration. Score the improvement attributable to experience.
+
+Run matched histories from the same checkpoint. Give one copy feedback after an unannounced change and freeze updates in the other. Reverse a cue meaning, alter an action consequence, or change which sensor is reliable, one condition at a time. Keep the evaluator's change flag private. Track reward lost immediately after the switch, interactions to recover, performance on unaffected skills and false changes in a stationary control. Repeat the switch at a different time and revisit a previous regime. Trace a decision on identical input before and after learning and identify the update responsible. A reversible change in behavior with preserved unrelated abilities is a stronger result than a growing count of definitions.
 
 ## Test the general intelligence hypothesis
 
@@ -40,7 +46,7 @@ Before final testing, lock the task families, budgets, chance rates, success thr
 
 Compare fresh, relevant-history, unrelated-history and pathway-masked learners with the strongest simple baseline and a size-matched random graph. Compare memory consolidation enabled and disabled. Report first-attempt success, interactions to criterion, reward over the full budget, retained performance, false actions, latency and peak memory. Evaluate the cost of source training separately and compute the number of later tasks needed to recover that investment.
 
-Use an initial engineering gate of at least 25% fewer target interactions to reach a predeclared task-specific success threshold on three transfers spanning at least three families. Require a positive paired advantage over the strongest simple baseline, replication on the reserved family, and no more than five percentage points of loss on unaffected skills. Treat unreached runs as censored and report their count. When medians are undefined, compare reward over the full budget. Passing this gate supports a claim of broader transfer within the tested environments. Continue expanding independent tests before drawing conclusions about general intelligence.
+Use an initial engineering gate of at least 25% fewer target interactions to reach a predeclared task-specific success threshold on three transfers spanning at least three families. Measure the 25% reduction against a fresh copy of the same learner. Require paired evidence of a benefit from relevant experience, replication on the reserved family, and no more than five percentage points of loss on unaffected skills. Report simple baselines for context. Matching a baseline is compatible with passing this adaptation gate. Treat unreached runs as censored and report their count. When medians are undefined, compare reward over the full budget. Passing this gate supports a claim of broader transfer within the tested environments. Continue expanding independent tests before drawing conclusions about general intelligence.
 
 For each milestone, publish the sandbox invocation, revision, seeds, raw scores, costs and at least one successful and one failed trace when available. Show the input, contributing models, action, consequence and resulting change. If a criterion fails, keep the baseline, record the failure and proceed with independent experiments. Scale experience, network capacity and task diversity separately so the source of any gain can be identified.
 
