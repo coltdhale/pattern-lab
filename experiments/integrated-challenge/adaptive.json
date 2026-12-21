@@ -1,0 +1,3441 @@
+[
+  {
+    "seed": 40,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 31,
+            "frozen": 33,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 25,
+            "frozen": 33,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 31,
+            "frozen": 33,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 23,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 32,
+            "frozen": 34,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 30,
+            "frozen": 31,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 29,
+            "frozen": 24,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 23,
+            "frozen": 23,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 1,
+            "frozen": 9,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 23,
+            "frozen": 35,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 19,
+              "scoped": 21
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 32,
+              "scoped": 8
+            },
+            "final": "scoped",
+            "cumulative_switches": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 41,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 26,
+            "frozen": 38,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 26,
+            "frozen": 38,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 26,
+            "frozen": 38,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 24,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 26,
+            "frozen": 30,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 32,
+            "frozen": 32,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 31,
+            "frozen": 29,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 24,
+            "frozen": 31,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 16,
+            "frozen": 16,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 36,
+            "frozen": 40,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 22,
+              "scoped": 18
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 1,
+              "global": 39
+            },
+            "final": "global",
+            "cumulative_switches": 6
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 21,
+              "scoped": 19
+            },
+            "final": "scoped",
+            "cumulative_switches": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 30,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 19,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 30,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 16,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 22,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 31,
+            "frozen": 30,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 31,
+            "frozen": 30,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 18,
+            "frozen": 21,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 22,
+            "frozen": 24,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 7,
+            "frozen": 10,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 17,
+              "scoped": 23
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 38,
+            "frozen": 40,
+            "starts": {
+              "scoped": 4,
+              "global": 36
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 20,
+              "scoped": 20
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 43,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 26,
+            "frozen": 35,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 9,
+            "frozen": 15,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 26,
+            "frozen": 35,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 20,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 20,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 34,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 24,
+            "frozen": 29,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 13,
+            "frozen": 16,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 12,
+            "frozen": 17,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 23,
+              "scoped": 17
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 6,
+              "global": 34
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 22,
+              "scoped": 18
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 44,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 29,
+            "frozen": 39,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 20,
+            "frozen": 39,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 29,
+            "frozen": 39,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 19,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 16,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 19,
+            "frozen": 19,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 15,
+            "frozen": 25,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 10,
+            "frozen": 17,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 16,
+              "scoped": 24
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 13,
+              "global": 27
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 31,
+              "scoped": 9
+            },
+            "final": "scoped",
+            "cumulative_switches": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 45,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 26,
+            "frozen": 38,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 22,
+            "frozen": 38,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 26,
+            "frozen": 38,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 23,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 23,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 15,
+            "frozen": 23,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 10,
+            "frozen": 15,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 14,
+              "scoped": 26
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 5,
+              "global": 35
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 23,
+              "scoped": 17
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 46,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 19,
+            "frozen": 37,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 22,
+            "frozen": 37,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 19,
+            "frozen": 37,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 25,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 18,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 24,
+            "frozen": 28,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 10,
+            "frozen": 10,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 16,
+            "frozen": 18,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 19,
+              "scoped": 21
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 28,
+              "scoped": 12
+            },
+            "final": "scoped",
+            "cumulative_switches": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 47,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 28,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 25,
+            "frozen": 28,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 28,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 22,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 12,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 29,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 15,
+            "frozen": 18,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 9,
+            "frozen": 12,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 21,
+              "scoped": 19
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 1,
+              "global": 39
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 18,
+              "scoped": 22
+            },
+            "final": "scoped",
+            "cumulative_switches": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 48,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 21,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 7,
+            "frozen": 30,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 21,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 18,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 36,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 21,
+            "frozen": 21,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 21,
+            "frozen": 22,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 23,
+              "scoped": 17
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 4,
+              "global": 36
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 33,
+              "scoped": 7
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 49,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 28,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 25,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 28,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 14,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 21,
+            "frozen": 14,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 4,
+            "frozen": 10,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 18,
+              "scoped": 22
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 32,
+              "scoped": 8
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 50,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 26,
+            "frozen": 37,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 19,
+            "frozen": 37,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 26,
+            "frozen": 37,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 24,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 18,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 19,
+            "frozen": 16,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 8,
+            "frozen": 11,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 16,
+              "scoped": 24
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 20,
+              "scoped": 20
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 51,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 29,
+            "frozen": 36,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 19,
+            "frozen": 36,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 29,
+            "frozen": 36,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 19,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 19,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 32,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 38,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 22,
+            "frozen": 19,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 11,
+            "frozen": 18,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 33,
+            "frozen": 40,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 14,
+              "scoped": 26
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 3,
+              "global": 37
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 31,
+              "scoped": 9
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 52,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 23,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 17,
+            "frozen": 27,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 23,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 17,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 14,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 13,
+            "frozen": 23,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 8,
+            "frozen": 26,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 12,
+            "frozen": 5,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 20,
+              "scoped": 20
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          },
+          {
+            "learning": 40,
+            "frozen": 29,
+            "starts": {
+              "global": 23,
+              "scoped": 17
+            },
+            "final": "scoped",
+            "cumulative_switches": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 53,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 23,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 19,
+            "frozen": 36,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 23,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 38,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 25,
+            "frozen": 21,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 11,
+            "frozen": 19,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 14,
+              "scoped": 26
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 37,
+            "frozen": 40,
+            "starts": {
+              "scoped": 10,
+              "global": 30
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 28,
+            "starts": {
+              "global": 34,
+              "scoped": 6
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 54,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 24,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 15,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 24,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 23,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 21,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 24,
+            "frozen": 30,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 37,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 22,
+            "frozen": 33,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 7,
+            "frozen": 8,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 20,
+            "frozen": 15,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 24,
+              "scoped": 16
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 4,
+              "global": 36
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 30,
+              "scoped": 10
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 55,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 30,
+            "frozen": 39,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 22,
+            "frozen": 39,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 30,
+            "frozen": 39,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 14,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 19,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 21,
+            "frozen": 14,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 9,
+            "frozen": 9,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 19,
+              "scoped": 21
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 4,
+              "global": 36
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 19,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 56,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 22,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 24,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 22,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 20,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 14,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 38,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 25,
+            "frozen": 32,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 9,
+            "frozen": 14,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 19,
+            "frozen": 21,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 19,
+              "scoped": 21
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 6
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 32,
+              "scoped": 8
+            },
+            "final": "scoped",
+            "cumulative_switches": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 57,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 28,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 20,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 28,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 18,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 23,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 19,
+            "frozen": 18,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 5,
+            "frozen": 17,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 20,
+              "scoped": 20
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 6,
+              "global": 34
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 25,
+              "scoped": 15
+            },
+            "final": "scoped",
+            "cumulative_switches": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 58,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 26,
+            "frozen": 39,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 16,
+            "frozen": 28,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 26,
+            "frozen": 39,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 15,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 17,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 19,
+            "frozen": 25,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 9,
+            "frozen": 12,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 18,
+            "frozen": 31,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 16,
+              "scoped": 24
+            },
+            "final": "scoped",
+            "cumulative_switches": 1
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 2,
+              "global": 38
+            },
+            "final": "global",
+            "cumulative_switches": 2
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 28,
+              "scoped": 12
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 59,
+    "results": {
+      "combined": {
+        "global": [
+          {
+            "learning": 30,
+            "frozen": 36,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 29,
+            "frozen": 36,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 30,
+            "frozen": 36,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ]
+      },
+      "changing": {
+        "global": [
+          {
+            "learning": 40,
+            "frozen": 17,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 40,
+            "frozen": 25,
+            "starts": {
+              "global": 40
+            },
+            "final": "global",
+            "cumulative_switches": 0
+          }
+        ],
+        "scoped": [
+          {
+            "learning": 25,
+            "frozen": 28,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 25,
+            "frozen": 32,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 30,
+            "frozen": 24,
+            "starts": {
+              "scoped": 40
+            },
+            "final": "scoped",
+            "cumulative_switches": 0
+          }
+        ],
+        "local": [
+          {
+            "learning": 15,
+            "frozen": 23,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 0,
+            "frozen": 0,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          },
+          {
+            "learning": 1,
+            "frozen": 9,
+            "starts": {
+              "local": 40
+            },
+            "final": "local",
+            "cumulative_switches": 0
+          }
+        ],
+        "adaptive": [
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 22,
+              "scoped": 18
+            },
+            "final": "scoped",
+            "cumulative_switches": 3
+          },
+          {
+            "learning": 39,
+            "frozen": 40,
+            "starts": {
+              "scoped": 5,
+              "global": 35
+            },
+            "final": "global",
+            "cumulative_switches": 4
+          },
+          {
+            "learning": 40,
+            "frozen": 40,
+            "starts": {
+              "global": 17,
+              "scoped": 23
+            },
+            "final": "scoped",
+            "cumulative_switches": 5
+          }
+        ]
+      }
+    }
+  }
+]

@@ -130,3 +130,43 @@ class TransitionPolicy:
         chosen = self.rng.choice(options) if learn else options[0]
         probability = options.count(chosen) / len(options) if learn else 1.
         return Decision(chosen, {'frontier_distance': (nearest or 0) + 1}, probability, learn)
+
+
+class AdaptivePlanner:
+    """Select a transition map by recent prediction errors on executed actions."""
+
+    def __init__(self, source, window=32):
+        from copy import deepcopy
+
+        if window < 1:
+            raise ValueError('window must be positive')
+        self.maps = {}
+        for name in ('global', 'scoped', 'local'):
+            policy = deepcopy(source)
+            policy.share = name != 'local'
+            policy.scoped = name == 'scoped'
+            self.maps[name] = policy
+        self.history = deque(maxlen=window)
+        self.selected = 'global'
+        self.switches = 0
+
+    def choose(self, state, learn=True):
+        return self.maps[self.selected].choose(state, learn)
+
+    def observe(self, state, action, reward, successor):
+        if successor is None and reward <= 0:
+            return
+        key = state, action
+        # A missing prediction gets half loss. Equal losses carry no information
+        # about which map to use and should not displace earlier evidence.
+        losses = tuple(0.5 if key not in p.edges else int(p.edges[key] != successor)
+                       for p in self.maps.values())
+        if len(set(losses)) > 1:
+            self.history.append(losses)
+            totals = dict(zip(self.maps, map(sum, zip(*self.history))))
+            best = min(totals, key=totals.get)
+            if totals[best] < totals[self.selected]:
+                self.selected = best
+                self.switches += 1
+        for policy in self.maps.values():
+            policy.observe(state, action, reward, successor)

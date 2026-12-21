@@ -1,7 +1,7 @@
 """Run the current room learner in a multi-stage switch-and-object challenge."""
 import argparse
 from copy import deepcopy
-from pattern_lab.transition_policy import TransitionPolicy
+from pattern_lab.transition_policy import AdaptivePlanner, TransitionPolicy
 import json
 import sqlite3
 import time
@@ -43,7 +43,7 @@ class Agent:
 
 def episode(world, agent, seed, learn, trace=False):
     obs = world.reset(seed)
-    planning = isinstance(agent.policy, TransitionPolicy)
+    planning = isinstance(agent.policy, (TransitionPolicy, AdaptivePlanner))
     if not planning:
         agent.policy.traces.clear()
     state = agent.encode(obs, learn)

@@ -53,3 +53,32 @@ class PlanningTests(unittest.TestCase):
         policy.observe((1,), 'b', 0, (2,))
         policy.observe((1,), 'a', 0, (2,))
         self.assertEqual(policy.remappings, 0)
+
+
+class AdaptiveTests(unittest.TestCase):
+    def test_selects_from_pre_update_errors_and_can_switch_back(self):
+        from pattern_lab.transition_policy import AdaptivePlanner
+        source = TransitionPolicy(('a', 'b'), 5)
+        for group in ('x', 'y', 'z'):
+            for n in (1, 2):
+                source.observe((n, group), 'a', 0, (n+1, group))
+                source.observe((n, group), 'b', 0, (n-1, group))
+        planner = AdaptivePlanner(source, window=1)
+        planner.observe((1, 'x'), 'a', 0, (0, 'x'))
+        self.assertEqual(planner.selected, 'global')
+        planner.observe((1, 'y'), 'a', 0, (2, 'y'))
+        planner.observe((2, 'x'), 'a', 0, (1, 'x'))
+        self.assertEqual(planner.selected, 'scoped')
+        planner.observe((1, 'y'), 'a', 0, (0, 'y'))
+        planner.observe((1, 'z'), 'a', 0, (0, 'z'))
+        self.assertEqual(planner.selected, 'global')
+        self.assertEqual(source.edges[(1, 'x'), 'a'], (2, 'x'))
+
+    def test_timeout_and_frozen_choice_leave_maps_and_scores_intact(self):
+        import pickle
+        from pattern_lab.transition_policy import AdaptivePlanner
+        planner = AdaptivePlanner(TransitionPolicy(('a', 'b'), 5))
+        before = pickle.dumps(planner)
+        planner.choose((1,), False)
+        planner.observe((1,), 'a', -1, None)
+        self.assertEqual(before, pickle.dumps(planner))

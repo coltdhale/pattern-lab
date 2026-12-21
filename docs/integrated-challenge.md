@@ -79,3 +79,20 @@ The [paired experiment](../examples/challenge_scope.py) trained one planner per 
 Global sharing can repair a mistake during an episode and still fail to retain both rules. Scoped sharing improved conditional retention but slowed adaptation. Global remains the default. This test uses familiar words and layouts. A harder case would require a conjunction of cues or information remembered across observations.
 
 Reproduce inside the restricted container with `python -m examples.context_conflict` and `python -m examples.challenge_scope`.
+
+## Choosing how far to share a correction
+
+The [adaptive trial](../examples/challenge_adaptive.py) gives KEV three copies of one trained map. Each predicts the result of the action KEV actually took. Before updating any copy, the selector scores an exact prediction as zero loss, an unknown as half and a mistake as one. It keeps the latest 32 observations where losses differ. The lowest total wins, with the current map retained on ties and global sharing used initially. Every copy then learns from that same action. Only the selected map plans. No room label, control setting or future reward enters the selector.
+
+The [raw results](../experiments/integrated-challenge/adaptive.json) cover seeds 40–59, each with 1,000 source episodes. The combined test starts from an independent source copy. The following three blocks share one continuous policy per arm and seed. Each cell shows successes during 800 learning trials followed by successes on 800 new frozen probes. The 32-action limit stays fixed. Each arm gets the same starts but chooses its own actions.
+
+| Room | Global | Scoped | Local | Adaptive |
+|---|---:|---:|---:|---:|
+| Wider, swapped, reversed | 525 / 767 | 400 / 697 | 0 / 0 | 525 / 767 |
+| Cue determines controls | 800 / 392 | 709 / 752 | 408 / 454 | 800 / 800 |
+| All controls reversed | 800 / 800 | 734 / 765 | 99 / 154 | 783 / 800 |
+| Cue determines controls again | 800 / 386 | 744 / 738 | 284 / 373 | 800 / 756 |
+
+The selector ended the first conditional block on scoped sharing in all 20 runs, switched to global in all 20 by the next checkpoint and returned to scoped in 19. All 44 final frozen failures came from three seeds. Seed 55 stayed global at every episode start in the last block and completed 19/40 probes. Seeds 52 and 53 finished on scoped sharing but still missed 11 and 12 probes. Choosing a strategy alone cannot guarantee an accurate map.
+
+The selector uses up to three times the transition storage and updates three maps. It scores only actions actually taken, so bad predictions on unexplored paths can go undetected. The window, scoring, starting preference and three options are programmed. These trials show adaptation within one room family. The default and live worker remain unchanged. Run `python -m examples.challenge_adaptive` in the restricted container to reproduce.
