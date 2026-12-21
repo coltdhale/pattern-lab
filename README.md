@@ -1,5 +1,6 @@
 # Pattern Lab
 
+The [general intelligence research directive](docs/general-intelligence-directive.md) sets the next experiments and criteria for transfer across tasks.
 Pattern Lab explores how small detectors can learn useful relationships from a live stream. The current prototype learns image–word associations and retrieves repeated text continuations. The live worker and the early composite experiment are still separate.
 
 **Start here for the next phase.** The [KEV development directive](docs/development-directive.md) gives the implementation order, experiments and acceptance criteria for transfer, shared decisions, memory and DREAM, communication, a continuous world and learning across tasks.
