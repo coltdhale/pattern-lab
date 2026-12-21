@@ -1,0 +1,925 @@
+[
+ {
+  "seed": 401,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 36,
+    "novel_correct": 36,
+    "distinct": 12,
+    "distinct_novel_correct": 7
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 36,
+    "novel_correct": 36,
+    "distinct": 12,
+    "distinct_novel_correct": 7
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 103,
+    "novel": 13,
+    "novel_correct": 4,
+    "distinct": 10,
+    "distinct_novel_correct": 2
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 60,
+    "novel": 64,
+    "novel_correct": 29,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 5,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": {
+   "cue": "zav",
+   "pixels": "#....#\n##.#.#\n##..##\n##.###"
+  }
+ },
+ {
+  "seed": 402,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 54,
+    "novel_correct": 54,
+    "distinct": 15,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 54,
+    "novel_correct": 54,
+    "distinct": 15,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 88,
+    "novel": 26,
+    "novel_correct": 15,
+    "distinct": 10,
+    "distinct_novel_correct": 5
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 59,
+    "novel": 71,
+    "novel_correct": 37,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 4,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 403,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 52,
+    "novel_correct": 51,
+    "distinct": 13,
+    "distinct_novel_correct": 7
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 52,
+    "novel_correct": 51,
+    "distinct": 13,
+    "distinct_novel_correct": 7
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 104,
+    "novel": 31,
+    "novel_correct": 30,
+    "distinct": 12,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 71,
+    "novel": 63,
+    "novel_correct": 34,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 404,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 56,
+    "novel_correct": 56,
+    "distinct": 12,
+    "distinct_novel_correct": 7
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 56,
+    "novel_correct": 56,
+    "distinct": 12,
+    "distinct_novel_correct": 7
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 83,
+    "novel": 31,
+    "novel_correct": 29,
+    "distinct": 11,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 59,
+    "novel": 59,
+    "novel_correct": 26,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 4,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 405,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 69,
+    "novel_correct": 69,
+    "distinct": 14,
+    "distinct_novel_correct": 7
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 69,
+    "novel_correct": 69,
+    "distinct": 14,
+    "distinct_novel_correct": 7
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 93,
+    "novel": 69,
+    "novel_correct": 44,
+    "distinct": 11,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 67,
+    "novel": 64,
+    "novel_correct": 36,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 2,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 406,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 45,
+    "novel_correct": 45,
+    "distinct": 11,
+    "distinct_novel_correct": 6
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 45,
+    "novel_correct": 45,
+    "distinct": 11,
+    "distinct_novel_correct": 6
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 91,
+    "novel": 33,
+    "novel_correct": 30,
+    "distinct": 11,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 67,
+    "novel": 75,
+    "novel_correct": 42,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 2,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 407,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 42,
+    "novel_correct": 42,
+    "distinct": 15,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 42,
+    "novel_correct": 42,
+    "distinct": 15,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 104,
+    "novel": 25,
+    "novel_correct": 25,
+    "distinct": 12,
+    "distinct_novel_correct": 5
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 69,
+    "novel": 65,
+    "novel_correct": 35,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 4,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 408,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 53,
+    "novel_correct": 53,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 53,
+    "novel_correct": 53,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 105,
+    "novel": 37,
+    "novel_correct": 36,
+    "distinct": 15,
+    "distinct_novel_correct": 8
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 74,
+    "novel": 62,
+    "novel_correct": 37,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 4,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 409,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 76,
+    "novel_correct": 76,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 76,
+    "novel_correct": 76,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 106,
+    "novel": 72,
+    "novel_correct": 63,
+    "distinct": 12,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 60,
+    "novel": 70,
+    "novel_correct": 33,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 2,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 410,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 59,
+    "novel_correct": 59,
+    "distinct": 14,
+    "distinct_novel_correct": 7
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 59,
+    "novel_correct": 59,
+    "distinct": 14,
+    "distinct_novel_correct": 7
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 100,
+    "novel": 51,
+    "novel_correct": 47,
+    "distinct": 11,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 71,
+    "novel": 75,
+    "novel_correct": 47,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 411,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 73,
+    "novel_correct": 73,
+    "distinct": 13,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 73,
+    "novel_correct": 73,
+    "distinct": 13,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 96,
+    "novel": 49,
+    "novel_correct": 48,
+    "distinct": 11,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 68,
+    "novel": 64,
+    "novel_correct": 34,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 412,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 58,
+    "novel_correct": 58,
+    "distinct": 12,
+    "distinct_novel_correct": 6
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 58,
+    "novel_correct": 58,
+    "distinct": 12,
+    "distinct_novel_correct": 6
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 98,
+    "novel": 46,
+    "novel_correct": 39,
+    "distinct": 14,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 67,
+    "novel_correct": 36,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 413,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 44,
+    "novel_correct": 43,
+    "distinct": 12,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 44,
+    "novel_correct": 43,
+    "distinct": 12,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 63,
+    "novel": 35,
+    "novel_correct": 7,
+    "distinct": 12,
+    "distinct_novel_correct": 4
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 62,
+    "novel": 69,
+    "novel_correct": 36,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 414,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 51,
+    "novel_correct": 51,
+    "distinct": 9,
+    "distinct_novel_correct": 4
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 51,
+    "novel_correct": 51,
+    "distinct": 9,
+    "distinct_novel_correct": 4
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 86,
+    "novel": 23,
+    "novel_correct": 22,
+    "distinct": 12,
+    "distinct_novel_correct": 5
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 65,
+    "novel": 64,
+    "novel_correct": 34,
+    "distinct": 16,
+    "distinct_novel_correct": 7
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 4,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 415,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 43,
+    "novel_correct": 42,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 43,
+    "novel_correct": 42,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 94,
+    "novel": 23,
+    "novel_correct": 20,
+    "distinct": 13,
+    "distinct_novel_correct": 6
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 64,
+    "novel_correct": 30,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 4,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 416,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 49,
+    "novel_correct": 49,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 49,
+    "novel_correct": 49,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 90,
+    "novel": 37,
+    "novel_correct": 29,
+    "distinct": 10,
+    "distinct_novel_correct": 5
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 67,
+    "novel": 70,
+    "novel_correct": 36,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 2,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 417,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 49,
+    "novel_correct": 49,
+    "distinct": 13,
+    "distinct_novel_correct": 7
+   },
+   "table": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 49,
+    "novel_correct": 49,
+    "distinct": 13,
+    "distinct_novel_correct": 7
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 93,
+    "novel": 46,
+    "novel_correct": 39,
+    "distinct": 13,
+    "distinct_novel_correct": 5
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 56,
+    "novel_correct": 28,
+    "distinct": 16,
+    "distinct_novel_correct": 7
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 418,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 56,
+    "novel_correct": 55,
+    "distinct": 12,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 56,
+    "novel_correct": 55,
+    "distinct": 12,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 75,
+    "novel": 21,
+    "novel_correct": 19,
+    "distinct": 11,
+    "distinct_novel_correct": 5
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 69,
+    "novel": 58,
+    "novel_correct": 33,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 419,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 57,
+    "novel_correct": 57,
+    "distinct": 13,
+    "distinct_novel_correct": 6
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 57,
+    "novel_correct": 57,
+    "distinct": 13,
+    "distinct_novel_correct": 6
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 83,
+    "novel": 14,
+    "novel_correct": 7,
+    "distinct": 11,
+    "distinct_novel_correct": 2
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 58,
+    "novel": 66,
+    "novel_correct": 32,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ },
+ {
+  "seed": 420,
+  "scores": {
+   "guided": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 79,
+    "novel_correct": 79,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "table": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 79,
+    "novel_correct": 79,
+    "distinct": 14,
+    "distinct_novel_correct": 8
+   },
+   "masked": {
+    "requests": 128,
+    "correct": 72,
+    "novel": 68,
+    "novel_correct": 31,
+    "distinct": 12,
+    "distinct_novel_correct": 8
+   },
+   "unguided": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 61,
+    "novel_correct": 25,
+    "distinct": 16,
+    "distinct_novel_correct": 8
+   },
+   "retrieve": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct": 3,
+    "distinct_novel_correct": 0
+   }
+  },
+  "example": null
+ }
+]

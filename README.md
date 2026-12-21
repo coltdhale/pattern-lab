@@ -6,6 +6,8 @@ Pattern Lab explores how small detectors can learn useful relationships from a l
 
 The [execution report](docs/execution.md) includes the grounded learning panel, feedback API, memory experiments and reproducible transfer results.
 
+The [reward transfer and generation trials](docs/reward-transfer.md) test how many experiences a new task requires, when prior learning interferes, and whether KEV can generate a new image for a cue.
+
 ## Proposed architecture
 
 1. [How the model learns, composes and speaks](docs/live-learning.md) follows a pattern from its first occurrence to a reusable detector.

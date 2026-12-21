@@ -1,0 +1,1082 @@
+[
+ {
+  "seed": 421,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 59,
+    "novel": 67,
+    "novel_correct": 32,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 96,
+    "novel": 54,
+    "novel_correct": 43,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 118,
+    "novel": 50,
+    "novel_correct": 48,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 33,
+    "novel_correct": 33,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 18,
+    "novel_correct": 18,
+    "distinct_novel_correct": 3
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct_novel_correct": 0
+   }
+  }
+ },
+ {
+  "seed": 422,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 62,
+    "novel": 74,
+    "novel_correct": 31,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 97,
+    "novel": 78,
+    "novel_correct": 54,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 122,
+    "novel": 67,
+    "novel_correct": 63,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 126,
+    "novel": 43,
+    "novel_correct": 42,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 14,
+    "novel_correct": 14,
+    "distinct_novel_correct": 7
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct_novel_correct": 0
+   }
+  }
+ },
+ {
+  "seed": 423,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 60,
+    "novel": 68,
+    "novel_correct": 31,
+    "distinct_novel_correct": 6
+   },
+   "2": {
+    "requests": 128,
+    "correct": 93,
+    "novel": 55,
+    "novel_correct": 38,
+    "distinct_novel_correct": 7
+   },
+   "4": {
+    "requests": 128,
+    "correct": 118,
+    "novel": 50,
+    "novel_correct": 49,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 53,
+    "novel_correct": 53,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 39,
+    "novel_correct": 39,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 12,
+    "novel_correct": 12,
+    "distinct_novel_correct": 4
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 424,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 67,
+    "novel": 66,
+    "novel_correct": 38,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 92,
+    "novel": 59,
+    "novel_correct": 48,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 118,
+    "novel": 61,
+    "novel_correct": 60,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 54,
+    "novel_correct": 54,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 44,
+    "novel_correct": 44,
+    "distinct_novel_correct": 5
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 14,
+    "novel_correct": 14,
+    "distinct_novel_correct": 4
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 3,
+    "novel_correct": 3,
+    "distinct_novel_correct": 2
+   }
+  }
+ },
+ {
+  "seed": 425,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 66,
+    "novel": 61,
+    "novel_correct": 38,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 94,
+    "novel": 60,
+    "novel_correct": 47,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 122,
+    "novel": 74,
+    "novel_correct": 70,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 55,
+    "novel_correct": 55,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 31,
+    "novel_correct": 31,
+    "distinct_novel_correct": 6
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 11,
+    "novel_correct": 11,
+    "distinct_novel_correct": 4
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 3,
+    "novel_correct": 3,
+    "distinct_novel_correct": 2
+   }
+  }
+ },
+ {
+  "seed": 426,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 61,
+    "novel": 70,
+    "novel_correct": 29,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 91,
+    "novel": 60,
+    "novel_correct": 43,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 118,
+    "novel": 57,
+    "novel_correct": 55,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 57,
+    "novel_correct": 57,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 39,
+    "novel_correct": 39,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 10,
+    "novel_correct": 10,
+    "distinct_novel_correct": 3
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct_novel_correct": 0
+   }
+  }
+ },
+ {
+  "seed": 427,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 69,
+    "novel": 65,
+    "novel_correct": 34,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 103,
+    "novel": 67,
+    "novel_correct": 53,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 125,
+    "novel": 69,
+    "novel_correct": 69,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 77,
+    "novel_correct": 77,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 74,
+    "novel_correct": 74,
+    "distinct_novel_correct": 6
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 65,
+    "novel_correct": 65,
+    "distinct_novel_correct": 5
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 64,
+    "novel_correct": 64,
+    "distinct_novel_correct": 4
+   }
+  }
+ },
+ {
+  "seed": 428,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 62,
+    "novel": 63,
+    "novel_correct": 29,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 102,
+    "novel": 58,
+    "novel_correct": 46,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 120,
+    "novel": 59,
+    "novel_correct": 56,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 125,
+    "novel": 50,
+    "novel_correct": 49,
+    "distinct_novel_correct": 6
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 30,
+    "novel_correct": 30,
+    "distinct_novel_correct": 6
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 8,
+    "novel_correct": 8,
+    "distinct_novel_correct": 3
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 429,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 55,
+    "novel": 61,
+    "novel_correct": 25,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 84,
+    "novel": 60,
+    "novel_correct": 40,
+    "distinct_novel_correct": 7
+   },
+   "4": {
+    "requests": 128,
+    "correct": 115,
+    "novel": 58,
+    "novel_correct": 54,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 126,
+    "novel": 50,
+    "novel_correct": 49,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 27,
+    "novel_correct": 27,
+    "distinct_novel_correct": 6
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 8,
+    "novel_correct": 8,
+    "distinct_novel_correct": 3
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 430,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 71,
+    "novel": 59,
+    "novel_correct": 33,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 101,
+    "novel": 52,
+    "novel_correct": 42,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 121,
+    "novel": 54,
+    "novel_correct": 50,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 48,
+    "novel_correct": 48,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 36,
+    "novel_correct": 36,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 11,
+    "novel_correct": 11,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 431,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 69,
+    "novel": 68,
+    "novel_correct": 38,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 93,
+    "novel": 69,
+    "novel_correct": 48,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 119,
+    "novel": 62,
+    "novel_correct": 58,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 40,
+    "novel_correct": 40,
+    "distinct_novel_correct": 5
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 20,
+    "novel_correct": 20,
+    "distinct_novel_correct": 3
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 432,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 67,
+    "novel": 58,
+    "novel_correct": 28,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 92,
+    "novel": 68,
+    "novel_correct": 44,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 116,
+    "novel": 68,
+    "novel_correct": 59,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 74,
+    "novel_correct": 73,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 71,
+    "novel_correct": 71,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 72,
+    "novel_correct": 72,
+    "distinct_novel_correct": 4
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 65,
+    "novel_correct": 65,
+    "distinct_novel_correct": 3
+   }
+  }
+ },
+ {
+  "seed": 433,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 71,
+    "novel": 73,
+    "novel_correct": 38,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 99,
+    "novel": 67,
+    "novel_correct": 48,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 121,
+    "novel": 52,
+    "novel_correct": 50,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 42,
+    "novel_correct": 42,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 17,
+    "novel_correct": 17,
+    "distinct_novel_correct": 5
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct_novel_correct": 0
+   }
+  }
+ },
+ {
+  "seed": 434,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 65,
+    "novel": 74,
+    "novel_correct": 37,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 94,
+    "novel": 67,
+    "novel_correct": 49,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 118,
+    "novel": 60,
+    "novel_correct": 55,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 48,
+    "novel_correct": 48,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 22,
+    "novel_correct": 22,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 6,
+    "novel_correct": 6,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct_novel_correct": 0
+   }
+  }
+ },
+ {
+  "seed": 435,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 63,
+    "novel_correct": 30,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 91,
+    "novel": 60,
+    "novel_correct": 39,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 119,
+    "novel": 66,
+    "novel_correct": 60,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 65,
+    "novel_correct": 65,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 44,
+    "novel_correct": 44,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 15,
+    "novel_correct": 15,
+    "distinct_novel_correct": 4
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 436,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 62,
+    "novel": 67,
+    "novel_correct": 32,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 93,
+    "novel": 66,
+    "novel_correct": 46,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 117,
+    "novel": 65,
+    "novel_correct": 60,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 52,
+    "novel_correct": 52,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 33,
+    "novel_correct": 33,
+    "distinct_novel_correct": 6
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 10,
+    "novel_correct": 10,
+    "distinct_novel_correct": 3
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 437,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 71,
+    "novel": 54,
+    "novel_correct": 34,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 98,
+    "novel": 55,
+    "novel_correct": 48,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 119,
+    "novel": 55,
+    "novel_correct": 54,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 126,
+    "novel": 41,
+    "novel_correct": 41,
+    "distinct_novel_correct": 8
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 18,
+    "novel_correct": 18,
+    "distinct_novel_correct": 8
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 0,
+    "novel_correct": 0,
+    "distinct_novel_correct": 0
+   }
+  }
+ },
+ {
+  "seed": 438,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 64,
+    "novel": 62,
+    "novel_correct": 35,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 98,
+    "novel": 59,
+    "novel_correct": 45,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 125,
+    "novel": 58,
+    "novel_correct": 58,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 59,
+    "novel_correct": 59,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 39,
+    "novel_correct": 39,
+    "distinct_novel_correct": 5
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 11,
+    "novel_correct": 11,
+    "distinct_novel_correct": 3
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 439,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 62,
+    "novel": 62,
+    "novel_correct": 30,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 92,
+    "novel": 65,
+    "novel_correct": 49,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 116,
+    "novel": 61,
+    "novel_correct": 56,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 127,
+    "novel": 49,
+    "novel_correct": 49,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 33,
+    "novel_correct": 33,
+    "distinct_novel_correct": 4
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 13,
+    "novel_correct": 13,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 1,
+    "novel_correct": 1,
+    "distinct_novel_correct": 1
+   }
+  }
+ },
+ {
+  "seed": 440,
+  "scores": {
+   "1": {
+    "requests": 128,
+    "correct": 65,
+    "novel": 71,
+    "novel_correct": 38,
+    "distinct_novel_correct": 8
+   },
+   "2": {
+    "requests": 128,
+    "correct": 97,
+    "novel": 69,
+    "novel_correct": 54,
+    "distinct_novel_correct": 8
+   },
+   "4": {
+    "requests": 128,
+    "correct": 122,
+    "novel": 66,
+    "novel_correct": 61,
+    "distinct_novel_correct": 8
+   },
+   "8": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 54,
+    "novel_correct": 54,
+    "distinct_novel_correct": 7
+   },
+   "16": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 28,
+    "novel_correct": 28,
+    "distinct_novel_correct": 6
+   },
+   "32": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 10,
+    "novel_correct": 10,
+    "distinct_novel_correct": 2
+   },
+   "64": {
+    "requests": 128,
+    "correct": 128,
+    "novel": 2,
+    "novel_correct": 2,
+    "distinct_novel_correct": 2
+   }
+  }
+ }
+]
