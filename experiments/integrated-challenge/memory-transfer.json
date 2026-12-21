@@ -1,0 +1,2742 @@
+[
+  {
+    "seed": 120,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            26,
+            64,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            64
+          ],
+          "adaptive": [
+            14,
+            62,
+            64
+          ],
+          "no_archive": [
+            14,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            56,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            57,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            56,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            24,
+            35,
+            35
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 121,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            27,
+            64,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            54,
+            64
+          ],
+          "adaptive": [
+            17,
+            61,
+            64
+          ],
+          "no_archive": [
+            17,
+            61,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            51,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            58,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            57,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            24,
+            31,
+            17
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 122,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            26,
+            64,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            50,
+            53
+          ],
+          "adaptive": [
+            19,
+            60,
+            64
+          ],
+          "no_archive": [
+            19,
+            60,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            4,
+            52,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            53,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            12,
+            61,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            28,
+            22,
+            24
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            27,
+            64,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            53,
+            58
+          ],
+          "adaptive": [
+            13,
+            63,
+            64
+          ],
+          "no_archive": [
+            13,
+            63,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            59,
+            64
+          ],
+          "adaptive": [
+            24,
+            64,
+            64
+          ],
+          "no_archive": [
+            24,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            58,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            54,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            24,
+            35,
+            35
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 124,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            28,
+            64,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            53,
+            57
+          ],
+          "adaptive": [
+            17,
+            61,
+            64
+          ],
+          "no_archive": [
+            17,
+            61,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            54,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            55,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            14,
+            56,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            29,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            20,
+            24,
+            37
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 125,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            28,
+            64,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            51,
+            64
+          ],
+          "adaptive": [
+            15,
+            64,
+            64
+          ],
+          "no_archive": [
+            15,
+            64,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            54,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            56,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            56,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            25,
+            35,
+            33
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 126,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            27,
+            64,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            52,
+            64
+          ],
+          "adaptive": [
+            17,
+            62,
+            64
+          ],
+          "no_archive": [
+            17,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            55,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            52,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            29,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            53,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            17,
+            29,
+            10
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 127,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            27,
+            64,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            47,
+            61
+          ],
+          "adaptive": [
+            17,
+            62,
+            64
+          ],
+          "no_archive": [
+            17,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            54,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            53,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            52,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            29,
+            38,
+            35
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 128,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            25,
+            64,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            51,
+            64
+          ],
+          "adaptive": [
+            18,
+            62,
+            64
+          ],
+          "no_archive": [
+            18,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            50,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            9,
+            60,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            4,
+            53,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            25,
+            15,
+            28
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 129,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            26,
+            64,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            53,
+            56
+          ],
+          "adaptive": [
+            16,
+            62,
+            60
+          ],
+          "no_archive": [
+            16,
+            62,
+            60
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            52,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            55,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            59,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            22,
+            26,
+            40
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 130,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            28,
+            64,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            51,
+            64
+          ],
+          "adaptive": [
+            15,
+            63,
+            64
+          ],
+          "no_archive": [
+            15,
+            63,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            54,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            55,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            54,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            24,
+            22,
+            36
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 131,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            25,
+            64,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            50,
+            57
+          ],
+          "adaptive": [
+            13,
+            61,
+            64
+          ],
+          "no_archive": [
+            13,
+            61,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            53,
+            64
+          ],
+          "adaptive": [
+            23,
+            64,
+            64
+          ],
+          "no_archive": [
+            23,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            54,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            11,
+            55,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            28,
+            37,
+            37
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 132,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            26,
+            64,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            50,
+            59
+          ],
+          "adaptive": [
+            14,
+            63,
+            64
+          ],
+          "no_archive": [
+            14,
+            63,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            54,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            53,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            57,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            21,
+            36,
+            23
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 133,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            28,
+            64,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            51,
+            63
+          ],
+          "adaptive": [
+            18,
+            61,
+            64
+          ],
+          "no_archive": [
+            18,
+            61,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            59,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            4,
+            58,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            55,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            21,
+            28,
+            22
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 134,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            25,
+            64,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            53,
+            64
+          ],
+          "adaptive": [
+            15,
+            62,
+            64
+          ],
+          "no_archive": [
+            15,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            54,
+            64
+          ],
+          "adaptive": [
+            24,
+            64,
+            64
+          ],
+          "no_archive": [
+            24,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            51,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            57,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            29,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            24,
+            28,
+            30
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 135,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            28,
+            64,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            51,
+            58
+          ],
+          "adaptive": [
+            16,
+            62,
+            64
+          ],
+          "no_archive": [
+            16,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            64
+          ],
+          "adaptive": [
+            24,
+            64,
+            64
+          ],
+          "no_archive": [
+            24,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            56,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            10,
+            53,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            15,
+            30,
+            28
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 136,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            26,
+            64,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            51,
+            62
+          ],
+          "adaptive": [
+            16,
+            62,
+            64
+          ],
+          "no_archive": [
+            16,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            55,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            57,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            56,
+            64
+          ],
+          "adaptive": [
+            27,
+            64,
+            64
+          ],
+          "no_archive": [
+            24,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            14,
+            28,
+            45
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 137,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            28,
+            64,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            28,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            51,
+            63
+          ],
+          "adaptive": [
+            17,
+            60,
+            64
+          ],
+          "no_archive": [
+            17,
+            60,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            57,
+            64
+          ],
+          "adaptive": [
+            24,
+            64,
+            64
+          ],
+          "no_archive": [
+            24,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            55,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            4,
+            56,
+            64
+          ],
+          "adaptive": [
+            28,
+            64,
+            64
+          ],
+          "no_archive": [
+            27,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            18,
+            27,
+            34
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 138,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            25,
+            64,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            2,
+            48,
+            56
+          ],
+          "adaptive": [
+            15,
+            63,
+            64
+          ],
+          "no_archive": [
+            15,
+            63,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            6,
+            53,
+            64
+          ],
+          "adaptive": [
+            25,
+            64,
+            64
+          ],
+          "no_archive": [
+            25,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            7,
+            56,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            5,
+            53,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            29,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            27,
+            30,
+            32
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 4,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  },
+  {
+    "seed": 139,
+    "blocks": [
+      {
+        "scores": {
+          "fixed": [
+            26,
+            64,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 0,
+        "recalls": 0,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            3,
+            52,
+            60
+          ],
+          "adaptive": [
+            15,
+            62,
+            64
+          ],
+          "no_archive": [
+            15,
+            62,
+            64
+          ]
+        },
+        "changes": 1,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            50,
+            64
+          ],
+          "adaptive": [
+            26,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 2,
+        "recalls": 0,
+        "same_labels": false
+      },
+      {
+        "scores": {
+          "fixed": [
+            4,
+            55,
+            64
+          ],
+          "adaptive": [
+            29,
+            64,
+            64
+          ],
+          "no_archive": [
+            26,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            32,
+            64,
+            64
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 1,
+        "same_labels": true
+      },
+      {
+        "scores": {
+          "fixed": [
+            26,
+            30,
+            38
+          ],
+          "adaptive": [
+            32,
+            64,
+            64
+          ],
+          "no_archive": [
+            32,
+            64,
+            64
+          ]
+        },
+        "changes": 3,
+        "recalls": 1,
+        "same_labels": true
+      }
+    ]
+  }
+]

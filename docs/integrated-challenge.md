@@ -167,3 +167,26 @@ The mixed selector finished with exactly the relevant fields in all 40 blocks. I
 The [raw results](../experiments/integrated-challenge/reuse.json) list correct predictions during the first 32, next 64 and final 64 frozen examples in order. Adaptation was slow. In the first 32 examples after switching to two pairs the mixed selector got only 13/320 correct versus 14/320 for individual fields. Old labels stay in the window and unseen projected keys have no prediction. These trials demonstrate switching and composition but show no frozen accuracy advantage over learning from individual fields. They use direct labels and a shared input layout. The selector is offline, and computing pairwise differences grows quadratically with memory length.
 
 Run `python -m examples.model_reuse` in the restricted container to reproduce.
+
+## Detecting changes and recalling earlier mappings
+
+The [adaptive memory](../pattern_lab/model_reuse.py) starts with the same 48-example learner. After at least 14 correct predictions in the last 16 it trusts the current model combination and label table. It can fill unseen keys up to the window size. For known keys it waits for more evidence before changing a label. Three contradictions within a five-observation check archive the mapping and restart learning from the pending observations. An isolated disagreement is discarded when the check expires. Three consistent disagreements for the same key without intervening correct feedback can also revise that key locally if the third arrives outside a pending check.
+
+The archive holds up to eight mappings in memory. During relearning, after five or more examples, exactly one archived mapping must explain every current example to qualify for recall. Recall copies the mapping so further changes cannot edit the stored version. The learner never receives a task boundary, task name or feedback on frozen trials. These thresholds are engineering choices. This experiment does not persist memory across process restarts or run idle consolidation.
+
+The [paired experiment](../examples/memory_transfer.py) repeats the earlier four blocks, brings the exact original labels back in block five, and corrupts every eleventh training label starting at the first in block six. The evaluator always scores against clean labels before providing feedback. Each block has 96 labeled and 64 frozen observations per seed. Seeds 120–129 repeat the original streams and 130–139 extend them. Each arm gets identical data. The no-archive arm retains the same change detector and noise handling. In one seed block four already used the original mapping by chance.
+
+| First 32 predictions per seed, 640 total | Fixed window | Change detection without archive | With archive |
+|---|---:|---:|---:|
+| First pair | 532 | 532 | 532 |
+| Two pairs together | 31 | 317 | 317 |
+| Unfamiliar fields | 49 | 509 | 509 |
+| Familiar fields with shuffled names | 106 | 524 | 527 |
+| Original names restored | 151 | 539 | 564 |
+| Isolated incorrect feedback | 456 | 640 | 640 |
+
+The [full results](../experiments/integrated-challenge/memory-transfer.json) include the next 64 predictions and 64 frozen probes separately. After the two-pair block, frozen performance was 1,211/1,280 fixed versus 1,276/1,280 in both adaptive arms. After isolated noise it was 619/1,280 versus 1,280/1,280. Each other frozen block reached 1,280/1,280 in every arm.
+
+Change handling accounts for most of the improvement. The archive added 25 correct early predictions when original names returned. These are short deterministic tasks with direct feedback and deliberate spacing between corrupted labels. Bursts of noise could trigger false changes. A trusted table at capacity cannot add new keys, and a new task producing only unseen keys may escape contradiction detection. The thresholds and the archive's value under longer, noisier streams remain open questions.
+
+Run `python -m examples.memory_transfer` in the restricted container to reproduce.

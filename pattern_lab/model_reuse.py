@@ -57,3 +57,80 @@ class ModelReuse:
             conflicts = {c for c in conflicts if not c & mask}
         self.selected = tuple(chosen)
         self.table = {self.encode(s): y for s, y in self.memory}
+
+
+class AdaptiveMemory(ModelReuse):
+    """Keep trusted mappings available while checking unexpected feedback."""
+
+    def __init__(self, width, models=(), window=48, archive_limit=8):
+        super().__init__(width, models, window)
+        self.archive = deque(maxlen=archive_limit)
+        self.recent = deque(maxlen=16)
+        self.pending = []
+        self.disputes = {}
+        self.trusted = False
+        self.changes = self.recalls = 0
+
+    def _recall(self):
+        # Only use labels already received. Require a unique consistent map.
+        if len(self.memory) < 5 or self.trusted:
+            return
+        matches = []
+        for snapshot in self.archive:
+            parts, table = snapshot
+            if all(table.get(tuple(self.parts[p](s) for p in parts)) == y
+                   for s, y in self.memory):
+                matches.append(snapshot)
+        if len(matches) == 1:
+            self.selected, table = matches[0]
+            self.table = table.copy()
+            self.trusted = True
+            self.recalls += 1
+
+    def observe(self, state, label):
+        prediction = self.predict(state)
+        correct = prediction == label
+        if self.trusted:
+            # Never train a trusted map on a possible change. Missing entries
+            # can be filled without changing its representation.
+            key = self.encode(state)
+            wrong = prediction is not None and not correct
+            if correct:
+                self.disputes.pop(key, None)
+            elif wrong:
+                previous, count = self.disputes.get(key, (None, 0))
+                self.disputes[key] = (label, count + 1 if previous == label else 1)
+            # A rare key can change consistently without causing a burst.
+            if wrong and self.disputes[key][1] >= 3 and not self.pending:
+                self.table[key] = label
+                self.disputes.pop(key)
+                return
+            if self.pending or wrong:
+                self.pending.append((tuple(state), label, prediction is not None and not correct))
+                if sum(row[2] for row in self.pending) >= 3:
+                    snapshot = (self.selected, self.table.copy())
+                    if snapshot in self.archive:
+                        self.archive.remove(snapshot)
+                    self.archive.append(snapshot)
+                    self.changes += 1
+                    self.trusted = False
+                    self.disputes.clear()
+                    self.memory.clear()
+                    self.recent.clear()
+                    self.selected, self.table = (), {}
+                    pending, self.pending = self.pending, []
+                    for s, y, _ in pending:
+                        super().observe(s, y)
+                    self._recall()
+                elif len(self.pending) >= 5:
+                    self.pending.clear()
+                return
+            if prediction is None and len(self.table) < self.memory.maxlen:
+                self.table[self.encode(state)] = label
+            return
+
+        self.recent.append(correct)
+        super().observe(state, label)
+        self._recall()
+        if len(self.recent) == self.recent.maxlen and sum(self.recent) >= 14:
+            self.trusted = True
