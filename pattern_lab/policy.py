@@ -45,7 +45,7 @@ class ActionValues:
 
     def __init__(self, actions, seed=0, representation='joint', max_models=512,
                  learning_rate=.2, discount=.9, trace_decay=.7, exploration=.2):
-        if representation not in ('joint', 'independent', 'frequency'):
+        if representation not in ('joint', 'independent', 'frequency', 'factorized'):
             raise ValueError('unknown action representation')
         self.actions = tuple(actions)
         self.representation = representation
@@ -61,6 +61,13 @@ class ActionValues:
         self.capacity_skips = 0
 
     def keys(self, state):
+        if self.representation == 'factorized':
+            # The adapter marks observable fields explicitly. Pairing fields gives
+            # the policy shared state fragments without assuming a task phase.
+            from itertools import combinations
+            fields = tuple(state)
+            pairs = tuple(combinations(fields, 2))
+            return tuple((field,) for field in fields) + pairs
         if self.representation == 'frequency':
             return (('all',),)
         if self.representation == 'independent':

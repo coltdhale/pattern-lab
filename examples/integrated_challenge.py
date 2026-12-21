@@ -13,14 +13,14 @@ from pattern_lab.sensory_lab import SensoryLab
 
 
 class Agent:
-    def __init__(self, seed):
+    def __init__(self, seed, representation='joint'):
         self.db = sqlite3.connect(':memory:')
         self.sensory = SensoryLab(self.db)
-        self.policy = ActionValues(ACTIONS, seed, max_models=2048)
+        self.policy = ActionValues(ACTIONS, seed, representation=representation, max_models=2048)
         self.cache = {}
 
     def encode(self, observation, learn):
-        key = (observation.image, observation.cue)
+        key = (observation.image, observation.cue, learn)
         if key not in self.cache:
             output = self.sensory.observe(image=observation.image, text=observation.cue,
                                           learn=learn, checkpoint=False, stream='challenge')
