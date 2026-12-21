@@ -55,3 +55,9 @@ python -m unittest discover -s tests
 ```
 
 The diagnosis command also emits other representations and traces. The isolated joint file keeps only the joint counts.
+
+## Conflicting contexts
+
+The synthetic [context conflict experiment](../examples/context_conflict.py) gives the planner two observable rooms with identical action effects. It then reverses actions only in the first room and supplies one changed observation. With shared corrections, all six recorded predictions in the changed room become correct, while all six in the unchanged room become incorrect. With local corrections, one prediction in the changed room is correct and all six in the unchanged room remain correct.
+
+This deliberately small test demonstrates a failure of the current sharing rule. Future work should learn when a correction applies using repeated observations across contexts and compare against both controls. This experiment measures transition predictions, rather than task completion.
