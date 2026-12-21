@@ -7,12 +7,17 @@ from pattern_lab.transition_policy import LearnedScope
 def run(seed, size):
     rng = random.Random(seed)
     relevant = rng.sample(range(2 * size), size)
+    model, contexts, distractor = teach(2 * size, relevant, seed)
+    return evaluate(seed, size, rng, relevant, model, contexts, distractor)
+
+
+def teach(width, relevant, seed=0):
     policy = LearnedScope(('a', 'b'), seed)
-    contexts = [tuple(int(i == bit) for i in range(2 * size))
+    contexts = [tuple(int(i == bit) for i in range(width))
                 for bit in [None] + relevant]
     # Irrelevant fields vary together in additional source observations.
     # They never trigger a changed outcome relative to the all-zero case.
-    distractor = tuple(int(i not in relevant) for i in range(2 * size))
+    distractor = tuple(int(i not in relevant) for i in range(width))
     for context in contexts + [distractor]:
         for action, end in [('a', 2), ('b', 0)]:
             policy.observe(context + (1,), action, 0, context + (end,))
@@ -21,10 +26,15 @@ def run(seed, size):
         policy.observe(context + (1,), 'a', 0, context + (2 if i else 0,))
     policy.observe(distractor + (1,), 'a', 0, distractor + (0,))
     model, = policy.models().values()
-    random_fields = rng.sample(range(2 * size), len(model.fields))
+    return model, contexts, distractor
+
+
+def evaluate(seed, size, rng, relevant, model, contexts, distractor):
+    width = 2 * size
+    random_fields = rng.sample(range(width), len(model.fields))
     names = list(range(len(contexts)))
     rng.shuffle(names)
-    varied = [i for i in range(2 * size) if any(c[i] for c in contexts + [distractor])]
+    varied = [i for i in range(width) if any(c[i] for c in contexts + [distractor])]
     results = {}
     for name, encode in [('learned', model), ('full', tuple),
                          ('varied', lambda s: tuple(s[i] for i in varied)),

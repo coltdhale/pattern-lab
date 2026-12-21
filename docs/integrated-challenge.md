@@ -148,3 +148,22 @@ python -m examples.context_transfer
 python -c 'from examples.challenge_fields_check import run,json
 print(json.dumps([run(i,True,True) for i in range(100,110)],indent=2))'
 ~~~
+
+## Choosing and combining models without task boundaries
+
+The [online selector](../pattern_lab/model_reuse.py) keeps 48 labeled experiences. On each new observation it predicts before feedback. It finds pairs of recent examples with different labels and scores each available projection by how many distinct patterns of disagreement it separates. Squared coverage divided by field count favors useful combinations while charging for width. It selects parts until no remaining part helps, then runs those parts to construct a lookup key. Latest feedback wins for repeated keys. Unselected parts remain available. The selector receives no task ID or change signal.
+
+The [experiment](../examples/model_reuse.py) trains five two-field projections through the earlier control exercise, using 12 transition observations per projection. It shuffles the models and gives the selector access to individual fields too. Ten seeds (120–129) each see four consecutive blocks of 96 labeled examples and 64 frozen probes. The same 12 random bits and a constant position field are available throughout. Each block assigns a new random permutation of labels to combinations of target bits, including the return to the first pair. Thus the return tests reuse of a representation and requires learning the current names. Every learner receives the same stream. The fresh arm starts without source models and continues across all four blocks.
+
+| Frozen correct out of 640 | Models plus individual fields | Individual fields only | Models only |
+|---|---:|---:|---:|
+| One familiar pair | 640 | 640 | 640 |
+| Two familiar pairs together | 605 | 605 | 605 |
+| Two fields outside the source models | 640 | 640 | 11 |
+| First pair with new names | 640 | 640 | 640 |
+
+The mixed selector finished with exactly the relevant fields in all 40 blocks. In eight of ten combination runs it selected both earlier models. Twice it used one model and two individual fields. All ten unfamiliar blocks ended with individual fields alone. All ten returns selected the original pair again.
+
+The [raw results](../experiments/integrated-challenge/reuse.json) list correct predictions during the first 32, next 64 and final 64 frozen examples in order. Adaptation was slow. In the first 32 examples after switching to two pairs the mixed selector got only 13/320 correct versus 14/320 for individual fields. Old labels stay in the window and unseen projected keys have no prediction. These trials demonstrate switching and composition but show no frozen accuracy advantage over learning from individual fields. They use direct labels and a shared input layout. The selector is offline, and computing pairwise differences grows quadratically with memory length.
+
+Run `python -m examples.model_reuse` in the restricted container to reproduce.
