@@ -1,0 +1,4568 @@
+[
+  {
+    "seed": 0,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 627,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 618,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 624,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 28,
+        "first_ten": 1,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1013,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 28,
+        "first_ten": 2,
+        "doors": 40,
+        "frozen_after": 38,
+        "actions": 989,
+        "corrections": 13,
+        "remappings": 1,
+        "trace": [
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "3",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "goal_distance": 16
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "goal_distance": 17
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "3",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "goal_distance": 16
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 2,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 2,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "2",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "goal_distance": 15
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 1,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 1,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "1",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "goal_distance": 14
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 0,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 0,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "0",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "goal_distance": 13
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 0,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "switch activated"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 0,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "switch activated"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "0",
+              "True",
+              "False",
+              "False",
+              "switch activated"
+            ],
+            "action": "left",
+            "values": {
+              "goal_distance": 12
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 1,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 1,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "1",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "goal_distance": 11
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 2,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 2,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "2",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "goal_distance": 10
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "3",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "goal_distance": 9
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "goal_distance": 8
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "wait",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "frontier_distance": 2
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "right",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "3",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 3
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "frontier_distance": 2
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "interact",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "True",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "True",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": "door opened"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": "door opened"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "True",
+              "False",
+              "door opened"
+            ],
+            "action": "wait",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "True",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "True",
+              "True",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "True",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "True",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "True",
+              "True",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "frontier_distance": 1
+            },
+            "reward": -1.0,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": true,
+              "carried": false,
+              "door_open": true,
+              "feedback": "time limit"
+            }
+          }
+        ]
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 118,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 22,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 4,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 12,
+        "first_ten": 0,
+        "doors": 32,
+        "frozen_after": 19,
+        "actions": 1172,
+        "corrections": 14,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": [
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 3,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "3",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.20463562226919244,
+              "right": -0.43259310549980123,
+              "interact": -0.3300188965113787,
+              "wait": -0.3290092334192942
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.3925018972805341,
+              "right": -0.48000924331998884,
+              "interact": -0.40760425609296497,
+              "wait": -0.4712135489390706
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "interact",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "right",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.3231093058244273,
+              "right": -0.48000924331998884,
+              "interact": -0.40760425609296497,
+              "wait": -0.4712135489390706
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": -0.03119117502670874,
+              "wait": -0.023650440266826507
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "right",
+            "values": {
+              "left": 0.0,
+              "right": 0.0,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.0081076,
+              "right": 0.0,
+              "interact": -0.016820356060943533,
+              "wait": -0.014596824318394425
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "left": -0.0086868231592,
+              "right": 0.0,
+              "interact": -0.00743940184,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.00921328718631845,
+              "right": 0.0,
+              "interact": -0.008275059025902304,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "left": -0.010104651423028625,
+              "right": 0.0,
+              "interact": -0.009689922893696232,
+              "wait": -0.005658391693537322
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "left": -0.0159284384092053,
+              "right": 0.0,
+              "interact": -0.017195602424680965,
+              "wait": -0.014833229527549006
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 4,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "4",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.27702878978885453,
+              "right": -0.48000924331998884,
+              "interact": -0.40760425609296497,
+              "wait": -0.4712135489390706
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "left": -0.025413987547763146,
+              "right": -0.05386518216199382,
+              "interact": -0.017430991809455437,
+              "wait": -0.014981524839956925
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "left": -0.02056320512650545,
+              "right": -0.0230723526662711,
+              "interact": -0.01731061683978992,
+              "wait": -0.014905688609067649
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "left",
+            "values": {
+              "left": 0.0,
+              "right": -0.027203406842104313,
+              "interact": -0.02113814631052571,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "left": -0.024465740644777936,
+              "right": -0.019653999216436565,
+              "interact": -0.011952219677973606,
+              "wait": -0.014705877903239394
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "left",
+            "values": {
+              "left": 0.0,
+              "right": -0.012718740754663154,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "left": -0.024913270487366287,
+              "right": -0.020364364045941885,
+              "interact": -0.01361024534035023,
+              "wait": -0.014987821704070056
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "interact",
+            "values": {
+              "left": -0.006449844161263041,
+              "right": -0.012774496087389882,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "wait",
+            "values": {
+              "left": -0.006742964618857852,
+              "right": -0.01277631491766237,
+              "interact": 0.0,
+              "wait": 0.0
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "left": -0.025119998263672453,
+              "right": -0.020692503373411993,
+              "interact": -0.020658917729556758,
+              "wait": -0.01511806020314294
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "wait",
+            "values": {
+              "left": -0.02516170403402655,
+              "right": -0.020758703008894687,
+              "interact": -0.023326582186589697,
+              "wait": -0.015144334838466023
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "interact",
+            "values": {
+              "left": -0.025176156746200603,
+              "right": -0.020781643821869374,
+              "interact": -0.024251034276722618,
+              "wait": -0.018841448141696703
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "nothing changed"
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              "nothing changed"
+            ],
+            "action": "wait",
+            "values": {
+              "left": -0.01104981085478693,
+              "right": -0.012796594475009868,
+              "interact": -0.010851212486593799,
+              "wait": -0.010874940454910791
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "left": -0.025188971231298787,
+              "right": -0.020801984274406174,
+              "interact": -0.025937634558772623,
+              "wait": -0.024044690049644348
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "5",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "left",
+            "values": {
+              "left": -0.021124826101932274,
+              "right": -0.026683413949325704,
+              "interact": -0.02519543006312483,
+              "wait": -0.024003852587537285
+            },
+            "reward": -0.02,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            }
+          },
+          {
+            "observation": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 6,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": ""
+            },
+            "state": [
+              "vision:12",
+              "vision:8",
+              "text:3",
+              "text:4",
+              "text:5",
+              "6",
+              "False",
+              "False",
+              "False",
+              ""
+            ],
+            "action": "right",
+            "values": {
+              "left": -0.025188971231298787,
+              "right": -0.024450909328807956,
+              "interact": -0.030860872415018073,
+              "wait": -0.027146329899078978
+            },
+            "reward": -1.0,
+            "result": {
+              "image": "#....#.\n#...###\n###..#.",
+              "cue": "lek",
+              "position": 5,
+              "switch_on": false,
+              "carried": false,
+              "door_open": false,
+              "feedback": "time limit"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 610,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 601,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 611,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 25,
+        "first_ten": 1,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1019,
+        "corrections": 16,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 25,
+        "first_ten": 0,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1030,
+        "corrections": 18,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 3,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 127,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 1,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 3,
+        "first_ten": 0,
+        "doors": 24,
+        "frozen_after": 12,
+        "actions": 1255,
+        "corrections": 7,
+        "remappings": 0,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 621,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 623,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 620,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 32,
+        "first_ten": 6,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1024,
+        "corrections": 9,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 30,
+        "first_ten": 3,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1044,
+        "corrections": 15,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 3,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 121,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 3,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 30,
+        "first_ten": 3,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1033,
+        "corrections": 14,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 3,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 639,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 630,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 643,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 23,
+        "first_ten": 0,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1059,
+        "corrections": 13,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 29,
+        "first_ten": 2,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1011,
+        "corrections": 9,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 5,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 127,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 24,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 3,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 18,
+        "first_ten": 2,
+        "doors": 31,
+        "frozen_after": 18,
+        "actions": 1124,
+        "corrections": 8,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 4,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 694,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 696,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 654,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 20,
+        "first_ten": 0,
+        "doors": 37,
+        "frozen_after": 23,
+        "actions": 1087,
+        "corrections": 12,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 25,
+        "first_ten": 3,
+        "doors": 36,
+        "frozen_after": 40,
+        "actions": 1069,
+        "corrections": 14,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 12,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 128,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 2,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 6,
+        "actions": 1260,
+        "corrections": 2,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 13,
+        "first_ten": 0,
+        "doors": 30,
+        "frozen_after": 28,
+        "actions": 1147,
+        "corrections": 12,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 5,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 615,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 611,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 636,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 26,
+        "first_ten": 0,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1036,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 29,
+        "first_ten": 2,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1037,
+        "corrections": 12,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 96,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 24,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 5,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 13,
+        "first_ten": 1,
+        "doors": 32,
+        "frozen_after": 20,
+        "actions": 1167,
+        "corrections": 8,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 6,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 604,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 596,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 605,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 29,
+        "first_ten": 2,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1030,
+        "corrections": 17,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 27,
+        "first_ten": 0,
+        "doors": 40,
+        "frozen_after": 38,
+        "actions": 1015,
+        "corrections": 16,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 4,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 126,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 2,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 15,
+        "first_ten": 1,
+        "doors": 32,
+        "frozen_after": 20,
+        "actions": 1152,
+        "corrections": 9,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 609,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 611,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 609,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 25,
+        "first_ten": 1,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1065,
+        "corrections": 14,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 23,
+        "first_ten": 0,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1066,
+        "corrections": 18,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 118,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 22,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 2,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 24,
+        "first_ten": 0,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1059,
+        "corrections": 14,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 8,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 613,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 604,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 617,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 28,
+        "first_ten": 3,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1018,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 26,
+        "first_ten": 2,
+        "doors": 39,
+        "frozen_after": 34,
+        "actions": 1046,
+        "corrections": 16,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 118,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 2,
+        "first_ten": 0,
+        "doors": 22,
+        "frozen_after": 8,
+        "actions": 1265,
+        "corrections": 7,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 27,
+        "first_ten": 2,
+        "doors": 39,
+        "frozen_after": 34,
+        "actions": 1027,
+        "corrections": 16,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 9,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 619,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 613,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 639,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 25,
+        "first_ten": 2,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1018,
+        "corrections": 8,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 25,
+        "first_ten": 0,
+        "doors": 37,
+        "frozen_after": 40,
+        "actions": 1028,
+        "corrections": 12,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 1,
+        "first_ten": 0,
+        "doors": 9,
+        "frozen_after": 18,
+        "actions": 1278,
+        "corrections": 114,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 4,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 18,
+        "actions": 1244,
+        "corrections": 5,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 3,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 18,
+        "actions": 1249,
+        "corrections": 2,
+        "remappings": 0,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 10,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 602,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 604,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 602,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 28,
+        "first_ten": 3,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1004,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 28,
+        "first_ten": 2,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1028,
+        "corrections": 12,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 13,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 123,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 24,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 2,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 12,
+        "first_ten": 0,
+        "doors": 32,
+        "frozen_after": 23,
+        "actions": 1169,
+        "corrections": 11,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 11,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 613,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 615,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 618,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 21,
+        "first_ten": 0,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1074,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 22,
+        "first_ten": 2,
+        "doors": 37,
+        "frozen_after": 40,
+        "actions": 1089,
+        "corrections": 15,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 8,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 124,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 7,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 11,
+        "first_ten": 0,
+        "doors": 30,
+        "frozen_after": 32,
+        "actions": 1179,
+        "corrections": 11,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 12,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 658,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 643,
+        "corrections": 3,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 653,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 27,
+        "first_ten": 4,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1022,
+        "corrections": 9,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 26,
+        "first_ten": 3,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1041,
+        "corrections": 19,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 6,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 125,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 3,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 16,
+        "actions": 1262,
+        "corrections": 5,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 25,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 3,
+        "remappings": 0,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 13,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 608,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 610,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 608,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 30,
+        "first_ten": 1,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1003,
+        "corrections": 8,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 26,
+        "first_ten": 0,
+        "doors": 40,
+        "frozen_after": 35,
+        "actions": 1032,
+        "corrections": 12,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 7,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 133,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 21,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 7,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 17,
+        "first_ten": 0,
+        "doors": 31,
+        "frozen_after": 20,
+        "actions": 1129,
+        "corrections": 11,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 14,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 632,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 634,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 616,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 31,
+        "first_ten": 3,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1003,
+        "corrections": 9,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 24,
+        "first_ten": 1,
+        "doors": 40,
+        "frozen_after": 38,
+        "actions": 1049,
+        "corrections": 13,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 7,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 122,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 24,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 6,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 16,
+        "first_ten": 3,
+        "doors": 31,
+        "frozen_after": 21,
+        "actions": 1118,
+        "corrections": 9,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 15,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 630,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 632,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 622,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 29,
+        "first_ten": 1,
+        "doors": 37,
+        "frozen_after": 40,
+        "actions": 1021,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 24,
+        "first_ten": 0,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1035,
+        "corrections": 16,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 123,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 22,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 5,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 24,
+        "first_ten": 0,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1039,
+        "corrections": 16,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 16,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 606,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 608,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 606,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 29,
+        "first_ten": 2,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1026,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 28,
+        "first_ten": 2,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1023,
+        "corrections": 13,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 4,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 123,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 4,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 16,
+        "first_ten": 1,
+        "doors": 32,
+        "frozen_after": 16,
+        "actions": 1124,
+        "corrections": 9,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 17,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 620,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 613,
+        "corrections": 2,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 616,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 25,
+        "first_ten": 0,
+        "doors": 39,
+        "frozen_after": 40,
+        "actions": 1021,
+        "corrections": 11,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 28,
+        "first_ten": 2,
+        "doors": 40,
+        "frozen_after": 38,
+        "actions": 997,
+        "corrections": 8,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 3,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 124,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 1,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 16,
+        "first_ten": 2,
+        "doors": 31,
+        "frozen_after": 28,
+        "actions": 1114,
+        "corrections": 5,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 18,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 617,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 619,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 615,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 23,
+        "first_ten": 1,
+        "doors": 38,
+        "frozen_after": 40,
+        "actions": 1059,
+        "corrections": 12,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 27,
+        "first_ten": 0,
+        "doors": 39,
+        "frozen_after": 38,
+        "actions": 1046,
+        "corrections": 14,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 127,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 8,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 22,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 4,
+        "remappings": 0,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 1,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  },
+  {
+    "seed": 19,
+    "results": {
+      "source": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 604,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "reverse": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 606,
+        "corrections": 1,
+        "remappings": 1,
+        "trace": []
+      },
+      "swap": {
+        "successes": 40,
+        "first_ten": 10,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 602,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "wide": {
+        "successes": 29,
+        "first_ten": 1,
+        "doors": 40,
+        "frozen_after": 40,
+        "actions": 1006,
+        "corrections": 12,
+        "remappings": 0,
+        "trace": []
+      },
+      "combined": {
+        "successes": 25,
+        "first_ten": 0,
+        "doors": 40,
+        "frozen_after": 35,
+        "actions": 1037,
+        "corrections": 14,
+        "remappings": 1,
+        "trace": []
+      },
+      "local": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 8,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 131,
+        "remappings": 0,
+        "trace": []
+      },
+      "frozen": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      },
+      "fresh": {
+        "successes": 3,
+        "first_ten": 0,
+        "doors": 23,
+        "frozen_after": 12,
+        "actions": 1255,
+        "corrections": 3,
+        "remappings": 0,
+        "trace": []
+      },
+      "other_vocab": {
+        "successes": 15,
+        "first_ten": 0,
+        "doors": 31,
+        "frozen_after": 18,
+        "actions": 1130,
+        "corrections": 7,
+        "remappings": 1,
+        "trace": []
+      },
+      "joint": {
+        "successes": 0,
+        "first_ten": 0,
+        "doors": 0,
+        "frozen_after": 0,
+        "actions": 1280,
+        "corrections": 0,
+        "remappings": 0,
+        "trace": []
+      }
+    }
+  }
+]

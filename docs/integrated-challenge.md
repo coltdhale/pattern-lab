@@ -6,18 +6,52 @@ The experimental adapter supplies the center patches of two known visual regions
 
 The second room widens the corridor, reverses movement and swaps mark positions while preserving the cue meanings. The relevant-history learner continues learning. A frozen copy, a fresh learner and a learner trained for the same number of episodes with a different vocabulary receive the same 40 target episode seeds. These comparisons use each policy's own exploration and action history. The unrelated learner's source room is structurally similar. Results combine changes to corridor width, controls and arrangement, so they do not isolate any individual cause.
 
-## Pilot result
+## Corrected diagnosis
 
-Five seeds received 1,000 source training episodes each. Frozen evaluation in the original room succeeded on 104/200 episodes. All four target arms succeeded on 0/200 episodes each. The fresh arm opened the door on 4/200 and acquired an object on 2/200. The unrelated arm opened the door on 1/200. The prior and frozen arms opened no doors in their 200 target episodes.
+The [pilot](../experiments/integrated-challenge/pilot.json) and [first diagnosis](../experiments/integrated-challenge/diagnosis.json) are historical. Checkpoint copies shared mutable action weights, allowing earlier arms to change later ones, including the frozen control. Disregard comparisons between those arms. Snapshot and restore now each copy the nested weights.
 
-These observations show a failure to transfer in this combined change, not a conclusion that any single capability cannot transfer. Original-room evaluation was uneven, ranging from 1/40 to 29/40 successes. Every target action sequence is capped at 32 steps. The saved first-episode traces contain each observation, selected action, action values, consequence and reward. The experiment does not yet include a live participant, free-form communication or learned planning. The panel's existing room remains the earlier, smaller experiment.
+The [isolated joint rerun](../experiments/integrated-challenge/isolated-joint.json) uses seeds 0–4, 1,000 source episodes each and 40 adaptive trials per condition. Successes were 114/200 unchanged, 113/200 with swapped marks, and zero for each of reversed controls, wider room and combined changes. The earlier 5/200 on swapped marks was misleading. Mark order already varies during training.
 
-Run in an offline restricted container with `python -m examples.integrated_challenge --episodes 1000 --seeds 5`. The [pilot data](../experiments/integrated-challenge/pilot.json) includes all seed scores and traces. A scripted environment test verifies that a successful path exists under the room rules.
+## Learning paths from consequences
 
-## Isolating the failure
+The experimental planner reuses KEV's sensory model IDs, observable state and decision interface. Each action links the current observation to the next. Positive terminal feedback marks a destination. A timeout provides no next observation. The policy searches for the shortest known path to success or explores a nearby unknown action. It receives neither a route nor a signal that controls changed.
 
-Five seeds were trained for 1,000 source episodes. Copies of each checkpoint then received 40 learning episodes under each change independently. The joint model completed 114/200 unchanged trials, 0/200 with reversed controls, 0/200 in a wider room, 5/200 with swapped marks, and 0/200 with all three changes. Door openings were 152, 15, 7, 49 and 1 respectively. Controls were cloned before each condition. Traces are in [diagnosis.json](../experiments/integrated-challenge/diagnosis.json).
+When an outcome exactly matches a different action's unique prediction, the planner tests whether the two predictions differ in one field and both change it. It can then exchange those actions elsewhere where their old effects match. Numeric effects use differences and categorical effects use before/after pairs. Direct observations supersede predictions. These are designed rules for learning and planning. The routes, affected field and action pair come from experience.
 
-A candidate fix lets action values share individual observed features and pairs of features. It uses the same update rule and reward. This factorized policy completed 0/200 even in the unchanged room, and 0/200 in each changed condition. The existing independent-feature policy also scored 0/200 in all conditions. These are failed attempts to improve the benchmark. They are available as explicit experimental representations. The default policy remains joint. The feature model cannot yet be treated as a solution.
+## Paired trials
 
-During this investigation, the experiment's sensory cache was corrected to separate learning from frozen observations. This prevents an observation first encoded without learning from suppressing a later learning update. The reported comparisons were rerun after that change. The core obstacle remains: sparse terminal feedback must assign credit to several action decisions, and the joint state policy does not reliably reuse action effects in new states. These data motivate testing a learned transition model and action planning, evaluated against the same traces and action budgets.
+The [planning results](../experiments/integrated-challenge/planning.json) cover seeds 0–19. Each trained policy received 1,000 source episodes. Each condition started independently and received the same 40 trial seeds per training seed. The final column uses 40 further episodes per seed with learning disabled. Source and frozen controls stayed frozen throughout evaluation. The first ten trials are included in the first 40.
+
+| Condition | First ten / 200 | All trials / 800 | Frozen follow-up / 800 |
+|---|---:|---:|---:|
+| Original room | 200 | 800 | 800 |
+| Reverse movement | 200 | 800 | 800 |
+| Swap marks | 200 | 800 | 800 |
+| Wider room | 32 | 533 | 783 |
+| All changes | 26 | 525 | 774 |
+| All changes, local corrections only | 0 | 1 | 18 |
+| All changes, frozen source | 0 | 0 | 0 |
+| All changes, fresh planner | 0 | 14 | 60 |
+| All changes, resampled source vocabulary | 15 | 285 | 447 |
+| All changes, joint action values | 0 | 0 | 0 |
+
+The local control uses the same planner checkpoint with sharing switched off during adaptation. Resampled vocabularies can overlap. The wider room alone accounts for much of the initial difficulty. Combined success varied from 22 to 30 out of 40 per seed. The frozen follow-up tests retention on new starts in the same room. Episodes within a training seed share a policy.
+
+## Repeated changes
+
+In the [reversal test](../experiments/integrated-challenge/reversal.json), ten additional seeds (20–29) each kept a single policy through four 40-episode blocks in the wider room with swapped marks. Movement alternated between reversed and original. Successes were 268, 395, 397 and 396 out of 400. Each block recorded ten total remappings. This tests repeated adaptation within a familiar task family.
+
+The planner assumes stable observable effects, treats positive terminal outcomes alike and stores at most 2,048 transitions. Once full it can correct existing entries but cannot add new ones. A local change can still cause an incorrect global correction. A useful next test changes controls in only one context and measures damage elsewhere. The adapter supplies structured observations and this offline experiment leaves the live panel and default learner unchanged. These results do not establish general intelligence.
+
+## Reproduction
+
+Run inside the restricted offline project container with the repository mounted read-only.
+
+```sh
+python -m examples.challenge_diagnose
+python -m examples.challenge_planning
+python -m examples.challenge_reversal
+python -m unittest discover -s tests
+```
+
+The diagnosis command also emits other representations and traces. The isolated joint file keeps only the joint counts.

@@ -112,7 +112,7 @@ class ActionValues:
             'max_models': self.max_models, 'learning_rate': self.rate,
             'discount': self.discount, 'trace_decay': self.trace_decay,
             'exploration': self.exploration, 'rng_state': self.rng.getstate(),
-            'weights': [[key, values] for key, values in self.weights.items()],
+            'weights': [[key, values.copy()] for key, values in self.weights.items()],
             'updates': self.updates, 'capacity_skips': self.capacity_skips,
         }
 
@@ -123,7 +123,7 @@ class ActionValues:
         policy = cls(**{name: state[name] for name in fields})
         version, internal, gaussian = state['rng_state']
         policy.rng.setstate((version, tuple(internal), gaussian))
-        policy.weights = {tuple(keys): values for keys, values in state['weights']}
+        policy.weights = {tuple(keys): values.copy() for keys, values in state['weights']}
         policy.updates = state['updates']
         policy.capacity_skips = state['capacity_skips']
         return policy

@@ -1,9 +1,8 @@
 """Run the current room learner in a multi-stage switch-and-object challenge."""
 import argparse
 from copy import deepcopy
-from collections import Counter
+from pattern_lab.transition_policy import TransitionPolicy
 import json
-import random
 import sqlite3
 import time
 
@@ -16,7 +15,10 @@ class Agent:
     def __init__(self, seed, representation='joint'):
         self.db = sqlite3.connect(':memory:')
         self.sensory = SensoryLab(self.db)
-        self.policy = ActionValues(ACTIONS, seed, representation=representation, max_models=2048)
+        if representation == 'planner':
+            self.policy = TransitionPolicy(ACTIONS, seed)
+        else:
+            self.policy = ActionValues(ACTIONS, seed, representation=representation, max_models=2048)
         self.cache = {}
 
     def encode(self, observation, learn):
@@ -41,7 +43,9 @@ class Agent:
 
 def episode(world, agent, seed, learn, trace=False):
     obs = world.reset(seed)
-    agent.policy.traces.clear()
+    planning = isinstance(agent.policy, TransitionPolicy)
+    if not planning:
+        agent.policy.traces.clear()
     state = agent.encode(obs, learn)
     decision = agent.policy.choose(state, learn)
     steps = []
@@ -51,8 +55,10 @@ def episode(world, agent, seed, learn, trace=False):
         obs, reward, done = world.step(decision.action)
         total += reward
         next_state = None if done else agent.encode(obs, learn)
+        if learn and planning:
+            agent.policy.observe(state, decision.action, reward, next_state)
         next_decision = None if done else agent.policy.choose(next_state, learn)
-        if learn:
+        if learn and not planning:
             agent.policy.update(state, decision.action, reward, next_state,
                                 next_decision.action if next_decision else None)
         if trace:

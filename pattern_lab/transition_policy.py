@@ -1,0 +1,109 @@
+"""Bounded online shortest-path planning for deterministic observations."""
+from collections import deque
+import random
+from .policy import Decision
+
+
+class TransitionPolicy:
+    def __init__(self, actions, seed, limit=2048, share=True):
+        self.actions = tuple(actions)
+        self.edges = {}
+        self.limit = limit
+        self.rng = random.Random(seed)
+        self.corrections = 0
+        self.share = share
+        self.remappings = 0
+
+    def _remap(self, state, action, successor):
+        # Infer an exchange only from an exact alternative prediction. Restrict
+        # propagation to the same changed fields, preserving other action uses.
+        previous = self.edges.get((state, action))
+        if previous is None or successor in (None, previous, state):
+            return
+        if len(previous) != len(state) or len(successor) != len(state):
+            return
+        alternatives = [a for a in self.actions if self.edges.get((state, a)) == successor]
+        if len(alternatives) != 1:
+            return
+        other = alternatives[0]
+        changed = {i for i, (old, new) in enumerate(zip(previous, successor)) if old != new}
+        if len(changed) != 1:
+            return
+        index = next(iter(changed))
+        # A self-loop on this field can also mean an obstacle or a boundary.
+        # Require evidence for two distinct changes before sharing a correction.
+        if state[index] in (previous[index], successor[index]):
+            return
+        # Share only matching effects. A newly explored context may already
+        # have the correct mapping when older predictions start to fail.
+        def effect(origin, target):
+            before, after = origin[index], target[index]
+            try:
+                return float(after) - float(before)
+            except (TypeError, ValueError):
+                return before, after
+
+        expected = {action: effect(state, previous), other: effect(state, successor)}
+        origins = {origin for origin, a in self.edges if a in (action, other)}
+        for origin in origins:
+            if len(origin) != len(state):
+                continue
+            first, second = (origin, action), (origin, other)
+            targets = [self.edges[key] for key in (first, second) if key in self.edges]
+            if any(t is None or len(t) != len(state) for t in targets):
+                continue
+            changing = [a for a in (action, other) if (origin, a) in self.edges
+                        and self.edges[origin, a][index] != origin[index]]
+            if not changing or any(effect(origin, self.edges[origin, a]) != expected[a]
+                                   for a in changing):
+                continue
+            if len(targets) == 2:
+                differences = {i for i, (x, y) in enumerate(zip(*targets)) if x != y}
+                if differences == changed:
+                    self.edges[first], self.edges[second] = self.edges[second], self.edges[first]
+            elif first in self.edges:
+                self.edges[second] = self.edges.pop(first)
+            else:
+                self.edges[first] = self.edges.pop(second)
+        self.remappings += 1
+
+    def observe(self, state, action, reward, successor):
+        # A timeout censors the successor. Do not overwrite an observed transition.
+        if successor is None and reward <= 0:
+            return
+        key = (state, action)
+        if key in self.edges:
+            self.corrections += self.edges[key] != successor
+            if self.share:
+                self._remap(state, action, successor)
+        elif len(self.edges) >= self.limit:
+            return
+        self.edges[key] = successor
+
+    def choose(self, state, learn=True):
+        # Search each reachable state once. Keep the first action of each path.
+        queue = deque([(state, None, 0)])
+        visited = {state}
+        frontier = []
+        nearest = None
+        while queue:
+            current, first, depth = queue.popleft()
+            for action in self.actions:
+                start = action if first is None else first
+                key = current, action
+                if key not in self.edges:
+                    if nearest is None:
+                        nearest = depth
+                    if depth == nearest:
+                        frontier.append(start)
+                    continue
+                successor = self.edges[key]
+                if successor is None:
+                    return Decision(start, {'goal_distance': depth + 1}, 1., False)
+                if successor not in visited:
+                    visited.add(successor)
+                    queue.append((successor, start, depth + 1))
+        options = frontier or self.actions
+        chosen = self.rng.choice(options) if learn else options[0]
+        probability = options.count(chosen) / len(options) if learn else 1.
+        return Decision(chosen, {'frontier_distance': (nearest or 0) + 1}, probability, learn)

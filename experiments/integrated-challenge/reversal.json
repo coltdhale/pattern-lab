@@ -1,0 +1,292 @@
+[
+  {
+    "seed": 20,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 28,
+        "first_ten": 3,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 39,
+        "first_ten": 9,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 21,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 25,
+        "first_ten": 1,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 22,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 30,
+        "first_ten": 2,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 38,
+        "first_ten": 8,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 39,
+        "first_ten": 9,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 23,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 27,
+        "first_ten": 1,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 24,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 26,
+        "first_ten": 1,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 39,
+        "first_ten": 9,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 39,
+        "first_ten": 9,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 25,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 25,
+        "first_ten": 1,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 38,
+        "first_ten": 8,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 26,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 21,
+        "first_ten": 1,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 27,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 27,
+        "first_ten": 0,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 38,
+        "first_ten": 8,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 28,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 31,
+        "first_ten": 3,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 38,
+        "first_ten": 8,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "phases": [
+      {
+        "reverse": true,
+        "successes": 28,
+        "first_ten": 1,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": true,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      },
+      {
+        "reverse": false,
+        "successes": 40,
+        "first_ten": 10,
+        "remappings": 1
+      }
+    ]
+  }
+]
