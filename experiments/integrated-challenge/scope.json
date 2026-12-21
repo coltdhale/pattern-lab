@@ -1,0 +1,892 @@
+[
+  {
+    "seed": 30,
+    "results": {
+      "conditional_global": {
+        "adaptive_unchanged": [
+          22,
+          22
+        ],
+        "adaptive_reversed": [
+          18,
+          18
+        ],
+        "frozen_reversed": [
+          0,
+          23
+        ],
+        "frozen_unchanged": [
+          17,
+          17
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_unchanged": [
+          22,
+          22
+        ],
+        "adaptive_reversed": [
+          10,
+          18
+        ],
+        "frozen_reversed": [
+          11,
+          23
+        ],
+        "frozen_unchanged": [
+          17,
+          17
+        ]
+      },
+      "conditional_local": {
+        "adaptive_unchanged": [
+          22,
+          22
+        ],
+        "adaptive_reversed": [
+          0,
+          18
+        ],
+        "frozen_reversed": [
+          0,
+          23
+        ],
+        "frozen_unchanged": [
+          17,
+          17
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          35,
+          40
+        ],
+        "frozen_reversed": [
+          39,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          18,
+          40
+        ],
+        "frozen_reversed": [
+          39,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 31,
+    "results": {
+      "conditional_global": {
+        "adaptive_reversed": [
+          24,
+          24
+        ],
+        "adaptive_unchanged": [
+          16,
+          16
+        ],
+        "frozen_reversed": [
+          0,
+          22
+        ],
+        "frozen_unchanged": [
+          18,
+          18
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_reversed": [
+          23,
+          24
+        ],
+        "adaptive_unchanged": [
+          16,
+          16
+        ],
+        "frozen_reversed": [
+          22,
+          22
+        ],
+        "frozen_unchanged": [
+          18,
+          18
+        ]
+      },
+      "conditional_local": {
+        "adaptive_reversed": [
+          2,
+          24
+        ],
+        "adaptive_unchanged": [
+          16,
+          16
+        ],
+        "frozen_reversed": [
+          9,
+          22
+        ],
+        "frozen_unchanged": [
+          18,
+          18
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          25,
+          40
+        ],
+        "frozen_reversed": [
+          38,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          19,
+          40
+        ],
+        "frozen_reversed": [
+          38,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 32,
+    "results": {
+      "conditional_global": {
+        "adaptive_unchanged": [
+          23,
+          23
+        ],
+        "adaptive_reversed": [
+          17,
+          17
+        ],
+        "frozen_reversed": [
+          27,
+          27
+        ],
+        "frozen_unchanged": [
+          0,
+          13
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_unchanged": [
+          23,
+          23
+        ],
+        "adaptive_reversed": [
+          16,
+          17
+        ],
+        "frozen_reversed": [
+          27,
+          27
+        ],
+        "frozen_unchanged": [
+          13,
+          13
+        ]
+      },
+      "conditional_local": {
+        "adaptive_unchanged": [
+          23,
+          23
+        ],
+        "adaptive_reversed": [
+          7,
+          17
+        ],
+        "frozen_reversed": [
+          17,
+          27
+        ],
+        "frozen_unchanged": [
+          13,
+          13
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          23,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          19,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 33,
+    "results": {
+      "conditional_global": {
+        "adaptive_unchanged": [
+          20,
+          20
+        ],
+        "adaptive_reversed": [
+          20,
+          20
+        ],
+        "frozen_reversed": [
+          15,
+          15
+        ],
+        "frozen_unchanged": [
+          0,
+          25
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_unchanged": [
+          20,
+          20
+        ],
+        "adaptive_reversed": [
+          19,
+          20
+        ],
+        "frozen_reversed": [
+          15,
+          15
+        ],
+        "frozen_unchanged": [
+          25,
+          25
+        ]
+      },
+      "conditional_local": {
+        "adaptive_unchanged": [
+          20,
+          20
+        ],
+        "adaptive_reversed": [
+          0,
+          20
+        ],
+        "frozen_reversed": [
+          0,
+          15
+        ],
+        "frozen_unchanged": [
+          25,
+          25
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          29,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          20,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 34,
+    "results": {
+      "conditional_global": {
+        "adaptive_unchanged": [
+          20,
+          20
+        ],
+        "adaptive_reversed": [
+          20,
+          20
+        ],
+        "frozen_reversed": [
+          0,
+          21
+        ],
+        "frozen_unchanged": [
+          19,
+          19
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_unchanged": [
+          20,
+          20
+        ],
+        "adaptive_reversed": [
+          5,
+          20
+        ],
+        "frozen_reversed": [
+          12,
+          21
+        ],
+        "frozen_unchanged": [
+          19,
+          19
+        ]
+      },
+      "conditional_local": {
+        "adaptive_unchanged": [
+          20,
+          20
+        ],
+        "adaptive_reversed": [
+          0,
+          20
+        ],
+        "frozen_reversed": [
+          0,
+          21
+        ],
+        "frozen_unchanged": [
+          19,
+          19
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          26,
+          40
+        ],
+        "frozen_reversed": [
+          38,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          19,
+          40
+        ],
+        "frozen_reversed": [
+          38,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 35,
+    "results": {
+      "conditional_global": {
+        "adaptive_reversed": [
+          14,
+          14
+        ],
+        "adaptive_unchanged": [
+          26,
+          26
+        ],
+        "frozen_reversed": [
+          0,
+          17
+        ],
+        "frozen_unchanged": [
+          23,
+          23
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_reversed": [
+          11,
+          14
+        ],
+        "adaptive_unchanged": [
+          26,
+          26
+        ],
+        "frozen_reversed": [
+          17,
+          17
+        ],
+        "frozen_unchanged": [
+          23,
+          23
+        ]
+      },
+      "conditional_local": {
+        "adaptive_reversed": [
+          0,
+          14
+        ],
+        "adaptive_unchanged": [
+          26,
+          26
+        ],
+        "frozen_reversed": [
+          0,
+          17
+        ],
+        "frozen_unchanged": [
+          23,
+          23
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          26,
+          40
+        ],
+        "frozen_reversed": [
+          38,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          22,
+          40
+        ],
+        "frozen_reversed": [
+          30,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 36,
+    "results": {
+      "conditional_global": {
+        "adaptive_unchanged": [
+          16,
+          16
+        ],
+        "adaptive_reversed": [
+          24,
+          24
+        ],
+        "frozen_unchanged": [
+          20,
+          20
+        ],
+        "frozen_reversed": [
+          0,
+          20
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_unchanged": [
+          16,
+          16
+        ],
+        "adaptive_reversed": [
+          8,
+          24
+        ],
+        "frozen_unchanged": [
+          20,
+          20
+        ],
+        "frozen_reversed": [
+          12,
+          20
+        ]
+      },
+      "conditional_local": {
+        "adaptive_unchanged": [
+          16,
+          16
+        ],
+        "adaptive_reversed": [
+          3,
+          24
+        ],
+        "frozen_unchanged": [
+          20,
+          20
+        ],
+        "frozen_reversed": [
+          12,
+          20
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          28,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          21,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 37,
+    "results": {
+      "conditional_global": {
+        "adaptive_reversed": [
+          19,
+          19
+        ],
+        "adaptive_unchanged": [
+          21,
+          21
+        ],
+        "frozen_reversed": [
+          0,
+          22
+        ],
+        "frozen_unchanged": [
+          18,
+          18
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_reversed": [
+          19,
+          19
+        ],
+        "adaptive_unchanged": [
+          21,
+          21
+        ],
+        "frozen_reversed": [
+          22,
+          22
+        ],
+        "frozen_unchanged": [
+          18,
+          18
+        ]
+      },
+      "conditional_local": {
+        "adaptive_reversed": [
+          0,
+          19
+        ],
+        "adaptive_unchanged": [
+          21,
+          21
+        ],
+        "frozen_reversed": [
+          0,
+          22
+        ],
+        "frozen_unchanged": [
+          18,
+          18
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          25,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          20,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 38,
+    "results": {
+      "conditional_global": {
+        "adaptive_reversed": [
+          17,
+          17
+        ],
+        "adaptive_unchanged": [
+          23,
+          23
+        ],
+        "frozen_reversed": [
+          0,
+          21
+        ],
+        "frozen_unchanged": [
+          19,
+          19
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_reversed": [
+          15,
+          17
+        ],
+        "adaptive_unchanged": [
+          23,
+          23
+        ],
+        "frozen_reversed": [
+          21,
+          21
+        ],
+        "frozen_unchanged": [
+          19,
+          19
+        ]
+      },
+      "conditional_local": {
+        "adaptive_reversed": [
+          0,
+          17
+        ],
+        "adaptive_unchanged": [
+          23,
+          23
+        ],
+        "frozen_reversed": [
+          0,
+          21
+        ],
+        "frozen_unchanged": [
+          19,
+          19
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          26,
+          40
+        ],
+        "frozen_reversed": [
+          39,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          25,
+          40
+        ],
+        "frozen_reversed": [
+          39,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  },
+  {
+    "seed": 39,
+    "results": {
+      "conditional_global": {
+        "adaptive_reversed": [
+          18,
+          18
+        ],
+        "adaptive_unchanged": [
+          22,
+          22
+        ],
+        "frozen_unchanged": [
+          21,
+          21
+        ],
+        "frozen_reversed": [
+          0,
+          19
+        ]
+      },
+      "conditional_scoped": {
+        "adaptive_reversed": [
+          17,
+          18
+        ],
+        "adaptive_unchanged": [
+          22,
+          22
+        ],
+        "frozen_unchanged": [
+          21,
+          21
+        ],
+        "frozen_reversed": [
+          19,
+          19
+        ]
+      },
+      "conditional_local": {
+        "adaptive_reversed": [
+          5,
+          18
+        ],
+        "adaptive_unchanged": [
+          22,
+          22
+        ],
+        "frozen_unchanged": [
+          21,
+          21
+        ],
+        "frozen_reversed": [
+          7,
+          19
+        ]
+      },
+      "combined_global": {
+        "adaptive_reversed": [
+          31,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_scoped": {
+        "adaptive_reversed": [
+          11,
+          40
+        ],
+        "frozen_reversed": [
+          40,
+          40
+        ]
+      },
+      "combined_local": {
+        "adaptive_reversed": [
+          0,
+          40
+        ],
+        "frozen_reversed": [
+          0,
+          40
+        ]
+      }
+    }
+  }
+]

@@ -3,8 +3,8 @@ import json
 from pattern_lab.transition_policy import TransitionPolicy
 
 
-def run(share):
-    policy = TransitionPolicy(('a', 'b'), 7, share=share)
+def run(share, scoped=False):
+    policy = TransitionPolicy(('a', 'b'), 7, share=share, scoped=scoped)
     for context in ('room1', 'room2'):
         for position in (1, 2, 3):
             state = (position, context)
@@ -26,5 +26,6 @@ def run(share):
 
 
 if __name__ == '__main__':
-    print(json.dumps({'shared_corrections': run(True), 'local_corrections': run(False)},
+    print(json.dumps({'shared_corrections': run(True), 'local_corrections': run(False),
+                      'scoped': run(True, scoped=True)},
                      indent=2))

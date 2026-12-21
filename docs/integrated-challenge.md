@@ -61,3 +61,21 @@ The diagnosis command also emits other representations and traces. The isolated 
 The synthetic [context conflict experiment](../examples/context_conflict.py) gives the planner two observable rooms with identical action effects. It then reverses actions only in the first room and supplies one changed observation. With shared corrections, all six recorded predictions in the changed room become correct, while all six in the unchanged room become incorrect. With local corrections, one prediction in the changed room is correct and all six in the unchanged room remain correct.
 
 This deliberately small test demonstrates a failure of the current sharing rule. Future work should learn when a correction applies using repeated observations across contexts and compare against both controls. This experiment measures transition predictions, rather than task completion.
+
+## Sharing corrections by observed context
+
+The optional `TransitionPolicy(..., scoped=True)` got 6/6 in each room on the single-observation test. It initially shares across values of the affected field while requiring every other field to match. Two distinct examples of the same reversal allow combinations of the values seen in those examples. A different direction replaces that evidence. See the [illustrated explanation](how-kev-learns.md) for the assumptions.
+
+The [paired experiment](../examples/challenge_scope.py) trained one planner per seed (30–39) for 1,000 original episodes. Each condition received an independent copy, 40 learning episodes and 40 fresh frozen probes per seed. In the conditional room one visible word reverses movement and the other preserves it. The evaluator sets this rule privately. The combined room widens the corridor, swaps marks and reverses all movement. All arms use the same episode seeds and 32-action limit. The [per-seed data](../experiments/integrated-challenge/scope.json) records successes and attempts in that order.
+
+| Room and measure | Global | Scoped | Local |
+|---|---:|---:|---:|
+| Conditional during learning | 400/400 | 352/400 | 226/400 |
+| Conditional frozen, reversed | 42/207 | 178/207 | 45/207 |
+| Conditional frozen, unchanged | 155/193 | 193/193 | 193/193 |
+| Combined during learning | 274/400 | 194/400 | 0/400 |
+| Combined frozen | 392/400 | 384/400 | 0/400 |
+
+Global sharing can repair a mistake during an episode and still fail to retain both rules. Scoped sharing improved conditional retention but slowed adaptation. Global remains the default. This test uses familiar words and layouts. A harder case would require a conjunction of cues or information remembered across observations.
+
+Reproduce inside the restricted container with `python -m examples.context_conflict` and `python -m examples.challenge_scope`.

@@ -5,7 +5,7 @@ from .policy import Decision
 
 
 class TransitionPolicy:
-    def __init__(self, actions, seed, limit=2048, share=True):
+    def __init__(self, actions, seed, limit=2048, share=True, *, scoped=False):
         self.actions = tuple(actions)
         self.edges = {}
         self.limit = limit
@@ -13,6 +13,24 @@ class TransitionPolicy:
         self.corrections = 0
         self.share = share
         self.remappings = 0
+        self.scoped = scoped
+        self.witnesses = {}
+
+    def _scope(self, state, action, other, index, expected):
+        # Normalize the pair so either action can supply evidence. Keep only
+        # the latest two distinct contexts for each effect and direction.
+        pair = frozenset((action, other))
+        key = (len(state), index, pair)
+        direction = frozenset(expected.items())
+        context = state[:index] + state[index + 1:]
+        old, recent = self.witnesses.get(key, (None, []))
+        if old != direction:
+            recent = []
+        recent = [c for c in recent if c != context][-1:] + [context]
+        if key not in self.witnesses and len(self.witnesses) >= self.limit:
+            del self.witnesses[next(iter(self.witnesses))]
+        self.witnesses[key] = direction, recent
+        return [set(values) for values in zip(*recent)]
 
     def _remap(self, state, action, successor):
         # Infer an exchange only from an exact alternative prediction. Restrict
@@ -44,10 +62,15 @@ class TransitionPolicy:
                 return before, after
 
         expected = {action: effect(state, previous), other: effect(state, successor)}
+        scope = self._scope(state, action, other, index, expected) if self.scoped else None
         origins = {origin for origin, a in self.edges if a in (action, other)}
         for origin in origins:
             if len(origin) != len(state):
                 continue
+            if scope is not None:
+                context = origin[:index] + origin[index + 1:]
+                if any(value not in allowed for value, allowed in zip(context, scope)):
+                    continue
             first, second = (origin, action), (origin, other)
             targets = [self.edges[key] for key in (first, second) if key in self.edges]
             if any(t is None or len(t) != len(state) for t in targets):
