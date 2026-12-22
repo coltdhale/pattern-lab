@@ -12,7 +12,7 @@ from pattern_lab.sensory_lab import SensoryLab
 
 
 class Agent:
-    def __init__(self, seed, representation='joint'):
+    def __init__(self, seed, representation='joint', *, cache_observations=True):
         self.db = sqlite3.connect(':memory:')
         self.sensory = SensoryLab(self.db)
         if representation == 'dynamic':
@@ -22,14 +22,17 @@ class Agent:
         else:
             self.policy = ActionValues(ACTIONS, seed, representation=representation, max_models=2048)
         self.cache = {}
+        self.cache_observations = cache_observations
 
     def encode(self, observation, learn):
         key = (observation.image, observation.cue, learn)
-        if key not in self.cache:
+        if not self.cache_observations or key not in self.cache:
             output = self.sensory.observe(image=observation.image, text=observation.cue,
                                           learn=learn, checkpoint=False, stream='challenge')
-            self.cache[key] = output
-        output = self.cache[key]
+            if self.cache_observations:
+                self.cache[key] = output
+        else:
+            output = self.cache[key]
         vision = [(tuple(o['region']), o['model_id']) for o in output['occurrences']
                   if o['channel'] == 'vision']
         cue = sorted({o['model_id'] for o in output['occurrences'] if o['channel'] == 'text'})

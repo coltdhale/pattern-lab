@@ -27,6 +27,20 @@ class LiveExperiment(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(outputs[0]['word'],'dot')
         self.assertTrue(outputs[0]['evidence'])
         self.assertEqual(self.db.execute('SELECT count(*) FROM paired_examples').fetchone()[0],6)
+    async def test_same_live_observation_can_emit_and_add_a_learning_pair(self):
+        dot, line = '#..\n...\n...', '###\n...\n...'
+        for _ in range(3):
+            await self.submit(dot, 'dot')
+            await self.submit(line, 'line')
+        self.events.clear()
+        await self.submit(dot, 'second-name')
+        output = next(event for event in self.events if event['type'] == 'output')
+        processed = next(event for event in self.events if event['type'] == 'processed')
+        self.assertEqual(output['word'], 'dot')
+        self.assertEqual(output['observation_id'], processed['observation_id'])
+        self.assertTrue(processed['learned_pair'])
+        self.assertEqual(self.db.execute('SELECT count(*) FROM paired_examples').fetchone()[0], 7)
+
     async def test_prediction_uses_only_prior_observations(self):
         await self.submit('#','dot')
         self.assertFalse([e for e in self.events if e['type']=='output'])

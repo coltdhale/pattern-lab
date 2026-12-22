@@ -274,3 +274,5 @@ evictions. The [experiment notes](docs/experiments.md) give the complete
 comparison and the remaining limits of this approach.
 
 The [arithmetic room series](experiments/arithmetic-room/README.md) tests learned products, quotients, nested expressions and cue-dependent readouts during a switch-and-object navigation task. It includes paired dependency controls, room mechanics and a failure log.
+
+The [continuous workshop](experiments/continuous-workshop/README.md) scores actions and arithmetic outputs from cold start through instruction, hidden-information, memory and control-reversal tasks while learning remains enabled on every step.
