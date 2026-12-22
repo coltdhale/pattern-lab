@@ -164,7 +164,8 @@ class LivePathways:
         return dict(definitions=count('pathway_pairs'), associations=count('pathway_votes'),
                     scored_nodes=count('pathway_quality'), working_streams=len(self.recent),
                     replay_pending=count('pathway_experiences'),
-                    strategy_contexts=count('pathway_strategies'), scalar_units=count('pathway_units'),
+                    strategy_contexts=count('pathway_strategies'), recall_entries=count('pathway_recall'),
+                    recall_comparisons_by_source=count('pathway_recall_checks'), scalar_units=count('pathway_units'),
                     archived=self.db.execute('SELECT count(*) FROM pathway_usage WHERE archived=1').fetchone()[0],
                     max_depth=self.db.execute('SELECT coalesce(max(depth),0) FROM pathway_usage').fetchone()[0], proposal_budget=self.budget)
 

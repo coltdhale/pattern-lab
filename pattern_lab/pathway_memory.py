@@ -11,6 +11,12 @@ class PathwayMemory:
             CREATE INDEX IF NOT EXISTS pathway_priority ON pathway_experiences(surprise DESC);
             CREATE TABLE IF NOT EXISTS pathway_strategies (
                 context TEXT, source TEXT, hits REAL, misses REAL, PRIMARY KEY(context,source));
+            CREATE TABLE IF NOT EXISTS pathway_recall (
+                signature TEXT, source TEXT, hits REAL, misses REAL,
+                PRIMARY KEY(signature,source));
+            CREATE TABLE IF NOT EXISTS pathway_recall_checks (
+                context TEXT, source TEXT, gain REAL, trials INTEGER,
+                PRIMARY KEY(context,source));
             CREATE TABLE IF NOT EXISTS pathway_effects (
                 action TEXT, effect TEXT, hits INTEGER, PRIMARY KEY(action,effect));
             CREATE INDEX IF NOT EXISTS pathway_effect_best ON pathway_effects(action,hits DESC,effect);
@@ -62,27 +68,57 @@ class PathwayMemory:
         return signals
 
     def route(self, state, candidates, previous, target):
-        if previous and target:
-            for context, source, guess in previous:
-                correct = guess == target
+        # Previous contains only proposals issued on the preceding stream event.
+        outcomes = []
+        if target:
+            for record in previous:
+                source = record['source']
+                context = record['context']
+                correct = int(record['guess'] == target)
+                outcomes.append((source, correct))
                 self.db.execute("""INSERT INTO pathway_strategies VALUES (?,?,?,?)
                     ON CONFLICT(context,source) DO UPDATE SET
                     hits=.95*hits+excluded.hits, misses=.95*misses+excluded.misses""",
-                                (context, source, int(correct), int(not correct)))
-        predictions = []
-        sources = set()
+                                (context, source, correct, 1-correct))
+                if record['signature']:
+                    self.db.execute("""INSERT INTO pathway_recall VALUES (?,?,?,?)
+                        ON CONFLICT(signature,source) DO UPDATE SET
+                        hits=.95*hits+excluded.hits, misses=.95*misses+excluded.misses""",
+                                    (record['signature'], source, correct, 1-correct))
+                if record['conditional'] is not None:
+                    # Compare the two estimates issued before this target was available.
+                    gain = (record['ordinary']-correct)**2 - (record['conditional']-correct)**2
+                    self.db.execute("""INSERT INTO pathway_recall_checks VALUES (?,?,?,1)
+                        ON CONFLICT(context,source) DO UPDATE SET
+                        gain=.95*gain+excluded.gain,trials=trials+1""", (context,source,gain))
+
+        signature = json.dumps(sorted(outcomes), separators=(',', ':')) if outcomes else None
+        predictions = {}
+        evidence = {}
         for item in sorted(candidates, key=lambda item: item['score'], reverse=True):
             source = item['source']
-            if source not in sources:
-                predictions.append((state, source, item['text']))
-                sources.add(source)
-            row = self.db.execute('SELECT hits,misses FROM pathway_strategies WHERE context=? AND source=?',
-                                  (state, source)).fetchone()
-            if row:
+            if source not in predictions:
+                row = self.db.execute("""SELECT hits,misses FROM pathway_strategies
+                    WHERE context=? AND source=?""", (state, source)).fetchone() or (0., 0.)
                 hits, misses = row
-                # Shrink confidence when the strategy accumulates misses.
-                item['score'] *= (2 + hits) / (2 + hits + misses)
-        return predictions
+                ordinary = (2 + hits) / (2 + hits + misses)
+                conditional = None
+                recalled = self.db.execute("""SELECT hits,misses FROM pathway_recall
+                    WHERE signature=? AND source=?""", (signature, source)).fetchone()
+                if recalled:
+                    good, bad = recalled
+                    # The context-only estimate supplies a prior for sparse matching histories.
+                    conditional = (2*ordinary + good) / (2 + good + bad)
+                checks = self.db.execute("""SELECT gain,trials FROM pathway_recall_checks
+                    WHERE context=? AND source=?""", (state, source)).fetchone() or (0., 0)
+                use_recall = conditional is not None and checks[0] > 0
+                predictions[source] = dict(source=source, context=state, signature=signature,
+                                           guess=item['text'], ordinary=ordinary, conditional=conditional)
+                evidence[source] = dict(weight=conditional if use_recall else ordinary,
+                                        used_recall=use_recall, ordinary=ordinary, conditional=conditional,
+                                        prior_loss_improvement=checks[0], comparisons=checks[1])
+            item['score'] *= evidence[source]['weight']
+        return list(predictions.values()), dict(previous_outcomes=outcomes, sources=evidence)
 
     def register(self, ident, pair):
         parents = [int(n.split('/')[1]) for n in pair if n.startswith('pair/')]

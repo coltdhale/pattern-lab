@@ -109,8 +109,8 @@ class LiveEngine:
                                    evidence=pathway['contributors']))
         working = self.pathways.recent[item['stream']]
         with self.db:
-            working['routes'] = self.pathways.memory.route(context, candidates,
-                                                          working.pop('previous_routes'), text)
+            working['routes'], pathway['routing'] = self.pathways.memory.route(
+                context, candidates, working.pop('previous_routes'), text)
         # Different predictors can support the same action.
         by_text = {}
         for candidate in candidates:
