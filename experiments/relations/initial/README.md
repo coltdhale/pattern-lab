@@ -137,3 +137,42 @@ correct forecasts, versus 48 from scratch. This test uses a clean scalar
 stream, exact feedback and identical sensor semantics throughout. The new
 controller is offline, with one outstanding forecast and a bounded search
 space. [Per-seed results](continual.json)
+
+## Choosing how much recent evidence to trust
+
+The optional EvidenceRelations controller compares forecasts from all retained
+definitions. A correct forecast contributes −1, an error +1, and abstention 0
+to the internal ranking. Each history length recommends the rule with the
+lowest cumulative loss, admitting a tie with abstention via a one-observation
+prior for confirmed models. Unavailable past predictions contribute zero.
+Lengths double from one up to the configured memory limit (default 64).
+Choose the history length with the lowest running loss on feedback received
+after its recommendation. A confirmed new rule receives first use. A private
+search continues through tentative recalls and duplicate definitions with
+identical operations and arguments are collapsed. The old controller remains
+available. Search confirmation and the loss function are supplied.
+
+The evaluator cycles through three arithmetic functions across six blocks per
+seed. It gives the same observations and feedback to both learners. A noisy
+block has one 3–8 event burst labeled by a different function. Report accuracy
+against the clean target, with abstentions scored as misses. Each block has
+96 learning examples followed by 32 frozen examples.
+
+| Fresh seeds 340–359 | First 16 per block / 1,920 | Remaining 80 / 9,600 | Frozen / 3,840 |
+|---|---:|---:|---:|
+| Clean, original | 480 | 8,040 | 3,840 |
+| Clean, evidence | 898 | 8,121 | 3,840 |
+| Noisy, original | 480 | 7,138 | 3,840 |
+| Noisy, evidence | 839 | 7,055 | 3,648 |
+
+During development (320–339), canceling private searches on recall hurt even
+clean frozen scores (3,616/3,840). Continuing those searches recovered perfect
+clean frozen scores on both cohorts. In noise the revised controller favored
+the shortest history throughout both runs. Its noisy-distribution performance
+shows that predicting observed feedback can reward sensitivity to corrupted
+labels. It also evaluates more definitions per observation. These are fixed
+schemas and exact scalar feedback in offline tests.
+
+Run `python -m examples.evidence_relations` inside the restricted container
+for [development data](evidence.json). The [replication](evidence-replication.json)
+uses the same run function on seeds 340–359.

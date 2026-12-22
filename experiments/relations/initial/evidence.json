@@ -1,0 +1,4224 @@
+[
+  {
+    "seed": 320,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            49,
+            32
+          ],
+          "evidence": [
+            0,
+            51,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            47,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            45,
+            32
+          ],
+          "evidence": [
+            0,
+            52,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 321,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            50,
+            32
+          ],
+          "evidence": [
+            0,
+            52,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            46,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            47,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            67,
+            32
+          ],
+          "evidence": [
+            15,
+            72,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 322,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            52,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            53,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            67,
+            32
+          ],
+          "evidence": [
+            15,
+            72,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            15,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 323,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            51,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            15,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 324,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            51,
+            32
+          ],
+          "evidence": [
+            0,
+            53,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            43,
+            32
+          ],
+          "evidence": [
+            0,
+            47,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            67,
+            32
+          ],
+          "evidence": [
+            15,
+            72,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 325,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            50,
+            32
+          ],
+          "evidence": [
+            0,
+            52,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            43,
+            32
+          ],
+          "evidence": [
+            0,
+            47,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            40,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            15,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            15,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 326,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            45,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            40,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            14,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 327,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            48,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            52,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            1
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            16,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 328,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            48,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            48,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            45,
+            32
+          ],
+          "evidence": [
+            0,
+            46,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            67,
+            32
+          ],
+          "evidence": [
+            15,
+            72,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 329,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            51,
+            32
+          ],
+          "evidence": [
+            0,
+            53,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            45,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            67,
+            32
+          ],
+          "evidence": [
+            15,
+            72,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 330,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            48,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 331,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            15,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 332,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            50,
+            32
+          ],
+          "evidence": [
+            0,
+            52,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            75,
+            32
+          ],
+          "evidence": [
+            15,
+            77,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 333,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            51,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            45,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 334,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            52,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1,
+          4
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            14,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1,
+          4
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            49,
+            32
+          ],
+          "evidence": [
+            0,
+            51,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            51,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            1,
+            43,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 335,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            46,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 336,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            45,
+            32
+          ],
+          "evidence": [
+            0,
+            52,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 337,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            48,
+            32
+          ],
+          "evidence": [
+            0,
+            50,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            53,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            44,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            15,
+            74,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 338,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            47,
+            32
+          ],
+          "evidence": [
+            0,
+            47,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            45,
+            32
+          ],
+          "evidence": [
+            0,
+            48,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            73,
+            32
+          ],
+          "evidence": [
+            15,
+            75,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            67,
+            32
+          ],
+          "evidence": [
+            15,
+            72,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            74,
+            32
+          ],
+          "evidence": [
+            15,
+            76,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 339,
+    "clean": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            56,
+            32
+          ],
+          "evidence": [
+            0,
+            56,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            53,
+            32
+          ],
+          "evidence": [
+            0,
+            55,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            80,
+            32
+          ],
+          "evidence": [
+            15,
+            80,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ],
+    "noisy": [
+      {
+        "scores": {
+          "fixed": [
+            0,
+            51,
+            32
+          ],
+          "evidence": [
+            0,
+            53,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            46,
+            32
+          ],
+          "evidence": [
+            0,
+            49,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            0,
+            40,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            72,
+            32
+          ],
+          "evidence": [
+            0,
+            0,
+            0
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      },
+      {
+        "scores": {
+          "fixed": [
+            8,
+            71,
+            32
+          ],
+          "evidence": [
+            15,
+            73,
+            32
+          ]
+        },
+        "horizons": [
+          1
+        ]
+      }
+    ]
+  }
+]
