@@ -45,6 +45,7 @@ class Workshop:
         self.left = rng.randrange(2)
         self.inspected = False
         self.steps = 0
+        self.truncated = False
 
     def scene(self):
         cue = '' if self.task.fleeting and self.inspected else self.cue
@@ -61,13 +62,14 @@ class Workshop:
             return True, 1 if correct else -1
         if action == 'interact':
             self.inspected = True
-        return (True, -1) if self.steps >= 4 else (False, -.02)
+        self.truncated = self.steps >= 4
+        return (True, -1) if self.truncated else (False, -.02)
 
 
 def run(seed, episodes=64):
     rng = random.Random(seed)
     words = rng.sample(('dak', 'tir', 'lom', 'vek', 'paz', 'nus', 'bif', 'gex'), 4)
-    agent = Agent(seed, 'planner', cache_observations=False)
+    agent = Agent(seed, 'planner', cache_observations=False, remember_cues=True)
     arithmetic = ProvisionalRelations(('x', 'y'))
     baseline_rng = random.Random(seed + 1000000)
     meter_rng = random.Random(seed + 2000000)
@@ -87,6 +89,7 @@ def run(seed, episodes=64):
                     if done:
                         totals['random_success'] += reward > 0
                         break
+                agent.begin_episode()
                 state = agent.encode(world.scene(), True)
                 while True:
                     x, y = meter_rng.randint(-30, 30), meter_rng.choice(range(1, 31))
@@ -101,7 +104,10 @@ def run(seed, episodes=64):
                     totals['meter_correct'] += estimate.data == target
                     arithmetic.resolve(number(target))
                     successor = None if done else agent.encode(world.scene(), True)
-                    agent.policy.observe(state, decision.action, reward, successor)
+                    if done:
+                        agent.policy.observe_terminal(state, decision.action, reward, truncated=world.truncated)
+                    else:
+                        agent.policy.observe(state, decision.action, reward, successor)
                     if seed == 500 and index == 0:
                         trace.append(dict(task=task.name, state=state, action=decision.action,
                                           estimate=estimate.data, meter_target=target, reward=reward))
@@ -120,7 +126,8 @@ def run(seed, episodes=64):
                         break
                     state = successor
             groups.append(dict(task=task.name, counts=dict(totals), edges=len(agent.policy.edges),
-                               calculators=len(arithmetic.graph.definitions)))
+                               calculators=len(arithmetic.graph.definitions),
+                               planner=agent.policy.status(), arithmetic=arithmetic.graph.status()))
         return dict(seed=seed, groups=groups, trace=trace, sensory=agent.sensory.status())
     finally:
         agent.close()

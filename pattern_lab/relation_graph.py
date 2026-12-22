@@ -35,6 +35,16 @@ class RelationGraph:
                 raise ValueError('dependency must already exist')
         self.definitions[definition.name] = definition
 
+    def status(self):
+        depths = {}
+        dependencies = 0
+        for name, definition in self.definitions.items():
+            parents = [ref for kind, ref in definition.arguments if kind == 'model']
+            depths[name] = 1 + max((depths[parent] for parent in parents), default=0)
+            dependencies += len(parents)
+        return dict(definitions=len(depths), dependencies=dependencies,
+                    max_depth=max(depths.values(), default=0), limit=self.limit)
+
     def evaluate(self, name, inputs, disabled=()):
         disabled = set(disabled)
         cache = {}

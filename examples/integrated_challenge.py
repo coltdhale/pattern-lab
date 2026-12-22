@@ -12,7 +12,7 @@ from pattern_lab.sensory_lab import SensoryLab
 
 
 class Agent:
-    def __init__(self, seed, representation='joint', *, cache_observations=True):
+    def __init__(self, seed, representation='joint', *, cache_observations=True, remember_cues=False):
         self.db = sqlite3.connect(':memory:')
         self.sensory = SensoryLab(self.db)
         if representation == 'dynamic':
@@ -23,6 +23,11 @@ class Agent:
             self.policy = ActionValues(ACTIONS, seed, representation=representation, max_models=2048)
         self.cache = {}
         self.cache_observations = cache_observations
+        self.remember_cues = remember_cues
+        self.begin_episode()
+
+    def begin_episode(self):
+        self.recent_cue = ()
 
     def encode(self, observation, learn):
         key = (observation.image, observation.cue, learn)
@@ -36,6 +41,11 @@ class Agent:
         vision = [(tuple(o['region']), o['model_id']) for o in output['occurrences']
                   if o['channel'] == 'vision']
         cue = sorted({o['model_id'] for o in output['occurrences'] if o['channel'] == 'text'})
+        if self.remember_cues:
+            if cue:
+                self.recent_cue = tuple(cue)
+            elif self.recent_cue:
+                cue = ['remembered:' + name for name in self.recent_cue]
         # A room adapter supplies known mark centers and observable stage indicators.
         marks = dict(vision)
         return (marks.get((1, 1), '?'), marks.get((5, 1), '?'), *cue,
@@ -47,6 +57,7 @@ class Agent:
 
 
 def episode(world, agent, seed, learn, trace=False):
+    agent.begin_episode()
     obs = world.reset(seed)
     planning = isinstance(agent.policy, (TransitionPolicy, AdaptivePlanner))
     if not planning:

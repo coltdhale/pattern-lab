@@ -15,6 +15,11 @@ class TransitionPolicy:
         self.remappings = 0
         self.scoped = scoped
         self.witnesses = {}
+        self.outcome_counts = {}
+        self.scored_outcomes = 0
+        self.squared_error = 0.
+        self.timeouts = 0
+        self.capacity_skips = 0
 
     def _scope(self, state, action, other, index, expected):
         # Normalize the pair so either action can supply evidence. Keep only
@@ -90,16 +95,48 @@ class TransitionPolicy:
                 self.edges[first] = self.edges.pop(second)
         self.remappings += 1
 
+    def observe_terminal(self, state, action, reward, *, truncated=False):
+        """Score the prior success estimate before incorporating the outcome."""
+        if truncated:
+            self.timeouts += 1
+            return
+        key = state, action
+        if key not in self.outcome_counts and len(self.outcome_counts) >= self.limit:
+            self.capacity_skips += 1
+            return
+        wins, losses = self.outcome_counts.get(key, (0., 0.))
+        probability = (1 + wins) / (2 + wins + losses)
+        success = reward > 0
+        error = abs(int(success) - probability)
+        self.squared_error += error ** 2
+        self.scored_outcomes += 1
+        # Unexpected outcomes discount old evidence more strongly.
+        retain = 1 - error
+        self.outcome_counts[key] = wins * retain + success, losses * retain + (not success)
+        if success:
+            self.observe(state, action, reward, None)
+
+    def status(self):
+        return dict(edges=len(self.edges), terminal_contexts=len(self.outcome_counts),
+                    limit_per_table=self.limit, capacity_skips=self.capacity_skips,
+                    observed_outcomes=self.scored_outcomes, timeouts=self.timeouts,
+                    mean_squared_error=(self.squared_error / self.scored_outcomes
+                                        if self.scored_outcomes else None))
+
     def observe(self, state, action, reward, successor):
         # A timeout censors the successor. Do not overwrite an observed transition.
         if successor is None and reward <= 0:
             return
         key = (state, action)
+        if successor is not None:
+            # A real successor supersedes an earlier terminal interpretation.
+            self.outcome_counts.pop(key, None)
         if key in self.edges:
             self.corrections += self.edges[key] != successor
             if self.share:
                 self._remap(state, action, successor)
         elif len(self.edges) >= self.limit:
+            self.capacity_skips += 1
             return
         self.edges[key] = successor
 
@@ -114,6 +151,9 @@ class TransitionPolicy:
             for action in self.actions:
                 start = action if first is None else first
                 key = current, action
+                wins, losses = self.outcome_counts.get(key, (0., 0.))
+                if losses > wins:
+                    continue
                 if key not in self.edges:
                     if nearest is None:
                         nearest = depth
@@ -202,6 +242,7 @@ class LearnedScope(TransitionPolicy):
         from copy import deepcopy
         policy = cls(source.actions, 0, source.limit)
         policy.edges = deepcopy(source.edges)
+        policy.outcome_counts = deepcopy(source.outcome_counts)
         policy.rng.setstate(source.rng.getstate())
         return policy
 
