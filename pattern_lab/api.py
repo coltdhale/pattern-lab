@@ -52,6 +52,10 @@ async def lifespan(app):
                 emitted = grounded.deliver(live.record)
                 if emitted:
                     await broadcast(emitted)
+            if state['running'] and live.queue.empty() and live.pathways.replay:
+                proposed = live.pathways.dream()
+                if proposed:
+                    await broadcast(live.record('pathway_replay', {'proposed': proposed}))
             if state['running'] and live.queue.empty() and asyncio.get_running_loop().time() - grounded_last_input >= 2:
                 pending = grounded.pending()
                 if pending:
@@ -131,7 +135,7 @@ def room_run(payload: RoomRun):
         raise HTTPException(409, str(exc))
 
 @app.get('/api/status')
-async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
+async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_pathways':live.pathways.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
 @app.get('/api/models')
 async def models(): return {'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'description':'Primitive detectors evaluate the same image; composite discovery is experimental.'}
 @app.post('/api/start')

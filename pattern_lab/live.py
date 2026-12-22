@@ -2,6 +2,7 @@
 import asyncio
 import json
 import time
+from .live_pathways import LivePathways
 from .dialogue import DialogueMemory
 from .hierarchy import Hierarchy
 from .text_stream import TextStream
@@ -18,6 +19,7 @@ class LiveEngine:
         self.hierarchy=Hierarchy(limit=1024, proposal_budget=256)
         self.text_stream=TextStream(); self.generation=None
         self.sensory=SensoryLab(db)
+        self.pathways=LivePathways(db)
         db.execute('CREATE TABLE IF NOT EXISTS live_events (id INTEGER PRIMARY KEY, created_at TEXT DEFAULT CURRENT_TIMESTAMP, kind TEXT NOT NULL, payload TEXT NOT NULL)')
         db.commit()
     def record(self, kind, payload, *, commit=True):
@@ -39,6 +41,8 @@ class LiveEngine:
             self.task=None
         while not self.queue.empty(): self.queue.get_nowait(); self.queue.task_done()
         self.previous_text.clear()
+        self.pathways.recent.clear()
+        self.pathways.replay.clear()
     async def submit(self, image=None, text=None, source='rest', symbols=None, outcome=None, sensors=None, stream=None):
         stream = source if stream is None else stream
         if not isinstance(stream,str) or not 1 <= len(stream) <= 80: raise ValueError('stream must contain 1..80 characters')
@@ -64,6 +68,8 @@ class LiveEngine:
             finally: self.queue.task_done()
     async def process(self,item):
         image=item['image']; text=item['text']
+        activations = []
+        emitted = None
         if image is not None or text is not None or item.get('sensors') is not None:
             try:
                 result=self.sensory.observe(image,text,item.get('sensors'),stream=item['stream'],checkpoint=False)
@@ -75,6 +81,7 @@ class LiveEngine:
                 # never committed to the developmental journal.
                 self.sensory=SensoryLab(self.db)
                 raise
+            activations = result['active']
             await self.publish(event)
         if text:
             learning=self.text_stream.observe(text,item['source'])
@@ -87,6 +94,7 @@ class LiveEngine:
         if item.get('symbols') is not None:
             symbols=item['symbols']; outcome=item['outcome']
             probability,model_id,fired=self.hierarchy.predict(symbols)
+            activations = list(activations) + ['hierarchy/' + name for name in fired]
             self.hierarchy.learn(symbols,outcome)
             await self.publish(self.record('pattern_prediction',{'observation_id':item['id'],'probability':probability,'model_id':model_id,'fired':fired,'outcome':outcome,'patterns':len(self.hierarchy.definitions),'candidates':len(self.hierarchy.candidates)}))
         # Score against earlier observations, then learn from the current pair.
@@ -105,6 +113,7 @@ class LiveEngine:
             else:
                 event=self.record('output',{'observation_id':item['id'],'text':best['text'],'word':best['text'],'score':best['score'],'evidence':best['evidence'],'source':best['source']})
                 self.last_sent[best['text']]=now; decision='emitted'
+                emitted = best['text']
                 await self.publish(event)
         # Only successive text-only observations from the same source are linked.
         if text and image is None:
@@ -117,7 +126,24 @@ class LiveEngine:
             events=item['events']
             if any(e['modality']=='image' for e in events) and any(e['modality']=='text' for e in events):
                 self.associations.train(image,text)
-        await self.publish(self.record('processed',{'observation_id':item['id'],'candidate_count':len(candidates),'decision':decision,'learned_pair':image is not None and text is not None and any(e['modality']=='image' for e in item['events']) and any(e['modality']=='text' for e in item['events'])}))
+        pathway = self.pathways.observe(item['stream'], list(activations) + (item.get('symbols') or []),
+                                        item.get('sensors') or (), text, emitted)
+        forecast = pathway['forecast']
+        if (decision == 'no_candidate' and forecast and pathway['score'] >= self.threshold
+                and pathway['margin'] >= self.margin):
+            now = time.monotonic()
+            if now - self.last_sent.get(forecast, -1e9) >= self.cooldown:
+                event = self.record('output', dict(observation_id=item['id'], text=forecast,
+                                    word=forecast, score=pathway['score'], source='live_pathway',
+                                    evidence=pathway['contributors']))
+                self.pathways.emitted(item['stream'], forecast)
+                self.last_sent[forecast] = now
+                decision = 'emitted'
+                await self.publish(event)
+            else:
+                decision = 'cooldown'
+        await self.publish(self.record('pathway_prediction', {'observation_id': item['id'], **pathway}))
+        await self.publish(self.record('processed',{'observation_id':item['id'],'candidate_count':len(candidates) + int(forecast is not None),'decision':decision,'learned_pair':image is not None and text is not None and any(e['modality']=='image' for e in item['events']) and any(e['modality']=='text' for e in item['events'])}))
 
     async def generate(self, observation_id, text):
         async def emit(chunk):
