@@ -10,7 +10,7 @@ from .relations import Value
 class ContinualRelations:
     search_type = ExpressionSearch
 
-    def __init__(self, ports, budget=256):
+    def __init__(self, ports, budget=1024):
         self.ports = tuple(ports)
         self.graph = RelationGraph()
         self.budget = budget
@@ -74,7 +74,7 @@ class ContinualRelations:
 class EvidenceRelations(ContinualRelations):
     """Choose a stored rule and history length by their prior forecast losses."""
 
-    def __init__(self, ports, budget=256, history_limit=64):
+    def __init__(self, ports, budget=1024, history_limit=64):
         super().__init__(ports, budget)
         if history_limit < 1:
             raise ValueError('history_limit must be positive')

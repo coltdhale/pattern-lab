@@ -272,3 +272,5 @@ the original joint updates took 6.829 seconds and the updated version took
 retained their movement and adaptation scores with far fewer tracked-pair
 evictions. The [experiment notes](docs/experiments.md) give the complete
 comparison and the remaining limits of this approach.
+
+The [arithmetic room series](experiments/arithmetic-room/README.md) tests learned products, quotients, nested expressions and cue-dependent readouts during a switch-and-object navigation task. It includes paired dependency controls, room mechanics and a failure log.

@@ -16,7 +16,7 @@ class Value:
 def apply(op, *args):
     def unknown(reason):
         return Value('unknown', '', '', None, reason=reason)
-    if op not in ('add', 'subtract', 'abs', 'same'):
+    if op not in ('add', 'subtract', 'abs', 'same', 'multiply', 'divide'):
         return unknown('unknown operation')
     if len(args) != (1 if op == 'abs' else 2):
         return unknown('wrong arity')
@@ -30,6 +30,36 @@ def apply(op, *args):
            or not math.isfinite(a.data) or not math.isfinite(a.error_bound)
            or a.error_bound < 0 for a in args):
         return unknown('invalid numeric input')
+    if op in ('multiply', 'divide'):
+        a, b = args
+        if a.frame != b.frame:
+            return unknown('incompatible frames')
+        # Unit names are opaque. Only simplify units when the result is known.
+        if op == 'multiply':
+            if a.unit and b.unit:
+                return unknown('compound units unsupported')
+            unit = a.unit or b.unit
+        else:
+            if b.unit and a.unit != b.unit:
+                return unknown('compound units unsupported')
+            unit = '' if b.unit else a.unit
+            if abs(b.data) <= b.error_bound:
+                return unknown('denominator interval includes zero')
+        try:
+            if op == 'multiply':
+                result = a.data * b.data
+                error = (abs(a.data) * b.error_bound + abs(b.data) * a.error_bound
+                         + a.error_bound * b.error_bound)
+            else:
+                result = a.data / b.data
+                error = (a.error_bound + abs(result) * b.error_bound) / (abs(b.data) - b.error_bound)
+                if error:
+                    error = math.nextafter(error, math.inf)
+            if math.isfinite(result) and math.isfinite(error):
+                return Value('scalar', unit, a.frame, result, error)
+        except OverflowError:
+            pass
+        return unknown('overflow')
     if len(args) == 2 and (args[0].unit, args[0].frame) != (args[1].unit, args[1].frame):
         return unknown('incompatible units or frames')
     try:

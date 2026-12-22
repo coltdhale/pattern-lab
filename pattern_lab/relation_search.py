@@ -7,17 +7,19 @@ from .relations import Value, apply
 
 
 class ExpressionSearch:
-    def __init__(self, graph, ports, name, budget=256):
+    def __init__(self, graph, ports, name, budget=1024):
         self.graph = graph
         self.name = name
         refs = [('input', p) for p in sorted(set(ports))]
         refs.extend(('model', p) for p in graph.definitions)
         count = len(refs)
-        if name in graph.definitions or not count or count + count*(count+1)//2 + count**2 > budget:
+        if name in graph.definitions or not count or count + count*(count+1) + 2*count**2 > budget:
             raise ValueError('invalid name or search size')
         self.loss = {('abs', (r,)): 0 for r in refs}
         self.loss.update({('add', pair): 0 for pair in combinations_with_replacement(refs, 2)})
         self.loss.update({('subtract', pair): 0 for pair in product(refs, repeat=2)})
+        self.loss.update({('multiply', pair): 0 for pair in combinations_with_replacement(refs, 2)})
+        self.loss.update({('divide', pair): 0 for pair in product(refs, repeat=2)})
         self.refs = refs
         self.candidate = None
         self.pending = None

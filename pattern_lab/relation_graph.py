@@ -25,7 +25,7 @@ class RelationGraph:
     def add(self, definition):
         if definition.name in self.definitions or len(self.definitions) >= self.limit:
             raise ValueError('duplicate definition or capacity reached')
-        arities = {'add': 2, 'subtract': 2, 'abs': 1, 'same': 2}
+        arities = {'add': 2, 'subtract': 2, 'abs': 1, 'same': 2, 'multiply': 2, 'divide': 2}
         if definition.op not in arities or len(definition.arguments) != arities[definition.op]:
             raise ValueError('invalid operation or arity')
         for kind, name in definition.arguments:
@@ -95,3 +95,36 @@ class RelationGraph:
         del self.pending[forecast_id]
         self.resolved[forecast_id] = (target, correct)
         return correct
+
+
+class ContextualReadout:
+    """Score retained definitions against observed outcomes for each input context."""
+
+    def __init__(self, graph):
+        self.graph = graph
+        self.scores = {}
+
+    def select(self, context):
+        scores = self.scores.get(context, {})
+        best = max(scores.values(), default=0)
+        winners = [name for name in scores if scores[name] == best]
+        if best > 0 and len(winners) == 1:
+            return winners[0]
+        return None
+
+    def predict(self, context, inputs, disabled=()):
+        winner = self.select(context)
+        if winner is None:
+            return Value('unknown', '', '', None, reason='no established readout')
+        return self.graph.evaluate(winner, inputs, disabled)[0]
+
+    def observe(self, context, inputs, target):
+        if target.reason or target.data is None:
+            raise ValueError('target must be observed')
+        scores = self.scores.setdefault(context, {})
+        for name in self.graph.definitions:
+            pred = self.graph.evaluate(name, inputs)[0]
+            matched = (pred.reason is None and
+                       (pred.kind, pred.unit, pred.frame, pred.data) ==
+                       (target.kind, target.unit, target.frame, target.data))
+            scores[name] = scores.get(name, 0) + (1 if matched else -1)
