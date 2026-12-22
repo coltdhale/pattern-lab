@@ -1,4 +1,15 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>For pattern experiments, POST JSON with <code>symbols</code> and a binary <code>outcome</code> to the live endpoint. Results appear as pattern_prediction events.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select id="outcome"><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Grounded learning</h2>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><details><summary>Goal and available actions</summary>
+<label>Goal <input id="goal" maxlength="100" placeholder="Optional goal ID"></label>
+<label>Actions <input id="actions" placeholder="Comma-separated choices"></label>
+<p>Give KEV choices to get an action label. Leave them blank for text responses.</p>
+<label><input id="reset-context" type="checkbox"> Start a new episode on the next observation</label>
+</details>
+<form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>Supply actions above to let KEV choose. For supervised patterns, select outcome 0 or 1.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select aria-label="Symbol outcome" id="outcome"><option value="">Choose action without a label</option><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Live decisions</h2>
+<p id="decision-models"></p>
+<p>Rate the effect of a decision. Leave it unrated if the outcome is unknown.</p>
+<div id="recent-decisions"></div>
+<code>POST /api/live/feedback</code>
+</section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Grounded learning</h2>
 <form id="ground-form"><label>Session <input id="ground-session" value="room-demo" maxlength="80" required></label><br>
 <textarea id="ground-image" rows="4" placeholder="Binary image"></textarea>
 <input id="ground-caption" maxlength="256" placeholder="Caption or cue"><button>Send</button></form>
@@ -77,6 +88,49 @@ document.querySelector('#ground-form').onsubmit = async event => {
     } catch (error) { result.textContent = error.message; }
 };
 
+function showDecision(row) {
+    const list = document.querySelector('#recent-decisions');
+    const id = 'decision-' + row.decision_id;
+    if (row.type === 'live_feedback') {
+        const rated = document.getElementById(id);
+        if (rated) {
+            rated.querySelector('span').textContent = row.reward > 0 ? ' Helpful' : ' Unhelpful';
+        }
+        return;
+    }
+    if (row.type !== 'live_decision') return;
+    const item = document.createElement('p');
+    item.id = id;
+    item.style.overflowWrap = 'anywhere';
+    item.textContent = '#' + row.decision_id + ' · ' + row.stream + ' · ' + row.action;
+    const controls = document.createElement('span');
+    const message = document.createElement('output');
+    for (const [label, reward] of [['Helpful', 1], ['Unhelpful', -1]]) {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.onclick = async () => {
+            const buttons = controls.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+            try {
+                const response = await request('/api/live/feedback', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({stream:row.stream, decision_id:row.decision_id, reward})
+                });
+                showDecision(response);
+                scheduleRefresh(0);
+            } catch (error) {
+                buttons.forEach(b => b.disabled = false);
+                message.textContent = error.message;
+            }
+        };
+        controls.append(button);
+    }
+    controls.append(message);
+    item.append(controls);
+    list.prepend(item);
+    while (list.childElementCount > 5) list.lastElementChild.remove();
+}
+
 function scheduleRefresh(delay = 250) {
     if (scheduled !== null) return;
     scheduled = setTimeout(() => {
@@ -92,6 +146,10 @@ async function refresh() {
     try {
         const status = await request('/api/status');
         const d = status.development;
+        const models = status.decision_models;
+        document.querySelector('#decision-models').textContent =
+            models.decisions + ' decisions · ' + models.transitions + ' observed transitions · ' +
+            models.skills + ' skills · ' + models.roles + ' learned role records';
         document.querySelector('#status').textContent =
             `${status.running ? 'RUNNING' : 'STOPPED'} · ${status.patterns} patterns`;
         document.querySelector('#development-status').textContent =
@@ -102,6 +160,7 @@ async function refresh() {
             const rows = await request('/api/live/events?after=' + cursor + '&limit=100');
             for (const row of rows) {
                 if (row.id <= cursor) continue;
+                showDecision(row);
                 write(row, false);
                 cursor = row.id;
             }
@@ -131,12 +190,19 @@ async function act(action) {
 async function send(body) {
     const stream = document.querySelector('#stream').value.trim();
     if (stream) body.stream = stream;
+    const goal = document.querySelector('#goal').value.trim();
+    const actions = document.querySelector('#actions').value.split(',').map(a => a.trim()).filter(Boolean);
+    const reset = document.querySelector('#reset-context');
+    if (goal) body.goal = goal;
+    if (actions.length) body.actions = actions;
+    body.reset_context = reset.checked;
     try {
         await request('/api/live', {
             method: 'POST',
             headers: {'content-type': 'application/json'},
             body: JSON.stringify(body)
         });
+        if (body.reset_context) reset.checked = false;
         scheduleRefresh(0);
     } catch (error) {
         write({type: 'error', detail: error.message});
@@ -156,8 +222,8 @@ document.querySelector('#form').onsubmit = async event => {
 document.querySelector('#pattern-form').onsubmit = async event => {
     event.preventDefault();
     const symbols = document.querySelector('#symbols').value.split(',').map(s => s.trim()).filter(Boolean);
-    const outcome = Number(document.querySelector('#outcome').value);
-    await send({symbols, outcome});
+    const outcome = document.querySelector('#outcome').value;
+    await send(outcome === '' ? {symbols} : {symbols, outcome:Number(outcome)});
 };
 
 document.querySelector('#sensor-form').onsubmit = async event => {

@@ -25,6 +25,16 @@ class LiveInput(BaseModel):
     outcome: int | None = Field(default=None, ge=0, le=1)
     stream: str | None = Field(default=None, min_length=1, max_length=80)
     sensors: list[float] | None = Field(default=None, min_length=1, max_length=64)
+    goal: str | None = Field(default=None, min_length=1, max_length=100)
+    actions: list[str] | None = Field(default=None, min_length=1, max_length=32)
+    reset_context: bool = False
+
+
+class LiveFeedback(BaseModel):
+    stream: str = Field(min_length=1, max_length=80)
+    decision_id: int = Field(gt=0, le=9223372036854775807, strict=True)
+    reward: int = Field(ge=-1, le=1, strict=True)
+
 
 class RoomRun(BaseModel):
     mode: Literal['choice', 'movement', 'hierarchy'] = 'choice'
@@ -52,7 +62,11 @@ async def lifespan(app):
                 emitted = grounded.deliver(live.record)
                 if emitted:
                     await broadcast(emitted)
-            if state['running'] and live.queue.empty() and live.pathways.replay:
+            if state['running'] and live.queue.empty() and not live.processing:
+                proposal = live.decisions.world.dream()
+                if proposal:
+                    await broadcast(live.record('live_counterfactual', proposal))
+            if state['running'] and live.queue.empty() and not live.processing and live.pathways.replay:
                 proposed = live.pathways.dream()
                 if proposed:
                     await broadcast(live.record('pathway_replay', {'proposed': proposed}))
@@ -96,9 +110,23 @@ async def predict_pair(payload: Input):
 @app.post('/api/live', status_code=202)
 async def live_input(payload: LiveInput):
     if not state['running']: raise HTTPException(409, 'Lab is stopped')
-    try: return await live.submit(payload.image, payload.text, symbols=payload.symbols, outcome=payload.outcome, sensors=payload.sensors, stream=payload.stream)
+    try: return await live.submit(**payload.model_dump())
     except ValueError as exc: raise HTTPException(422, str(exc))
     except OverflowError as exc: raise HTTPException(429, str(exc))
+
+@app.post('/api/live/feedback')
+async def live_feedback(payload: LiveFeedback):
+    if not state['running']:
+        raise HTTPException(409, 'Lab is stopped')
+    if payload.reward == 0:
+        raise HTTPException(422, 'reward must be -1 or 1')
+    try:
+        return await live.feedback(payload.stream, payload.decision_id, payload.reward)
+    except KeyError as exc:
+        raise HTTPException(404, exc.args[0]) from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
 
 @app.get('/api/live/events')
 async def live_history(after: int=0, limit: int=100):
@@ -135,7 +163,7 @@ def room_run(payload: RoomRun):
         raise HTTPException(409, str(exc))
 
 @app.get('/api/status')
-async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_pathways':live.pathways.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
+async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_pathways':live.pathways.status(), 'decision_models': live.decisions.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
 @app.get('/api/models')
 async def models(): return {'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'description':'Primitive detectors evaluate the same image; composite discovery is experimental.'}
 @app.post('/api/start')
@@ -173,7 +201,7 @@ async def websocket(ws:WebSocket):
             try:
                 payload=LiveInput.model_validate_json(data)
                 if not state['running']: raise ValueError('Lab is stopped')
-                event=await live.submit(payload.image,payload.text,'websocket',symbols=payload.symbols,outcome=payload.outcome, sensors=payload.sensors, stream=payload.stream)
+                event=await live.submit(source='websocket', **payload.model_dump())
                 await ws.send_json({'type':'accepted','observation_id':event['id']})
             except Exception as exc: await ws.send_json({'type':'error','detail':str(exc)})
     except WebSocketDisconnect: listeners.discard(ws)

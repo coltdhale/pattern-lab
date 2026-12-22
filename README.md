@@ -44,6 +44,10 @@ python labs/online_pattern_tools.py --digits 5000 --seconds 15 --damage-mode res
 
 Outputs go to `online_pattern_results/`. Pattern frequencies are exploratory signals.
 
+## Live actions and delayed feedback
+
+Supply optional `goal` and `actions` fields on a live observation to let KEV choose an action label. Rate a specific decision in the panel or via `POST /api/live/feedback`. The [live decision guide](docs/live-pathway-learning.md#outcome-driven-decisions-in-the-live-model) describes decision IDs, episode boundaries, planning, skill reuse and the role of reward in learning.
+
 ## Model-ID pattern learning
 
 The older `/api/input` route takes a rectangular image grid where `#` (or `1`) is an active pixel and `.` (or `0`) is empty. The primitive detectors have stable IDs (`M0001` dot, `M0002` horizontal line, `M0003` vertical line, diagonal and corner detectors). Use `GET /api/models` to inspect them.

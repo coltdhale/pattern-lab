@@ -17,6 +17,9 @@ class PathwayMemory:
             CREATE TABLE IF NOT EXISTS pathway_recall_checks (
                 context TEXT, source TEXT, gain REAL, trials INTEGER,
                 PRIMARY KEY(context,source));
+            CREATE TABLE IF NOT EXISTS pathway_shapes (
+                id INTEGER PRIMARY KEY, leaves TEXT);
+            CREATE INDEX IF NOT EXISTS pathway_by_shape ON pathway_shapes(leaves);
             CREATE TABLE IF NOT EXISTS pathway_effects (
                 action TEXT, effect TEXT, hits INTEGER, PRIMARY KEY(action,effect));
             CREATE INDEX IF NOT EXISTS pathway_effect_best ON pathway_effects(action,hits DESC,effect);
@@ -119,6 +122,33 @@ class PathwayMemory:
                                         prior_loss_improvement=checks[0], comparisons=checks[1])
             item['score'] *= evidence[source]['weight']
         return list(predictions.values()), dict(previous_outcomes=outcomes, sources=evidence)
+
+    def shape(self, pair):
+        # Conjunction is commutative and idempotent. A temporal or positional
+        # relation remains a single leaf, preserving its internal order.
+        leaves = set()
+        for name in pair:
+            if name.startswith('pair/'):
+                ident = int(name.split('/')[1])
+                row = self.db.execute('SELECT leaves FROM pathway_shapes WHERE id=?', (ident,)).fetchone()
+                if row:
+                    leaves.update(json.loads(row[0]))
+                    continue
+            leaves.add(name)
+        return json.dumps(sorted(leaves))
+
+    def propose(self, pair):
+        shape = self.shape(pair)
+        prior = self.db.execute('SELECT id FROM pathway_shapes WHERE leaves=? ORDER BY id LIMIT 1',
+                                (shape,)).fetchone()
+        if prior:
+            self.db.execute('UPDATE pathway_usage SET archived=0 WHERE id=?', prior)
+            return False
+        cursor = self.db.execute('INSERT INTO pathway_pairs(a,b) VALUES (?,?)', pair)
+        ident = cursor.lastrowid
+        self.register(ident, pair)
+        self.db.execute('INSERT INTO pathway_shapes VALUES (?,?)', (ident, shape))
+        return True
 
     def register(self, ident, pair):
         parents = [int(n.split('/')[1]) for n in pair if n.startswith('pair/')]
