@@ -100,3 +100,40 @@ These discovery paths currently run offline in memory.
 Reproduce in the restricted container with `python -m examples.relation_binding`
 and `python -m examples.unlabeled_equations`. See [bindings](bindings.json)
 and [unlabeled equations](unlabeled.json) for per-seed results.
+
+## Continuous arithmetic transfer
+
+Run `python -m examples.continual_relations` in the restricted container.
+Seeds 280–299 each use six randomly named scalar ports. A single in-memory
+graph receives five 96-label blocks, each followed by 64 frozen extrapolation
+probes. Only the evaluator sees boundaries. Three misses in five observations
+suspend the active definition. Five consistent recent observations may recall
+a unique earlier definition. Otherwise the existing expression search tests
+new expressions using raw inputs and all retained definitions. These thresholds,
+the operator library and the fixed input layout are supplied.
+
+| During learning, correct out of 1,920 | Continuing | Fresh per block |
+|---|---:|---:|
+| Sum | 1,120 | 1,120 |
+| Capacity minus sum | 1,060 | 0 |
+| Difference using unrelated fields | 1,060 | 1,120 |
+| Difference using the original fields | 1,060 | 1,120 |
+| Return to original sum | 1,760 | 1,120 |
+
+Continuing scored 1,280/1,280 frozen per block. Fresh matched that for all
+but the compound block. The fresh search is shallower, so an additional
+fresh exact-fit control searches signed sums of three distinct ports under
+clean feedback. It scored 1,120 during compound learning and 1,280 frozen.
+Its 6,037 candidate evaluations each represent a three-term expression.
+The continuing learner used 22,513 primitive registrations' evaluation calls
+in that block including inference, monitoring and shadow search, plus 14,240
+in its source block. These work units differ and exclude Python/graph overhead.
+
+The advantage supported here is rapid recall of the same mapping and the
+ability to assemble a deeper expression from prior experience. The compound
+control learned from scratch with fewer mistakes. Returning to the original
+sum took a median of 16 observations through the first eight consecutive
+correct forecasts, versus 48 from scratch. This test uses a clean scalar
+stream, exact feedback and identical sensor semantics throughout. The new
+controller is offline, with one outstanding forecast and a bounded search
+space. [Per-seed results](continual.json)

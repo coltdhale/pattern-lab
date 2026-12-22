@@ -1,0 +1,2282 @@
+[
+  {
+    "seed": 280,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 299
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1126,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1305,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1590,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 281,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 300
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1306,
+            "first_streak": 52,
+            "streak": 52
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1590,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 282,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 301
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1126,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2700,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1303,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1593,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 283,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 300
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2142,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1307,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1588,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 284,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 304
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 1770,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1308,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1592,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 17,
+            "streak": 87
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 285,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 302
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1303,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1591,
+            "first_streak": 52,
+            "streak": 52
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 286,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 299
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 3444,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1303,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1589,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 287,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 308
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1127,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1306,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1597,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 17,
+            "streak": 87
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 288,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 300
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1127,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1303,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1589,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 289,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 302
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 1832,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1308,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1593,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 290,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 302
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 4002,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1303,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1598,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 291,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 302
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1126,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 1708,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1305,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1593,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 292,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 303
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1305,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1595,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 17,
+            "streak": 87
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 293,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 300
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1307,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1593,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 294,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 301
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 3630,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1312,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1591,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 295,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 300
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1126,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2514,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1306,
+            "first_streak": 52,
+            "streak": 52
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1590,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 296,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 303
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2452,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1306,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1591,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 297,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 300
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1129,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2080,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1305,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1592,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 298,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 305
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1125,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 2390,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1307,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1591,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  },
+  {
+    "seed": 299,
+    "blocks": [
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 1
+      },
+      {
+        "depth_two": {
+          "correct": 56,
+          "frozen": 64,
+          "evaluations": 306
+        },
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1126,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 0,
+            "frozen": 0,
+            "primitive_calls": 1894,
+            "first_streak": null,
+            "streak": 0
+          }
+        },
+        "active": "r2",
+        "definitions": 2
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1304,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r3",
+        "definitions": 3
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 53,
+            "frozen": 64,
+            "primitive_calls": 1594,
+            "first_streak": 51,
+            "streak": 53
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r4",
+        "definitions": 4
+      },
+      {
+        "depth_two": null,
+        "scores": {
+          "continuing": {
+            "correct": 88,
+            "frozen": 64,
+            "primitive_calls": 1105,
+            "first_streak": 16,
+            "streak": 88
+          },
+          "fresh": {
+            "correct": 56,
+            "frozen": 64,
+            "primitive_calls": 712,
+            "first_streak": 48,
+            "streak": 56
+          }
+        },
+        "active": "r1",
+        "definitions": 4
+      }
+    ]
+  }
+]
