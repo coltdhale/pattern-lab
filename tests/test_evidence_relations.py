@@ -32,3 +32,32 @@ class EvidenceTests(TestCase):
         agent.resolve(Value('scalar','items','',3))
         self.assertIs(search,agent.search)
         self.assertEqual(search.seen,2)
+
+
+class ProvisionalTests(TestCase):
+    def exercise(self, corrupt):
+        import random
+        from pattern_lab.continual_relations import ProvisionalRelations
+
+        rng = random.Random(4)
+        agent = ProvisionalRelations(['x', 'y'])
+        for step in range(40):
+            x, y = rng.sample(range(1, 1000), 2)
+            inputs = {port: Value('scalar', 'items', '', value)
+                      for port, value in [('x', x), ('y', y)]}
+            prediction = agent.issue(inputs)
+            if step >= 8:
+                self.assertEqual(prediction.data, x + y)
+                self.assertFalse(agent.graph.definitions)
+            offset = 1 if step in corrupt else 0
+            agent.resolve(Value('scalar', 'items', '', x + y + offset))
+        return agent
+
+    def test_tentative_can_earn_storage_despite_some_bad_feedback(self):
+        agent = self.exercise(range(14, 21))
+        self.assertEqual(len(agent.graph.definitions), 1)
+
+    def test_tentative_loses_storage_opportunity_on_later_feedback(self):
+        agent = self.exercise(range(8, 40, 2))
+        self.assertFalse(agent.graph.definitions)
+        self.assertIsNone(agent.search.candidate)

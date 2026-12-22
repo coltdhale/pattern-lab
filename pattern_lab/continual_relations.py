@@ -3,11 +3,13 @@ from collections import deque
 import math
 
 from .relation_graph import RelationGraph
-from .relation_search import ExpressionSearch
+from .relation_search import ExpressionSearch, ProspectiveSearch
 from .relations import Value
 
 
 class ContinualRelations:
+    search_type = ExpressionSearch
+
     def __init__(self, ports, budget=256):
         self.ports = tuple(ports)
         self.graph = RelationGraph()
@@ -29,7 +31,7 @@ class ContinualRelations:
         if self.active is None:
             if self.search is None:
                 name = 'r' + str(len(self.graph.definitions) + 1)
-                self.search = ExpressionSearch(self.graph, self.ports, name, self.budget)
+                self.search = self.search_type(self.graph, self.ports, name, self.budget)
             self.search.issue(inputs)
         self.pending = dict(inputs)
         return self.predict(inputs)
@@ -135,3 +137,14 @@ class EvidenceRelations(ContinualRelations):
             self.search.issue(inputs)
         self.forecasts = {name: self.graph.evaluate(name, inputs)[0] for name in self.graph.definitions}
         return prediction
+
+
+class ProvisionalRelations(EvidenceRelations):
+    """Use the search leader while recall abstains, then validate it for storage."""
+
+    search_type = ProspectiveSearch
+
+    def predict(self, inputs):
+        if self.active is None and self.search is not None and self.search.candidate is not None:
+            return self.search.tentative(inputs)
+        return super().predict(inputs)

@@ -176,3 +176,41 @@ schemas and exact scalar feedback in offline tests.
 Run `python -m examples.evidence_relations` inside the restricted container
 for [development data](evidence.json). The [replication](evidence-replication.json)
 uses the same run function on seeds 340–359.
+
+## Forecasting with a tentative relationship
+
+The optional ProvisionalRelations controller can use a unique search leader
+to answer while recall abstains. It keeps the candidate outside the reusable
+graph until 32 further labeled predictions have been scored. Promotion requires
+both correct minus incorrect forecasts and the reduction in mistakes versus
+repeating the previous label to exceed ceil(log2(number of candidates)).
+This margin is a heuristic. The operations, search budget and validation window
+are supplied. The learner gets no phase IDs, boundary markers or corruption flags.
+
+On seeds 360–379, with corruption in the middle of training, the following
+counts use the clean arithmetic answer as ground truth. All correct frozen
+forecasts in this table came from confirmed rules.
+
+| Feedback | Controller | First 16 / 1,920 | Next 80 / 9,600 | Frozen / 3,840 |
+|---|---|---:|---:|---:|
+| Clean | Evidence | 900 | 8,121 | 3,840 |
+| Clean | Provisional | 1,333 | 9,583 | 3,840 |
+| Mid-block corruption | Evidence | 854 | 7,128 | 3,680 |
+| Mid-block corruption | Provisional | 1,297 | 8,898 | 3,840 |
+
+A stress test on seeds 380–399 put the same 3–8 corrupted labels immediately
+before each freeze. Frozen scores fell to 6/3,840 for the original controller
+and 38/3,840 for both evidence and provisional recall. Incorrect feedback
+consistently follows another available arithmetic function, so it looks like
+a genuine switch until further evidence arrives. Confirmation protects graph
+admission. It does not protect selection among already confirmed rules.
+Frozen prediction supplies no new feedback to correct that choice. This
+experiment changes tentative prediction and confirmation together, so it
+cannot attribute the gains to either change alone.
+
+Run inside the restricted container with
+`python -m examples.evidence_relations --first-seed 360 --seeds 20 --provisional`.
+For the stress test use `--first-seed 380` and add `--late-burst`.
+The per-seed files include the original controller, the evidence controller,
+and the new controller. [Middle bursts](provisional-mid.json) and
+[end bursts](provisional-late.json).

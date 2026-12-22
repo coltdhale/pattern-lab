@@ -35,6 +35,9 @@ class ExpressionSearch:
         self.pending = {key: apply(key[0], *(values[r] for r in key[1])) for key in candidates}
         return Value('unknown', '', '', None, reason='unconfirmed')
 
+    def accepts_candidate(self):
+        return self.errors <= 3 and self.reference_errors - self.errors >= 2
+
     def resolve(self, target):
         if self.pending is None:
             raise ValueError('no outstanding observation')
@@ -57,7 +60,7 @@ class ExpressionSearch:
             self.errors += misses(self.pending[self.candidate])
             self.reference_errors += misses(self.last)
             if self.checks == 32:
-                if self.errors <= 3 and self.reference_errors - self.errors >= 2:
+                if self.accepts_candidate():
                     op, args = self.candidate
                     self.graph.add(Definition(self.name, op, args))
                 else:
@@ -66,6 +69,24 @@ class ExpressionSearch:
                     self.seen = self.checks = self.errors = self.reference_errors = 0
         self.last = target
         self.pending = None
+
+
+class ProspectiveSearch(ExpressionSearch):
+    """Let a unique candidate forecast during its independent validation window."""
+
+    def tentative(self, inputs):
+        if self.candidate is None:
+            return Value('unknown', '', '', None, reason='no tentative relation')
+        op, refs = self.candidate
+        operands = [inputs[name] if source == 'input' else self.graph.evaluate(name, inputs)[0]
+                    for source, name in refs]
+        return apply(op, *operands)
+
+    def accepts_candidate(self):
+        # A larger search space demands a larger net advantage on later labels.
+        margin = math.ceil(math.log2(len(self.loss)))
+        return min(self.checks - 2 * self.errors,
+                   self.reference_errors - self.errors) > margin
 
 
 class EquationSearch:
