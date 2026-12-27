@@ -1,5 +1,7 @@
 # Pattern Lab
 
+The [learning from experience directive](docs/motivated-learning-directive.md) and [matched delivery study](experiments/return-study/README.md) cover the latest experimental planner, physical controls and farm results. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare the recorded runs. The running residents keep their existing policies.
+
 [KEV’s persistent childhood](docs/persistent-childhood.md) lays out the next eight phases. The [implementation log](docs/childhood-implementation.md) covers recovery points, independent learners, the downloaded Library, voluntary deliveries, and a repeatable 300-choice trial. The [observatory guide](docs/observatory.md) explains how to watch the resident.
 
 [The full KEV idea](docs/kev-idea.md) traces the project from digit patterns to a network that grows through experience, explains what makes the design distinctive, and separates demonstrated abilities from the long-term vision.

@@ -1,0 +1,128 @@
+{
+  "farm": null,
+  "farm_delta": null,
+  "body": {
+    "energy": 0.6249999999999996,
+    "digestive": 0.0,
+    "at": 22254.668779970147,
+    "restricted": false,
+    "portions": {
+      "ration": 0,
+      "pellet": 0
+    },
+    "nutrition": {
+      "ration": 0.5,
+      "pellet": 0.0
+    },
+    "loads": {
+      "bell": 0.15,
+      "box": 0.25,
+      "drum": 0.55,
+      "harp": 0.2,
+      "pellet": 0.15,
+      "ration": 0.65,
+      "rope": 0.15,
+      "toy": 0.25
+    },
+    "mode": "control",
+    "start": 20454.668779970147,
+    "intakes": [
+      [
+        422.0,
+        0.5
+      ],
+      [
+        593.5,
+        0.5
+      ],
+      [
+        752.5,
+        0.5
+      ]
+    ],
+    "load_seed": 0,
+    "effort": null
+  },
+  "body_outcomes": {
+    "consumption_attempts": 89,
+    "successful_consumptions": 6,
+    "consumptions_below_half_energy": 0,
+    "lift_attempts": 37,
+    "failed_lifts": 0,
+    "completed_lifts": 37,
+    "lifts_per_hour": 74.0,
+    "before_900": {
+      "choices": 385,
+      "pending": 0,
+      "attempts": 21,
+      "lifted": 21,
+      "available": 30,
+      "early_available": 30,
+      "early_intakes": 3,
+      "intakes": 3,
+      "nutritious_intakes": 3
+    },
+    "after_900": {
+      "choices": 353,
+      "pending": 0,
+      "attempts": 16,
+      "lifted": 16,
+      "available": 9,
+      "early_available": 9,
+      "early_intakes": 3,
+      "intakes": 3,
+      "nutritious_intakes": 0
+    }
+  },
+  "source": "pre-repack",
+  "variant": "reference",
+  "start": 7274,
+  "choices": 738,
+  "virtual_waits": true,
+  "stop_reason": "time limit",
+  "simulated_seconds": 1800.0,
+  "actions": {
+    "consume": 89,
+    "open north": 35,
+    "close north": 33,
+    "east": 56,
+    "review": 58,
+    "west": 62,
+    "wait": 59,
+    "talk": 53,
+    "drop": 38,
+    "request": 17,
+    "take": 37,
+    "trade": 22,
+    "south": 52,
+    "north": 55,
+    "close west": 10,
+    "open west": 10,
+    "close east": 8,
+    "open east": 7,
+    "close south": 19,
+    "open south": 18
+  },
+  "outcomes": {
+    "new_effects": 20,
+    "skill_uses": 1,
+    "task_steps": 543,
+    "deliveries": 16,
+    "correct_deliveries": 1,
+    "predictions": 31,
+    "matches": 27
+  },
+  "practice": {
+    "Chat": 53,
+    "Chat_correct": 53
+  },
+  "distinct_passages": 0,
+  "locations": 28,
+  "effects": 84,
+  "definitions": 5441,
+  "pathways": 1801,
+  "evaluated": 1008,
+  "controller": null,
+  "bytes": 98484224,
+  "snapshot": "body-record-control"
+}

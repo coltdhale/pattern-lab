@@ -1,0 +1,262 @@
+[
+  {
+    "checkpoint": "pre-repack",
+    "steps": 7274,
+    "choices": 7274,
+    "deliveries": {
+      "ended": 77,
+      "completed": 6
+    },
+    "requests_started_and_ended": {
+      "far": {
+        "requests": 50,
+        "entered": 2,
+        "reached": 0,
+        "known": 50,
+        "delivered": 0,
+        "wrong": 26,
+        "expired": 24,
+        "median_age": 908.0
+      },
+      "near": {
+        "requests": 18,
+        "entered": 18,
+        "reached": 6,
+        "known": 18,
+        "delivered": 1,
+        "wrong": 8,
+        "expired": 9,
+        "median_age": 69.0
+      },
+      "underfoot": {
+        "requests": 9,
+        "entered": 9,
+        "reached": 9,
+        "known": 9,
+        "delivered": 5,
+        "wrong": 1,
+        "expired": 3,
+        "median_age": 0
+      }
+    },
+    "pending": 0,
+    "farm": {},
+    "assigned_by_item": {}
+  },
+  {
+    "checkpoint": "farm-review-23139",
+    "steps": 23136,
+    "choices": 15706,
+    "deliveries": {
+      "ended": 176,
+      "completed": 9
+    },
+    "requests_started_and_ended": {
+      "near": {
+        "requests": 41,
+        "entered": 41,
+        "reached": 12,
+        "known": 40,
+        "delivered": 5,
+        "wrong": 6,
+        "expired": 30,
+        "median_age": 97.5
+      },
+      "underfoot": {
+        "requests": 9,
+        "entered": 9,
+        "reached": 9,
+        "known": 9,
+        "delivered": 4,
+        "wrong": 0,
+        "expired": 5,
+        "median_age": 0
+      },
+      "far": {
+        "requests": 125,
+        "entered": 12,
+        "reached": 5,
+        "known": 116,
+        "delivered": 0,
+        "wrong": 44,
+        "expired": 81,
+        "median_age": 484.5
+      }
+    },
+    "pending": 0,
+    "farm": {
+      "plantings": 46,
+      "harvests": 44,
+      "ripe": 3,
+      "next_choice": 18,
+      "stage_seed": 20,
+      "yield_estimates": 44,
+      "predicted_ripe": 1,
+      "correct_ripe": 0,
+      "stage_sprout": 8,
+      "stage_wilted": 13,
+      "stage_ripe": 3
+    },
+    "assigned_by_item": {}
+  },
+  {
+    "checkpoint": "spontaneous-relational-0",
+    "steps": 7874,
+    "choices": 600,
+    "deliveries": {
+      "ended": 6,
+      "completed": 6
+    },
+    "requests_started_and_ended": {
+      "far": {
+        "requests": 3,
+        "entered": 3,
+        "reached": 3,
+        "known": 1,
+        "delivered": 3,
+        "wrong": 0,
+        "expired": 0,
+        "median_age": 15
+      },
+      "near": {
+        "requests": 2,
+        "entered": 2,
+        "reached": 2,
+        "known": 2,
+        "delivered": 2,
+        "wrong": 0,
+        "expired": 0,
+        "median_age": 295.0
+      },
+      "underfoot": {
+        "requests": 1,
+        "entered": 1,
+        "reached": 1,
+        "known": 1,
+        "delivered": 1,
+        "wrong": 0,
+        "expired": 0,
+        "median_age": 0
+      }
+    },
+    "pending": 0,
+    "farm": {},
+    "assigned_by_item": {}
+  },
+  {
+    "checkpoint": "spontaneous-withheld-0",
+    "steps": 7874,
+    "choices": 600,
+    "deliveries": {
+      "ended": 7,
+      "completed": 0
+    },
+    "requests_started_and_ended": {
+      "far": {
+        "requests": 4,
+        "entered": 1,
+        "reached": 0,
+        "known": 1,
+        "delivered": 0,
+        "wrong": 1,
+        "expired": 3,
+        "median_age": 154
+      },
+      "near": {
+        "requests": 3,
+        "entered": 3,
+        "reached": 1,
+        "known": 1,
+        "delivered": 0,
+        "wrong": 0,
+        "expired": 3,
+        "median_age": 1
+      }
+    },
+    "pending": 1,
+    "farm": {},
+    "assigned_by_item": {}
+  },
+  {
+    "checkpoint": "observed-farm-context",
+    "steps": 7574,
+    "choices": 300,
+    "deliveries": {
+      "ended": 10,
+      "completed": 0
+    },
+    "requests_started_and_ended": {
+      "far": {
+        "requests": 7,
+        "entered": 2,
+        "reached": 0,
+        "known": 0,
+        "delivered": 0,
+        "wrong": 5,
+        "expired": 2
+      },
+      "near": {
+        "requests": 3,
+        "entered": 3,
+        "reached": 0,
+        "known": 0,
+        "delivered": 0,
+        "wrong": 3,
+        "expired": 0
+      }
+    },
+    "pending": 1,
+    "farm": {
+      "plantings": 10,
+      "harvests": 10,
+      "ripe": 0,
+      "next_choice": 9,
+      "stage_seed": 10,
+      "yield_estimates": 9,
+      "predicted_ripe": 0,
+      "correct_ripe": 0
+    },
+    "assigned_by_item": {}
+  },
+  {
+    "checkpoint": "observed-farm-elapsed",
+    "steps": 7574,
+    "choices": 300,
+    "deliveries": {
+      "ended": 10,
+      "completed": 0
+    },
+    "requests_started_and_ended": {
+      "far": {
+        "requests": 7,
+        "entered": 2,
+        "reached": 0,
+        "known": 0,
+        "delivered": 0,
+        "wrong": 5,
+        "expired": 2
+      },
+      "near": {
+        "requests": 3,
+        "entered": 3,
+        "reached": 0,
+        "known": 0,
+        "delivered": 0,
+        "wrong": 3,
+        "expired": 0
+      }
+    },
+    "pending": 1,
+    "farm": {
+      "plantings": 10,
+      "harvests": 10,
+      "ripe": 0,
+      "next_choice": 9,
+      "stage_seed": 10,
+      "yield_estimates": 9,
+      "predicted_ripe": 0,
+      "correct_ripe": 0
+    },
+    "assigned_by_item": {}
+  }
+]

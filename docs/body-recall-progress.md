@@ -2,6 +2,8 @@
 
 These changes implement early experiments from the [directive](motivated-learning-directive.md). The resident is unchanged. Both experiments are opt-in and use independent checkpoint copies in offline containers.
 
+For the current results see the [matched return and body study](../experiments/return-study/README.md). The notes below retain the earlier pilots for comparison.
+
 ## Body
 
 The body starts with two material objects. The learner can pick them up, carry them and attempt to consume portions. One initially supplies energy and the other has no energy effect. The simulator tracks energy, a finite digestive store and elapsed time. Digestion gradually restores energy. A failed lift leaves the object in place. Other attempts remain available. There is no added hunger reward or goal. The existing exploration and task feedback still applies.
@@ -10,15 +12,15 @@ Use `--body restricted` and `--body control` with `ops/lineage.py trial`. Both c
 
 Use `--seconds` to specify a simulated-time horizon. The run also stops at its `--steps` choice cap. The report records elapsed simulated seconds and its stop reason. A 600-second matched pilot ended at the time limit for both copies after 247 choices. Neither consumed the material or encountered a failed lift. Both had the same recorded action counts, so this pilot does not test adaptation to a physical restriction.
 
-The current model uses fixed experimental material and object loads. Material effects can be changed by the simulator, but there is no scheduled reversal experiment yet. It does not yet implement fluid, health, slow lifting, independent recovery or the full physical environment in the directive. The control does not replay a matched recovery recording. Equal numbers of choices are not equal simulated time, so do not treat these pilot runs as the directive's confirmation test. The recorded pilots used the earlier single-material setup.
+The original pilot used fixed loads and a single material. New trials can use shuffled loads, timed lifting and carrying, independent recovery from a recorded intake schedule, and material reversal. Fluid and health remain open. Compare equal simulated time and report the number of actual choices in each arm.
 
 ## Recall
 
 The `recall` variant indexes earlier role/value observations and retrieves a bounded number with matching values from any stream. Prior symbols and sensor readings become candidate cues on a later observation. The selected memories are recorded with the decision and can be displayed by the observer. The variant does not provide routes or alter task rewards.
 
-The index starts empty when the variant is introduced. For disposable trials, `--history` imports earlier observations from the verified checkpoint's corresponding private journal into the confined worker. The supervisor sends past observations, their original IDs and times, and actions between consecutive observed states. It does not import rewards, results or evaluator state. A read-only temporary journal copy is removed when the trial ends. A 30-choice smoke run produced retrieved evidence on every choice.
+The index starts empty when the variant is introduced. For disposable trials, `--history` imports earlier observations from the verified checkpoint's corresponding private journal into the confined worker. The supervisor sends past symbols, sensors, menus, context boundaries, IDs, times and actions between consecutive observations. It does not import rewards, results or evaluator state. A read-only temporary journal copy is removed when the trial ends. A 30-choice smoke run produced retrieved evidence on every choice.
 
-Retrieval does not establish whether an old object location is still correct. A historical journal can span multiple lifetimes if it includes a fork marker, so a fork's parent archives are needed to reconstruct earlier ancestors. Retrieved cues and their effect on choices require further validation, and the current version does not implement intention persistence or planning across episodes.
+Retrieval does not establish whether an old object location is still correct. A historical journal can span multiple lifetimes if it includes a fork marker, so a fork's parent archives are needed to reconstruct earlier ancestors. The newer prospective and intent experiments reuse observed transitions. The relational experiment also consults terminal outcomes already retained in the learner’s own database.
 
 ## Pilot results
 
@@ -47,4 +49,4 @@ The shared runner also supports `--messages silent`. In a 100-step silent pilot,
 
 For a paced read-only display, start a shared trial with `--feed --pace 2`, then start the observer with `docker compose -f docker-compose.yml -f docker-compose.farm.yml -f docker-compose.shared.yml up -d --no-deps observer`. The shared view appears at `/shared/` on the existing observer. The shared feed volume is created when the trial starts. The observer needs a rebuilt image after these changes. A 300-step live run started from `pre-repack` and `resident-7k`. The two copies share ancestry and have separate learner processes. The farm continues independently. This trial currently saves at its clean end rather than at intervals. Communication controls, richer objects and bodies remain open.
 
-Continue with predeclared matched physical conditions, equal simulated-time horizons, direct observation of whether relevant evidence was used, persistent intentions, prospective planning and the two-learner environment. The larger confirmation protocol and the communication, body and transfer milestones in the directive remain open.
+The larger confirmation protocol, full intention lifecycle, regulation, communication and transfer milestones in the directive remain open.

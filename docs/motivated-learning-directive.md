@@ -1,6 +1,8 @@
 # KEV · Learning to use experience
 
-**Development directive · 27 December 2026 · Proposed work**
+**Development directive · 27 December 2026 · In progress**
+
+See the [implementation and results](../experiments/return-study/README.md) for the current evidence. The promotion criteria below still apply.
 
 Give KEV a body that can run out of energy and a memory that can recover what happened last time. Leave him to discover what matters. The long-term question is whether a network that starts with tiny detectors can build abilities its designers never specified.
 

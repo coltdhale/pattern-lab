@@ -1,0 +1,78 @@
+{
+  "observed_farm": true,
+  "farm": {
+    "food": 0,
+    "harvests": 10,
+    "failures": 10,
+    "returned": 0
+  },
+  "farm_delta": {
+    "food": 0,
+    "harvests": 10,
+    "failures": 10,
+    "returned": 0
+  },
+  "body": null,
+  "body_outcomes": {},
+  "source": "pre-repack",
+  "variant": "elapsed",
+  "start": 7274,
+  "choices": 300,
+  "virtual_waits": true,
+  "stop_reason": "choice limit",
+  "simulated_seconds": 703.5,
+  "actions": {
+    "plant": 10,
+    "harvest": 10,
+    "water": 31,
+    "trade": 14,
+    "drop": 24,
+    "review": 24,
+    "take": 23,
+    "west": 19,
+    "wait": 28,
+    "east": 19,
+    "request": 11,
+    "south": 21,
+    "open south": 9,
+    "close south": 9,
+    "north": 21,
+    "talk": 15,
+    "close north": 6,
+    "open north": 6
+  },
+  "outcomes": {
+    "new_effects": 26,
+    "skill_uses": 0,
+    "yield_unknown": 1,
+    "predictions": 293,
+    "matches": 232,
+    "paired": 250,
+    "previous_match": 199,
+    "context_match": 201,
+    "yield_predictions": 9,
+    "yield_matches": 9,
+    "predicted_ripe": 0,
+    "predicted_and_ripe": 0,
+    "task_steps": 234,
+    "deliveries": 10,
+    "correct_deliveries": 0
+  },
+  "practice": {
+    "Chat": 15,
+    "Chat_correct": 15
+  },
+  "distinct_passages": 0,
+  "locations": 12,
+  "effects": 47,
+  "definitions": 5254,
+  "pathways": 1735,
+  "evaluated": 969,
+  "controller": {
+    "contexts": 2166,
+    "scopes": {},
+    "delayed": null
+  },
+  "bytes": 90198016,
+  "snapshot": "observed-farm-elapsed"
+}

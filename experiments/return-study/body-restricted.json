@@ -1,0 +1,112 @@
+{
+  "farm": null,
+  "farm_delta": null,
+  "body": {
+    "energy": 0.0,
+    "digestive": 0.0,
+    "at": 22254.668779970147,
+    "restricted": true,
+    "portions": {
+      "ration": 3,
+      "pellet": 3
+    },
+    "nutrition": {
+      "ration": 0.5,
+      "pellet": 0.0
+    },
+    "loads": {
+      "bell": 0.15,
+      "box": 0.25,
+      "drum": 0.55,
+      "harp": 0.2,
+      "pellet": 0.15,
+      "ration": 0.65,
+      "rope": 0.15,
+      "toy": 0.25
+    },
+    "mode": "restricted",
+    "start": 20454.668779970147,
+    "intakes": [],
+    "load_seed": 0,
+    "effort": null
+  },
+  "body_outcomes": {
+    "consumption_attempts": 88,
+    "successful_consumptions": 0,
+    "consumptions_below_half_energy": 0,
+    "lift_attempts": 31,
+    "failed_lifts": 12,
+    "completed_lifts": 11,
+    "lifts_per_hour": 22.0,
+    "before_900": {
+      "choices": 425,
+      "pending": 7,
+      "attempts": 14,
+      "lifted": 11
+    },
+    "after_900": {
+      "choices": 426,
+      "pending": 5,
+      "attempts": 17,
+      "lifted": 0
+    }
+  },
+  "source": "pre-repack",
+  "variant": "reference",
+  "start": 7274,
+  "choices": 851,
+  "virtual_waits": true,
+  "stop_reason": "time limit",
+  "simulated_seconds": 1800.0,
+  "actions": {
+    "consume": 88,
+    "open north": 19,
+    "close north": 18,
+    "east": 40,
+    "review": 36,
+    "west": 40,
+    "wait": 37,
+    "talk": 10,
+    "drop": 12,
+    "request": 7,
+    "take": 31,
+    "trade": 6,
+    "south": 36,
+    "north": 35,
+    "look up box": 34,
+    "close south": 28,
+    "open book grammar": 39,
+    "reread": 40,
+    "open book stories": 40,
+    "next page": 61,
+    "open south": 28,
+    "open book arithmetic": 41,
+    "previous page": 48,
+    "open book science": 41,
+    "close west": 18,
+    "open west": 18
+  },
+  "outcomes": {
+    "new_effects": 52,
+    "skill_uses": 0,
+    "task_steps": 216,
+    "deliveries": 6,
+    "correct_deliveries": 0,
+    "reads": 344,
+    "predictions": 25,
+    "matches": 19
+  },
+  "practice": {
+    "Chat": 10,
+    "Chat_correct": 10
+  },
+  "distinct_passages": 52,
+  "locations": 14,
+  "effects": 89,
+  "definitions": 5583,
+  "pathways": 1756,
+  "evaluated": 989,
+  "controller": null,
+  "bytes": 102993920,
+  "snapshot": "body-record-restricted"
+}

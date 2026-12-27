@@ -81,11 +81,11 @@ function direction(world){
   const controller=world.controller;
   $('direction').hidden=!controller;
   if(!controller)return;
-  set('variant',data.variant==='delayed'?'Delayed outcomes':data.variant==='adaptive'?'Adaptive formulas':'Context only');
+  set('variant',data.variant==='delayed'?'Delayed outcomes':data.variant==='adaptive'?'Adaptive formulas':data.variant==='elapsed'?'Context and elapsed time':'Context only');
   set('clue',num(controller.contexts)+' saved contexts · Latest prediction cue • '+(world.forecast?.clue||'no prior example'));
   const banks=$('banks');
   banks.replaceChildren();
-  $('formulaNote').hidden=data.variant==='context';
+  $('formulaNote').hidden=['context','elapsed'].includes(data.variant);
   const later=controller.delayed;
   if(later)set('formulaNote',num(later.open)+' open plots · '+num(later.settled||0)+' harvests assessed · '+
     num(later.voting)+' of '+num(later.cues)+' cues currently influence delayed predictions.');
@@ -125,10 +125,11 @@ function study(world,network){
   const physical=world.body;
   $('bodyPanel').hidden=!physical;
   if(physical){
-    set('bodyMode',physical.restricted?'Physical restrictions':'Control');
+    set('bodyMode','Evaluator · '+(physical.mode||(physical.restricted?'restricted':'control')));
     set('bodyEnergy',(100*physical.energy).toFixed(1)+'% energy');
     set('bodyDigestion','Material being absorbed · '+physical.digestive.toFixed(2));
-    set('bodyAction',world.detail||'Waiting for an action');
+    const work=physical.effort;
+    set('bodyAction',work?work.action+' · '+work.item+' · '+Math.round(100*work.progress)+'% complete':world.detail||'Waiting for an action');
   }
   showFarm(world);
   direction(world);
@@ -220,11 +221,23 @@ function room(state){
 const output=e=>e.action.startsWith('say/')?e.action.slice(4):e.action;
 function explain(e){
   set('phase',e.topic);
-  $('recalled').hidden=!e.recall?.length;
+  const box=$('recalled');
+  box.hidden=!e.recall?.length && !e.route?.first;
+  box.replaceChildren();
+  if(e.route?.first){
+    const r=e.route;
+    box.append(make('label',r.masked?'Withheld proposal':'Suggested next action'));
+    box.append(make('p',r.first+' · '+(r.followed?'matched choice':'different choice')+
+      ' · evidence #'+r.evidence+(r.age!=null?' · '+duration(r.age)+' earlier':'')));
+    if(r.estimate!=null)box.append(make('p','Completion estimate '+r.prior.toFixed(2)+' → '+
+      r.estimate.toFixed(2)+' · '+num(r.support)+' outcomes · '+(r.masked?'hidden from planner':'available to planner')));
+  }
   if(e.recall?.length){
-    const box=$('recalled');box.replaceChildren(make('label','Earlier observations'));
+    box.append(make('label','Earlier observations'));
     for(const memory of e.recall){
-      box.append(make('p','#'+memory.id+' · '+memory.stream+' · '+memory.symbols.join(' · ')));
+      const age=e.timing?.active-memory.stamp;
+      box.append(make('p','#'+memory.id+' · '+memory.stream+(Number.isFinite(age)?' · '+duration(age)+' ago':'')+
+        ' · '+memory.symbols.join(' · ')));
     }
   }
   set('input',e.input);set('choice',e.topic==='Review'?'Reviewing memories':output(e));

@@ -1,5 +1,5 @@
 FROM python:3.12-slim
 WORKDIR /viewer
-COPY index.html app.css app.js play.js shared.html shared.js server.py ./
+COPY index.html app.css app.js play.js shared.html shared.js returns.html returns.js returns.json server.py ./
 USER 10001:10001
 CMD ["python","-B","server.py"]

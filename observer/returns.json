@@ -1,0 +1,1204 @@
+{
+  "0": {
+    "runs": {
+      "earlier": {
+        "bytes": 129572864,
+        "choices": 1909,
+        "definitions": 5943,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1568,
+            "first_progress": 15,
+            "stages": [
+              8,
+              6,
+              6,
+              6,
+              6
+            ],
+            "wrong": 25
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 833,
+            "first_progress": 6,
+            "stages": [
+              3,
+              1,
+              1,
+              1,
+              1
+            ],
+            "wrong": 14
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 364,
+            "first_progress": 5,
+            "stages": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "wrong": 4
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 371,
+            "first_progress": 4,
+            "stages": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "wrong": 7
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 97,
+            "first_progress": 5,
+            "stages": [
+              10,
+              8,
+              8,
+              8,
+              8
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 244,
+            "first_progress": 2,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 7
+          }
+        }
+      },
+      "intent": {
+        "bytes": 130273280,
+        "choices": 2412,
+        "definitions": 6209,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1692,
+            "first_progress": 9,
+            "stages": [
+              5,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 25
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 841,
+            "first_progress": 5,
+            "stages": [
+              4,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 16
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 381,
+            "first_progress": 1,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 5
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 470,
+            "first_progress": 3,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 346,
+            "first_progress": 2,
+            "stages": [
+              10,
+              6,
+              4,
+              3,
+              2
+            ],
+            "wrong": 2
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 374,
+            "first_progress": 0,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 5
+          }
+        }
+      },
+      "masked": {
+        "bytes": 126615552,
+        "choices": 2213,
+        "definitions": 6176,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1673,
+            "first_progress": 8,
+            "stages": [
+              5,
+              3,
+              2,
+              0,
+              0
+            ],
+            "wrong": 22
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 870,
+            "first_progress": 3,
+            "stages": [
+              5,
+              3,
+              2,
+              0,
+              0
+            ],
+            "wrong": 11
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 426,
+            "first_progress": 3,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 377,
+            "first_progress": 2,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 7
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 311,
+            "first_progress": 1,
+            "stages": [
+              10,
+              5,
+              4,
+              4,
+              4
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 229,
+            "first_progress": 0,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 8
+          }
+        }
+      },
+      "noBell": {
+        "bytes": 123109376,
+        "choices": 1693,
+        "definitions": 6047,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1362,
+            "first_progress": 23,
+            "stages": [
+              22,
+              22,
+              22,
+              20,
+              20
+            ],
+            "wrong": 19
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 655,
+            "first_progress": 1,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 17
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 328,
+            "first_progress": 12,
+            "stages": [
+              11,
+              11,
+              11,
+              10,
+              10
+            ],
+            "wrong": 1
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 379,
+            "first_progress": 10,
+            "stages": [
+              11,
+              11,
+              11,
+              10,
+              10
+            ],
+            "wrong": 1
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 40,
+            "first_progress": 8,
+            "stages": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "wrong": 0
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 291,
+            "first_progress": 4,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          }
+        },
+        "omitted": 222
+      },
+      "noBox": {
+        "bytes": 123076608,
+        "choices": 1669,
+        "definitions": 6196,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1331,
+            "first_progress": 37,
+            "stages": [
+              46,
+              45,
+              44,
+              40,
+              40
+            ],
+            "wrong": 3
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 539,
+            "first_progress": 21,
+            "stages": [
+              26,
+              26,
+              26,
+              26,
+              26
+            ],
+            "wrong": 0
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 360,
+            "first_progress": 10,
+            "stages": [
+              11,
+              11,
+              11,
+              8,
+              8
+            ],
+            "wrong": 2
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 432,
+            "first_progress": 6,
+            "stages": [
+              9,
+              8,
+              7,
+              6,
+              6
+            ],
+            "wrong": 1
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 51,
+            "first_progress": 5,
+            "stages": [
+              10,
+              9,
+              9,
+              9,
+              9
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 287,
+            "first_progress": 6,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          }
+        },
+        "omitted": 211
+      },
+      "prospective": {
+        "bytes": 128376832,
+        "choices": 2067,
+        "definitions": 6182,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1390,
+            "first_progress": 8,
+            "stages": [
+              3,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 28
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 666,
+            "first_progress": 4,
+            "stages": [
+              3,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 16
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 347,
+            "first_progress": 1,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 377,
+            "first_progress": 3,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 306,
+            "first_progress": 2,
+            "stages": [
+              10,
+              5,
+              5,
+              5,
+              5
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 371,
+            "first_progress": 1,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          }
+        }
+      },
+      "recall": {
+        "bytes": 116244480,
+        "choices": 2147,
+        "definitions": 6147,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1559,
+            "first_progress": 15,
+            "stages": [
+              6,
+              2,
+              2,
+              0,
+              0
+            ],
+            "wrong": 26
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 848,
+            "first_progress": 6,
+            "stages": [
+              4,
+              2,
+              2,
+              0,
+              0
+            ],
+            "wrong": 13
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 364,
+            "first_progress": 3,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 347,
+            "first_progress": 6,
+            "stages": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 7
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 254,
+            "first_progress": 2,
+            "stages": [
+              10,
+              5,
+              4,
+              4,
+              4
+            ],
+            "wrong": 2
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 334,
+            "first_progress": 0,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          }
+        }
+      },
+      "reference": {
+        "bytes": 104280064,
+        "choices": 2433,
+        "definitions": 6313,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1813,
+            "first_progress": 5,
+            "stages": [
+              4,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 23
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 902,
+            "first_progress": 0,
+            "stages": [
+              3,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 13
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 409,
+            "first_progress": 3,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 5
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 502,
+            "first_progress": 2,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 5
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 298,
+            "first_progress": 1,
+            "stages": [
+              10,
+              6,
+              4,
+              4,
+              4
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 322,
+            "first_progress": 3,
+            "stages": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "wrong": 6
+          }
+        }
+      },
+      "restored": {
+        "bytes": 122302464,
+        "choices": 1618,
+        "definitions": 6235,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1210,
+            "first_progress": 43,
+            "stages": [
+              48,
+              48,
+              45,
+              41,
+              41
+            ],
+            "wrong": 4
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 485,
+            "first_progress": 24,
+            "stages": [
+              26,
+              26,
+              26,
+              25,
+              25
+            ],
+            "wrong": 0
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 331,
+            "first_progress": 11,
+            "stages": [
+              11,
+              11,
+              11,
+              10,
+              10
+            ],
+            "wrong": 1
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 394,
+            "first_progress": 8,
+            "stages": [
+              11,
+              11,
+              8,
+              6,
+              6
+            ],
+            "wrong": 3
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 65,
+            "first_progress": 6,
+            "stages": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "wrong": 0
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 343,
+            "first_progress": 4,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          }
+        }
+      },
+      "visible": {
+        "bytes": 122298368,
+        "choices": 1618,
+        "definitions": 6235,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1210,
+            "first_progress": 43,
+            "stages": [
+              48,
+              48,
+              45,
+              41,
+              41
+            ],
+            "wrong": 4
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 485,
+            "first_progress": 24,
+            "stages": [
+              26,
+              26,
+              26,
+              25,
+              25
+            ],
+            "wrong": 0
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 331,
+            "first_progress": 11,
+            "stages": [
+              11,
+              11,
+              11,
+              10,
+              10
+            ],
+            "wrong": 1
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 394,
+            "first_progress": 8,
+            "stages": [
+              11,
+              11,
+              8,
+              6,
+              6
+            ],
+            "wrong": 3
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 65,
+            "first_progress": 6,
+            "stages": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "wrong": 0
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 343,
+            "first_progress": 4,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          }
+        }
+      },
+      "withheld": {
+        "bytes": 127434752,
+        "choices": 2213,
+        "definitions": 6176,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1673,
+            "first_progress": 8,
+            "stages": [
+              5,
+              3,
+              2,
+              0,
+              0
+            ],
+            "wrong": 22
+          },
+          "far/bell": {
+            "assigned": 26,
+            "choices": 870,
+            "first_progress": 3,
+            "stages": [
+              5,
+              3,
+              2,
+              0,
+              0
+            ],
+            "wrong": 11
+          },
+          "far/drum": {
+            "assigned": 12,
+            "choices": 426,
+            "first_progress": 3,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 377,
+            "first_progress": 2,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 7
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 311,
+            "first_progress": 1,
+            "stages": [
+              10,
+              5,
+              4,
+              4,
+              4
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 229,
+            "first_progress": 0,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 8
+          }
+        }
+      }
+    },
+    "schedule": "068d5a42cab9386d9f85895d36bdf4c1d618757a75a394b70d03547613e84d4f"
+  },
+  "1": {
+    "runs": {
+      "reference": {
+        "bytes": 95387648,
+        "choices": 2238,
+        "definitions": 6136,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1569,
+            "first_progress": 9,
+            "stages": [
+              6,
+              2,
+              2,
+              0,
+              0
+            ],
+            "wrong": 25
+          },
+          "far/bell": {
+            "assigned": 25,
+            "choices": 781,
+            "first_progress": 4,
+            "stages": [
+              6,
+              2,
+              2,
+              0,
+              0
+            ],
+            "wrong": 13
+          },
+          "far/drum": {
+            "assigned": 13,
+            "choices": 381,
+            "first_progress": 4,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 407,
+            "first_progress": 1,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 359,
+            "first_progress": 0,
+            "stages": [
+              10,
+              6,
+              4,
+              4,
+              4
+            ],
+            "wrong": 0
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 310,
+            "first_progress": 2,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          }
+        }
+      },
+      "visible": {
+        "bytes": 119418880,
+        "choices": 1519,
+        "definitions": 6163,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1240,
+            "first_progress": 45,
+            "stages": [
+              48,
+              48,
+              47,
+              41,
+              41
+            ],
+            "wrong": 4
+          },
+          "far/bell": {
+            "assigned": 25,
+            "choices": 462,
+            "first_progress": 23,
+            "stages": [
+              24,
+              24,
+              24,
+              24,
+              24
+            ],
+            "wrong": 1
+          },
+          "far/drum": {
+            "assigned": 13,
+            "choices": 370,
+            "first_progress": 13,
+            "stages": [
+              12,
+              12,
+              12,
+              8,
+              8
+            ],
+            "wrong": 2
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 408,
+            "first_progress": 9,
+            "stages": [
+              12,
+              12,
+              11,
+              9,
+              9
+            ],
+            "wrong": 1
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 44,
+            "first_progress": 9,
+            "stages": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "wrong": 0
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 235,
+            "first_progress": 4,
+            "stages": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 8
+          }
+        }
+      },
+      "withheld": {
+        "bytes": 123031552,
+        "choices": 2279,
+        "definitions": 6164,
+        "groups": {
+          "far": {
+            "assigned": 50,
+            "choices": 1660,
+            "first_progress": 12,
+            "stages": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 24
+          },
+          "far/bell": {
+            "assigned": 25,
+            "choices": 763,
+            "first_progress": 6,
+            "stages": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 14
+          },
+          "far/drum": {
+            "assigned": 13,
+            "choices": 441,
+            "first_progress": 2,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 6
+          },
+          "far/rope": {
+            "assigned": 12,
+            "choices": 456,
+            "first_progress": 4,
+            "stages": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          },
+          "near": {
+            "assigned": 10,
+            "choices": 297,
+            "first_progress": 1,
+            "stages": [
+              10,
+              7,
+              6,
+              6,
+              6
+            ],
+            "wrong": 1
+          },
+          "unseen": {
+            "assigned": 10,
+            "choices": 322,
+            "first_progress": 3,
+            "stages": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wrong": 4
+          }
+        }
+      }
+    },
+    "schedule": "6bde07ce5533fd9ffacf637a90c97ac04d42244798a4a926f6d022a15221e311"
+  }
+}

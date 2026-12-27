@@ -1,0 +1,136 @@
+{
+  "observed_farm": false,
+  "farm": null,
+  "farm_delta": null,
+  "body": {
+    "energy": 0.1524999999999999,
+    "digestive": 0.0,
+    "at": 22254.668779970147,
+    "restricted": false,
+    "portions": {
+      "ration": 0,
+      "pellet": 3
+    },
+    "nutrition": {
+      "ration": 0.5,
+      "pellet": 0.0
+    },
+    "loads": {
+      "bell": 0.15,
+      "box": 0.25,
+      "drum": 0.55,
+      "harp": 0.2,
+      "pellet": 0.15,
+      "ration": 0.65,
+      "rope": 0.15,
+      "toy": 0.25
+    },
+    "mode": "control",
+    "start": 20454.668779970147,
+    "intakes": [
+      [
+        0.0,
+        0.5
+      ],
+      [
+        2.0,
+        0.5
+      ],
+      [
+        6.0,
+        0.5
+      ]
+    ],
+    "load_seed": 0,
+    "effort": null,
+    "initial_hand": "ration"
+  },
+  "body_outcomes": {
+    "consumption_attempts": 58,
+    "successful_consumptions": 3,
+    "consumptions_below_half_energy": 0,
+    "lift_attempts": 46,
+    "failed_lifts": 0,
+    "completed_lifts": 46,
+    "lifts_per_hour": 92.0,
+    "before_900": {
+      "choices": 353,
+      "pending": 0,
+      "available": 4,
+      "early_available": 4,
+      "early_intakes": 3,
+      "intakes": 3,
+      "nutritious_intakes": 3,
+      "attempts": 18,
+      "lifted": 18
+    },
+    "after_900": {
+      "choices": 329,
+      "pending": 0,
+      "attempts": 28,
+      "lifted": 28
+    }
+  },
+  "source": "pre-repack",
+  "variant": "reference",
+  "start": 7274,
+  "choices": 682,
+  "virtual_waits": true,
+  "stop_reason": "time limit",
+  "simulated_seconds": 1800.0,
+  "actions": {
+    "consume": 58,
+    "open north": 25,
+    "close north": 25,
+    "talk": 41,
+    "east": 47,
+    "west": 46,
+    "review": 47,
+    "wait": 48,
+    "south": 46,
+    "drop": 47,
+    "request": 20,
+    "take": 46,
+    "trade": 29,
+    "north": 46,
+    "close west": 32,
+    "open west": 31,
+    "listen": 28,
+    "close east": 1,
+    "open east": 1,
+    "reread": 2,
+    "open book stories": 2,
+    "close south": 2,
+    "open south": 2,
+    "open book grammar": 2,
+    "next page": 2,
+    "previous page": 2,
+    "open book arithmetic": 2,
+    "open book science": 2
+  },
+  "outcomes": {
+    "new_effects": 10,
+    "skill_uses": 1,
+    "predictions": 80,
+    "matches": 71,
+    "task_steps": 508,
+    "deliveries": 19,
+    "correct_deliveries": 1,
+    "reads": 14
+  },
+  "practice": {
+    "Chat": 41,
+    "Chat_correct": 41,
+    "Timing": 28,
+    "Timing_correct": 28
+  },
+  "distinct_passages": 6,
+  "locations": 14,
+  "effects": 55,
+  "definitions": 5388,
+  "pathways": 1779,
+  "evaluated": 1008,
+  "controller": null,
+  "bytes": 98377728,
+  "snapshot": "timed-held-control"
+}
