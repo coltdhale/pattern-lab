@@ -125,9 +125,16 @@ def fork(name, branch, variant=None):
     print('Created', project, 'without starting it.')
 
 
-def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False, seconds=None, probes=None, seed=0):
+def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False,
+          seconds=None, probes=None, seed=0, omit_history_symbol=None, load_seed=None,
+          recovery_from=None, observed_farm=False, hold_material=None, sampled=False):
+    held, omit = hold_material, omit_history_symbol
     if save_as and (VAULT/label(save_as)).exists():
         raise FileExistsError(save_as)
+    if held and not body:
+        raise ValueError('A starting material requires a body trial')
+    if observed_farm:
+        farm = True
     if probes is not None:
         if not 1 <= probes <= 140 or not 0 <= seed <= 2147483647 or farm or body or seconds is not None:
             raise ValueError('Use 1–140 distant probes in the ordinary world with a nonnegative seed')
@@ -138,9 +145,27 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
     if seconds is not None and not 0 < seconds <= 604800:
         raise ValueError('Expected simulated duration within seven days')
     manifest = verify(name)
+    if load_seed is not None and (not body or not 0 <= load_seed <= 2147483647):
+        raise ValueError('Use a nonnegative load seed in a body trial')
+    recovery = None
+    if recovery_from:
+        if body != 'independent' or seconds is None:
+            raise ValueError('A recorded recovery requires --body independent and --seconds')
+        verify(recovery_from)
+        prior = inspect(VAULT/recovery_from/'current.kev')
+        physical = prior['playground'].get('body') or {}
+        if (not prior.get('lineage') or prior['lineage'][-1]['digest'] != manifest['sha256']['current.kev']
+                or physical.get('mode') != 'restricted' or 'intakes' not in physical
+                or load_seed != physical.get('load_seed') or held != physical.get('initial_hand')
+                or prior.get('variant','reference') != variant
+                or abs(physical['at'] - physical['start'] - seconds) > 1e-5):
+            raise ValueError('Recovery copy must share a parent, load seed and time horizon')
+        recovery = physical['intakes']
     if not image:
         image = subprocess.check_output(['docker','build','-q','-f','Dockerfile.resident','.'],
                                         cwd=ROOT, text=True).strip()
+    # Resolve a mutable tag once and launch exactly the revision in the report.
+    image = subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',image], text=True).strip()
     with ExitStack() as stack:
         source = stack.enter_context((VAULT/name/'current.kev').open('rb'))
         command = ['docker','run','-i','--rm','--init','--read-only','--network','none',
@@ -149,6 +174,9 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
                         '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
                         '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001',
                         '-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
+        if omit:
+            if not history or not re.fullmatch('[a-zA-Z0-9_-]{1,32}/[a-zA-Z0-9_-]{1,32}', omit):
+                raise ValueError('Mask one historical role/value on a history-enabled copy')
         if history or probes:
             if history and variant not in ('recall','prospective','intent','masked','relational','withheld'):
                 raise ValueError('History import requires the recall variant')
@@ -158,15 +186,27 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
             journal_copy.chmod(0o444)
             command += ['-v',str(journal_copy)+':/history/actions.jsonl:ro']
         command += ['--entrypoint','python',image,'-B','-m','trial',
-                        name,manifest['sha256']['current.kev'],str(steps),variant]
+                        name,manifest['sha256']['current.kev'],str(steps),variant,'--image-id',image]
+        if sampled or held:
+            command.append('--sampled')
         if probes:
             command.extend(['--probes', str(probes), '--seed', str(seed)])
         if farm:
             command.append('--farm')
+            if observed_farm or body:
+                command.append('--observed-farm')
         if body:
             command.extend(['--physics', body])
+            if held:
+                command.extend(['--hold-material',held])
+            if load_seed is not None:
+                command.extend(['--load-seed', str(load_seed)])
+            if recovery is not None:
+                command.extend(['--recovery', json.dumps(recovery)])
         if history:
             command.append('--history')
+            if omit:
+                command.extend(['--omit-history-symbol', omit])
         if seconds is not None:
             command.extend(['--seconds', str(seconds)])
         if not save_as:
@@ -309,17 +349,23 @@ def main():
     branch = commands.add_parser('fork')
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
-    branch.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
+    branch.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
     horizon = run.add_mutually_exclusive_group()
     horizon.add_argument('--steps',type=int,default=300)
     horizon.add_argument('--probes',type=int,help='Assigned distant requests plus nearby and unseen controls')
     run.add_argument('--seed',type=int,default=0,help='Paired probe schedule seed')
-    run.add_argument('--variant',choices=['reference','context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'],default='reference')
+    run.add_argument('--variant',choices=['reference','context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'],default='reference')
     run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
+    run.add_argument('--observed-farm',action='store_true',help='Present physical harvest effects without signed credit or site IDs')
     run.add_argument('--body', choices=['restricted', 'control', 'independent', 'reversal'], help='Enable the experimental body')
+    run.add_argument('--hold-material',choices=['ration','pellet'],help='Give all matched copies an initial consumption opportunity')
+    run.add_argument('--load-seed',type=int,help='Use shuffled loads and timed physical effort in body trials')
+    run.add_argument('--recovery-from',type=label,help='Replay the intake schedule of a matched restricted checkpoint')
+    run.add_argument('--sampled',action='store_true',help='Sample graph and save every 120 choices, as in probe and held-material trials')
     run.add_argument('--history', action='store_true', help='Import the parent journal observations into recall')
+    run.add_argument('--omit-history-symbol',help='Exclude one exact role/value from imported observations only')
     run.add_argument('--seconds', type=float, help='Stop at this simulated-time horizon, subject to the choice limit')
     run.add_argument('--save-as',type=label)
     run.add_argument('--image',help='Existing resident image for a reproducible comparison')
@@ -337,7 +383,7 @@ def main():
     if args.op == 'shared-trial':
         shared_trial(args.first, args.second, args.steps, args.image, args.save_as, args.resume, args.feed, args.pace, args.messages)
     elif args.op == 'trial':
-        trial(args.name, args.steps, args.variant, args.save_as, args.image, args.farm, args.body, args.history, args.seconds, args.probes, args.seed)
+        trial(**{key:value for key, value in vars(args).items() if key != 'op'})
     elif args.op == 'fork':
         fork(args.name, args.branch, args.variant)
     else:

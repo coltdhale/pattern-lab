@@ -116,3 +116,39 @@ class DelayedFeedback(unittest.TestCase):
             book.predict(dict(symbols=['signal/M']),['x','y'])
             self.assertGreater(sign*book.votes['x'],0)
             self.assertEqual(book.votes['y'],0)
+
+
+class ObservedFarm(unittest.TestCase):
+    def test_observed_mode_exposes_material_effects_without_site_or_signed_grade(self):
+        sim = Playground(create())
+        farm.install(sim.s, 0)
+        sim.s['farm']['observed_only'] = True
+        self.assertFalse(any(s.startswith('site/') for s in sim.observation()['symbols']))
+        for action in ('plant','harvest','plant','water','water'):
+            effect = sim.act(action)
+            self.assertIsNone(sim.consequence)
+            self.assertEqual(len(effect), 4)
+            if action == 'harvest':
+                self.assertEqual(effect[-1], 0)
+        sim.advance(24)
+        self.assertEqual(sim.act('harvest')[-1], 2)
+        self.assertIsNone(sim.consequence)
+
+    def test_timing_hypotheses_use_only_previous_local_actions_across_restore(self):
+        from pattern_lab.self_direction import ContextBank
+        state = {}
+        bank = ContextBank(state, timed=True)
+        item = dict(stream='s', sensors=[0., 1.], timing=dict(active=1))
+        bank.prepare(item, ['xyz', 'other'])
+        self.assertFalse(any(k.startswith('elapsed/') for k in bank.fields))
+        bank.learn('xyz', None, dict(correct=None))
+        later = dict(item, timing=dict(active=10))
+        restored = ContextBank(json.loads(json.dumps(state)), timed=True)
+        restored.prepare(dict(later, sensors=[1., 1.]), ['other'])
+        self.assertNotIn('elapsed/xyz', restored.fields)
+        restored.prepare(later, ['other'])
+        self.assertEqual(restored.fields['elapsed/xyz'], 3)
+        self.assertNotIn('elapsed/other', restored.fields)
+        before = ContextBank(state)
+        before.prepare(later, ['other'])
+        self.assertNotIn('elapsed/xyz', before.fields)

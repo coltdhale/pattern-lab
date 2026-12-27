@@ -69,7 +69,8 @@ def symbols(farm, site):
     plot = farm['beds'].get(site)
     if not plot:
         return []
-    return ['site/'+site,'stage/'+stage(plot),'moisture/'+str(plot['moisture']),
+    prefix = [] if farm.get('observed_only') else ['site/'+site]
+    return prefix + ['stage/'+stage(plot),'moisture/'+str(plot['moisture']),
             'rain/'+str(int(farm['rain'])), 'seeds/'+str(farm['seeds']),
             'water/'+str(farm['water']), 'food/'+str(farm['food'])]
 
@@ -100,5 +101,8 @@ def interact(farm, site, action, step):
                             away=plot.get('away',False), produce=produce)
         detail = f"Harvested {produce} · {stage(plot)}"
         farm['beds'][site] = plot = dict(bed(), moisture=plot['moisture'])
+    if farm.get('observed_only'):
+        # Only physical changes, without an experimenter-supplied site or sign.
+        return ['plot',stage(plot),plot['moisture'],produce if action == 'harvest' else None], detail, None
     effect = ['plot',site,stage(plot),plot['moisture'],result]
     return effect, detail, dict(site=site, value=result)

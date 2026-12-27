@@ -10,6 +10,7 @@ import random
 
 from .live_arithmetic import LiveArithmetic, expression, complexity, freeze
 from .live_features import Firing
+from .elapsed import scale
 
 
 def fields(symbols):
@@ -43,8 +44,9 @@ def put(mapping, name, value, limit):
 class ContextBank:
     """Each available clue predicts the last effect seen in its own context."""
 
-    def __init__(self, data):
+    def __init__(self, data, timed=False):
         self.data = data
+        self.timed = timed
         self.history = data.setdefault('history', {})
         self.models = data.setdefault('models', {})
         self.scores = data.setdefault('scores', {})
@@ -53,6 +55,17 @@ class ContextBank:
         self.fields = {'position':item.get('sensors'), 'past':self.data.get('last'), 'any':None}
         self.fields.update(('field/'+k,v) for k,v in fields(item.get('symbols')).items())
         self.fields.update(('past/'+k,v) for k,v in self.history.items())
+        # A time feature is derived from local observation channels, never
+        # from transaction IDs, world ticks or an assessor's completion key.
+        self.clock = None
+        if self.timed and item.get('timing') and len(item.get('sensors') or []) >= 2:
+            position = key([item['stream'], *item['sensors'][:2]])
+            now = item['timing']['active']
+            self.clock = position, now
+            past = self.data.get('clocks', {}).get(position, {})
+            for op, at in past.items():
+                if now >= at:
+                    self.fields['elapsed/'+op] = scale(now-at)
         self.issued = {}
         for action in options:
             estimates = []
@@ -65,6 +78,12 @@ class ContextBank:
 
     def learn(self, action, effect, baseline):
         candidates = self.issued[action]
+        if self.clock:
+            position, now = self.clock
+            clocks = self.data.setdefault('clocks', {})
+            local = clocks.get(position, {})
+            put(local, action, now, 32)
+            put(clocks, position, local, 256)
         for _, label, guess, *_ in candidates:
             name = key([action,label])
             hits,n,fast,slow = self.scores.get(name,[0,0,.5,.5])
@@ -228,13 +247,13 @@ class FormulaBank:
 class Direction:
     """One experimental controller per resident, with separate reward scopes."""
 
-    def __init__(self, db, adaptive, delayed=False):
+    def __init__(self, db, adaptive, delayed=False, timed=False):
         self.db = db
         self.adaptive = adaptive
         db.execute('CREATE TABLE IF NOT EXISTS direction_state (id INTEGER PRIMARY KEY, body TEXT)')
         row = db.execute('SELECT body FROM direction_state WHERE id=1').fetchone()
         self.data = json.loads(row[0]) if row else {}
-        self.context = ContextBank(self.data.setdefault('context',{}))
+        self.context = ContextBank(self.data.setdefault('context',{}), timed)
         self.banks = {k:FormulaBank(v) for k,v in self.data.setdefault('banks',{}).items()}
         self.bank = None
         self.delayed = Consequences(self.data.setdefault('delayed',{})) if delayed else None

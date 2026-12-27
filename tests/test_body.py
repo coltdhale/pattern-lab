@@ -88,9 +88,6 @@ class FeedbackInvariants(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rewards[0], rewards[1])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 class IndependentConditions(unittest.TestCase):
     def test_external_recovery_does_not_depend_on_ingestion_or_tick_size(self):
         state = create()
@@ -111,3 +108,98 @@ class IndependentConditions(unittest.TestCase):
         body.advance(model, 900)
         body.advance(model, 905)
         self.assertEqual(model['nutrition']['pellet'], .5)
+
+
+class TimedEffort(unittest.TestCase):
+    def setUp(self):
+        self.state = create()
+        body.install(self.state, load_seed=3)
+        self.world = Playground(self.state)
+        self.physics = self.state['body']
+
+    def test_matched_opportunity_preserves_inventory_without_consuming(self):
+        fresh = create()
+        fresh['hand'] = 'bell'
+        del fresh['items']['bell']
+        body.install(fresh, held='ration')
+        self.assertEqual(fresh['hand'], 'ration')
+        self.assertIn('bell', fresh['items'])
+        self.assertNotIn('ration', fresh['items'])
+        self.assertEqual(len(set(fresh['items'].values())), len(fresh['items']))
+        self.assertEqual(fresh['body']['intakes'], [])
+        self.assertEqual(fresh['body']['portions']['ration'], 3)
+        self.assertIn('consume', Playground(fresh).menu())
+        with self.assertRaises(ValueError):
+            body.install(fresh, held='pellet')
+
+    def test_same_menu_and_partial_lift_survives_snapshot(self):
+        self.state['tile'] = self.state['items']['drum']
+        self.physics['energy'] = self.physics['loads']['drum'] + .1
+        control = json.loads(json.dumps(self.state))
+        control['body']['restricted'] = False
+        self.assertEqual(self.world.observation(), Playground(control).observation())
+        self.assertEqual(Playground(control).act('take'), ['holding','drum'])
+        self.assertIsNone(self.world.act('take'))
+        self.world.advance(1)
+        self.assertGreater(self.physics['effort']['progress'], 0)
+        self.assertLess(self.physics['effort']['progress'], 1)
+        restored = Playground(json.loads(json.dumps(self.state)))
+        for sim in (self.world, restored):
+            sim.advance(4)
+            self.assertEqual(sim.act('take'), ['holding','drum'])
+            self.assertIsNone(sim.s['body']['effort'])
+        self.assertEqual(self.state, restored.s)
+
+    def test_interrupt_or_finish_slow_loaded_movement(self):
+        self.world.act('take')
+        self.physics['energy'] = 0
+        tile = self.state['tile']
+        self.assertIsNone(self.world.act('east'))
+        self.world.advance(4)
+        self.assertEqual(tile, self.state['tile'])
+        self.world.act('wait')
+        self.assertIsNone(self.physics['effort'])
+        self.assertIsNone(self.world.act('east'))
+        self.world.advance(15)
+        self.assertEqual(self.world.act('east')[0], 'position')
+        self.assertEqual(self.state['hand'], 'ration')
+        self.assertEqual(tile+1, self.state['tile'])
+
+    def test_depleted_body_still_has_a_physical_recovery_path(self):
+        self.physics['energy'] = 0
+        self.assertIsNone(self.world.act('take'))
+        self.assertEqual(self.world.act('consume'), ['consume','ration'])
+        self.assertEqual(self.physics['energy'], 0)
+        self.world.advance(60)
+        self.assertGreater(self.physics['energy'], 0)
+        self.assertEqual(self.physics['intakes'], [[0, .5]])
+        self.assertEqual(self.physics['portions']['ration'], 2)
+
+    def test_matched_doses_ignore_own_intake_and_apply_once_at_boundaries(self):
+        state = create()
+        body.install(state, elapsed=10, mode='independent', recovery=[[0,.5],[30,.5],[30,.5]])
+        p = state['body']
+        body.advance(p, 10)
+        self.assertEqual(p['digestive'], .5)
+        body.consume(p, 'ration')
+        body.advance(p, 40)
+        self.assertAlmostEqual(p['digestive'], 1.44)
+        restored = json.loads(json.dumps(p))
+        for _ in range(3):
+            body.advance(restored, 40)
+        self.assertEqual(restored, p)
+        self.assertEqual(p['recovered'], 3)
+        self.assertEqual(p['intakes'], [])
+        with self.assertRaises(ValueError):
+            body.install(state, mode='independent', recovery=[])
+
+    def test_empty_recovery_recording_does_not_install_default_pulses(self):
+        state = create()
+        body.install(state, mode='independent', recovery=[])
+        body.advance(state['body'], 1600)
+        self.assertAlmostEqual(state['body']['energy'], .2)
+        self.assertEqual(state['body']['recovered'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -9,6 +9,7 @@ class EpisodicMemory:
         db.executescript('''
             CREATE TABLE IF NOT EXISTS episode_observations (
                 id INTEGER PRIMARY KEY, stream TEXT, stamp REAL, symbols TEXT, sensors TEXT);
+            CREATE TABLE IF NOT EXISTS episode_boundaries (stream TEXT PRIMARY KEY, id INTEGER);
             CREATE TABLE IF NOT EXISTS episode_menus (id INTEGER PRIMARY KEY, actions TEXT);
             CREATE TABLE IF NOT EXISTS episode_terms (
                 episode INTEGER, role TEXT, value TEXT,
@@ -35,6 +36,9 @@ class EpisodicMemory:
             inserted = self.db.execute('INSERT OR IGNORE INTO episode_observations VALUES (?,?,?,?,?)',
                                        (ident, item.get('stream'), stamp, json.dumps(symbols),
                                         json.dumps(item.get('sensors'))))
+            if item.get('reset_context'):
+                self.db.execute('''INSERT INTO episode_boundaries VALUES (?,?)
+                    ON CONFLICT(stream) DO UPDATE SET id=max(id, excluded.id)''', (item['stream'], ident))
             if item.get('actions'):
                 self.db.execute('INSERT OR IGNORE INTO episode_menus VALUES (?,?)',
                                 (ident, json.dumps(item['actions'])))

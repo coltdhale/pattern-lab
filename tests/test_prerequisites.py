@@ -87,3 +87,14 @@ class LearnedPrerequisites(unittest.TestCase):
         apply_forecast(plan, forecast)
         self.assertEqual(forecast['go']['value'], hidden['estimate'])
         self.assertEqual(forecast['rest'], dict(value=0,support=0))
+
+    def test_context_reset_reopens_unconfirmed_evidence_without_erasing_history(self):
+        self.teach()
+        self.add(10, ['seen/_'], 1)
+        self.assertIsNone(self.planner.predict(self.item, 11))
+        start = dict(self.item, reset_context=True)
+        self.assertEqual(self.planner.predict(start, 11)['evidence'], 9)
+        self.memory.record(11, start, 11)
+        self.assertEqual(self.planner.predict(self.item, 12)['evidence'], 9)
+        self.add(12, ['seen/z'], 1)
+        self.assertIsNone(self.planner.predict(self.item, 13))

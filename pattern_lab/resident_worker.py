@@ -165,9 +165,10 @@ class Student:
         self.graph_bytes = 0
         self.database_bytes = stats(self.engine)['bytes']
         self.engine.sensory.elastic = True
-        if variant not in ('reference','context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'):
+        if variant not in ('reference','context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'):
             raise ValueError('Invalid variant')
-        self.direction = Direction(db,variant!='context',variant=='delayed') if variant in ('context','adaptive','delayed') else None
+        self.direction = (Direction(db, variant in ('adaptive','delayed'), variant=='delayed', variant=='elapsed')
+                          if variant in ('context','elapsed','adaptive','delayed') else None)
         self.episodic = EpisodicMemory(db) if variant in ('recall','prospective','intent','masked','relational','withheld') else None
         self.prospective = variant in ('prospective','intent','masked','relational','withheld')
         self.intention = variant in ('intent','masked')
@@ -256,6 +257,12 @@ class Student:
                     rule=evidence.get('rule') if isinstance(evidence, dict) else None,
                     active=active[:100], resources=d['resources'], memory=len(d['memory']['ages']),
                     skill=d['skill'], count=stats(self.engine))
+        if self.direction and item['stream']=='playground' and self.explorer.pending:
+            candidates = self.direction.context.issued[d['action']]
+            _, previous = self.explorer.pending
+            result['anticipation'] = dict(
+                known=bool(candidates or previous), clue=candidates[0][1] if candidates else None,
+                expected=candidates[0][2] if candidates else json.loads(previous[0]) if previous else None)
         if self.episodic:
             result['recall'] = recalled
             if trace:

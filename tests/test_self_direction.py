@@ -131,3 +131,23 @@ class Compaction(unittest.TestCase):
         self.assertLess(len(db.serialize()),before)
         self.assertEqual(db.execute('SELECT * FROM play_exposure').fetchall(),[('x','y',7)])
         self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
+
+
+class IssuedForecast(unittest.IsolatedAsyncioTestCase):
+    async def test_forecast_is_committed_before_observation_and_reuses_no_result(self):
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        student = Student(db, 'elapsed')
+        await student.engine.start()
+        self.addAsyncCleanup(student.engine.stop)
+        item = dict(stream='playground', sensors=[.3,.7], actions=['apply'], symbols=['color/green'])
+        first = await student.decide(item, [2,101])
+        self.assertFalse(first['anticipation']['known'])
+        await student.experience(['change',0])
+        next_ = await student.decide(item, [6,105])
+        self.assertTrue(next_['anticipation']['known'])
+        self.assertEqual(next_['anticipation']['expected'], ['change',0])
+        result = await student.experience(['change',2])
+        self.assertEqual(result['forecast']['expected'], next_['anticipation']['expected'])
+        self.assertFalse(result['forecast']['correct'])
+        self.assertFalse(result['controller']['scopes'])

@@ -97,7 +97,8 @@ class Playground:
             actions.extend(reading_actions(self.s))
         if 'farm' in self.s:
             actions.extend(farm.actions(self.s['farm'],str(self.s['tile'])))
-        if 'body' in self.s and self.s['hand'] is not None:
+        if 'body' in self.s and (self.s['hand'] is not None or
+                                 'load_seed' in self.s['body'] and self.at_hand() is not None):
             actions.append('consume')
         return actions + ['review', 'wait']
 
@@ -144,8 +145,14 @@ class Playground:
         request = s.get('request')
         s['delivery'] = None
         self.consequence = None
+        physical = s.get('body')
+        if physical and physical.get('effort') and physical['effort']['action'] != action:
+            physical['effort'] = None
         if 'farm' in s and action in farm.actions(s['farm'],str(tile)):
             effect, detail, self.consequence = farm.interact(s['farm'],str(tile),action,s['steps']+1)
+        elif (action in DIRECTIONS and physical and s['hand'] and
+              not body.work(physical, action, s['hand'], carrying=True)):
+            detail = 'Still moving the load'
         elif action in DIRECTIONS:
             pos, _ = self.neighbor(action)
             if 'farm' in s:
@@ -176,13 +183,12 @@ class Playground:
             effect = ['door', door['a'], door['b'], door['open']]
             detail = f"Door to {room(dst)} " + ('opened' if door['open'] else 'closed')
         elif action == 'consume' and 'body' in s:
-            consumed = body.consume(s['body'], s['hand'])
-            effect = ['consume', s['hand']] if consumed else None
+            material = s['hand'] or self.at_hand()
+            consumed = body.consume(s['body'], material)
+            effect = ['consume', material] if consumed else None
             detail = 'Consumed material' if consumed else 'Nothing available'
-        elif action == 'take' and 'body' in s and not body.lift(
-                s['body'], s['body']['loads'].get(self.at_hand(), 0.35)):
-            effect = None
-            detail = 'Attempted to lift; object stayed in place'
+        elif action == 'take' and physical and not body.work(physical, action, self.at_hand()):
+            detail = 'Still lifting' if physical.get('effort') else 'Attempted to lift; object stayed in place'
         elif action == 'take':
             item = self.at_hand()
             s['hand'] = item

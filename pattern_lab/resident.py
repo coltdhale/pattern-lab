@@ -54,7 +54,7 @@ def write(path, data, durable=False):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    if set(result) not in (required, required | {'recall'}, required | {'recall','route'}):
+    if set(result) not in (required, required | {'anticipation'}, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'recall' in result and (not isinstance(result['recall'], list) or len(result['recall']) > 4):
         raise ValueError('Invalid recall sample')
@@ -166,7 +166,7 @@ def fork(source, parent, digest, variant=None):
     if variant == 'delayed':
         state['with_farm'] = True
     if variant is not None:
-        if variant not in ('context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld') or state.get('variant',variant) != variant:
+        if variant not in ('context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld') or state.get('variant',variant) != variant:
             raise ValueError('Start each experiment from the same unmodified parent')
         state['variant'] = variant
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
@@ -316,11 +316,13 @@ class Residence:
         # Only the physical delay differs. The learner has to discover the mapping.
         delay = rng.choice((1.35, 5.25))
         self.state['timing'] = dict(start=time.time(), interval=None)
-        onset = time.monotonic()
+        # Real sessions include decision latency. A virtual session advances
+        # only through wait(), so host load cannot shorten its pulse.
+        onset = self.active()
         self.observe('Timing', dict(stream='pulse', goal='interval', sensors=[1.],
                              actions=['watch'], reset_context=True), 'First pulse',
                              lambda _: (0., False, None, 'Waiting for the second pulse'))
-        self.wait(delay - (time.monotonic() - onset))
+        self.wait(delay - (self.active() - onset))
         if self.stopping:
             return
 
@@ -396,7 +398,7 @@ class Residence:
         s = world.s
         world.advance(self.active() - s['epoch'])
         inputs = world.observation()
-        experiment = self.state.get('variant') in ('context', 'adaptive', 'delayed')
+        experiment = self.state.get('variant') in ('context', 'elapsed', 'adaptive', 'delayed')
         if experiment and s.get('request'):
             inputs['symbols'].append('remaining/'+str(s['request']['due']-s['steps']))
         name = world.company()
@@ -519,7 +521,7 @@ def main():
     parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
     parser.add_argument('--parent')
     parser.add_argument('--digest')
-    parser.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
+    parser.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
     args = parser.parse_args()
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

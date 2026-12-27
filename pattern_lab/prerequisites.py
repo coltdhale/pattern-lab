@@ -112,23 +112,28 @@ class Prerequisites:
                 queue.append((dest, actions + first + [action], support))
         return None
 
-    def sighting(self, stream, role, value, origin):
-        """Reject a remembered binding contradicted at its actual location."""
-        row = self.db.execute('''SELECT o.id,o.sensors,o.stamp FROM episode_terms t
+    def sighting(self, stream, role, value, origin, reset=False):
+        """A new context can reopen a hypothesis. A local contradiction vetoes it."""
+        boundary = self.db.execute('SELECT id FROM episode_boundaries WHERE stream=?', (stream,)).fetchone()
+        since = 2**63-1 if reset else (boundary[0] if boundary else 0)
+        # Keep distinct locations, so many repeats at one site cannot crowd
+        # all alternatives out. SQLite associates stamp with the maximal ID.
+        rows = self.db.execute("""SELECT max(o.id),json_extract(o.sensors,'$[0]') AS x,
+            json_extract(o.sensors,'$[1]') AS y,o.stamp FROM episode_terms t
             JOIN episode_observations o ON o.id=t.episode
-            WHERE t.value=? AND t.role=? AND o.stream=? ORDER BY t.episode DESC LIMIT 1''',
-                              (value, role, stream)).fetchone()
-        if not row:
-            return None
-        ident, raw, stamp = row
-        pos = tuple((json.loads(raw) or [])[:2])
-        if len(pos) != 2 or origin == pos:
-            return None
-        newer = self.db.execute('''SELECT 1 FROM episode_observations o
-            JOIN episode_terms t ON t.episode=o.id
-            WHERE o.stream=? AND json_extract(o.sensors,'$[0]')=? AND json_extract(o.sensors,'$[1]')=?
-            AND o.id>? AND t.role=? AND t.value<>? LIMIT 1''', (stream, *pos, ident, role, value)).fetchone()
-        return None if newer else (ident, pos, stamp)
+            WHERE t.value=? AND t.role=? AND o.stream=? GROUP BY x,y
+            ORDER BY max(o.id) DESC LIMIT 8""", (value, role, stream))
+        for ident, x, y, stamp in rows:
+            if x is None or y is None or origin == (x, y):
+                continue
+            newer = self.db.execute("""SELECT 1 FROM episode_observations o
+                JOIN episode_terms t ON t.episode=o.id
+                WHERE o.stream=? AND json_extract(o.sensors,'$[0]')=? AND json_extract(o.sensors,'$[1]')=?
+                AND o.id>? AND o.id>=? AND t.role=? AND t.value<>? LIMIT 1""",
+                                    (stream, x, y, ident, since, role, value)).fetchone()
+            if not newer:
+                return ident, (x, y), stamp
+        return None
 
     def predict(self, item, stamp, budget=64):
         """Propose one completion estimate and its chain of supporting evidence."""
@@ -189,7 +194,7 @@ class Prerequisites:
                                               terminal=evidence, value=value*probability,
                                               support=support, stage='transfer'))
                         break
-                    found = self.sighting(stream, role, required, origin)
+                    found = self.sighting(stream, role, required, origin, item.get('reset_context'))
                     if not found:
                         continue
                     ident, pos, at = found
