@@ -1,0 +1,48 @@
+{
+  "source": "before-campus",
+  "variant": "reference",
+  "start": 1842,
+  "choices": 300,
+  "virtual_waits": true,
+  "actions": {
+    "open book grammar": 29,
+    "reread": 28,
+    "open book stories": 28,
+    "open book arithmetic": 29,
+    "open book science": 30,
+    "next page": 32,
+    "previous page": 27,
+    "wait": 10,
+    "take": 7,
+    "look up toy": 8,
+    "east": 9,
+    "drop": 7,
+    "north": 9,
+    "west": 9,
+    "south": 9,
+    "review": 8,
+    "open south": 8,
+    "close south": 8,
+    "read": 5
+  },
+  "outcomes": {
+    "new_effects": 12,
+    "skill_uses": 0,
+    "reads": 203,
+    "predictions": 168,
+    "matches": 98
+  },
+  "practice": {
+    "Lesson": 5,
+    "Lesson_correct": 5
+  },
+  "distinct_passages": 11,
+  "locations": 7,
+  "effects": 24,
+  "definitions": 2333,
+  "pathways": 766,
+  "evaluated": 284,
+  "controller": null,
+  "bytes": 53542912,
+  "snapshot": "before-campus-reference"
+}

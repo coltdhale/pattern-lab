@@ -12,6 +12,7 @@ from .isolation import confine, encoded, receive, send, MAX_MEMORY, MAX_GRAPH
 from .live import LiveEngine
 from .network_view import graph, stats
 from .self_direction import Direction, relations
+from .episodic import EpisodicMemory
 
 
 def retire_receipts(db, keep=8192):
@@ -163,9 +164,14 @@ class Student:
         self.graph_bytes = 0
         self.database_bytes = stats(self.engine)['bytes']
         self.engine.sensory.elastic = True
-        if variant not in ('reference','context','adaptive','delayed'):
+        if variant not in ('reference','context','adaptive','delayed','recall','prospective','intent','masked'):
             raise ValueError('Invalid variant')
-        self.direction = Direction(db,variant!='context',variant=='delayed') if variant != 'reference' else None
+        self.direction = Direction(db,variant!='context',variant=='delayed') if variant in ('context','adaptive','delayed') else None
+        self.episodic = EpisodicMemory(db) if variant in ('recall','prospective','intent','masked') else None
+        self.prospective = variant in ('prospective','intent','masked')
+        self.intention = variant in ('intent','masked')
+        self.mask_route = variant == 'masked'
+        self.episode_previous = {}
         self.explorer = Exploration(db,self.direction)
         self.engine.decisions.exploration['playground'] = self.explorer
         db.execute('CREATE TABLE IF NOT EXISTS play_effects (effect TEXT PRIMARY KEY, encounters INTEGER NOT NULL)')
@@ -181,6 +187,36 @@ class Student:
 
     async def decide(self, inputs, stamp):
         self.stamp = stamp
+        original = inputs
+        recalled = []
+        trace = None
+        if self.episodic and inputs.get('symbols'):
+            recalled = self.episodic.recall(inputs['symbols'], limit=4)
+            additions = []
+            route_features = []
+            if self.prospective:
+                routes = self.episodic.routes(inputs)
+                if self.intention:
+                    trace = self.episodic.commitment(inputs, routes)
+                    routes = [] if self.mask_route else routes[:1]
+                for route in routes:
+                    for step, action in enumerate(route["actions"]):
+                        route_features.append(f"possible-step/{step}/{action}")
+                for action, target, support in self.episodic.predict(inputs):
+                    additions.append(f'anticipated/{action}/{target}/{support}')
+            for row in recalled:
+                additions.extend('remembered/' + symbol for symbol in row['symbols'][:12])
+                if row['sensors']:
+                    additions.extend('remembered-sensor/' + str(i) + '/' + str(value)
+                                     for i, value in enumerate(row['sensors'][:3]))
+                for transition in row['transitions']:
+                    additions.extend('previous-transition/' + transition['action'] + '/' + symbol
+                                     for symbol in transition['symbols'][:4])
+            additions = [value for value in dict.fromkeys(additions) if len(value) <= 100]
+            room = 256 - len(inputs['symbols'])
+            cues = additions[:min(48, room)]
+            cues.extend(route_features[:room-len(cues)])
+            inputs = dict(inputs, symbols=list(inputs['symbols']) + cues)
         self.engine.sensory.can_expand = (self.graph_bytes < MAX_GRAPH * .75 and
                                           self.database_bytes < MAX_MEMORY * .75)
         self.events.clear()
@@ -189,6 +225,13 @@ class Student:
         if any(e['type'] == 'processing_error' for e in self.events):
             raise RuntimeError('Observation failed')
         d = next(e for e in self.events if e['type'] == 'live_decision')
+        if self.episodic:
+            self.episodic.record(d['decision_id'], original, stamp[0])
+            stream = original.get('stream')
+            previous = self.episode_previous.get(stream)
+            if previous and not original.get('reset_context'):
+                self.episodic.link(previous[0], previous[1], d['decision_id'])
+            self.episode_previous[stream] = (d['decision_id'], d['action'])
         self.last = (item['stream'], d['decision_id'])
         treatment = self.engine.pathways.recent[item['stream']]
         active = list(dict.fromkeys([s.removeprefix('sense/') for s in treatment['nodes']] +
@@ -196,11 +239,18 @@ class Student:
         reply = next((e for e in self.events if e['type'] == 'output'), {})
         evidence = d.get('proposal') or (reply.get('evidence') or [{}])[0]
         votes = {k: round(v['score'], 4) for k, v in d['alternatives'].items()}
-        return dict(id=d['decision_id'], action=d['action'], reason=d['decision'], votes=votes,
+        result = dict(id=d['decision_id'], action=d['action'], reason=d['decision'], votes=votes,
                     score=reply.get('score'), strategy=d['strategy'], timing=d['timing'],
                     rule=evidence.get('rule') if isinstance(evidence, dict) else None,
                     active=active[:100], resources=d['resources'], memory=len(d['memory']['ages']),
                     skill=d['skill'], count=stats(self.engine))
+        if self.episodic:
+            result['recall'] = recalled
+            if trace:
+                trace['masked'] = self.mask_route
+                trace['followed'] = trace['first'] == d['action']
+                result['route'] = trace
+        return result
 
     async def rate(self, reward, done, success):
         await self.engine.feedback(*self.last, reward, terminal=done, success=success)
@@ -319,6 +369,14 @@ async def run():
             case 'experience':
                 result = await student.experience(msg['effect'], msg.get('task',False), msg.get('success'),
                                                   msg.get('consequence'))
+            case 'remember':
+                if student.episodic is None:
+                    raise ValueError('Episodic import requires the recall variant')
+                record = msg['record']
+                student.episodic.record(record['id'], record['observation'], record['stamp'])
+                if record.get('previous'):
+                    student.episodic.link(record['previous'][0], record['previous'][1], record['id'])
+                result = True
             case 'rate':
                 await student.rate(*msg['result'])
                 result = True

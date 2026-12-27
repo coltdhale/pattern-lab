@@ -1,0 +1,50 @@
+{
+  "source": "pre-formulas-reference",
+  "variant": "reference",
+  "start": 2832,
+  "choices": 600,
+  "virtual_waits": true,
+  "actions": {
+    "next page": 50,
+    "reread": 46,
+    "previous page": 43,
+    "open book arithmetic": 45,
+    "open book science": 48,
+    "open book grammar": 49,
+    "open book stories": 46,
+    "wait": 37,
+    "south": 34,
+    "open west": 2,
+    "close west": 2,
+    "review": 36,
+    "east": 37,
+    "north": 32,
+    "read": 21,
+    "west": 34,
+    "open south": 8,
+    "close south": 8,
+    "take": 8,
+    "look up toy": 7,
+    "drop": 7
+  },
+  "outcomes": {
+    "new_effects": 6,
+    "skill_uses": 0,
+    "reads": 327,
+    "predictions": 534,
+    "matches": 316
+  },
+  "practice": {
+    "Lesson": 21,
+    "Lesson_correct": 21
+  },
+  "distinct_passages": 18,
+  "locations": 12,
+  "effects": 38,
+  "definitions": 3713,
+  "pathways": 917,
+  "evaluated": 373,
+  "controller": null,
+  "bytes": 73101312,
+  "snapshot": "pre-formulas-reference-900"
+}

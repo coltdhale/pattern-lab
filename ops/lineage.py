@@ -1,5 +1,6 @@
 """Host operator tool. Save opaque checkpoints and fork into empty Compose projects."""
 import argparse
+from contextlib import ExitStack
 from hashlib import sha256
 import json
 import os
@@ -124,26 +125,43 @@ def fork(name, branch, variant=None):
     print('Created', project, 'without starting it.')
 
 
-def trial(name, steps, variant, save_as=None, image=None, farm=False):
+def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False, seconds=None):
     if save_as and (VAULT/label(save_as)).exists():
         raise FileExistsError(save_as)
     if not 1 <= steps <= 10000:
         raise ValueError('Expected 1–10000 choices')
+    if seconds is not None and not 0 < seconds <= 604800:
+        raise ValueError('Expected simulated duration within seven days')
     manifest = verify(name)
     if not image:
         image = subprocess.check_output(['docker','build','-q','-f','Dockerfile.resident','.'],
                                         cwd=ROOT, text=True).strip()
-    with (VAULT/name/'current.kev').open('rb') as source:
+    with ExitStack() as stack:
+        source = stack.enter_context((VAULT/name/'current.kev').open('rb'))
         command = ['docker','run','-i','--rm','--init','--read-only','--network','none',
                         '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
                         '--memory','3g','--memory-swap','3g','--cpus','1',
                         '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
                         '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001',
-                        '-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro',
-                        '--entrypoint','python',image,'-B','-m','trial',
+                        '-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
+        if history:
+            if variant not in ('recall','prospective','intent','masked'):
+                raise ValueError('History import requires the recall variant')
+            directory = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=VAULT)))
+            journal_copy = directory/'actions.jsonl'
+            shutil.copyfile(VAULT/name/'actions.jsonl', journal_copy)
+            journal_copy.chmod(0o444)
+            command += ['-v',str(journal_copy)+':/history/actions.jsonl:ro']
+        command += ['--entrypoint','python',image,'-B','-m','trial',
                         name,manifest['sha256']['current.kev'],str(steps),variant]
         if farm:
             command.append('--farm')
+        if body:
+            command.extend(['--physics', body])
+        if history:
+            command.append('--history')
+        if seconds is not None:
+            command.extend(['--seconds', str(seconds)])
         if not save_as:
             subprocess.run(command,check=True,stdin=source)
             return
@@ -165,11 +183,111 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False):
                         dest.write(part)
                         size -= len(part)
             report = json.loads(output.read(1024**2))
-            if report['choices'] != steps or report['variant'] != variant:
+            if (report['choices'] > steps or (seconds is None and report['choices'] != steps)
+                    or report['variant'] != variant):
                 raise ValueError('Trial metadata mismatch')
             capture(save_as,'trial',Path(folder))
             verify(save_as)
             print(json.dumps(dict(report, snapshot=save_as),indent=2))
+
+
+def shared_trial(first, second, steps, image=None, save_as=None, resume=None, feed=False, pace=0, messages='intact'):
+    if not 1 <= steps <= 10000:
+        raise ValueError('Expected 1–10000 shared choices')
+    for name in (first, second):
+        verify(name)
+    if save_as and (VAULT/label(save_as)).exists():
+        raise FileExistsError(save_as)
+    if not 0 <= pace <= 60:
+        raise ValueError('Pace must be between zero and 60 seconds')
+    if not image:
+        image = subprocess.check_output(['docker','build','-q','-f','Dockerfile.resident','.'],
+                                        cwd=ROOT, text=True).strip()
+    with tempfile.TemporaryDirectory(dir=VAULT) as folder:
+        mounts = []
+        for index, name in enumerate((first, second)):
+            target = Path(folder)/f'{index}.kev'
+            shutil.copyfile(VAULT/name/'current.kev', target)
+            target.chmod(0o444)
+            mounts += ['-v', str(target)+f':/seed/{index}.kev:ro']
+        command = ['docker','run','--rm','--init','--read-only','--network','none',
+                   '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
+                   '--memory','3g','--memory-swap','3g','--cpus','1',
+                   '-v',str(ROOT/'ops'/'shared_trial.py')+':/app/shared_trial.py:ro', *mounts]
+        if resume:
+            source = VAULT/label(resume)
+            meta = json.loads((source/'world.json').read_text())
+            manifest_path = source/'manifest.json'
+            if manifest_path.exists():
+                manifest = json.loads(manifest_path.read_text())
+                if manifest['parents'] != [first, second]:
+                    raise ValueError('Shared checkpoint parent names do not match')
+                for filename, expected in manifest['sha256'].items():
+                    if digest(source/filename) != expected:
+                        raise ValueError('Shared checkpoint checksum mismatch')
+            staged = Path(folder)/'resume'
+            staged.mkdir(mode=0o755)
+            staged.chmod(0o755)
+            for filename in ('a.sqlite3','b.sqlite3','world.json'):
+                shutil.copyfile(source/filename, staged/filename)
+                (staged/filename).chmod(0o444)
+            for actor in ('a','b'):
+                if digest(staged/(actor+'.sqlite3')) != meta['sha256'][actor]:
+                    raise ValueError('Shared checkpoint checksum mismatch')
+            command += ['-v',str(staged)+':/resume:ro']
+        if save_as:
+            output = Path(folder)/'output'
+            output.mkdir(mode=0o777)
+            output.chmod(0o777)  # writable only through this private bind mount
+            command += ['-v',str(output)+':/output:rw']
+        if feed:
+            subprocess.run(['docker','volume','create','kev-shared_telemetry'], check=True,
+                           stdout=subprocess.DEVNULL)
+            command += ['-v','kev-shared_telemetry:/feed:rw']
+        command += ['--entrypoint','python',image,'-B','-m','shared_trial',
+                    '/seed/0.kev','/seed/1.kev',str(steps)]
+        if resume:
+            command += ['--resume','/resume']
+        if save_as:
+            command += ['--output','/output']
+        if feed:
+            command += ['--feed','/feed']
+        if pace:
+            command += ['--pace',str(pace)]
+        command += ['--messages',messages]
+        if save_as:
+            log_path = Path(folder)/'actions.jsonl'
+            with log_path.open('wb') as log, subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+                try:
+                    for line in process.stdout:
+                        log.write(line)
+                        if log.tell() > MAX_JOURNAL:
+                            raise ValueError('Shared journal exceeds limit')
+                        sys.stdout.buffer.write(line)
+                        sys.stdout.buffer.flush()
+                except BaseException:
+                    process.kill()
+                    raise
+                if process.wait():
+                    raise subprocess.CalledProcessError(process.returncode, command)
+                log.flush()
+                os.fsync(log.fileno())
+        else:
+            subprocess.run(command, check=True)
+        if save_as:
+            meta = json.loads((output/'world.json').read_text())
+            for actor in ('a','b'):
+                if digest(output/(actor+'.sqlite3')) != meta['sha256'][actor]:
+                    raise ValueError('Shared checkpoint checksum mismatch')
+            shutil.move(log_path, output/'actions.jsonl')
+            manifest = dict(version=1, name=save_as, parents=[first,second], resume=resume,
+                            tick=meta['world']['tick'], sha256={filename:digest(output/filename)
+                            for filename in ('a.sqlite3','b.sqlite3','world.json','actions.jsonl')})
+            (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+            output.chmod(0o700)
+            for child in output.iterdir():
+                child.chmod(0o400)
+            output.rename(VAULT/save_as)
 
 
 def main():
@@ -183,17 +301,32 @@ def main():
     branch = commands.add_parser('fork')
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
-    branch.add_argument('--variant',choices=['context','adaptive','delayed'])
+    branch.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked'])
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
     run.add_argument('--steps',type=int,default=300)
-    run.add_argument('--variant',choices=['reference','context','adaptive','delayed'],default='reference')
+    run.add_argument('--variant',choices=['reference','context','adaptive','delayed','recall','prospective','intent','masked'],default='reference')
     run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
+    run.add_argument('--body', choices=['restricted', 'control', 'independent', 'reversal'], help='Enable the experimental body')
+    run.add_argument('--history', action='store_true', help='Import the parent journal observations into recall')
+    run.add_argument('--seconds', type=float, help='Stop at this simulated-time horizon, subject to the choice limit')
     run.add_argument('--save-as',type=label)
     run.add_argument('--image',help='Existing resident image for a reproducible comparison')
+    shared = commands.add_parser('shared-trial')
+    shared.add_argument('first', type=label)
+    shared.add_argument('second', type=label)
+    shared.add_argument('--steps', type=int, default=30)
+    shared.add_argument('--image', help='Existing resident image')
+    shared.add_argument('--save-as', type=label, help='Save a private shared checkpoint')
+    shared.add_argument('--resume', type=label, help='Resume a private shared checkpoint')
+    shared.add_argument('--feed', action='store_true', help='Publish read-only shared telemetry')
+    shared.add_argument('--pace', type=float, default=0, help='Seconds between shared world steps')
+    shared.add_argument('--messages', choices=['intact','silent'], default='intact')
     args = parser.parse_args()
-    if args.op == 'trial':
-        trial(args.name, args.steps, args.variant, args.save_as, args.image, args.farm)
+    if args.op == 'shared-trial':
+        shared_trial(args.first, args.second, args.steps, args.image, args.save_as, args.resume, args.feed, args.pace, args.messages)
+    elif args.op == 'trial':
+        trial(args.name, args.steps, args.variant, args.save_as, args.image, args.farm, args.body, args.history, args.seconds)
     elif args.op == 'fork':
         fork(args.name, args.branch, args.variant)
     else:

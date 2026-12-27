@@ -1,0 +1,78 @@
+{
+  "farm": null,
+  "farm_delta": null,
+  "body": {
+    "energy": 0.5614999999999997,
+    "digestive": 0.0,
+    "at": 21051.668779970147,
+    "restricted": true,
+    "portions": {
+      "ration": 3,
+      "pellet": 3
+    },
+    "nutrition": {
+      "ration": 0.5,
+      "pellet": 0.0
+    },
+    "loads": {
+      "rope": 0.2,
+      "drum": 0.55,
+      "bell": 0.25,
+      "box": 0.65,
+      "ration": 0.15,
+      "pellet": 0.15
+    }
+  },
+  "body_outcomes": {
+    "consumption_attempts": 57,
+    "successful_consumptions": 0,
+    "consumptions_below_half_energy": 0,
+    "lift_attempts": 14,
+    "failed_lifts": 0
+  },
+  "source": "pre-repack",
+  "variant": "reference",
+  "start": 7274,
+  "choices": 247,
+  "virtual_waits": true,
+  "stop_reason": "time limit",
+  "simulated_seconds": 600.0,
+  "actions": {
+    "consume": 57,
+    "open north": 17,
+    "close north": 16,
+    "east": 14,
+    "review": 16,
+    "west": 16,
+    "wait": 16,
+    "talk": 19,
+    "drop": 15,
+    "request": 7,
+    "take": 14,
+    "trade": 10,
+    "south": 13,
+    "north": 13,
+    "close west": 2,
+    "open west": 2
+  },
+  "outcomes": {
+    "new_effects": 6,
+    "skill_uses": 0,
+    "task_steps": 159,
+    "deliveries": 6,
+    "correct_deliveries": 0
+  },
+  "practice": {
+    "Chat": 18,
+    "Chat_correct": 18
+  },
+  "distinct_passages": 0,
+  "locations": 9,
+  "effects": 36,
+  "definitions": 5229,
+  "pathways": 1722,
+  "evaluated": 965,
+  "controller": null,
+  "bytes": 88899584,
+  "snapshot": "body-time-restricted"
+}

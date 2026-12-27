@@ -339,7 +339,13 @@ class Consequences:
 
     def predict(self, item, options):
         symbols = item.get('symbols') or []
-        cues = sorted(set(symbols) | {r.name for r in relations(symbols)})[:64]
+        # Never let a quadratic number of derived comparisons displace
+        # observations. Rotate the remaining slots across transactions so
+        # field names alone cannot permanently exclude a relationship.
+        direct = list(dict.fromkeys(symbols))
+        derived = [r.name for r in relations(symbols) if r.name not in direct]
+        offset = self.count.get('settled', 0) % max(1, len(derived))
+        cues = (direct + derived[offset:] + derived[:offset])[:64]
         self.issued = {}
         self.votes = {}
         for action in options:
@@ -365,7 +371,9 @@ class Consequences:
         # transaction. Repeating a control cannot manufacture more trials.
         receipts = self.open.setdefault(site,{})
         for cue, guess in self.issued[action].items():
-            if len(receipts)<512:
+            # The final observation is scored immediately. A long history
+            # must not prevent it from being evaluated.
+            if result is not None or len(receipts)<512:
                 receipts.setdefault(cue,guess)
         if result is None:
             return {}

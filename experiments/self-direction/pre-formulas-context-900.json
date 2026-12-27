@@ -1,0 +1,52 @@
+{
+  "source": "pre-formulas-context",
+  "variant": "context",
+  "start": 2832,
+  "choices": 600,
+  "virtual_waits": true,
+  "actions": {
+    "north": 50,
+    "south": 51,
+    "talk": 52,
+    "review": 53,
+    "wait": 53,
+    "open east": 3,
+    "close east": 2,
+    "west": 54,
+    "take": 76,
+    "open south": 10,
+    "drop": 76,
+    "trade": 37,
+    "request": 21,
+    "east": 52,
+    "close south": 10
+  },
+  "outcomes": {
+    "new_effects": 17,
+    "skill_uses": 3,
+    "predictions": 599,
+    "matches": 541,
+    "paired": 502,
+    "previous_match": 435,
+    "context_match": 470,
+    "task_steps": 433,
+    "deliveries": 21,
+    "correct_deliveries": 4
+  },
+  "practice": {
+    "Chat": 52,
+    "Chat_correct": 52
+  },
+  "distinct_passages": 0,
+  "locations": 12,
+  "effects": 41,
+  "definitions": 3166,
+  "pathways": 948,
+  "evaluated": 427,
+  "controller": {
+    "contexts": 1783,
+    "scopes": {}
+  },
+  "bytes": 77529088,
+  "snapshot": "pre-formulas-context-900"
+}

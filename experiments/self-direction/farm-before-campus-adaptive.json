@@ -1,0 +1,142 @@
+{
+  "farm": {
+    "food": 0,
+    "harvests": 10,
+    "failures": 10,
+    "returned": 0
+  },
+  "source": "before-campus",
+  "variant": "adaptive",
+  "start": 1842,
+  "choices": 300,
+  "virtual_waits": true,
+  "actions": {
+    "plant": 10,
+    "harvest": 10,
+    "request": 6,
+    "water": 27,
+    "wait": 21,
+    "review": 19,
+    "south": 22,
+    "close south": 7,
+    "open south": 7,
+    "north": 21,
+    "west": 17,
+    "east": 18,
+    "talk": 21,
+    "close north": 14,
+    "open north": 14,
+    "take": 7,
+    "trade": 1,
+    "drop": 6,
+    "open east": 26,
+    "close east": 26
+  },
+  "outcomes": {
+    "new_effects": 40,
+    "skill_uses": 0,
+    "reranked": 13,
+    "composition_changed_leader": 0,
+    "task_steps": 254,
+    "predictions": 280,
+    "matches": 205,
+    "paired": 178,
+    "previous_match": 152,
+    "context_match": 150,
+    "deliveries": 6,
+    "correct_deliveries": 0
+  },
+  "practice": {
+    "Chat": 21,
+    "Chat_correct": 21
+  },
+  "distinct_passages": 0,
+  "locations": 13,
+  "effects": 60,
+  "definitions": 2328,
+  "pathways": 788,
+  "evaluated": 294,
+  "controller": {
+    "contexts": 1262,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 46,
+        "created": 42,
+        "reranked": 5,
+        "settled": 46,
+        "retired": 26,
+        "retained": 16,
+        "voting": 7,
+        "voting_formulas": 1,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.831212,
+            "slope": 0.685226
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.32033,
+            "slope": 0.449446
+          },
+          {
+            "expression": "utility",
+            "weight": 0.186689,
+            "slope": 0.378068
+          },
+          {
+            "expression": "score",
+            "weight": 0.171346,
+            "slope": 0.367564
+          }
+        ],
+        "leading_formula": {
+          "expression": "(completion + uncertainty)",
+          "weight": 0.000619,
+          "slope": 0.06956
+        }
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 6,
+        "created": 6,
+        "reranked": 8,
+        "settled": 254,
+        "retained": 6,
+        "voting": 5,
+        "voting_formulas": 1,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "learning",
+            "weight": 0.268781,
+            "slope": 0.396624
+          },
+          {
+            "expression": "novelty",
+            "weight": 0.060312,
+            "slope": -0.196833
+          },
+          {
+            "expression": "(exploration - learning)",
+            "weight": 0.059459,
+            "slope": -0.290885
+          },
+          {
+            "expression": "planning_work",
+            "weight": 0.021831,
+            "slope": 0.129165
+          }
+        ],
+        "leading_formula": {
+          "expression": "(exploration - learning)",
+          "weight": 0.059459,
+          "slope": -0.290885
+        }
+      }
+    },
+    "delayed": null
+  },
+  "bytes": 56778752,
+  "snapshot": "farm-before-campus-adaptive"
+}

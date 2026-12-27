@@ -1,0 +1,163 @@
+{
+  "farm": {
+    "food": 2,
+    "harvests": 18,
+    "failures": 17,
+    "returned": 1
+  },
+  "farm_delta": {
+    "food": 2,
+    "harvests": 18,
+    "failures": 17,
+    "returned": 1
+  },
+  "source": "pre-repack",
+  "variant": "delayed",
+  "start": 7274,
+  "choices": 900,
+  "virtual_waits": true,
+  "actions": {
+    "plant": 19,
+    "harvest": 18,
+    "water": 25,
+    "trade": 20,
+    "drop": 39,
+    "take": 38,
+    "east": 83,
+    "west": 83,
+    "review": 92,
+    "wait": 110,
+    "north": 100,
+    "request": 21,
+    "talk": 44,
+    "south": 102,
+    "open south": 20,
+    "close south": 19,
+    "close north": 14,
+    "open north": 14,
+    "practice": 4,
+    "close east": 13,
+    "open east": 12,
+    "close west": 5,
+    "open west": 5
+  },
+  "outcomes": {
+    "new_effects": 38,
+    "skill_uses": 4,
+    "reranked": 23,
+    "composition_changed_leader": 1,
+    "delayed_reranked": 254,
+    "delayed_credits": 3052,
+    "predictions": 893,
+    "matches": 754,
+    "paired": 839,
+    "previous_match": 755,
+    "context_match": 726,
+    "task_steps": 554,
+    "deliveries": 20,
+    "correct_deliveries": 4
+  },
+  "practice": {
+    "Chat": 44,
+    "Chat_correct": 44,
+    "Room": 4,
+    "Room_correct": 2
+  },
+  "distinct_passages": 0,
+  "locations": 27,
+  "effects": 85,
+  "definitions": 5528,
+  "pathways": 1856,
+  "evaluated": 1052,
+  "controller": {
+    "contexts": 2300,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 346,
+        "created": 68,
+        "reranked": 16,
+        "settled": 346,
+        "retired": 52,
+        "retained": 16,
+        "voting": 19,
+        "voting_formulas": 9,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.321232,
+            "slope": 0.398978
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.297553,
+            "slope": 0.361364
+          },
+          {
+            "expression": "planning_work",
+            "weight": 0.161404,
+            "slope": -0.146562
+          },
+          {
+            "expression": "recent_use",
+            "weight": 0.108421,
+            "slope": -0.134406
+          }
+        ],
+        "leading_formula": {
+          "expression": "((score / progress) + (recent_use / progress))",
+          "weight": 5.2e-05,
+          "slope": -0.009522
+        }
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 21,
+        "created": 21,
+        "reranked": 7,
+        "settled": 528,
+        "retired": 5,
+        "retained": 16,
+        "voting": 5,
+        "voting_formulas": 2,
+        "pending": 26,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.033201,
+            "slope": 0.138999
+          },
+          {
+            "expression": "learning",
+            "weight": 0.014469,
+            "slope": 0.252993
+          },
+          {
+            "expression": "((exploration - learning) * uncertainty)",
+            "weight": 0.005011,
+            "slope": 0.20832
+          },
+          {
+            "expression": "(novelty * uncertainty)",
+            "weight": 0.004466,
+            "slope": 0.093479
+          }
+        ],
+        "leading_formula": {
+          "expression": "((exploration - learning) * uncertainty)",
+          "weight": 0.005011,
+          "slope": 0.20832
+        }
+      }
+    },
+    "delayed": {
+      "settled": 18,
+      "scored": 3052,
+      "restarts": 12,
+      "open": 3,
+      "cues": 414,
+      "voting": 333
+    }
+  },
+  "bytes": 99323904,
+  "snapshot": "direct-pre-repack-delayed"
+}

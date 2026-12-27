@@ -65,6 +65,30 @@ class Ecology(unittest.TestCase):
 
 
 class DelayedFeedback(unittest.TestCase):
+    def test_direct_observations_survive_many_derived_comparisons(self):
+        memory = Consequences({})
+        symbols = [f'z{i}/example' for i in range(16)]
+        memory.predict(dict(symbols=symbols), ['first'])
+        cues = {json.loads(name)[1] for name in memory.issued['first']}
+        self.assertTrue(set(symbols) <= cues)
+        self.assertEqual(len(cues), 64)
+        memory.record('first', dict(site='p', value=1))
+        memory.predict(dict(symbols=symbols), ['first'])
+        later = {json.loads(name)[1] for name in memory.issued['first']}
+        self.assertTrue(set(symbols) <= later)
+        self.assertNotEqual(cues, later)
+
+    def test_final_evidence_is_scored_even_after_a_long_history(self):
+        memory = Consequences({})
+        for i in range(10):
+            memory.predict(dict(symbols=[f'f{j}/{i}' for j in range(64)]), ['try'])
+            memory.record('try', dict(site='p', value=None))
+        self.assertEqual(len(memory.open['p']), 512)
+        memory.predict(dict(symbols=['late/observation']), ['finish'])
+        memory.record('finish', dict(site='p', value=1))
+        self.assertIn(('finish','late/observation'), [tuple(json.loads(k)) for k in memory.stats])
+        self.assertFalse(memory.open)
+
     def test_separate_projects_and_no_credit_for_unobserved_actions(self):
         memory = {}
         book = Consequences(memory)

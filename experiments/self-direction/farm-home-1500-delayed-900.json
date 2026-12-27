@@ -1,0 +1,154 @@
+{
+  "farm": {
+    "food": 2,
+    "harvests": 16,
+    "failures": 15,
+    "returned": 5
+  },
+  "source": "farm-home-1500-delayed",
+  "variant": "delayed",
+  "start": 1800,
+  "choices": 600,
+  "virtual_waits": true,
+  "actions": {
+    "west": 38,
+    "request": 9,
+    "talk": 24,
+    "east": 40,
+    "south": 38,
+    "water": 7,
+    "plant": 5,
+    "harvest": 5,
+    "review": 40,
+    "wait": 42,
+    "open south": 25,
+    "close south": 25,
+    "north": 38,
+    "close east": 17,
+    "open east": 17,
+    "take": 15,
+    "drop": 14,
+    "trade": 4,
+    "open book science": 22,
+    "reread": 24,
+    "next page": 22,
+    "open book stories": 23,
+    "open book arithmetic": 23,
+    "open book grammar": 22,
+    "look up rope": 20,
+    "close west": 11,
+    "previous page": 19,
+    "open west": 11
+  },
+  "outcomes": {
+    "new_effects": 23,
+    "skill_uses": 0,
+    "predictions": 585,
+    "matches": 507,
+    "paired": 456,
+    "previous_match": 396,
+    "context_match": 424,
+    "reranked": 64,
+    "composition_changed_leader": 0,
+    "delayed_reranked": 171,
+    "task_steps": 393,
+    "delayed_credits": 916,
+    "deliveries": 8,
+    "correct_deliveries": 0,
+    "reads": 155
+  },
+  "practice": {
+    "Chat": 24,
+    "Chat_correct": 24
+  },
+  "distinct_passages": 11,
+  "locations": 15,
+  "effects": 53,
+  "definitions": 2524,
+  "pathways": 806,
+  "evaluated": 332,
+  "controller": {
+    "contexts": 2375,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 219,
+        "created": 60,
+        "reranked": 63,
+        "settled": 219,
+        "retired": 44,
+        "retained": 16,
+        "voting": 5,
+        "voting_formulas": 0,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.621242,
+            "slope": 0.517569
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.385873,
+            "slope": 0.407304
+          },
+          {
+            "expression": "utility",
+            "weight": 0.127237,
+            "slope": 0.236808
+          },
+          {
+            "expression": "score",
+            "weight": 0.038252,
+            "slope": 0.157084
+          }
+        ]
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 15,
+        "created": 15,
+        "reranked": 1,
+        "settled": 654,
+        "retained": 15,
+        "voting": 5,
+        "voting_formulas": 2,
+        "pending": 27,
+        "leaders": [
+          {
+            "expression": "recent_use",
+            "weight": 0.22092,
+            "slope": -0.311908
+          },
+          {
+            "expression": "(score / (score + utility))",
+            "weight": 0.044996,
+            "slope": -0.130733
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.009255,
+            "slope": -0.178739
+          },
+          {
+            "expression": "novelty",
+            "weight": 0.008811,
+            "slope": -0.154133
+          }
+        ],
+        "leading_formula": {
+          "expression": "(score / (score + utility))",
+          "weight": 0.044996,
+          "slope": -0.130733
+        }
+      }
+    },
+    "delayed": {
+      "settled": 16,
+      "scored": 2858,
+      "open": 2,
+      "cues": 280,
+      "voting": 251
+    }
+  },
+  "bytes": 65654784,
+  "snapshot": "farm-home-1500-delayed-900"
+}

@@ -52,9 +52,12 @@ def write(path, data, durable=False):
 
 
 def check_decision(result, menu):
-    if set(result) != {'action','active','count','id','memory','reason','resources','rule',
-                       'score','skill','strategy','timing','votes'}:
+    required = {'action','active','count','id','memory','reason','resources','rule',
+                'score','skill','strategy','timing','votes'}
+    if set(result) not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
+    if 'recall' in result and (not isinstance(result['recall'], list) or len(result['recall']) > 4):
+        raise ValueError('Invalid recall sample')
     action = result['action']
     if not isinstance(action, str) or not action.isprintable() or len(action) > 512:
         raise ValueError('Invalid action')
@@ -163,7 +166,7 @@ def fork(source, parent, digest, variant=None):
     if variant == 'delayed':
         state['with_farm'] = True
     if variant is not None:
-        if variant not in ('context','adaptive','delayed') or state.get('variant',variant) != variant:
+        if variant not in ('context','adaptive','delayed','recall','prospective','intent','masked') or state.get('variant',variant) != variant:
             raise ValueError('Start each experiment from the same unmodified parent')
         state['variant'] = variant
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
@@ -393,7 +396,7 @@ class Residence:
         s = world.s
         world.advance(self.active() - s['epoch'])
         inputs = world.observation()
-        experiment = self.state.get('variant')
+        experiment = self.state.get('variant') in ('context', 'adaptive', 'delayed')
         if experiment and s.get('request'):
             inputs['symbols'].append('remaining/'+str(s['request']['due']-s['steps']))
         name = world.company()
@@ -516,7 +519,7 @@ def main():
     parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
     parser.add_argument('--parent')
     parser.add_argument('--digest')
-    parser.add_argument('--variant',choices=['context','adaptive','delayed'])
+    parser.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked'])
     args = parser.parse_args()
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

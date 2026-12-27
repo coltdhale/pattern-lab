@@ -16,6 +16,11 @@ if Path('/farm').is_dir():
                   '/farm/live.json':('/farm/live.json','application/json'),
                   '/farm/network.json':('/farm/network.json','application/json')})
 
+if Path('/shared').is_dir():
+    FILES.update({'/shared/':('shared.html','text/html; charset=utf-8'),
+                  '/shared.js':('shared.js','text/javascript; charset=utf-8'),
+                  '/shared/live.json':('/shared/live.json','application/json')})
+
 
 class Viewer(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -33,6 +38,8 @@ class Viewer(BaseHTTPRequestHandler):
         self.send_header('Content-Type', kind)
         if '/farm/' in FILES:
             self.send_header('X-KEV-Farm','1')
+        if '/shared/' in FILES:
+            self.send_header('X-KEV-Shared','1')
         self.send_header('Content-Length', str(len(data)))
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Cache-Control', 'no-store')

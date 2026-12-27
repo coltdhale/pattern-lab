@@ -1,0 +1,109 @@
+{
+  "source": "before-campus",
+  "variant": "adaptive",
+  "start": 1842,
+  "choices": 300,
+  "virtual_waits": true,
+  "actions": {
+    "open book grammar": 28,
+    "reread": 27,
+    "open book stories": 28,
+    "open book arithmetic": 28,
+    "open book science": 28,
+    "next page": 30,
+    "previous page": 26,
+    "wait": 10,
+    "take": 13,
+    "look up toy": 18,
+    "drop": 13,
+    "north": 8,
+    "south": 7,
+    "east": 7,
+    "review": 10,
+    "west": 8,
+    "open south": 2,
+    "close south": 2,
+    "request": 1,
+    "talk": 1,
+    "close north": 1,
+    "open north": 1,
+    "read": 3
+  },
+  "outcomes": {
+    "new_effects": 13,
+    "skill_uses": 0,
+    "reranked": 8,
+    "reads": 195,
+    "predictions": 277,
+    "matches": 215,
+    "paired": 150,
+    "previous_match": 101,
+    "context_match": 126,
+    "task_steps": 48,
+    "deliveries": 1,
+    "correct_deliveries": 0
+  },
+  "practice": {
+    "Chat": 1,
+    "Chat_correct": 1,
+    "Lesson": 3,
+    "Lesson_correct": 3
+  },
+  "distinct_passages": 12,
+  "locations": 9,
+  "effects": 30,
+  "definitions": 2377,
+  "pathways": 770,
+  "evaluated": 284,
+  "controller": {
+    "contexts": 927,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 252,
+        "created": 49,
+        "reranked": 8,
+        "settled": 252,
+        "retired": 33,
+        "retained": 16,
+        "voting": 7,
+        "voting_formulas": 0,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "recent_use",
+            "weight": 0.093576,
+            "slope": 0.189077
+          },
+          {
+            "expression": "learning",
+            "weight": 0.061097,
+            "slope": -0.190609
+          },
+          {
+            "expression": "novelty",
+            "weight": 0.045908,
+            "slope": 0.142603
+          },
+          {
+            "expression": "utility",
+            "weight": 0.023012,
+            "slope": 0.076987
+          }
+        ]
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 1,
+        "created": 1,
+        "reranked": 0,
+        "settled": 48,
+        "retained": 1,
+        "voting": 0,
+        "voting_formulas": 0,
+        "pending": 0,
+        "leaders": []
+      }
+    }
+  },
+  "bytes": 55705600,
+  "snapshot": "before-campus-adaptive"
+}

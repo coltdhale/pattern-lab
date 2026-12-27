@@ -1,0 +1,9 @@
+# Optional read-only feed for a separately started shared trial.
+services:
+  observer:
+    volumes:
+      - shared_telemetry:/shared:ro
+volumes:
+  shared_telemetry:
+    external: true
+    name: kev-shared_telemetry

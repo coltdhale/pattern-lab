@@ -5,7 +5,7 @@ moving through an open door costs the same as moving anywhere else.
 """
 from collections import Counter
 from .library import reading_actions
-from . import farm
+from . import farm, body
 
 WIDTH, HEIGHT = 8, 6
 ROOMS = ('Garden', 'Library', 'Studio', 'Courtyard')
@@ -41,6 +41,8 @@ class Playground:
 
     def advance(self, seconds):
         """Advance the sky and inhabitants from accumulated awake time."""
+        if 'body' in self.s:
+            body.advance(self.s['body'], seconds)
         if 'farm' in self.s:
             farm.advance(self.s['farm'],seconds,HALF_DAY)
         phase = int(seconds // HALF_DAY)
@@ -95,6 +97,8 @@ class Playground:
             actions.extend(reading_actions(self.s))
         if 'farm' in self.s:
             actions.extend(farm.actions(self.s['farm'],str(self.s['tile'])))
+        if 'body' in self.s and self.s['hand'] is not None:
+            actions.append('consume')
         return actions + ['review', 'wait']
 
     def observation(self):
@@ -118,7 +122,10 @@ class Playground:
             symbols.extend(farm.symbols(s['farm'],str(tile)))
         if self.library and room(tile) == 'Library' and s['library']['current']:
             symbols.append('book/' + s['library']['current'])
-        inputs = dict(stream='playground', sensors=[x/(WIDTH-1),y/(HEIGHT-1),float(s['light'])],
+        sensors = [x/(WIDTH-1),y/(HEIGHT-1),float(s['light'])]
+        if 'body' in s:
+            sensors.append(s['body']['energy'])
+        inputs = dict(stream='playground', sensors=sensors,
                       symbols=symbols, image='\n'.join(map(''.join, grid)), actions=self.menu())
         request = s.get('request')
         if request:
@@ -168,6 +175,14 @@ class Playground:
             door['open'] = verb == 'open'
             effect = ['door', door['a'], door['b'], door['open']]
             detail = f"Door to {room(dst)} " + ('opened' if door['open'] else 'closed')
+        elif action == 'consume' and 'body' in s:
+            consumed = body.consume(s['body'], s['hand'])
+            effect = ['consume', s['hand']] if consumed else None
+            detail = 'Consumed material' if consumed else 'Nothing available'
+        elif action == 'take' and 'body' in s and not body.lift(
+                s['body'], s['body']['loads'].get(self.at_hand(), 0.35)):
+            effect = None
+            detail = 'Attempted to lift; object stayed in place'
         elif action == 'take':
             item = self.at_hand()
             s['hand'] = item

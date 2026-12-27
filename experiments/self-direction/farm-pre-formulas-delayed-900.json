@@ -1,0 +1,155 @@
+{
+  "farm": {
+    "food": 0,
+    "harvests": 13,
+    "failures": 13,
+    "returned": 1
+  },
+  "source": "farm-pre-formulas-delayed",
+  "variant": "delayed",
+  "start": 2832,
+  "choices": 600,
+  "virtual_waits": true,
+  "actions": {
+    "take": 25,
+    "trade": 5,
+    "south": 72,
+    "drop": 25,
+    "west": 72,
+    "east": 72,
+    "wait": 65,
+    "north": 68,
+    "request": 4,
+    "review": 65,
+    "talk": 17,
+    "water": 2,
+    "open east": 15,
+    "close east": 15,
+    "plant": 3,
+    "harvest": 3,
+    "open south": 13,
+    "close south": 12,
+    "close north": 13,
+    "open north": 12,
+    "practice": 18,
+    "close west": 2,
+    "open west": 2
+  },
+  "outcomes": {
+    "new_effects": 13,
+    "skill_uses": 1,
+    "predictions": 598,
+    "matches": 531,
+    "paired": 428,
+    "previous_match": 419,
+    "context_match": 419,
+    "reranked": 52,
+    "composition_changed_leader": 0,
+    "delayed_reranked": 59,
+    "task_steps": 148,
+    "deliveries": 5,
+    "correct_deliveries": 2,
+    "delayed_credits": 581
+  },
+  "practice": {
+    "Chat": 17,
+    "Chat_correct": 17,
+    "Room": 18,
+    "Room_correct": 17
+  },
+  "distinct_passages": 0,
+  "locations": 26,
+  "effects": 58,
+  "definitions": 3071,
+  "pathways": 998,
+  "evaluated": 450,
+  "controller": {
+    "contexts": 2048,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 487,
+        "created": 95,
+        "reranked": 44,
+        "settled": 487,
+        "retired": 79,
+        "retained": 16,
+        "voting": 10,
+        "voting_formulas": 1,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.056093,
+            "slope": 0.173003
+          },
+          {
+            "expression": "utility",
+            "weight": 0.015293,
+            "slope": 0.093075
+          },
+          {
+            "expression": "recent_use",
+            "weight": 0.004834,
+            "slope": -0.029765
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.003883,
+            "slope": 0.040873
+          }
+        ],
+        "leading_formula": {
+          "expression": "(((exploration + learning) + (score / progress)) / learning)",
+          "weight": 0.000794,
+          "slope": 0.04775
+        }
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 10,
+        "created": 10,
+        "reranked": 13,
+        "settled": 413,
+        "retained": 10,
+        "voting": 6,
+        "voting_formulas": 1,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "recent_use",
+            "weight": 0.171574,
+            "slope": -0.223696
+          },
+          {
+            "expression": "learning",
+            "weight": 0.058804,
+            "slope": -0.343716
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.058404,
+            "slope": -0.020773
+          },
+          {
+            "expression": "(planning_work - learning)",
+            "weight": 0.053762,
+            "slope": 0.201217
+          }
+        ],
+        "leading_formula": {
+          "expression": "(planning_work - learning)",
+          "weight": 0.053762,
+          "slope": 0.201217
+        }
+      }
+    },
+    "delayed": {
+      "settled": 13,
+      "scored": 2416,
+      "open": 2,
+      "cues": 283,
+      "voting": 248
+    }
+  },
+  "bytes": 77426688,
+  "snapshot": "farm-pre-formulas-delayed-900"
+}

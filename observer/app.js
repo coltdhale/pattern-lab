@@ -122,6 +122,14 @@ function showFarm(world){
      (last?' · Last crop was '+last.stage+' after '+num(last.age)+' choices'+(last.away?' with time away.':'.'):' · No crops collected yet.'));
 }
 function study(world,network){
+  const physical=world.body;
+  $('bodyPanel').hidden=!physical;
+  if(physical){
+    set('bodyMode',physical.restricted?'Physical restrictions':'Control');
+    set('bodyEnergy',(100*physical.energy).toFixed(1)+'% energy');
+    set('bodyDigestion','Material being absorbed · '+physical.digestive.toFixed(2));
+    set('bodyAction',world.detail||'Waiting for an action');
+  }
   showFarm(world);
   direction(world);
   const desk=world.library;
@@ -212,6 +220,13 @@ function room(state){
 const output=e=>e.action.startsWith('say/')?e.action.slice(4):e.action;
 function explain(e){
   set('phase',e.topic);
+  $('recalled').hidden=!e.recall?.length;
+  if(e.recall?.length){
+    const box=$('recalled');box.replaceChildren(make('label','Earlier observations'));
+    for(const memory of e.recall){
+      box.append(make('p','#'+memory.id+' · '+memory.stream+' · '+memory.symbols.join(' · ')));
+    }
+  }
   set('input',e.input);set('choice',e.topic==='Review'?'Reviewing memories':output(e));
   const why={'no_candidate':'No learned reply was available.',ambiguous:'Two possible replies were too close to call.',
     below_threshold:'The best reply had too little support.',cooldown:'A repeat reply was suppressed.'};
@@ -476,6 +491,7 @@ $('download').onclick=()=>{
 };
 async function read(path){
   const resp=await fetch((farmView?'/farm':'')+path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(resp.headers.get('X-KEV-Shared')==='1') $('sharedLink').hidden=false;
   if(resp.headers.get('X-KEV-Farm')){
     $('branch').hidden=false;
     $('branch').href=farmView?'/':'/farm/';

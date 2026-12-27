@@ -1,0 +1,50 @@
+{
+  "farm": null,
+  "farm_delta": null,
+  "source": "pre-repack",
+  "variant": "recall",
+  "start": 7274,
+  "choices": 300,
+  "virtual_waits": true,
+  "actions": {
+    "open north": 4,
+    "wait": 33,
+    "review": 36,
+    "east": 28,
+    "drop": 38,
+    "take": 37,
+    "west": 27,
+    "south": 24,
+    "request": 7,
+    "north": 24,
+    "talk": 14,
+    "close west": 5,
+    "open west": 4,
+    "trade": 13,
+    "close north": 4,
+    "close east": 1,
+    "open east": 1
+  },
+  "outcomes": {
+    "new_effects": 2,
+    "skill_uses": 0,
+    "predictions": 293,
+    "matches": 258,
+    "task_steps": 112,
+    "deliveries": 6,
+    "correct_deliveries": 2
+  },
+  "practice": {
+    "Chat": 14,
+    "Chat_correct": 14
+  },
+  "distinct_passages": 0,
+  "locations": 18,
+  "effects": 52,
+  "definitions": 5226,
+  "pathways": 1753,
+  "evaluated": 988,
+  "controller": null,
+  "bytes": 89964544,
+  "snapshot": "recall-first"
+}

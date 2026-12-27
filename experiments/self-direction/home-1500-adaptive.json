@@ -1,0 +1,133 @@
+{
+  "source": "home-1500",
+  "variant": "adaptive",
+  "start": 1500,
+  "choices": 300,
+  "virtual_waits": true,
+  "actions": {
+    "request": 2,
+    "close north": 3,
+    "open north": 3,
+    "wait": 8,
+    "north": 11,
+    "open book stories": 29,
+    "next page": 33,
+    "open book grammar": 28,
+    "reread": 28,
+    "open book science": 30,
+    "open book arithmetic": 28,
+    "previous page": 27,
+    "close south": 4,
+    "take": 3,
+    "look up toy": 4,
+    "review": 10,
+    "east": 9,
+    "drop": 3,
+    "west": 11,
+    "open south": 4,
+    "south": 8,
+    "trade": 1,
+    "talk": 8,
+    "read": 1,
+    "close west": 2,
+    "open west": 2
+  },
+  "outcomes": {
+    "new_effects": 19,
+    "skill_uses": 0,
+    "reranked": 27,
+    "task_steps": 93,
+    "reads": 203,
+    "predictions": 274,
+    "matches": 193,
+    "paired": 117,
+    "previous_match": 55,
+    "context_match": 85,
+    "deliveries": 2,
+    "correct_deliveries": 0
+  },
+  "practice": {
+    "Chat": 8,
+    "Chat_correct": 8,
+    "Lesson": 1,
+    "Lesson_correct": 1
+  },
+  "distinct_passages": 16,
+  "locations": 13,
+  "effects": 43,
+  "definitions": 2188,
+  "pathways": 665,
+  "evaluated": 244,
+  "controller": {
+    "contexts": 1210,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 207,
+        "created": 56,
+        "reranked": 27,
+        "settled": 207,
+        "retired": 40,
+        "retained": 16,
+        "voting": 5,
+        "voting_formulas": 0,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "recent_use",
+            "weight": 0.214355,
+            "slope": 0.278878
+          },
+          {
+            "expression": "novelty",
+            "weight": 0.141289,
+            "slope": 0.270756
+          },
+          {
+            "expression": "utility",
+            "weight": 0.104966,
+            "slope": 0.250102
+          },
+          {
+            "expression": "learning",
+            "weight": 0.020405,
+            "slope": -0.080862
+          }
+        ]
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 2,
+        "created": 2,
+        "reranked": 0,
+        "settled": 93,
+        "retained": 2,
+        "voting": 5,
+        "voting_formulas": 0,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "learning",
+            "weight": 0.058105,
+            "slope": -0.261496
+          },
+          {
+            "expression": "novelty",
+            "weight": 0.013801,
+            "slope": -0.145186
+          },
+          {
+            "expression": "exploration",
+            "weight": 0.012783,
+            "slope": -0.190334
+          },
+          {
+            "expression": "recent_use",
+            "weight": 0.007543,
+            "slope": -0.154069
+          }
+        ]
+      }
+    }
+  },
+  "bytes": 51306496,
+  "snapshot": "home-1500-adaptive"
+}

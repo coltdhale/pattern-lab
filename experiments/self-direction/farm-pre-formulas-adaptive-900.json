@@ -1,0 +1,155 @@
+{
+  "farm": {
+    "food": 0,
+    "harvests": 18,
+    "failures": 18,
+    "returned": 0
+  },
+  "source": "farm-pre-formulas-adaptive",
+  "variant": "adaptive",
+  "start": 2832,
+  "choices": 600,
+  "virtual_waits": true,
+  "actions": {
+    "review": 54,
+    "wait": 53,
+    "north": 52,
+    "south": 56,
+    "east": 55,
+    "water": 23,
+    "close east": 26,
+    "open east": 24,
+    "take": 32,
+    "drop": 32,
+    "west": 54,
+    "plant": 8,
+    "harvest": 8,
+    "request": 5,
+    "talk": 14,
+    "open book science": 4,
+    "next page": 3,
+    "reread": 3,
+    "previous page": 4,
+    "open book grammar": 3,
+    "open book arithmetic": 4,
+    "open book stories": 2,
+    "close west": 2,
+    "open west": 2,
+    "open south": 15,
+    "close south": 14,
+    "trade": 2,
+    "close north": 17,
+    "open north": 16,
+    "practice": 13
+  },
+  "outcomes": {
+    "new_effects": 16,
+    "skill_uses": 0,
+    "predictions": 597,
+    "matches": 503,
+    "paired": 434,
+    "previous_match": 399,
+    "context_match": 395,
+    "reranked": 70,
+    "composition_changed_leader": 7,
+    "task_steps": 248,
+    "deliveries": 6,
+    "correct_deliveries": 0,
+    "reads": 23
+  },
+  "practice": {
+    "Chat": 14,
+    "Chat_correct": 14,
+    "Room": 13,
+    "Room_correct": 12
+  },
+  "distinct_passages": 8,
+  "locations": 26,
+  "effects": 70,
+  "definitions": 3104,
+  "pathways": 981,
+  "evaluated": 432,
+  "controller": {
+    "contexts": 2224,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 407,
+        "created": 78,
+        "reranked": 66,
+        "settled": 407,
+        "retired": 62,
+        "retained": 16,
+        "voting": 16,
+        "voting_formulas": 7,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.442212,
+            "slope": 0.393953
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.221313,
+            "slope": 0.246898
+          },
+          {
+            "expression": "planning_work",
+            "weight": 0.169832,
+            "slope": -0.134936
+          },
+          {
+            "expression": "utility",
+            "weight": 0.12786,
+            "slope": 0.239425
+          }
+        ],
+        "leading_formula": {
+          "expression": "(((score / progress) + score) + exploration)",
+          "weight": 0.000266,
+          "slope": 0.01767
+        }
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 11,
+        "created": 11,
+        "reranked": 13,
+        "settled": 493,
+        "retained": 11,
+        "voting": 6,
+        "voting_formulas": 2,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.047408,
+            "slope": -0.11383
+          },
+          {
+            "expression": "(novelty - learning)",
+            "weight": 0.030233,
+            "slope": -0.199219
+          },
+          {
+            "expression": "planning_work",
+            "weight": 0.021234,
+            "slope": -0.096502
+          },
+          {
+            "expression": "completion",
+            "weight": 0.014957,
+            "slope": 0.047008
+          }
+        ],
+        "leading_formula": {
+          "expression": "(novelty - learning)",
+          "weight": 0.030233,
+          "slope": -0.199219
+        }
+      }
+    },
+    "delayed": null
+  },
+  "bytes": 78794752,
+  "snapshot": "farm-pre-formulas-adaptive-900"
+}

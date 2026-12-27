@@ -1,0 +1,134 @@
+{
+  "farm": {
+    "food": 0,
+    "harvests": 19,
+    "failures": 19,
+    "returned": 0
+  },
+  "farm_delta": {
+    "food": 0,
+    "harvests": 19,
+    "failures": 19,
+    "returned": 0
+  },
+  "source": "pre-repack",
+  "variant": "adaptive",
+  "start": 7274,
+  "choices": 900,
+  "virtual_waits": true,
+  "actions": {
+    "plant": 19,
+    "harvest": 19,
+    "water": 72,
+    "trade": 17,
+    "drop": 50,
+    "review": 82,
+    "take": 49,
+    "west": 77,
+    "wait": 89,
+    "east": 77,
+    "request": 19,
+    "south": 80,
+    "open south": 29,
+    "close south": 28,
+    "talk": 49,
+    "north": 78,
+    "practice": 16,
+    "close east": 10,
+    "open east": 9,
+    "close west": 2,
+    "open west": 2,
+    "close north": 14,
+    "open north": 13
+  },
+  "outcomes": {
+    "new_effects": 50,
+    "skill_uses": 2,
+    "reranked": 77,
+    "composition_changed_leader": 8,
+    "predictions": 893,
+    "matches": 694,
+    "paired": 825,
+    "previous_match": 705,
+    "context_match": 657,
+    "task_steps": 592,
+    "deliveries": 18,
+    "correct_deliveries": 2
+  },
+  "practice": {
+    "Chat": 49,
+    "Chat_correct": 49,
+    "Room": 16,
+    "Room_correct": 9
+  },
+  "distinct_passages": 0,
+  "locations": 29,
+  "effects": 103,
+  "definitions": 5450,
+  "pathways": 1832,
+  "evaluated": 1041,
+  "controller": {
+    "contexts": 2559,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 308,
+        "created": 106,
+        "reranked": 51,
+        "settled": 308,
+        "retired": 90,
+        "retained": 16,
+        "voting": 13,
+        "voting_formulas": 4,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.955122,
+            "slope": 0.606756
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.484833,
+            "slope": 0.40043
+          },
+          {
+            "expression": "planning_work",
+            "weight": 0.243038,
+            "slope": -0.167429
+          },
+          {
+            "expression": "utility",
+            "weight": 0.153455,
+            "slope": 0.245621
+          }
+        ],
+        "leading_formula": {
+          "expression": "(score / progress)",
+          "weight": 0.002181,
+          "slope": -0.023491
+        }
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 19,
+        "created": 19,
+        "reranked": 26,
+        "settled": 569,
+        "retired": 3,
+        "retained": 16,
+        "voting": 1,
+        "voting_formulas": 0,
+        "pending": 23,
+        "leaders": [
+          {
+            "expression": "planning_work",
+            "weight": 0.046073,
+            "slope": -0.215093
+          }
+        ]
+      }
+    },
+    "delayed": null
+  },
+  "bytes": 100753408,
+  "snapshot": "compare-7274-adaptive"
+}

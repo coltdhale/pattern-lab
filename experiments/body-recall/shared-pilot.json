@@ -1,0 +1,47 @@
+{
+  "parents": [
+    "pre-repack",
+    "resident-7k"
+  ],
+  "steps": 12,
+  "messages": {
+    "a": [
+      "stone"
+    ],
+    "b": []
+  },
+  "actions": {
+    "a": [
+      "take/stone",
+      "drop",
+      "take/stone",
+      "west",
+      "east",
+      "drop",
+      "take/stone",
+      "wait",
+      "east",
+      "drop",
+      "take/stone",
+      "east"
+    ],
+    "b": [
+      "east",
+      "wait",
+      "west",
+      "south",
+      "wait",
+      "north",
+      "east",
+      "wait",
+      "east",
+      "west",
+      "west",
+      "north"
+    ]
+  },
+  "snapshot_bytes": {
+    "a": 75870208,
+    "b": 75468800
+  }
+}

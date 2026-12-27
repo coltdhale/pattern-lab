@@ -1,0 +1,120 @@
+{
+  "farm": {
+    "food": 0,
+    "harvests": 10,
+    "failures": 10,
+    "returned": 0
+  },
+  "source": "home-1500",
+  "variant": "adaptive",
+  "start": 1500,
+  "choices": 300,
+  "virtual_waits": true,
+  "actions": {
+    "plant": 10,
+    "request": 9,
+    "harvest": 10,
+    "water": 31,
+    "wait": 24,
+    "review": 22,
+    "east": 21,
+    "south": 22,
+    "talk": 24,
+    "north": 22,
+    "west": 21,
+    "close south": 26,
+    "open south": 25,
+    "close east": 3,
+    "open east": 3,
+    "take": 11,
+    "drop": 10,
+    "trade": 6
+  },
+  "outcomes": {
+    "new_effects": 40,
+    "skill_uses": 2,
+    "reranked": 11,
+    "composition_changed_leader": 0,
+    "task_steps": 251,
+    "predictions": 282,
+    "matches": 212,
+    "paired": 196,
+    "previous_match": 156,
+    "context_match": 162,
+    "deliveries": 8,
+    "correct_deliveries": 1
+  },
+  "practice": {
+    "Chat": 24,
+    "Chat_correct": 24
+  },
+  "distinct_passages": 0,
+  "locations": 11,
+  "effects": 59,
+  "definitions": 2145,
+  "pathways": 689,
+  "evaluated": 259,
+  "controller": {
+    "contexts": 1306,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 49,
+        "created": 37,
+        "reranked": 5,
+        "settled": 49,
+        "retired": 21,
+        "retained": 16,
+        "voting": 8,
+        "voting_formulas": 0,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.523125,
+            "slope": 0.54897
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.172707,
+            "slope": 0.352955
+          },
+          {
+            "expression": "score",
+            "weight": 0.166291,
+            "slope": 0.367591
+          },
+          {
+            "expression": "exploration",
+            "weight": 0.128075,
+            "slope": 0.339266
+          }
+        ]
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 9,
+        "created": 9,
+        "reranked": 6,
+        "settled": 246,
+        "retained": 9,
+        "voting": 2,
+        "voting_formulas": 0,
+        "pending": 5,
+        "leaders": [
+          {
+            "expression": "recent_use",
+            "weight": 0.269124,
+            "slope": -0.337898
+          },
+          {
+            "expression": "learning",
+            "weight": 0.060229,
+            "slope": -0.278748
+          }
+        ]
+      }
+    },
+    "delayed": null
+  },
+  "bytes": 50896896,
+  "snapshot": "farm-home-1500-adaptive"
+}

@@ -106,6 +106,7 @@ small{font-size:12px;color:var(--muted)}#net,#size,#choice,#inspect i,#change{co
 #banks h3{font-size:15px;color:#dae6f2;margin:0 0 4px;text-transform:capitalize}
 #banks code{display:block;color:var(--mint);margin-top:7px}
 #branch{font-size:14px;color:var(--mint);text-decoration:none;padding:6px 10px;border:1px solid #28514f;border-radius:8px}
+#sharedLink{font-size:14px;color:var(--mint);text-decoration:none;padding:6px 10px;border:1px solid #28514f;border-radius:8px}
 #farm{margin:0 0 16px}
 #farm .sectionhead,.intro{flex-wrap:wrap}
 #supplies,#harvest,#beds span{font-size:13px;color:var(--muted)}
@@ -115,3 +116,4 @@ small{font-size:12px;color:var(--muted)}#net,#size,#choice,#inspect i,#change{co
 #beds strong{color:#b6edb2;font-size:17px}
 #harvest{padding:0 16px 14px}
 @media(max-width:650px){#beds{grid-template-columns:repeat(2,minmax(0,1fr))}#branch{font-size:12px}#farm .sectionhead{gap:6px}}
+#sharedGrid{display:grid;gap:5px}#sharedGrid div{min-height:58px;display:grid;place-items:center;background:#17344a;border:1px solid #37566a;border-radius:8px;color:#8ff0da;overflow-wrap:anywhere}.sharedActor{border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px}

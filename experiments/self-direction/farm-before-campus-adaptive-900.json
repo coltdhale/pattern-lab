@@ -1,0 +1,155 @@
+{
+  "farm": {
+    "food": 0,
+    "harvests": 15,
+    "failures": 15,
+    "returned": 0
+  },
+  "source": "farm-before-campus-adaptive",
+  "variant": "adaptive",
+  "start": 2142,
+  "choices": 600,
+  "virtual_waits": true,
+  "actions": {
+    "drop": 25,
+    "review": 50,
+    "take": 24,
+    "east": 46,
+    "north": 43,
+    "south": 46,
+    "west": 48,
+    "wait": 47,
+    "request": 6,
+    "plant": 5,
+    "harvest": 5,
+    "water": 13,
+    "talk": 26,
+    "open east": 14,
+    "open book stories": 13,
+    "open book science": 15,
+    "open book grammar": 14,
+    "next page": 16,
+    "previous page": 13,
+    "open book arithmetic": 14,
+    "reread": 14,
+    "close west": 16,
+    "open west": 16,
+    "close south": 15,
+    "open south": 15,
+    "close north": 10,
+    "open north": 11,
+    "close east": 13,
+    "practice": 4,
+    "look up toy": 3
+  },
+  "outcomes": {
+    "new_effects": 24,
+    "skill_uses": 0,
+    "predictions": 589,
+    "matches": 454,
+    "paired": 371,
+    "previous_match": 321,
+    "context_match": 329,
+    "reranked": 82,
+    "composition_changed_leader": 1,
+    "task_steps": 288,
+    "reads": 99,
+    "deliveries": 6,
+    "correct_deliveries": 0
+  },
+  "practice": {
+    "Chat": 26,
+    "Chat_correct": 26,
+    "Room": 4,
+    "Room_correct": 4
+  },
+  "distinct_passages": 12,
+  "locations": 30,
+  "effects": 83,
+  "definitions": 2601,
+  "pathways": 887,
+  "evaluated": 371,
+  "controller": {
+    "contexts": 2883,
+    "scopes": {
+      "[null, \"actions\"]": {
+        "round": 358,
+        "created": 44,
+        "reranked": 72,
+        "settled": 358,
+        "retired": 28,
+        "retained": 16,
+        "voting": 9,
+        "voting_formulas": 1,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "novelty",
+            "weight": 0.355459,
+            "slope": 0.377373
+          },
+          {
+            "expression": "uncertainty",
+            "weight": 0.167173,
+            "slope": 0.244035
+          },
+          {
+            "expression": "utility",
+            "weight": 0.0985,
+            "slope": 0.185274
+          },
+          {
+            "expression": "planning_work",
+            "weight": 0.081696,
+            "slope": -0.100187
+          }
+        ],
+        "leading_formula": {
+          "expression": "((novelty - learning) - (utility - (novelty / (score / progress))))",
+          "weight": 2e-06,
+          "slope": 0.010804
+        }
+      },
+      "[\"delivery\", \"actions\"]": {
+        "round": 12,
+        "created": 12,
+        "reranked": 23,
+        "settled": 542,
+        "retained": 12,
+        "voting": 10,
+        "voting_formulas": 4,
+        "pending": 0,
+        "leaders": [
+          {
+            "expression": "learning",
+            "weight": 0.193754,
+            "slope": -0.304808
+          },
+          {
+            "expression": "score",
+            "weight": 0.09341,
+            "slope": -0.27218
+          },
+          {
+            "expression": "(score + utility)",
+            "weight": 0.046509,
+            "slope": -0.236018
+          },
+          {
+            "expression": "(exploration + learning)",
+            "weight": 0.024706,
+            "slope": -0.251775
+          }
+        ],
+        "leading_formula": {
+          "expression": "(score + utility)",
+          "weight": 0.046509,
+          "slope": -0.236018
+        }
+      }
+    },
+    "delayed": null
+  },
+  "bytes": 68743168,
+  "snapshot": "farm-before-campus-adaptive-900"
+}
