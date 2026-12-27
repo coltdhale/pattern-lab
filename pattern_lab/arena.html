@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KEV · Room lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141e;color:#eff6ff;font:15px system-ui}main{max-width:1040px;margin:auto;padding:28px 4%}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,small{color:#77e6c6}h1{font-size:34px;margin:8px 0}p,small{line-height:1.6}p{color:#adbed0}button,select{background:#192938;color:inherit;border:1px solid #385065;border-radius:9px;font:inherit;padding:10px 13px;cursor:pointer}button:hover,button.active{border-color:#79efd2;background:#233f48}button:disabled{opacity:.45}#suite{background:#82eed0;color:#09211e;font-weight:700}#cards{margin:20px 0;display:flex;gap:8px;flex-wrap:wrap}#cards button{flex:1;text-align:left;min-width:115px}strong{display:block;font-size:23px;margin-top:6px}section{padding:18px;background:#121f2c;border:1px solid #2b4256;border-radius:16px}canvas{width:100%;display:block;margin:14px 0;border-radius:12px}#seek{flex:1;accent-color:#80edcf;min-width:90px}#info{color:#e4eff7;min-height:24px}#history{max-width:100%}#note{color:#ffc780}nav{margin-top:18px}
+#trends{margin-top:20px;padding:14px}#trends table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}#trends td,#trends th{text-align:right;padding:10px 5px;border-bottom:1px solid #283a4c}#trends th{color:#acbecf;font-weight:500}#trends td:first-child,#trends th:first-child{text-align:left;position:sticky;left:0;background:#121f2c}#trends small{display:block;color:#91a8bc}#trends canvas{width:90px;margin:0}#trends h2{font-size:20px;margin:0 auto 0 0}.up{color:#82eed0}.down{color:#ff988a}.flat{color:#bed0e4}#trends p{font-size:13px;margin-bottom:0}
+#allocation{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px;margin:10px 0}
+#allocation label{font-size:13px;color:#bed0e4}#allocation strong{font-size:19px;color:#e8fffa}
+#allocation progress{width:100%;accent-color:#82efd1}
+</style>
+<main><header><small>KEV &nbsp; / &nbsp; SIMULATIONS</small><a href="/">Live lab ↗</a></header>
+<h1>Room challenges</h1>
+<p>Watch KEV learn from each move. Practice runs share memory. Transfer runs learn in isolation, starting with practice memory when available. Pass each challenge by winning 10 of its latest 12 episodes. Scores show cumulative wins.</p>
+<div class="row"><label>Room layouts <select id="profile"><option value="classic">Classic · 5 tiles</option><option value="varied">Varied · 5, 7 or 9 tiles</option><option value="transfer">Transfer · 6, 8 or 10 tiles</option></select></label>
+<label>Layout seed <input type="number" id="seed" min="0" max="2147483647" step="1" placeholder="Random" style="width:122px;padding:10px" disabled></label></div>
+<p id="profile-info">Classic repeats the original room order. Varied and Transfer shuffle starts, action menus and episodes. Transfer keeps learning in isolation.</p>
+<div class="row"><label>Total episodes <input style="width:90px;padding:10px" id="count" type="number" min="1" max="60000" value="60" required></label><button id="suite">Run suite</button><select id="mode" aria-label="Challenge"></select><button id="single">Run challenge</button></div>
+<p>Suite rotates through blocks of 12. Use multiples of 60 for balanced runs.</p>
+<div class="row" id="livebar" hidden><button id="hold">Pause run</button><button id="stop">Stop run</button><progress id="bar"></progress><b id="total"></b></div>
+<div id="note" role="status"></div><small id="experiment"></small><div id="cards"></div>
+<section><div class="row"><b id="title">Room replay</b><select id="episode" aria-label="Episode"></select><span id="stats"></span></div>
+<p id="goal" style="color:#ffce76;font-size:18px"></p><b id="controls"></b>
+<canvas width="1200" height="480" id="room" aria-label="Room with two glyphs and KEV on a five-position track"></canvas>
+<div id="replay" class="row"><button id="play">Play</button><button id="back" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button><input type="range" min="0" value="0" id="seek" aria-label="Replay position"><select id="speed" aria-label="Playback speed"><option value="1400">Slow</option><option value="750" selected>1×</option><option value="250">3×</option></select></div>
+<p id="info">Run a challenge to record KEV’s decisions.</p><small id="memory"></small></section>
+<section id="resources" hidden style="margin-top:18px"><b>Learning budgets for this decision</b>
+<div id="allocation"></div>
+<small>Bars show shares of the work budget. Numbers show limits in each unit. Hover for priority before minimum allocations and rounding.</small></section>
+<section id="trends"><div class="row"><h2>Learning progress</h2><b id="overall"></b><label>Attempts per window <select id="window"><option>12</option><option selected>120</option><option>600</option><option>1200</option></select></label></div>
+<div style="overflow:auto"><table><thead><tr><th>Challenge</th><th>Correct / tries</th><th>Overall</th><th>First</th><th>Previous</th><th>Latest</th><th>Since start</th><th>Recent trend</th><th>Win rate</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p>Since start compares the latest window with the first. Recent trend compares the latest window with the one immediately before it. Changes under 5 percentage points (pp) count as stable. These labels describe the results and can fluctuate, especially in small samples. Charts show rolling accuracy from 0 to 100%.</p>
+<h3>Which side did KEV reach?</h3>
+<div style="overflow:auto"><table><thead><tr><th>Challenge</th><th>Left target wins</th><th>Right target wins</th><th>Most common second action</th><th>Steps per win</th><th>Extended memory</th></tr></thead><tbody id="balance"></tbody></table></div>
+<p>Steps per win averages the length of successful attempts. Extended memory counts episodes with a cue held past its default lifetime. Retention alone does not establish that a cue changed the decision.</p>
+<p>Uses up to the latest window of attempts. Second actions include only movement episodes where KEV was still between endpoints. A frequent action may be useful. Compare wins on both sides.</p>
+<div id="openings" hidden><h3>First encounters and repeats</h3>
+<div style="overflow:auto"><table><thead><tr><th>Challenge</th><th>New starts won</th><th>Repeat starts won</th></tr></thead><tbody id="exposure"></tbody></table></div>
+<p>Across this run, a new start means KEV had never acted on that exact opening observation, goal and menu in this memory. It can still know similar situations and learn during the episode. Hidden controls and evaluator labels do not distinguish starts.</p></div></section>
+<nav><a hidden id="trace">Download episodes ↓</a> Saved runs <select id="history" aria-label="Saved run"></select><a id="file" hidden>Download JSON ↓</a><button hidden id="recover">Resume saved run</button></nav>
+<p>Replay uses recorded actions and actual positions. The gold outline reveals the correct side for the viewer only. In choice rooms KEV selects a side without walking. Reversal swaps left and right. Recovery restores normal controls. The arena has its own live learner and runs independently of the live lab switch.</p></main>
+<script>
+const $=id=>document.getElementById(id), ctx=$('room').getContext('2d');
+let data,c,e,i=0,timer,live=false,previousMode,change="";
+function box(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function label(t,x,y,color='#c7d7e7',size=25){ctx.textAlign='center';ctx.font='600 '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(t,x,y)}
+function draw(){
+ const width=e?.width||5, pitch=920/(width-1), tile=pitch-12;
+ const s=e?.steps[i-1],pos=s?s.after:e?.steps[0].before??2;
+ $('resources').hidden=!s?.resources;
+ if(s?.resources){
+  $('allocation').replaceChildren();
+  for(const [key,name,scale] of [['memory','Memory slots',1],['planning','Planning budget',2],['credit','Credit steps',2],['arithmetic','Operations per tree',1],['retention','Trees per channel',2]]){
+   const label=document.createElement('label'),value=document.createElement('strong'),bar=document.createElement('progress');
+   label.textContent=name;value.textContent=s.resources[key];bar.max=data?.work_shares||80;bar.value=s.resources[key]/scale;
+   if(s.priorities)label.title='Priority '+s.priorities[key];
+   label.append(value,bar);$('allocation').append(label)
+  }
+ }
+ box(0,0,1200,480,0,'#0b1624');
+ box(0,242,1200,238,0,'#192e40');
+ for(let k=0;k<width;k++){let x=140+k*pitch;box(x-tile/2,285,tile,150,18,'#233d52');label(k,x,418,'#88a2b7')}
+ for(let k=0;k<2;k++){
+ let x=140+k*920;
+ box(x-88,40,176,186,16,e?.target===k?'#ffce76':'#405a73');box(x-82,46,164,174,12,'#142535');
+ e?.image.split('\n').forEach((row,y)=>{for(let j=0;j<3;j++)if(row[(row.length-3)*k+j]==='#')box(x-57+40*j,76+y*40,34,34,5,'#e4efff')});
+ if(s&&c.mode==='choice'&&['left','right'].includes(s.action)&&Number((s.action==='right')!==c.reversed)===k)label('▲ Selected',x,269,'#83f7d6');
+ }
+ label(c?.reversed?'REVERSED CONTROLS':'ROOM VIEW',600,69,'#90aec6',22);
+ const cue=e?.steps.slice(0,Math.max(1,i)).find(t=>t.cue)?.cue;
+ label('Cue  '+(cue||'—'),600,135,'#f7fbff',40);
+ if(s&&cue&&!s.cue)label('Earlier cue · viewer only',600,164,'#adbed0',18);
+ label(s?s.action.toUpperCase()+'   '+(s.reward>0?'+':'')+s.reward:'READY',600,201,'#83f7d6',30);
+ if(e)for(const a of e.steps.slice(0,i))box(135+pitch*a.before,370,10,10,5,'#83f7d6');
+ let x=140+pitch*pos;box(x-49,294,98,81,22,'#82efd1');box(x-38,306,76,38,14,'#112b37');
+ for(let d of [-16,16])box(x+d-5,316,10,17,5,'#91ffe4');label('KEV',x,367,'#102633',20);
+ if(!e)return;
+ const target=e.target*(width-1), here=s?s.before:pos, right=here<target;
+ const correct=!(s?e.steps.slice(0,i).some(t=>t.cue):cue)?'wait':here===target?'touch':right!==c.reversed?'right':'left';
+ const side=e.target?'right':'left';
+ const glyph=e.image[e.target*(e.image.indexOf('\n')-3)]==='#'?'L':'+';
+ $('goal').textContent='Goal · '+(c.mode==='choice'?'Choose ':'Reach and touch ')+glyph+' on the '+side+' · Correct '+(s?'action was ':'next action is ')+correct.toUpperCase()+(s?' · KEV '+s.action.toUpperCase():'');
+ $('controls').textContent=(c.reversed?'REVERSED · Left → right, Right → left':'Normal · Left → left, Right → right')+(c.mode==='movement'?' · Touch selects current tile':' · Direction selects a side')+' · Wait reveals a hidden cue '+change;
+ const details=[];
+ if(s?.retained!=null){
+  details.push('Retained signals '+s.retained, 'Sustained '+s.sustained);
+  if(s.held.length)details.push('Remembered input '+s.held.join(', '));
+  if(s.effect)details.push('Using observed control effect');
+  if(s.extended)details.push(s.extended+' signals past default lifetime');
+  if(s.completion!=null)details.push('Completion score '+s.completion.toFixed(2)+' (−1 to +1)');
+  if(s.route_completion!=null)details.push('Route completion estimate '+s.route_completion.toFixed(2));
+  if(e.opening_visits!=null)details.push(e.opening_visits?'Opening seen '+e.opening_visits+' times':'First encounter with this opening');
+  if(s.dream_applied)details.push('DREAM bonus +'+s.dream_applied.bonus.toFixed(2)+(s.dream_applied.decisive?' · Changed the choice':''));
+  if(s.transfer)details.push('Borrowed a route');
+  if(s.abstract_prior)details.push('Shared relationship score '+s.abstract_prior.toFixed(3));
+  if(s.dominance)details.push('Reconsidering '+s.dominance.action+' · '+s.dominance.source+' ('+percent(s.dominance.share)+' of recent choices)');
+  if(s.dominance?.probe)details.push('Trying '+s.dominance.probe);
+  else if(s.dominance?.probe_chance!=null)details.push('Kept current choice after reviewing alternatives');
+  if(s.exploration_scale!=null)details.push('Exploration scale '+percent(s.exploration_scale));
+  if(s.repeat_cost>0)details.push('Same action tried here '+s.repeats+'× · Score reduced by '+s.repeat_cost.toFixed(2));
+  if(s.exploration>0)details.push('Exploration bonus +'+s.exploration.toFixed(2))
+ }
+ if(e.dream&&i===e.steps.length){
+  if(e.dream.alternative)details.push('DREAM considered '+e.dream.alternative.hypothetical_action);
+  if(e.dream.new_pairs)details.push('DREAM proposed '+e.dream.new_pairs+' combinations')
+ }
+ if(e.credit&&i===e.steps.length){
+  const credit=e.credit;
+  details.push('Credit reached '+credit.credited+' / '+e.steps.length+' steps'+(credit.truncated?' · History limit reached':'')+(credit.chunks>1?' in '+credit.chunks+' chunks':''));
+  if(credit.cue_gain!=null)details.push('Mean cue error reduction '+credit.cue_gain.toFixed(3));
+  if(credit.extended_gain!=null)details.push('Beyond default lifetime '+credit.extended_gain.toFixed(3))
+ }
+ $('memory').textContent=details.join(' · ');
+ $('seek').value=i;$('stats').textContent='Step '+i+' / '+e.steps.length+(i===e.steps.length&&e.done!==false?(e.success?' · Won':' · Failed'):'');
+ $('info').textContent=s?'Decision #'+s.decision+'   ·   '+s.action+'   ·   Position '+s.before+' → '+s.after+'   ·   Reward '+s.reward+'   ·   Expected return '+s.expected.toFixed(2)+(s.skill?'   ·   Skill '+s.skill:''):'Starting position '+pos+' · '+(cue?'Cue received':'Cue hidden');
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function episode(n){$('episode').selectedIndex=n;e=c.episodes[n];i=0;$('seek').max=e.steps.length;draw()}
+function advance(){if(!e)return;if(i<e.steps.length){i++;draw()}else if($('episode').selectedIndex+1<c.episodes.length)episode($('episode').selectedIndex+1);else pause()}
+function play(){pause();if(!e)return;if(i===e.steps.length&&e===c.episodes.at(-1))episode(0);timer=setInterval(advance,+$('speed').value);$('play').textContent='Pause'}
+function select(n){pause();c=data.challenges[n];$('title').textContent=c.name;
+ [...$('cards').children].forEach((b,k)=>b.classList.toggle('active',k===n));
+ $('episode').replaceChildren(...c.episodes.map((a,k)=>new Option('Episode '+(k+1)+' · '+(a.success?'Win':'Loss'),k)));episode(0)}
+function links(r){
+ $('experiment').textContent=r.learner?
+  r.profile+' · Seed '+r.seed+' · '+(r.warm_start===false?'Fresh memory':'Practice memory')+
+  (r.profile==='transfer'?' · Isolated copy':''):'Earlier learner · Classic rooms';
+ $('trace').hidden=!r.total||!r.completed;$('trace').href='/api/arena/'+r.id+'/trace'}
+let trendId='',offset=0,series={},breakdown={},loaded=0,fetching=false;
+function percent(x){return (100*x).toFixed(1)+'%'}
+function delta(x){return (x>0?'+':'')+(100*x).toFixed(1)+' pp'}
+function wins(list){return list.reduce((a,b)=>a+b,0)}
+function renderTrends(){
+ const n=+$('window').value,rows=$('metrics');rows.replaceChildren();$('balance').replaceChildren();
+ $('exposure').replaceChildren();$('openings').hidden=true;
+ let total=0,correct=0;
+ for(const [name,values] of Object.entries(series)){
+  const count=values.length,good=wins(values);
+  total+=count;correct+=good;
+  const recent=breakdown[name].slice(-n),scores=values.slice(-n);
+  const openingRow=$('exposure').insertRow();
+  openingRow.insertCell().textContent=name;
+  for(const first of [true,false]){
+   const attempts=values.filter((_,idx)=>{
+    const visits=breakdown[name][idx]?.[5];
+    return visits!=null&&(visits===0)===first
+   });
+   if(attempts.length)$('openings').hidden=false;
+   openingRow.insertCell().textContent=attempts.length?wins(attempts)+' / '+attempts.length+' · '+percent(wins(attempts)/attempts.length):'—';
+  }
+  const sideRow=$('balance').insertRow(),freq=new Map();
+  sideRow.insertCell().textContent=name;
+  for(const side of [0,1]){
+   const slice=scores.filter((_,idx)=>recent[idx]?.[0]===side);
+   sideRow.insertCell().textContent=slice.length?wins(slice)+' / '+slice.length+' · '+percent(wins(slice)/slice.length):'—';
+  }
+  for(const [,act] of recent)if(act)freq.set(act,(freq.get(act)||0)+1);
+  const best=[...freq].sort((a,b)=>b[1]-a[1])[0],pop=wins([...freq.values()]);
+  sideRow.insertCell().textContent=best?best[0]+' · '+best[1]+' / '+pop+' · '+percent(best[1]/pop):'—';
+  const won=recent.filter((_,idx)=>scores[idx]);
+  sideRow.insertCell().textContent=won.length?(won.reduce((s,a)=>s+a[2],0)/won.length).toFixed(1):'—';
+  sideRow.insertCell().textContent=recent.length&&data?.learner==='adaptive'?recent.filter(a=>a[4]).length+' / '+recent.length:'—';
+  const row=rows.insertRow();
+  function cell(text,style=''){const td=row.insertCell();td.textContent=text;td.className=style;return td}
+  cell(name);cell(good.toLocaleString()+' / '+count.toLocaleString());cell(count?percent(good/count):'—');
+  const first=values.slice(0,n),prev=values.slice(-2*n,-n),last=values.slice(-n);
+  const rate=xs=>wins(xs)/xs.length;
+  for(const list of [first,prev,last]){
+   const td=cell(list.length===n?percent(rate(list)):'—');
+   if(list.length===n){const sub=document.createElement('small');sub.textContent=wins(list)+' / '+n;td.append(sub)}
+  }
+  if(count>=2*n){
+   const growth=rate(last)-rate(first),swing=wins(last)-wins(prev);
+   cell(delta(growth),growth>0?'up':growth<0?'down':'');
+   const dir=swing*20>=n?'up':swing*20<=-n?'down':'flat';
+   cell(({up:'↑ Improving',down:'↓ Declining',flat:'→ Stable'})[dir]+' '+delta(swing/n),dir);
+  }else{cell('—');cell((2*n-count)+' more needed')}
+  const plot=cell(''),chart=document.createElement('canvas');chart.width=240;chart.height=80;
+  const pen=chart.getContext('2d'),bins=Math.min(60,Math.floor(count/n));
+  if(bins>1){
+   pen.strokeStyle='#385065';pen.beginPath();pen.moveTo(0,40);pen.lineTo(240,40);pen.stroke();
+   pen.strokeStyle='#82eed0';pen.lineWidth=4;pen.beginPath();
+   for(let j=0;j<bins;j++){
+    const end=n+Math.round((count-n)*j/(bins-1));
+    pen.lineTo(2+236*j/(bins-1),76-72*rate(values.slice(end-n,end)));
+   }
+   pen.stroke();chart.title='Win rate across this run, 0–100%';plot.append(chart);
+  }
+ }
+ $('overall').textContent=total?correct.toLocaleString()+' / '+total.toLocaleString()+' correct · '+percent(correct/total):'Waiting for episodes';
+}
+async function trends(r){
+ if(trendId!==r.id){
+  trendId=r.id;loaded=offset=0;series={};breakdown={};
+  for(const g of r.scores||r.challenges){
+   series[g.name]=r.total?[]:g.episodes.map(a=>Number(a.success));
+   breakdown[g.name]=r.total?[]:g.episodes.map(a=>{
+    const second=a.steps[1];
+    return [a.target,g.mode==='movement'&&second&&second.before>0&&second.before<(a.width||5)-1?second.action:null,a.steps.length,a.width||5,a.steps.some(s=>s.extended),a.opening_visits]
+   })
+  }
+  renderTrends()
+ }
+ if(r.restarts_after)$('overall').title='Resumed after episode '+r.restarts_after.join(', ');if(!r.total||!r.completed||fetching||loaded>=r.completed)return;
+ fetching=true;
+ try{
+  const out=await get('/'+r.id+'/outcomes?details=true&offset='+offset);
+  if(r.id!==trendId)return;
+  for(const [key,list] of Object.entries(out.results)){series[key]=series[key].concat(list);breakdown[key]=breakdown[key].concat(out.breakdown[key]);loaded+=list.length}
+  offset=out.offset;renderTrends()
+ }catch(err){$('overall').textContent='Results unavailable · '+err.message}
+ finally{fetching=false;if(!live&&data&&data.id!==r.id)trends(data)}
+}
+$('window').onchange=renderTrends;
+function show(r){data=r;trends(r);links(r);change='';$('history').value=r.id;$('file').hidden=false;$('file').href='/api/arena/'+r.id;
+ $('cards').replaceChildren(...r.challenges.map((a,n)=>{let b=document.createElement('button');b.textContent=a.name;let score=document.createElement('strong');score.textContent=a.wins+'/'+(a.attempts??12)+' '+(a.passed?'✓':'');b.append(score);b.disabled=!a.episodes.length;b.onclick=()=>select(n);return b}));
+ $('note').textContent=r.passed?'Passed':'Below pass threshold · '+r.challenges.filter(a=>a.passed).length+' of '+r.challenges.length+' passed';
+ $('recover').hidden=!(r.learner==='adaptive'&&r.total&&['running','error','stopped'].includes(r.status)&&$('history').selectedIndex===0);
+ if(r.total)$('note').textContent=(r.status==='running'?'Interrupted':r.status)+' · '+r.completed+'/'+r.total+' · Latest 12 per room available for replay '+(r.error||'');
+ const idx=r.challenges.findIndex(a=>a.mode==='movement'&&a.episodes.length);
+ const first=r.challenges.findIndex(a=>a.episodes.length);
+ if(first>=0)select(idx>=0?idx:first)}
+async function get(url,method='GET'){let r=await fetch('/api/arena'+url,{method,cache:'no-store'});if(!r.ok)throw Error(await r.text());return r.json()}
+async function historyList(){let h=await get('');if(!$('mode').length)$('mode').replaceChildren(...h.names.map(n=>new Option(n,n)));$('history').replaceChildren(...h.reports.map(id=>new Option(id.slice(0,4)+'-'+id.slice(4,6)+'-'+id.slice(6,8)+' '+id.slice(8,10)+':'+id.slice(10,12)+':'+id.slice(12,14)+' UTC',id)));return h}
+$('profile').onchange=()=>{$('seed').disabled=live||$('profile').value==='classic'};
+function busy(on){
+ if(on)$('recover').hidden=true;
+ live=on;pause();for(const id of ['suite','single','count','mode','history','profile'])$(id).disabled=on;
+ $('profile').onchange();
+ $('replay').style.display=on?'none':'flex';$('livebar').style.display=on?'flex':'none';$('episode').hidden=on;
+}
+async function run(name){
+ if(!$('count').reportValidity()||!$('seed').reportValidity())return;
+ const options=new URLSearchParams({challenge:name,episodes:$('count').value,profile:$('profile').value});
+ if(!$('seed').disabled&&$('seed').value)options.set('seed',String($('seed').valueAsNumber));
+ try{await get('/live/start?'+options,'POST');busy(true);previousMode=null;change=''}
+ catch(err){$('note').textContent=err.message}
+}
+async function poll(){
+ try{
+ const r=await get('/live/status');
+ if(r.status==='running'){
+ busy(true);data=r;links(r);trends(r);$('file').hidden=true;
+ $('bar').max=r.total;$('bar').value=r.completed;
+ $('total').textContent=r.completed+' / '+r.total;
+ $('hold').textContent=r.paused?'Resume run':'Pause run';
+ $('note').textContent=r.paused?'Pausing at episode boundary / paused':'● LIVE · Latest action · Learning enabled';
+ $('cards').replaceChildren(...r.scores.map(a=>{const b=document.createElement('button');b.disabled=true;b.style.opacity=1;b.textContent=a.name+' '+a.wins+'/'+a.attempts+(a.passed?' ✓':'');return b}));
+ if(r.frame){c=e=r.frame;i=e.steps.length;
+ if(previousMode?.name!==c.name){change=previousMode&&previousMode.reversed!==c.reversed?' · Controls changed!':'';previousMode=c}
+ $('title').textContent=c.name+' · Episode '+c.number;draw()}
+ }else if(live){busy(false);await historyList();show(await get('/'+r.id))}
+ }catch(err){$('note').textContent=err.message}
+ finally{setTimeout(poll,live?250:1500)}
+}
+$('hold').onclick=()=>get('/live/control?command='+($('hold').textContent.startsWith('Resume')?'resume':'pause'),'POST');
+$('stop').onclick=()=>get('/live/control?command=stop','POST');
+$('recover').onclick=async()=>{try{await get('/'+data.id+'/resume','POST');trendId='';previousMode=null;busy(true)}catch(err){$('note').textContent=err.message}};
+$('suite').onclick=()=>run('Suite');$('single').onclick=()=>run($('mode').value);
+$('episode').onchange=()=>{pause();episode($('episode').selectedIndex)};
+$('play').onclick=()=>timer?pause():play();$('next').onclick=()=>{pause();advance()};$('back').onclick=()=>{pause();i=Math.max(0,i-1);draw()};
+$('seek').oninput=()=>{pause();if(e)i=+$('seek').value;draw()};$('speed').onchange=()=>{if(timer)play()};
+$('history').onchange=()=>get('/'+$('history').value).then(show).catch(err=>$('note').textContent=err.message);
+draw();busy(false);historyList().then(h=>{if(!h.running&&h.reports.length)return get('/'+h.reports[0]).then(show)}).catch(err=>$('note').textContent=err.message).finally(poll);
+</script></html>

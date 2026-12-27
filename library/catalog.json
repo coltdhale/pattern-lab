@@ -1,0 +1,22 @@
+{
+  "stories": {
+    "id": 19994, "title": "The Aesop for Children", "author": "Aesop",
+    "file": "19994.txt", "start": 228,
+    "sha256": "b5a04fa4bc33d782d3dc886e26b6be760a3c3f4c76da4ae9969b9411e290702e"
+  },
+  "science": {
+    "id": 5726, "title": "The Fairy-Land of Science", "author": "Arabella B. Buckley",
+    "file": "5726.txt", "start": 76,
+    "sha256": "0e6cbf1fca8e6a0d75a4cacc9884ebbfda69ae4b337105a6e8da2440df080931"
+  },
+  "arithmetic": {
+    "id": 68662, "title": "Elements of Arithmetic", "author": "Augustus De Morgan",
+    "file": "68662-0.txt", "start": 143,
+    "sha256": "1764c5569933fb2bfa48bdd071c6a1805eb8e085fda7709d34666711abec94d4"
+  },
+  "grammar": {
+    "id": 14070, "title": "English Grammar in Familiar Lectures", "author": "Samuel Kirkham",
+    "file": "14070-0.txt", "start": 974,
+    "sha256": "2dbe39dcb56c9d1606f3c52b6b77122d58c11352949d4557df3fc397ebb20b75"
+  }
+}

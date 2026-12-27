@@ -2,7 +2,10 @@
 from collections import Counter, OrderedDict
 from .pathway_memory import PathwayMemory
 from .live_features import Attention, Firing
-from itertools import combinations, islice
+from .live_context import WorkingMemory
+from .live_resources import Resources
+from .live_outcomes import OutcomeCredit
+import json
 import math
 
 
@@ -27,10 +30,15 @@ class LivePathways:
             CREATE INDEX IF NOT EXISTS pathway_recent ON pathway_pairs(a,id DESC);
             CREATE TABLE IF NOT EXISTS pathway_quality (
                 node TEXT PRIMARY KEY, gain REAL NOT NULL, trials INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS pathway_pair_search (
+                width INTEGER PRIMARY KEY, position INTEGER NOT NULL);
         """)
 
         self.memory = PathwayMemory(db)
-        self.attention = Attention(db)
+        self.resources = Resources(db)
+        self.outcomes = OutcomeCredit(db, self.memory)
+        self.attention = Attention(db, self.resources)
+        self.working_memory = WorkingMemory(db, budget)
         # Existing definitions are chronological, so their parents precede them.
         with db:
             for ident, a, b in db.execute("""SELECT id,a,b FROM pathway_pairs
@@ -45,8 +53,17 @@ class LivePathways:
     def replay(self):
         return self.db.execute('SELECT 1 FROM pathway_experiences LIMIT 1').fetchone()
 
-    def observe(self, stream, sensory, sensors, target, domain):
+    def observe(self, stream, sensory, sensors, target, domain, *, item=None):
         prior = self.recent.get(stream)
+        item = item or {}
+        scope = json.dumps([item.get('goal'), 'actions' if item.get('actions') else 'stream'])
+        prior_decision = prior and prior.get('decision')
+        depth = 1 + (prior_decision.get('depth', 1) if prior_decision and
+                     prior_decision['scope'] == scope and item.get('actions') else 0)
+        evidence = {}
+        tick = item.get('tick', 0)
+        resources = self.resources.allocate(scope, bool(sensors), evidence=evidence,
+                                            actions=bool(item.get('actions')), tick=tick)
         firings = [f if isinstance(f, Firing) else Firing('sense/' + str(f), 'symbol') for f in sensory]
         signals = []
         error = None
@@ -63,6 +80,7 @@ class LivePathways:
             if prior and sensors:
                 firings.extend(self.attention.transforms(prior, sensors))
             selected, available = self.attention.select(firings, self.budget)
+        memory = self.working_memory.advance(item, prior, selected, sensors, resources['memory'], tick)
         effects = tuple(f.name for f in selected)
         if prior:
             signals.insert(0, prior['action'])
@@ -104,26 +122,37 @@ class LivePathways:
                               (1.0 + depth/(1.0+dependents))
                             FROM pathway_quality,pathway_usage WHERE node=? AND pathway_usage.id=?)
                             WHERE id=?""", (ident,node,ident,ident))
-                        self.db.execute("""UPDATE pathway_usage SET archived=(dependents=0
-                            AND NOT EXISTS(SELECT 1 FROM pathway_returns
-                                WHERE id=pathway_usage.id AND gain>0)
-                            AND EXISTS(
-                            SELECT 1 FROM pathway_quality WHERE node=? AND gain<0 AND gain*gain>trials))
-                            WHERE id=?""", (node, int(node.split('/')[1])))
+                        self.memory.review(ident)
                 self.db.execute("""INSERT INTO pathway_votes VALUES ('prior',?,1)
                     ON CONFLICT(node,target) DO UPDATE SET hits=hits+1""", (target,))
+
+            # Recalled cues participate in the same pair formation, forecasting
+            # and outcome credit as present observations.
+            remembered = list(memory['ages'])
+            if memory['effect']:
+                remembered.append(memory['effect'])
+            # Position-free relations can recur across different objects.
+            # Both terms are observed, with no evaluator-defined labels.
+            for key in sorted(memory['channels']):
+                if item.get(key) is None:
+                    for channel in sorted({f.channel for f in selected if f.channel != 'goal'}):
+                        remembered.append(f'relation/absent/{key}/present/{channel}')
+            nodes = list(dict.fromkeys([*remembered, *nodes]))
 
             # Only locally connected pairs can activate. Repeated passes permit composition.
             active_set = set(nodes)
             waiting = {}
+            node_limit = max(5*self.budget, len(nodes) + self.budget)
             for left in nodes:
-                if len(nodes) >= 4*self.budget:
+                if len(nodes) >= node_limit:
                     break
                 retained = self.db.execute('''SELECT p.id,p.b FROM pathway_pairs p
                     JOIN pathway_usage u ON u.id=p.id
                     LEFT JOIN pathway_returns r ON r.id=p.id
+                    LEFT JOIN pathway_outcomes o ON o.id=p.id
                     WHERE p.a=? AND u.archived=0
-                    ORDER BY p.utility+coalesce(r.gain/(1+r.weight),0) DESC,p.id DESC LIMIT ?''', (left, self.budget))
+                    ORDER BY p.utility+coalesce(r.gain/(1+r.weight),0)
+                        +coalesce(o.gain/(1+o.weight),0) DESC,p.id DESC LIMIT ?''', (left, self.budget))
                 recent = self.db.execute('''SELECT id,b FROM pathway_pairs WHERE a=? AND EXISTS
                     (SELECT 1 FROM pathway_usage u WHERE u.id=pathway_pairs.id AND archived=0)
                     ORDER BY id DESC LIMIT 1''', (left,)).fetchall()
@@ -135,7 +164,7 @@ class LivePathways:
                     elif name not in active_set:
                         active_set.add(name)
                         nodes.append(name)
-                        if len(nodes) >= 4*self.budget:
+                        if len(nodes) >= node_limit:
                             break
 
             baseline = self.best('prior')
@@ -164,7 +193,13 @@ class LivePathways:
         # Unit prior mass keeps a single weak vote from forcing an emission.
         score = first_weight / (1 + total_weight)
         margin = (first_weight - second_weight) / (1 + total_weight)
+        # Attention chooses signatures. Preserve every binding of each chosen
+        # signature so the decision layer can reject ambiguous roles.
+        roles = {f.name for f in selected if f.name.startswith('roles/')}
+        bindings = [f for f in firings if f.name in roles]
         self.recent[stream] = dict(nodes=nodes, guesses=guesses, baseline=baseline, selected=selected,
+                                   resources=resources, resource_evidence=evidence, depth=depth,
+                                   bindings=bindings, memory=memory,
                                    forecast=forecast, score=score, sensors=tuple(sensors), domain=domain,
                                    action='decision/wait', expected_effect=self.memory.simulate('decision/wait'),
                                    previous_decision=prior.get('decision') if prior else None,
@@ -203,18 +238,35 @@ class LivePathways:
                      expected_effect=self.memory.simulate(action))
         state['nodes'] = list(dict.fromkeys([*state['nodes'], action, state['strategy']]))
 
-    def dream(self):
+    def dream(self, limit=None):
         """Propose conjunctions from one real episode. Future observations score them."""
         if not self.replay:
             return 0
         # Dequeue and proposal creation commit together.
-        # Rotate proposal order across episodes to give different operands access to the budget.
         with self.db:
-            nodes = list(dict.fromkeys(self.memory.pop()))
+            nodes = sorted(set(self.memory.pop()))
             self.cursor += 1
-            start = self.cursor % max(1, len(nodes))
-            ordered = nodes[start:] + nodes[:start]
+            width = len(nodes)
+            if width < 2:
+                return 0
+            # Enumerate unordered pairs by circular distance. The last
+            # distance for even widths has only half as many unique starts.
+            # A coprime stride visits each pair once per cycle and spans
+            # different distances even when replay has only two proposals.
+            size = width * (width - 1) // 2
+            stride = width + 1
+            while math.gcd(stride, size) != 1:
+                stride += 1
+            row = self.db.execute('SELECT position FROM pathway_pair_search WHERE width=?',
+                                  (width,)).fetchone()
+            position = row[0] if row else 0
             created = 0
-            for pair in islice(combinations(ordered, 2), self.budget):
-                created += self.memory.propose(tuple(sorted(pair)))
+            limit = self.budget if limit is None else min(self.budget, limit)
+            for _ in range(min(limit, size)):
+                gap, start = divmod(position, width)
+                end = (start + gap + 1) % width
+                created += self.memory.propose(tuple(sorted((nodes[start], nodes[end]))))
+                position = (position + stride) % size
+            self.db.execute('INSERT OR REPLACE INTO pathway_pair_search VALUES (?,?)',
+                            (width, position))
             return created

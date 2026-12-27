@@ -1,0 +1,184 @@
+Lina likes the bag.
+
+The brush goes to Leeds.
+
+The code for Graz is Q6.
+
+Wei carries the cup.
+
+The code for Leeds is E6.
+
+The code for Dijon is R4.
+
+Mara likes the cap.
+
+Rae likes the key.
+
+The code for Riga is P5.
+
+Tal likes the scarf.
+
+Milo carries the cap.
+
+The code for Bonn is B2.
+
+The toy goes to Cork.
+
+The box goes to Bonn.
+
+Dan likes the toy.
+
+The bag goes to Kyoto.
+
+Tal carries the box.
+
+The code for Ghent is K2.
+
+Asha carries the key.
+
+The scarf goes to Dijon.
+
+Milo likes the rope.
+
+Wei likes the box.
+
+The cup goes to Ghent.
+
+The badge goes to Perth.
+
+Jae carries the toy.
+
+Mara carries the brush.
+
+The rope goes to Riga.
+
+Yuri likes the badge.
+
+Asha likes the cup.
+
+The key goes to Pisa.
+
+The code for Cork is A9.
+
+The code for Perth is C7.
+
+Yuri carries the bag.
+
+The cap goes to Graz.
+
+Dan carries the scarf.
+
+The code for Pisa is J4.
+
+Rae carries the badge.
+
+Jae likes the brush.
+
+Lina carries the rope.
+
+The code for Kyoto is H5.
+
+Give the routing code for Lina.
+P5
+
+Give the routing code for Asha.
+J4
+
+Where should Asha go?
+Asha should travel to Pisa.
+
+Where should Lina go?
+Lina should travel to Riga.
+
+What does Yuri carry?
+Yuri carries the bag.
+
+Where should Yuri go?
+Yuri should travel to Kyoto.
+
+Give the routing code for Rae.
+C7
+
+What does Wei carry?
+Wei carries the cup.
+
+Where should Rae go?
+Rae should travel to Perth.
+
+Announce bag for Yuri.
+Yuri will receive the bag.
+
+What does Asha carry?
+Asha carries the key.
+
+Announce rope for Lina.
+Lina will receive the rope.
+
+Announce cup for Wei.
+Wei will receive the cup.
+
+Who carries the badge?
+Rae
+
+Who carries the rope?
+Lina
+
+Announce key for Asha.
+Asha will receive the key.
+
+Give the routing code for Yuri.
+H5
+
+Who carries the cup?
+Wei
+
+Which destination for Rae?
+Perth
+
+Who carries the bag?
+Yuri
+
+Which destination for Wei?
+Ghent
+
+Announce badge for Rae.
+Rae will receive the badge.
+
+Give the routing code for Wei.
+K2
+
+Who carries the key?
+Asha
+
+Which destination for Asha?
+Pisa
+
+Where should Wei go?
+Wei should travel to Ghent.
+
+What does Lina carry?
+Lina carries the rope.
+
+What does Rae carry?
+Rae carries the badge.
+
+Which destination for Yuri?
+Kyoto
+
+Which destination for Lina?
+Riga
+
+Where should Lina go?
+Lina should travel to Riga.
+
+Where should Yuri go?
+Yuri should travel to Kyoto.
+
+Where should Rae go?
+Rae should travel to Perth.
+
+Where should Asha go?
+Asha should travel to Pisa.
+
+Where should Wei go?
+Wei should travel to Ghent.

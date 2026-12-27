@@ -1,0 +1,184 @@
+Dan carries the cap.
+
+Yuri carries the bell.
+
+Asha likes the box.
+
+The code for Graz is C7.
+
+Jo likes the key.
+
+The code for Bern is F3.
+
+The rope goes to Leeds.
+
+Jae carries the box.
+
+Lina likes the scarf.
+
+The lamp goes to Bern.
+
+The drum goes to Lima.
+
+The code for Tunis is K2.
+
+Lina carries the rope.
+
+Ken carries the scarf.
+
+The code for Perth is D1.
+
+Rae likes the badge.
+
+The badge goes to Perth.
+
+Tal likes the bell.
+
+The phone goes to Dover.
+
+The code for Pisa is H5.
+
+Dan likes the lamp.
+
+Rae carries the lamp.
+
+The code for Riga is B2.
+
+The code for Leeds is Q6.
+
+The scarf goes to Graz.
+
+The key goes to Tunis.
+
+Nora carries the badge.
+
+Tal carries the key.
+
+The code for Dover is L7.
+
+Jae likes the rope.
+
+Asha carries the phone.
+
+Nora likes the phone.
+
+The cap goes to Oslo.
+
+The code for Oslo is R4.
+
+Jo carries the drum.
+
+The bell goes to Riga.
+
+Yuri likes the cap.
+
+Ken likes the drum.
+
+The box goes to Pisa.
+
+The code for Lima is N9.
+
+Announce lamp for Rae.
+Rae will receive the lamp.
+
+Give the routing code for Rae.
+F3
+
+Which destination for Rae?
+Bern
+
+Give the routing code for Jae.
+H5
+
+Where should Asha go?
+Asha should travel to Dover.
+
+Announce box for Jae.
+Jae will receive the box.
+
+Which destination for Asha?
+Dover
+
+What does Jae carry?
+Jae carries the box.
+
+Who carries the rope?
+Lina
+
+What does Rae carry?
+Rae carries the lamp.
+
+Announce badge for Nora.
+Nora will receive the badge.
+
+Give the routing code for Lina.
+Q6
+
+Where should Lina go?
+Lina should travel to Leeds.
+
+Announce phone for Asha.
+Asha will receive the phone.
+
+Give the routing code for Nora.
+D1
+
+What does Nora carry?
+Nora carries the badge.
+
+Where should Jae go?
+Jae should travel to Pisa.
+
+Which destination for Lina?
+Leeds
+
+What does Asha carry?
+Asha carries the phone.
+
+Announce rope for Lina.
+Lina will receive the rope.
+
+Where should Nora go?
+Nora should travel to Perth.
+
+What does Lina carry?
+Lina carries the rope.
+
+Who carries the badge?
+Nora
+
+Who carries the phone?
+Asha
+
+Give the routing code for Asha.
+L7
+
+Who carries the box?
+Jae
+
+Where should Rae go?
+Rae should travel to Bern.
+
+Who carries the lamp?
+Rae
+
+Which destination for Nora?
+Perth
+
+Which destination for Jae?
+Pisa
+
+Where should Rae go?
+Rae should travel to Bern.
+
+Where should Nora go?
+Nora should travel to Perth.
+
+Where should Asha go?
+Asha should travel to Dover.
+
+Where should Jae go?
+Jae should travel to Pisa.
+
+Where should Lina go?
+Lina should travel to Leeds.

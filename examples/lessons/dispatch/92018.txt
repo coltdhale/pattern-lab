@@ -1,0 +1,184 @@
+Ken carries the toy.
+
+Jae likes the cap.
+
+The cap goes to Rome.
+
+Eli carries the cup.
+
+Mara carries the box.
+
+Wei carries the cap.
+
+Bea carries the book.
+
+The cup goes to Perth.
+
+Milo carries the phone.
+
+The bell goes to Graz.
+
+Bea likes the toy.
+
+The book goes to Dijon.
+
+Wei likes the bag.
+
+Jae carries the lamp.
+
+The code for Bern is H5.
+
+The code for Graz is K2.
+
+The box goes to Bonn.
+
+The code for Riga is C7.
+
+Nora likes the box.
+
+Dan likes the cup.
+
+Ken likes the bell.
+
+The toy goes to Cork.
+
+Eli likes the phone.
+
+The code for Lima is J4.
+
+The code for Rome is B2.
+
+The code for Cork is M1.
+
+Asha carries the bag.
+
+Milo likes the lamp.
+
+The harp goes to Riga.
+
+The phone goes to Bern.
+
+The code for Bonn is A9.
+
+Mara likes the harp.
+
+The code for Dijon is E6.
+
+Dan carries the harp.
+
+Nora carries the bell.
+
+The bag goes to Tunis.
+
+The code for Perth is D1.
+
+The lamp goes to Lima.
+
+The code for Tunis is F3.
+
+Asha likes the book.
+
+Announce toy for Ken.
+Ken will receive the toy.
+
+Announce bag for Asha.
+Asha will receive the bag.
+
+Which destination for Ken?
+Cork
+
+Which destination for Asha?
+Tunis
+
+Give the routing code for Mara.
+A9
+
+What does Asha carry?
+Asha carries the bag.
+
+Where should Asha go?
+Asha should travel to Tunis.
+
+Who carries the box?
+Mara
+
+Who carries the toy?
+Ken
+
+Where should Nora go?
+Nora should travel to Graz.
+
+Announce box for Mara.
+Mara will receive the box.
+
+Where should Bea go?
+Bea should travel to Dijon.
+
+Announce book for Bea.
+Bea will receive the book.
+
+Which destination for Nora?
+Graz
+
+What does Nora carry?
+Nora carries the bell.
+
+Who carries the bell?
+Nora
+
+Where should Mara go?
+Mara should travel to Bonn.
+
+Give the routing code for Ken.
+M1
+
+What does Ken carry?
+Ken carries the toy.
+
+Give the routing code for Bea.
+E6
+
+Who carries the bag?
+Asha
+
+Which destination for Mara?
+Bonn
+
+Give the routing code for Asha.
+F3
+
+Who carries the book?
+Bea
+
+Give the routing code for Nora.
+K2
+
+What does Mara carry?
+Mara carries the box.
+
+What does Bea carry?
+Bea carries the book.
+
+Which destination for Bea?
+Dijon
+
+Where should Ken go?
+Ken should travel to Cork.
+
+Announce bell for Nora.
+Nora will receive the bell.
+
+Where should Asha go?
+Asha should travel to Tunis.
+
+Where should Bea go?
+Bea should travel to Dijon.
+
+Where should Ken go?
+Ken should travel to Cork.
+
+Where should Nora go?
+Nora should travel to Graz.
+
+Where should Mara go?
+Mara should travel to Bonn.

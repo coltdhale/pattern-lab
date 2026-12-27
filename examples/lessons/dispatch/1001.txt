@@ -1,0 +1,184 @@
+Eli likes the phone.
+
+The code for Rome is P5.
+
+The bell goes to Oslo.
+
+Jo likes the bag.
+
+Zed carries the bag.
+
+The phone goes to Graz.
+
+Tal carries the drum.
+
+The code for Riga is N9.
+
+The code for Oslo is K2.
+
+The code for Graz is G8.
+
+Tal likes the book.
+
+Lina carries the toy.
+
+The toy goes to Lima.
+
+Mara likes the rope.
+
+Bea carries the book.
+
+The code for Leeds is Q6.
+
+The code for Dover is E6.
+
+The lamp goes to Ghent.
+
+Ken likes the lamp.
+
+The code for Cork is C7.
+
+The code for Lima is B2.
+
+The badge goes to Bonn.
+
+Yuri likes the badge.
+
+Zed likes the toy.
+
+Asha carries the box.
+
+The bag goes to Cork.
+
+Yuri carries the lamp.
+
+Mara carries the phone.
+
+Asha likes the drum.
+
+Eli carries the badge.
+
+Ken carries the bell.
+
+Jo carries the rope.
+
+The code for Ghent is D1.
+
+Bea likes the bell.
+
+The rope goes to Leeds.
+
+The drum goes to Rome.
+
+The box goes to Dover.
+
+The code for Bonn is L7.
+
+The book goes to Riga.
+
+Lina likes the box.
+
+Announce badge for Eli.
+Eli will receive the badge.
+
+Who carries the phone?
+Mara
+
+Give the routing code for Eli.
+L7
+
+Where should Yuri go?
+Yuri should travel to Ghent.
+
+Give the routing code for Zed.
+C7
+
+What does Eli carry?
+Eli carries the badge.
+
+Who carries the rope?
+Jo
+
+Announce lamp for Yuri.
+Yuri will receive the lamp.
+
+Which destination for Eli?
+Bonn
+
+Announce phone for Mara.
+Mara will receive the phone.
+
+Who carries the bag?
+Zed
+
+Who carries the badge?
+Eli
+
+Which destination for Zed?
+Cork
+
+What does Mara carry?
+Mara carries the phone.
+
+Give the routing code for Mara.
+G8
+
+What does Yuri carry?
+Yuri carries the lamp.
+
+Announce bag for Zed.
+Zed will receive the bag.
+
+What does Jo carry?
+Jo carries the rope.
+
+Where should Eli go?
+Eli should travel to Bonn.
+
+Which destination for Mara?
+Graz
+
+Which destination for Yuri?
+Ghent
+
+Give the routing code for Jo.
+Q6
+
+Give the routing code for Yuri.
+D1
+
+Where should Jo go?
+Jo should travel to Leeds.
+
+Who carries the lamp?
+Yuri
+
+Where should Mara go?
+Mara should travel to Graz.
+
+Where should Zed go?
+Zed should travel to Cork.
+
+What does Zed carry?
+Zed carries the bag.
+
+Which destination for Jo?
+Leeds
+
+Announce rope for Jo.
+Jo will receive the rope.
+
+Where should Yuri go?
+Yuri should travel to Ghent.
+
+Where should Eli go?
+Eli should travel to Bonn.
+
+Where should Mara go?
+Mara should travel to Graz.
+
+Where should Jo go?
+Jo should travel to Leeds.
+
+Where should Zed go?
+Zed should travel to Cork.

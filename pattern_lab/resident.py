@@ -1,0 +1,519 @@
+"""Offline developmental session. No HTTP, tools or command interpretation here."""
+import argparse
+from contextlib import contextmanager
+import fcntl
+import json
+import io
+from hashlib import sha256
+import re
+import os
+from pathlib import Path
+import random
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+from .isolation import encoded, send, receive, MAX_MEMORY, MAX_REPORT
+from .world import RoomWorld, RoomCondition
+from .playground import Playground, create, room
+from .library import Library
+
+HOME = Path('/data')
+FEED = Path('/feed')
+WAIT = 3.0
+DEADLINE = 12
+
+
+@contextmanager
+def deadline(seconds):
+    def alarm(*_):
+        raise TimeoutError('Learner missed its deadline')
+    previous = signal.signal(signal.SIGALRM, alarm)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def write(path, data, durable=False):
+    temp = path.with_suffix('.new')
+    with temp.open('wb') as f:
+        f.write(data)
+        if durable:
+            f.flush()
+            os.fsync(f.fileno())
+    temp.replace(path)
+
+
+def check_decision(result, menu):
+    if set(result) != {'action','active','count','id','memory','reason','resources','rule',
+                       'score','skill','strategy','timing','votes'}:
+        raise ValueError('Unrecognized worker message')
+    action = result['action']
+    if not isinstance(action, str) or not action.isprintable() or len(action) > 512:
+        raise ValueError('Invalid action')
+    if menu:
+        if action not in menu or result['reason'] != 'acted' or set(result['votes']) != set(menu):
+            raise ValueError('Action outside simulated controls')
+    elif action != 'wait' and not (action.startswith('say/') and result['reason']=='emitted'):
+        raise ValueError('Unauthorized action')
+    if not isinstance(result['active'], list) or len(result['active']) > 100:
+        raise ValueError('Invalid activity sample')
+    encoded(result)  # reject NaN/Infinity before publication
+    return action
+
+
+class Worker:
+    def __init__(self, snapshot):
+        self.child = subprocess.Popen(
+            [sys.executable, '-B', '-m', 'pattern_lab.resident_worker'],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            close_fds=True, env={'PYTHONUNBUFFERED':'1', 'PYTHONDONTWRITEBYTECODE':'1'})
+        try:
+            with deadline(DEADLINE):
+                if receive(self.child.stdout, 32) != b'ready':
+                    raise RuntimeError('Sandbox did not start')
+                send(self.child.stdin, snapshot)
+                self.initial = json.loads(receive(self.child.stdout, 4096))
+        except BaseException:
+            self.close()
+            raise
+
+    def call(self, op, **parameters):
+        with deadline(DEADLINE):
+            send(self.child.stdin, encoded(dict(op=op, **parameters)))
+            if op == 'save':
+                data = receive(self.child.stdout, MAX_MEMORY)
+                if not data.startswith(b'SQLite format 3\0'):
+                    raise ValueError('Invalid snapshot')
+                return data
+            limit = MAX_REPORT if op == 'graph' else 32768
+            result = json.loads(receive(self.child.stdout, limit))
+            if op == 'rate' and result is not True:
+                raise ValueError('Unexpected feedback response')
+            return result
+
+    def close(self):
+        if self.child.poll() is None:
+            self.child.kill()
+        self.child.wait()
+        self.child.stdin.close()
+        self.child.stdout.close()
+
+
+def initial_state():
+    return dict(version=1, born=time.time(), active=0., cycle=0, events=0, saved=None,
+                history=[], recent=[], scores={}, room=None, timing=None, review=None,
+                baseline=None, created=0, removed=0)
+
+
+def checkpoint(state, image):
+    # Metadata and learner always refer to the same completed cycle.
+    path = HOME / 'current.kev'
+    temp = HOME / 'staging'
+    with temp.open('wb') as f:
+        send(f, encoded(state))
+        send(f, image)
+        os.fsync(f.fileno())
+    if path.exists():
+        link = HOME / 'prior'
+        link.unlink(missing_ok=True)
+        os.link(path, link)
+        link.replace(HOME / 'previous.kev')
+    temp.replace(path)
+    fd = os.open(HOME, os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def read_checkpoint(f):
+    state = json.loads(receive(f, MAX_REPORT))
+    if state['version'] != 1:
+        raise ValueError('Unsupported memory version')
+    return state, receive(f, MAX_MEMORY)
+
+
+def restore():
+    with (HOME / 'current.kev').open('rb') as f:
+        return read_checkpoint(f)
+
+
+def fork(source, parent, digest):
+    if any(p.name != 'owner' for p in HOME.iterdir()):
+        raise FileExistsError('A fork needs an empty lifetime volume')
+    if not parent or not re.fullmatch('[a-z0-9][a-z0-9-]{0,39}', parent):
+        raise ValueError('Invalid parent name')
+    raw = source.read(MAX_REPORT + MAX_MEMORY + 9)
+    if sha256(raw).hexdigest() != digest:
+        raise ValueError('Invalid parent digest')
+    f = io.BytesIO(raw)
+    state, image = read_checkpoint(f)
+    if f.read(1) or not image.startswith(b'SQLite format 3\0'):
+        raise ValueError('Malformed checkpoint')
+    entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
+    state.setdefault('lineage', []).append(entry)
+    checkpoint(state, image)
+    journal(dict(topic='Fork', **entry))
+
+
+def journal(event):
+    with (HOME / 'actions.jsonl').open('ab') as out:
+        out.write(encoded(event) + b'\n')
+        out.flush()
+        os.fsync(out.fileno())
+
+
+class Residence:
+    """The evaluator presents observations. It never sends labels before action."""
+    def __init__(self, state, worker):
+        self.state, self.worker = state, worker
+        self.started = time.monotonic()
+        self.offset = state['active']
+        self.stopping = False
+        self.known = None
+        self.revision = 0
+        self.count = worker.initial
+        self.last_graph = None
+
+    def stop(self, *_):
+        self.stopping = True
+
+    def active(self):
+        return self.offset + time.monotonic() - self.started
+
+    def publish(self, status='running'):
+        if status == 'running':
+            self.state['active'] = round(self.active(), 6)
+        record = dict(self.state, status=status, updated=time.time(), count=self.count,
+                      revision=self.revision, network=self.network)
+        write(FEED/'live.json', encoded(record))
+
+    def refresh_graph(self):
+        graph = self.worker.call('graph')
+        keys = {k for k, n in graph['nodes'].items() if n['kind'] != 'Input'}
+        if len(keys) != graph['total']:
+            raise ValueError('Network projection does not match its count')
+        if self.known is not None:
+            self.state['created'] += len(keys - self.known)
+            self.state['removed'] += len(self.known - keys)
+        self.known = keys
+        self.network = {k:v for k,v in graph.items() if k != 'nodes'}
+        if self.state['baseline'] is None:
+            self.state['baseline'] = graph['total']
+        payload = encoded(graph)
+        if payload != self.last_graph:
+            self.revision = time.time_ns() // 1000
+            write(FEED/'network.json', encoded(dict(graph, revision=self.revision)))
+            self.last_graph = payload
+        series = self.state['history']
+        point = [round(time.time()), graph['total'], graph['edges'], self.count['decisions']]
+        if not series or series[-1][1:3] != point[1:3] or point[0] - series[-1][0] >= 60:
+            series.append(point)
+            if len(series) > 360:
+                series[:240] = series[:240:2]
+
+    def wait(self, delay):
+        until = time.monotonic() + delay
+        while not self.stopping and time.monotonic() < until:
+            if self.worker.child.poll() is not None:
+                raise RuntimeError('Learner exited during rest')
+            time.sleep(min(.25, max(0, until - time.monotonic())))
+
+    def observe(self, topic, inputs, describe, evaluate=None):
+        stamp = [self.active(), time.time()]
+        result = self.worker.call('observe', input=inputs, stamp=stamp)
+        action = check_decision(result, inputs.get('actions'))
+        self.count = result.pop('count')
+        self.state['events'] += 1
+        event = dict(number=self.state['events'], at=stamp[1], topic=topic,
+                     input=describe, **result)
+        if evaluate:
+            reward, done, success, detail = evaluate(action)
+            if topic == 'Playground':
+                event.update(effect=self.state['playground']['effect'],
+                             forecast=self.state['playground']['forecast'],
+                             goal=inputs.get('goal'),
+                             encounters=self.state['playground']['encounters'])
+            elif reward is not None:
+                self.worker.call('rate', result=[reward, done, success])
+                # A lesson is graded without ending the question/answer pair.
+                if topic in ('Lesson', 'Chat'):
+                    success = reward > 0
+            event.update(reward=reward, success=success, detail=detail)
+            if success is not None:
+                exercise = 'Delivery' if topic == 'Playground' else topic
+                scores = self.state['scores'].setdefault(exercise, dict(wins=0, trials=0, recent=[]))
+                scores['wins'] += int(success)
+                scores['trials'] += 1
+                scores['recent'] = (scores['recent'] + [int(success)])[-100:]
+        self.report(event, inputs)
+        return event
+
+    def report(self, event, inputs):
+        journal(dict(event, observation=inputs))
+        self.state['recent'] = (self.state['recent'] + [event])[-36:]
+        self.refresh_graph()
+        self.publish()
+
+    def room(self, rng):
+        world = RoomWorld(width=7, mode='movement')
+        world.cues = ('corner', 'cross')
+        condition = RoomCondition(rng.randrange(2), rng.randrange(2), rng.randrange(1,6))
+        frames = world.reset(condition=condition)
+        goal = world.cues[condition.target]
+        view = self.state['room'] = dict(
+            round=self.state.get('room_number', self.state['cycle'])+1, width=world.width, goal=goal,
+            left=world.cues[condition.target ^ condition.target_side],
+            right=world.cues[1 ^ condition.target ^ condition.target_side],
+            path=[world.position], success=None, steps=0, limit=world.max_steps)
+
+        self.state['room_number'] = view['round']
+
+        def move(action):
+            nonlocal frames
+            transition = world.step(action)
+            frames = transition.frames
+            passed = transition.success if transition.done else None
+            view.update(steps=world.steps, success=passed, action=action)
+            view['path'].append(world.position)
+            detail = f"Position {world.position+1} of {world.width}"
+            if transition.done:
+                detail = 'Reached the requested mark' if passed else (
+                    'Touched elsewhere' if action=='touch' else 'Time ran out')
+            return transition.reward, transition.done, passed, detail
+
+        while not world.done and not self.stopping:
+            scene = frames[-1]
+            inputs = dict(stream='room', goal='movement', text=frames[0].text, image=scene.image,
+                          sensors=list(scene.sensors), actions=list(world.actions), reset_context=world.steps==0)
+            cue = f'Touch the {goal} · ' if not world.steps else ''
+            self.observe('Room', inputs, f'{cue}Position {world.position+1}', move)
+            self.wait(WAIT)
+
+    def pulse(self, rng):
+        # The two possible observations and menus are identical across trials.
+        # Only the physical delay differs. The learner has to discover the mapping.
+        delay = rng.choice((1.35, 5.25))
+        self.state['timing'] = dict(start=time.time(), interval=None)
+        onset = time.monotonic()
+        self.observe('Timing', dict(stream='pulse', goal='interval', sensors=[1.],
+                             actions=['watch'], reset_context=True), 'First pulse',
+                             lambda _: (0., False, None, 'Waiting for the second pulse'))
+        self.wait(delay - (time.monotonic() - onset))
+        if self.stopping:
+            return
+
+        def check(action):
+            target = 'amber' if delay < 2 else 'blue'
+            passed = target == action
+            self.state['timing'].update(answer=target, choice=action, success=passed)
+            return (1. if passed else -1.), True, passed, f'Expected {target}'
+
+        event = self.observe('Timing', dict(stream='pulse', goal='interval', sensors=[1.],
+                             actions=['amber','blue']), 'Second pulse', check)
+        self.state['timing'].update(interval=event['timing']['gap'], expected=event['timing']['expected'])
+        self.publish()
+        self.wait(WAIT)
+
+    def lesson(self, rng):
+        # Teaching worlds only. The separate assessment bank is never read.
+        name = rng.choice('Ali Theo Remy Kit Nia Dara Luka Zoe Luis Isha Bea Hal Noa Elin Ada Mina'.split())
+        item, place = rng.choice(self.assignments)
+        phrases = [(f'Where is {name} heading?', place),
+                   (f'Which city will {name} reach?', place),
+                   (f'Give {name} directions.', f'{name} should go to {place} with the {item}.'),
+                   (f'What is {name} carrying?', f'{name} has the {item}.'),
+                   (f'Where will {name} end up?', place)]
+        question, target = rng.choice(phrases)
+
+        def grade(action):
+            passed = action == 'say/'+target
+            return (1. if passed else -1.), None, None, ('Exact match' if passed else 'Example follows')
+
+        for i, line in enumerate([f'{name} carries the {item}.', question, target]):
+            if self.stopping:
+                return
+            self.observe('Lesson', dict(stream='session', text=line, reset_context=i<2),
+                         line, grade if i==1 else None)
+            self.wait(WAIT)
+
+    def review(self):
+        result = self.worker.call('review')
+        if (set(result) != {'pairs','alternative','recurring'} or type(result['pairs']) is not int
+                or not 0 <= result['pairs'] <= 2 or type(result['recurring']) is not int
+                or not 0 <= result['recurring'] <= min(1, result['pairs'])):
+            raise ValueError('Invalid review')
+        self.state['review'] = result
+        event = dict(at=time.time(), topic='Review', input='Replay a past experience',
+                     action='review', detail=f"{result['pairs']} new pathway proposals · "
+                     f"{result['recurring']} from repeated observations", active=[])
+        self.report(event, None)
+
+    def conversation(self, name):
+        # The other character knows its own inventory. Its question and the
+        # independent grading stay outside the learner's action planner.
+        s = self.state['playground']
+        item = s['inhabitants'][name]['item']
+        fact = f'{name} carries the {item}.'
+        question = f'What is {name} carrying?'
+        self.observe('Chat', dict(stream='session', text=fact, reset_context=True), fact)
+        self.wait(1.5)
+        if self.stopping:
+            return
+
+        def listen(action):
+            exact = action == f'say/{name} has the {item}.'
+            s['last_chat'] = dict(name=name, question=question, answer=action.removeprefix('say/'),
+                                  exact=exact, step=s['steps'])
+            detail = 'Recognized the item' if exact else 'No exact answer'
+            return (1. if exact else -1.), None, None, detail
+
+        self.observe('Chat', dict(stream='session', text=question, reset_context=True), question, listen)
+        self.wait(WAIT)
+
+    def explore(self, world):
+        s = world.s
+        world.advance(self.active() - s['epoch'])
+        inputs = world.observation()
+        name = world.company()
+        place = f"{room(s['tile'])} · tile {s['tile']+1}"
+        if world.at_hand():
+            place += ' · ' + world.at_hand()
+        if name:
+            place += ' · near ' + name
+
+        def result(action):
+            effect = world.act(action)
+            task = 'goal' in inputs
+            feedback = self.worker.call('experience', effect=effect, task=task, success=s['delivery'])
+            reward, encounters = feedback['reward'], feedback['encounters']
+            if (type(reward) not in (int, float) or not -1 <= reward <= 1 or
+                    type(encounters) is not int or not 0 <= encounters <= s['steps']):
+                raise ValueError('Invalid exploration feedback')
+            forecast = feedback['forecast']
+            if (forecast['correct'] is not None and type(forecast['correct']) is not bool
+                    or not 0 <= forecast['progress'] <= 1):
+                raise ValueError('Invalid forecast')
+            s.update(effect=effect, encounters=encounters, novelty=None if task else reward, forecast=forecast)
+            if forecast['correct'] is not None:
+                s['forecasts'] = s.get('forecasts', 0) + 1
+                s['hits'] = s.get('hits', 0) + int(forecast['correct'])
+            if encounters == 1:
+                s['discoveries'] += 1
+            return reward, s['delivery'] is not None if task else None, s['delivery'], s['detail']
+
+        event = self.observe('Playground', inputs, place, result)
+        if s['effect'] and s['effect'][0] == 'reading':
+            # Complete the observation before honoring a pending clean stop.
+            page = s['library']['excerpt']
+            self.observe('Library', dict(stream='session', text=page, reset_context=True), page)
+        self.wait(2.)
+        if self.stopping:
+            return
+        action = event['action']
+        rng = random.Random(9047+s['steps'])
+        if action == 'talk':
+            self.conversation(name)
+        elif action == 'review':
+            self.review()
+            self.wait(1.5)
+        elif action == 'practice':
+            self.room(rng)
+        elif action == 'listen':
+            self.pulse(rng)
+        elif action == 'read':
+            self.lesson(rng)
+
+    def save(self):
+        image = self.worker.call('save')
+        self.state.update(saved=time.time(), active=self.active())
+        checkpoint(self.state, image)
+
+    def run(self):
+        self.assignments = []
+        for line in Path('examples/lessons/english-01.txt').read_text().splitlines():
+            if ' goes to ' in line:
+                a, b = line.split(' goes to ')
+                self.assignments.append((a.removeprefix('The '), b.rstrip('.')))
+        if 'playground' not in self.state:
+            self.state['playground'] = dict(create(), epoch=self.active(), discoveries=0)
+            self.state['room_number'] = self.state['cycle']
+        world = Playground(self.state['playground'], Library())
+        self.refresh_graph()
+        self.publish()
+        while not self.stopping:
+            if shutil.disk_usage(HOME).free < 2*1024**3 or (HOME/'actions.jsonl').stat().st_size > 512*1024**2:
+                raise RuntimeError('Storage reserve reached')
+            self.explore(world)
+            self.state['cycle'] += 1
+            if not self.stopping and (world.s['steps'] % 12 == 0 or world.s['action'] in
+                                      ('listen', 'practice', 'read', 'talk')):
+                self.save()
+                self.publish()
+        self.save()
+        self.publish('stopped')
+
+
+def supervise():
+    latch = HOME / 'lockdown'
+    if latch.exists():
+        raise SystemExit('Locked after an unclean exit. Inspect the action log before rearming.')
+    # Remains set even after SIGKILL, a container OOM, or a host crash.
+    write(latch, b'Started. A clean stop will clear this file.', True)
+    worker = None
+    try:
+        state, image = restore()
+        worker = Worker(image)
+        del image
+        session = Residence(state, worker)
+        signal.signal(signal.SIGTERM, session.stop)
+        signal.signal(signal.SIGINT, session.stop)
+        journal(dict(at=time.time(), topic='Start', cycle=state['cycle']))
+        session.run()
+        worker.close()
+        journal(dict(at=time.time(), topic='Stop', cycle=state['cycle']))
+        latch.unlink()
+    except BaseException as exc:
+        if worker:
+            worker.close()
+        alert = dict(status='locked', updated=time.time(), error=type(exc).__name__)
+        write(FEED/'live.json', encoded(alert))
+        journal(alert)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
+    parser.add_argument('--parent')
+    parser.add_argument('--digest')
+    args = parser.parse_args()
+    with (HOME/'owner').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if args.command == 'fork':
+            fork(sys.stdin.buffer, args.parent, args.digest)
+        elif args.command == 'seed':
+            if (HOME/'current.kev').exists():
+                raise SystemExit('A resident already exists')
+            checkpoint(initial_state(), Path('/seed/student.sqlite3').read_bytes())
+        elif args.command == 'rearm':
+            journal(dict(at=time.time(), topic='Manual rearm'))
+            (HOME/'lockdown').unlink(missing_ok=True)
+        elif args.command == 'rollback':
+            # Keep the displaced checkpoint available for inspection.
+            shutil.copyfile(HOME/'previous.kev', HOME/'restore.tmp')
+            os.link(HOME/'current.kev', HOME/f'displaced-{time.time_ns()}.kev')
+            (HOME/'restore.tmp').replace(HOME/'current.kev')
+            journal(dict(at=time.time(), topic='Manual rollback'))
+        else:
+            supervise()
+
+
+if __name__ == '__main__':
+    main()

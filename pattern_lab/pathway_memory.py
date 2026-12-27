@@ -1,5 +1,6 @@
 """Persistent replay, adaptive scalar primitives and contextual strategy evidence."""
 import json
+import math
 
 
 class PathwayMemory:
@@ -31,6 +32,8 @@ class PathwayMemory:
             CREATE TABLE IF NOT EXISTS pathway_domains (
                 id INTEGER, domain TEXT, PRIMARY KEY(id,domain));
             CREATE INDEX IF NOT EXISTS pathway_child ON pathway_pairs(b);
+            CREATE TABLE IF NOT EXISTS pathway_rechecks (
+                id INTEGER PRIMARY KEY, remaining INTEGER);
         """)
 
     def remember(self, nodes, surprise):
@@ -70,31 +73,33 @@ class PathwayMemory:
             signals.append(f'innovation/{channel}/{(residual > 0) - (residual < 0)}')
         return signals
 
-    def route(self, state, candidates, previous, target):
-        # Previous contains only proposals issued on the preceding stream event.
+    def score_routes(self, records, targets):
+        """Update a prediction only once the observation it refers to is available."""
         outcomes = []
-        if target:
-            for record in previous:
-                source = record['source']
-                context = record['context']
-                correct = int(record['guess'] == target)
-                outcomes.append((source, correct))
-                self.db.execute("""INSERT INTO pathway_strategies VALUES (?,?,?,?)
-                    ON CONFLICT(context,source) DO UPDATE SET
+        for record in records:
+            source = record['source']
+            context = record['context']
+            correct = int(record['guess'] in targets)
+            outcomes.append((source, correct))
+            self.db.execute("""INSERT INTO pathway_strategies VALUES (?,?,?,?)
+                ON CONFLICT(context,source) DO UPDATE SET
+                hits=.95*hits+excluded.hits, misses=.95*misses+excluded.misses""",
+                            (context, source, correct, 1-correct))
+            if record['signature']:
+                self.db.execute("""INSERT INTO pathway_recall VALUES (?,?,?,?)
+                    ON CONFLICT(signature,source) DO UPDATE SET
                     hits=.95*hits+excluded.hits, misses=.95*misses+excluded.misses""",
-                                (context, source, correct, 1-correct))
-                if record['signature']:
-                    self.db.execute("""INSERT INTO pathway_recall VALUES (?,?,?,?)
-                        ON CONFLICT(signature,source) DO UPDATE SET
-                        hits=.95*hits+excluded.hits, misses=.95*misses+excluded.misses""",
-                                    (record['signature'], source, correct, 1-correct))
-                if record['conditional'] is not None:
-                    # Compare the two estimates issued before this target was available.
-                    gain = (record['ordinary']-correct)**2 - (record['conditional']-correct)**2
-                    self.db.execute("""INSERT INTO pathway_recall_checks VALUES (?,?,?,1)
-                        ON CONFLICT(context,source) DO UPDATE SET
-                        gain=.95*gain+excluded.gain,trials=trials+1""", (context,source,gain))
+                                (record['signature'], source, correct, 1-correct))
+            if record['conditional'] is not None:
+                # Compare the two estimates issued before this target was available.
+                gain = (record['ordinary']-correct)**2 - (record['conditional']-correct)**2
+                self.db.execute("""INSERT INTO pathway_recall_checks VALUES (?,?,?,1)
+                    ON CONFLICT(context,source) DO UPDATE SET
+                    gain=.95*gain+excluded.gain,trials=trials+1""", (context,source,gain))
+        return outcomes
 
+    def route(self, state, candidates, previous, target):
+        outcomes = self.score_routes(previous, {target}) if target else []
         signature = json.dumps(sorted(outcomes), separators=(',', ':')) if outcomes else None
         predictions = {}
         evidence = {}
@@ -137,11 +142,38 @@ class PathwayMemory:
             leaves.add(name)
         return json.dumps(sorted(leaves))
 
+    def review(self, ident):
+        """Protect dependencies and evidence of benefit on any real task."""
+        row = self.db.execute("""SELECT u.dependents,u.archived,q.gain,q.trials,r.gain,r.weight,
+                o.gain,o.weight FROM pathway_usage u
+            LEFT JOIN pathway_quality q ON q.node='pair/'||u.id
+            LEFT JOIN pathway_returns r ON r.id=u.id
+            LEFT JOIN pathway_outcomes o ON o.id=u.id WHERE u.id=?""", (ident,)).fetchone()
+        if not row:
+            return
+        dependents, archived, *stats = row
+        scores = [(gain, weight) for gain, weight in zip(stats[::2], stats[1::2]) if weight]
+        if dependents or any(gain > 0 for gain, _ in scores):
+            if archived:
+                self.db.execute('UPDATE pathway_usage SET archived=0 WHERE id=?', (ident,))
+                self.db.execute('DELETE FROM pathway_rechecks WHERE id=?', (ident,))
+            return
+        if not archived and any(n > 1 and gain < -math.sqrt(n) for gain, n in scores):
+            self.db.execute('UPDATE pathway_usage SET archived=1 WHERE id=?', (ident,))
+            wait = math.ceil(math.sqrt(sum(n for _, n in scores)))
+            self.db.execute('INSERT OR REPLACE INTO pathway_rechecks VALUES (?,?)', (ident, wait))
+
     def propose(self, pair):
         shape = self.shape(pair)
         prior = self.db.execute('SELECT id FROM pathway_shapes WHERE leaves=? ORDER BY id LIMIT 1',
                                 (shape,)).fetchone()
         if prior:
+            # Repeated replay may eventually reopen a retired leaf for
+            # new evidence. A single duplicate proposal cannot erase a loss.
+            if self.db.execute("""UPDATE pathway_rechecks SET remaining=remaining-1
+                    WHERE id=? AND remaining>0""", prior).rowcount:
+                return False
+            self.db.execute('DELETE FROM pathway_rechecks WHERE id=?', prior)
             self.db.execute('UPDATE pathway_usage SET archived=0 WHERE id=?', prior)
             return False
         cursor = self.db.execute('INSERT INTO pathway_pairs(a,b) VALUES (?,?)', pair)

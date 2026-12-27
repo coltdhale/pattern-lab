@@ -1,0 +1,184 @@
+The brush goes to Rome.
+
+The code for Graz is L7.
+
+The drum goes to Perth.
+
+The code for Riga is P5.
+
+Jo carries the harp.
+
+The code for Oslo is B2.
+
+Milo likes the drum.
+
+Lina carries the cap.
+
+Mara likes the cap.
+
+The code for Kyoto is R4.
+
+The code for Dover is M1.
+
+The box goes to Leeds.
+
+The toy goes to Pisa.
+
+The code for Perth is G8.
+
+The code for Leeds is K2.
+
+Milo carries the toy.
+
+Yuri likes the brush.
+
+The key goes to Riga.
+
+Nora likes the key.
+
+Eli carries the rope.
+
+The bell goes to Oslo.
+
+Tal carries the box.
+
+Nora carries the brush.
+
+Lina likes the book.
+
+The book goes to Kyoto.
+
+Jo likes the box.
+
+Bea likes the harp.
+
+The rope goes to Tunis.
+
+Eli likes the toy.
+
+Mara carries the bell.
+
+Yuri carries the book.
+
+The code for Pisa is H5.
+
+The cap goes to Graz.
+
+Ken carries the key.
+
+The harp goes to Dover.
+
+Bea carries the drum.
+
+Ken likes the rope.
+
+The code for Rome is A9.
+
+Tal likes the bell.
+
+The code for Tunis is E6.
+
+Announce toy for Milo.
+Milo will receive the toy.
+
+Give the routing code for Eli.
+E6
+
+What does Tal carry?
+Tal carries the box.
+
+Where should Milo go?
+Milo should travel to Pisa.
+
+Announce harp for Jo.
+Jo will receive the harp.
+
+Where should Bea go?
+Bea should travel to Perth.
+
+Who carries the box?
+Tal
+
+Announce rope for Eli.
+Eli will receive the rope.
+
+Who carries the toy?
+Milo
+
+What does Jo carry?
+Jo carries the harp.
+
+Who carries the rope?
+Eli
+
+Announce box for Tal.
+Tal will receive the box.
+
+Which destination for Milo?
+Pisa
+
+Give the routing code for Bea.
+G8
+
+Which destination for Bea?
+Perth
+
+Where should Tal go?
+Tal should travel to Leeds.
+
+What does Bea carry?
+Bea carries the drum.
+
+Which destination for Eli?
+Tunis
+
+Where should Eli go?
+Eli should travel to Tunis.
+
+Which destination for Jo?
+Dover
+
+Where should Jo go?
+Jo should travel to Dover.
+
+Announce drum for Bea.
+Bea will receive the drum.
+
+Which destination for Tal?
+Leeds
+
+Give the routing code for Milo.
+H5
+
+Who carries the drum?
+Bea
+
+Give the routing code for Tal.
+K2
+
+Who carries the harp?
+Jo
+
+What does Eli carry?
+Eli carries the rope.
+
+What does Milo carry?
+Milo carries the toy.
+
+Give the routing code for Jo.
+M1
+
+Where should Eli go?
+Eli should travel to Tunis.
+
+Where should Milo go?
+Milo should travel to Pisa.
+
+Where should Bea go?
+Bea should travel to Perth.
+
+Where should Jo go?
+Jo should travel to Dover.
+
+Where should Tal go?
+Tal should travel to Leeds.

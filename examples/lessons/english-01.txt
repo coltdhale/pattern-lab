@@ -1,0 +1,929 @@
+The rope goes to Lima.
+
+The rope is silver.
+
+The harp goes to Riga.
+
+The harp is yellow.
+
+The box goes to Dublin.
+
+The box is green.
+
+The toy goes to Bonn.
+
+The toy is red.
+
+The drum goes to Madrid.
+
+The drum is green.
+
+The bell goes to Oslo.
+
+The bell is green.
+
+The spoon goes to Perth.
+
+The spoon is yellow.
+
+The hat goes to Dover.
+
+The hat is blue.
+
+The key goes to Ghent.
+
+The key is blue.
+
+The cup goes to Cardiff.
+
+The cup is black.
+
+The book goes to Venice.
+
+The book is silver.
+
+The cap goes to Tunis.
+
+The cap is yellow.
+
+The phone goes to Pisa.
+
+The phone is silver.
+
+The lamp goes to Kyoto.
+
+The lamp is blue.
+
+The brush goes to Bern.
+
+The brush is yellow.
+
+The badge goes to Dijon.
+
+The badge is red.
+
+The scarf goes to Graz.
+
+The scarf is red.
+
+The flag goes to Cork.
+
+The flag is silver.
+
+The ring goes to Leeds.
+
+The ring is blue.
+
+The bag goes to Rome.
+
+The bag is green.
+
+Jae carries the rope.
+
+Jae prefers the rope.
+
+Kim gave Jae a rope.
+Jae received a rope from Kim.
+
+What color is the item that Jae carries?
+silver
+
+Where is Jae heading?
+Lima
+
+Give Jae directions.
+Jae should go to Lima with the rope.
+
+What is Jae carrying?
+Jae has the rope.
+
+Lou carries the harp.
+
+Lou prefers the key.
+
+Where is Lou heading?
+Riga
+
+What is Lou carrying?
+Lou has the harp.
+
+Give Lou directions.
+Lou should go to Riga with the harp.
+
+What color is the item that Lou carries?
+yellow
+
+Iris gave Lou a harp.
+Lou received a harp from Iris.
+
+Sofia carries the box.
+
+Sofia prefers the flag.
+
+Iris gave Sofia a box.
+Sofia received a box from Iris.
+
+Give Sofia directions.
+Sofia should go to Dublin with the box.
+
+What color is the item that Sofia carries?
+green
+
+Where is Sofia heading?
+Dublin
+
+What is Sofia carrying?
+Sofia has the box.
+
+Kim carries the toy.
+
+Kim prefers the badge.
+
+What color is the item that Kim carries?
+red
+
+Give Kim directions.
+Kim should go to Bonn with the toy.
+
+Where is Kim heading?
+Bonn
+
+What is Kim carrying?
+Kim has the toy.
+
+Cameron gave Kim a toy.
+Kim received a toy from Cameron.
+
+Flo carries the drum.
+
+Flo prefers the hat.
+
+Luka gave Flo a drum.
+Flo received a drum from Luka.
+
+Give Flo directions.
+Flo should go to Madrid with the drum.
+
+What is Flo carrying?
+Flo has the drum.
+
+What color is the item that Flo carries?
+green
+
+Where is Flo heading?
+Madrid
+
+Tia carries the bell.
+
+Tia prefers the bell.
+
+Hari gave Tia a bell.
+Tia received a bell from Hari.
+
+Where is Tia heading?
+Oslo
+
+What color is the item that Tia carries?
+green
+
+Give Tia directions.
+Tia should go to Oslo with the bell.
+
+What is Tia carrying?
+Tia has the bell.
+
+Jana carries the spoon.
+
+Jana prefers the brush.
+
+What color is the item that Jana carries?
+yellow
+
+Give Jana directions.
+Jana should go to Perth with the spoon.
+
+Where is Jana heading?
+Perth
+
+What is Jana carrying?
+Jana has the spoon.
+
+Rei gave Jana a spoon.
+Jana received a spoon from Rei.
+
+Dan carries the hat.
+
+Dan prefers the book.
+
+Give Dan directions.
+Dan should go to Dover with the hat.
+
+What color is the item that Dan carries?
+blue
+
+What is Dan carrying?
+Dan has the hat.
+
+Where is Dan heading?
+Dover
+
+Yuri gave Dan a hat.
+Dan received a hat from Yuri.
+
+Erik carries the key.
+
+Erik prefers the flag.
+
+Give Erik directions.
+Erik should go to Ghent with the key.
+
+Dev gave Erik a key.
+Erik received a key from Dev.
+
+What is Erik carrying?
+Erik has the key.
+
+What color is the item that Erik carries?
+blue
+
+Where is Erik heading?
+Ghent
+
+Alan carries the cup.
+
+Alan prefers the ring.
+
+Dev gave Alan a cup.
+Alan received a cup from Dev.
+
+What is Alan carrying?
+Alan has the cup.
+
+Give Alan directions.
+Alan should go to Cardiff with the cup.
+
+Where is Alan heading?
+Cardiff
+
+What color is the item that Alan carries?
+black
+
+Bo carries the book.
+
+Bo prefers the key.
+
+Give Bo directions.
+Bo should go to Venice with the book.
+
+Where is Bo heading?
+Venice
+
+Sal gave Bo a book.
+Bo received a book from Sal.
+
+What color is the item that Bo carries?
+silver
+
+Tell me the destination of Bo.
+Venice
+
+What is Bo carrying?
+Bo has the book.
+
+Zach carries the cap.
+
+Zach prefers the cup.
+
+Tell me the destination of Zach.
+Tunis
+
+What is Zach carrying?
+Zach has the cap.
+
+Give Zach directions.
+Zach should go to Tunis with the cap.
+
+What color is the item that Zach carries?
+yellow
+
+Where is Zach heading?
+Tunis
+
+Ava gave Zach a cap.
+Zach received a cap from Ava.
+
+Oona carries the phone.
+
+Oona prefers the cap.
+
+What is Oona carrying?
+Oona has the phone.
+
+Give Oona directions.
+Oona should go to Pisa with the phone.
+
+Where is Oona heading?
+Pisa
+
+Sal gave Oona a phone.
+Oona received a phone from Sal.
+
+Tell me the destination of Oona.
+Pisa
+
+What color is the item that Oona carries?
+silver
+
+Grace carries the lamp.
+
+Grace prefers the cup.
+
+What is Grace carrying?
+Grace has the lamp.
+
+What color is the item that Grace carries?
+blue
+
+Wes gave Grace a lamp.
+Grace received a lamp from Wes.
+
+Give Grace directions.
+Grace should go to Kyoto with the lamp.
+
+Tell me the destination of Grace.
+Kyoto
+
+Where is Grace heading?
+Kyoto
+
+Kit carries the brush.
+
+Kit prefers the rope.
+
+Tell me the destination of Kit.
+Bern
+
+What is Kit carrying?
+Kit has the brush.
+
+Give Kit directions.
+Kit should go to Bern with the brush.
+
+Where is Kit heading?
+Bern
+
+Wes gave Kit a brush.
+Kit received a brush from Wes.
+
+What color is the item that Kit carries?
+yellow
+
+Omar carries the badge.
+
+Omar prefers the flag.
+
+Tell me the destination of Omar.
+Dijon
+
+What color is the item that Omar carries?
+red
+
+Mia gave Omar a badge.
+Omar received a badge from Mia.
+
+Give Omar directions.
+Omar should go to Dijon with the badge.
+
+What is Omar carrying?
+Omar has the badge.
+
+Where is Omar heading?
+Dijon
+
+Eva carries the scarf.
+
+Eva prefers the ring.
+
+Ollie gave Eva a scarf.
+Eva received a scarf from Ollie.
+
+Tell me the destination of Eva.
+Graz
+
+What is Eva carrying?
+Eva has the scarf.
+
+Where is Eva heading?
+Graz
+
+What color is the item that Eva carries?
+red
+
+Give Eva directions.
+Eva should go to Graz with the scarf.
+
+Jo carries the flag.
+
+Jo prefers the hat.
+
+Jules gave Jo a flag.
+Jo received a flag from Jules.
+
+What is Jo carrying?
+Jo has the flag.
+
+Give Jo directions.
+Jo should go to Cork with the flag.
+
+Tell me the destination of Jo.
+Cork
+
+What color is the item that Jo carries?
+silver
+
+Where is Jo heading?
+Cork
+
+Bea carries the ring.
+
+Bea prefers the drum.
+
+Give Bea directions.
+Bea should go to Leeds with the ring.
+
+What color is the item that Bea carries?
+blue
+
+Tell me the destination of Bea.
+Leeds
+
+What is Bea carrying?
+Bea has the ring.
+
+Where is Bea heading?
+Leeds
+
+Ian gave Bea a ring.
+Bea received a ring from Ian.
+
+Pia carries the bag.
+
+Pia prefers the cup.
+
+Tell me the destination of Pia.
+Rome
+
+What is Pia carrying?
+Pia has the bag.
+
+Nico gave Pia a bag.
+Pia received a bag from Nico.
+
+What color is the item that Pia carries?
+green
+
+Where is Pia heading?
+Rome
+
+Give Pia directions.
+Pia should go to Rome with the bag.
+
+Les carries the rope.
+
+Les prefers the bell.
+
+What is Les carrying?
+Les has the rope.
+
+Tell me the destination of Les.
+Lima
+
+What color is the item that Les carries?
+silver
+
+Give Les directions.
+Les should go to Lima with the rope.
+
+Jana gave Les a rope.
+Les received a rope from Jana.
+
+Where is Les heading?
+Lima
+
+Meiwen carries the harp.
+
+Meiwen prefers the book.
+
+Where is Meiwen heading?
+Riga
+
+Tell me the destination of Meiwen.
+Riga
+
+Give Meiwen directions.
+Meiwen should go to Riga with the harp.
+
+Ava gave Meiwen a harp.
+Meiwen received a harp from Ava.
+
+What is Meiwen carrying?
+Meiwen has the harp.
+
+What color is the item that Meiwen carries?
+yellow
+
+Ben carries the box.
+
+Ben prefers the brush.
+
+Where is Ben heading?
+Dublin
+
+What is Ben carrying?
+Ben has the box.
+
+Tell me the destination of Ben.
+Dublin
+
+What color is the item that Ben carries?
+green
+
+Dev gave Ben a box.
+Ben received a box from Dev.
+
+Give Ben directions.
+Ben should go to Dublin with the box.
+
+Lina carries the toy.
+
+Lina prefers the book.
+
+Where is Lina heading?
+Bonn
+
+What color is the item that Lina carries?
+red
+
+What is Lina carrying?
+Lina has the toy.
+
+Tell me the destination of Lina.
+Bonn
+
+Give Lina directions.
+Lina should go to Bonn with the toy.
+
+Flo gave Lina a toy.
+Lina received a toy from Flo.
+
+Mara carries the drum.
+
+Mara prefers the harp.
+
+What color is the item that Mara carries?
+green
+
+Tell me the destination of Mara.
+Madrid
+
+What is Mara carrying?
+Mara has the drum.
+
+Zach gave Mara a drum.
+Mara received a drum from Zach.
+
+Give Mara directions.
+Mara should go to Madrid with the drum.
+
+Where is Mara heading?
+Madrid
+
+Tara carries the bell.
+
+Tara prefers the drum.
+
+Alan gave Tara a bell.
+Tara received a bell from Alan.
+
+Tell me the destination of Tara.
+Oslo
+
+Where is Tara heading?
+Oslo
+
+What is Tara carrying?
+Tara has the bell.
+
+What color is the item that Tara carries?
+green
+
+Give Tara directions.
+Tara should go to Oslo with the bell.
+
+Alex carries the spoon.
+
+Alex prefers the cup.
+
+What color is the item that Alex carries?
+yellow
+
+What is Alex carrying?
+Alex has the spoon.
+
+Give Alex directions.
+Alex should go to Perth with the spoon.
+
+Where is Alex heading?
+Perth
+
+Tell me the destination of Alex.
+Perth
+
+Ollie gave Alex a spoon.
+Alex received a spoon from Ollie.
+
+Carl carries the hat.
+
+Carl prefers the rope.
+
+What color is the item that Carl carries?
+blue
+
+Tell me the destination of Carl.
+Dover
+
+What is Carl carrying?
+Carl has the hat.
+
+Bo gave Carl a hat.
+Carl received a hat from Bo.
+
+Give Carl directions.
+Carl should go to Dover with the hat.
+
+Where is Carl heading?
+Dover
+
+Yuri carries the key.
+
+Yuri prefers the drum.
+
+Grace gave Yuri a key.
+Yuri received a key from Grace.
+
+Where is Yuri heading?
+Ghent
+
+What color is the item that Yuri carries?
+blue
+
+Tell me the destination of Yuri.
+Ghent
+
+What is Yuri carrying?
+Yuri has the key.
+
+Give Yuri directions.
+Yuri should go to Ghent with the key.
+
+Priya carries the cup.
+
+Priya prefers the rope.
+
+Tell me the destination of Priya.
+Cardiff
+
+What color is the item that Priya carries?
+black
+
+What is Priya carrying?
+Priya has the cup.
+
+Where is Priya heading?
+Cardiff
+
+Sara gave Priya a cup.
+Priya received a cup from Sara.
+
+Give Priya directions.
+Priya should go to Cardiff with the cup.
+
+Gia carries the book.
+
+Gia prefers the phone.
+
+What is Gia carrying?
+Gia has the book.
+
+Tell me the destination of Gia.
+Venice
+
+What color is the item that Gia carries?
+silver
+
+Ben gave Gia a book.
+Gia received a book from Ben.
+
+Give Gia directions.
+Gia should go to Venice with the book.
+
+Where is Gia heading?
+Venice
+
+Max carries the cap.
+
+Max prefers the ring.
+
+Tell me the destination of Max.
+Tunis
+
+What color is the item that Max carries?
+yellow
+
+Give Max directions.
+Max should go to Tunis with the cap.
+
+Cameron gave Max a cap.
+Max received a cap from Cameron.
+
+Where is Max heading?
+Tunis
+
+What is Max carrying?
+Max has the cap.
+
+Ariel carries the phone.
+
+Ariel prefers the box.
+
+What color is the item that Ariel carries?
+silver
+
+Where is Ariel heading?
+Pisa
+
+What is Ariel carrying?
+Ariel has the phone.
+
+Give Ariel directions.
+Ariel should go to Pisa with the phone.
+
+Kit gave Ariel a phone.
+Ariel received a phone from Kit.
+
+Tell me the destination of Ariel.
+Pisa
+
+Rae carries the lamp.
+
+Rae prefers the bag.
+
+Give Rae directions.
+Rae should go to Kyoto with the lamp.
+
+Where is Rae heading?
+Kyoto
+
+What color is the item that Rae carries?
+blue
+
+Tell me the destination of Rae.
+Kyoto
+
+What is Rae carrying?
+Rae has the lamp.
+
+Kit gave Rae a lamp.
+Rae received a lamp from Kit.
+
+Iris carries the brush.
+
+Iris prefers the bell.
+
+What is Iris carrying?
+Iris has the brush.
+
+What color is the item that Iris carries?
+yellow
+
+Tell me the destination of Iris.
+Bern
+
+Give Iris directions.
+Iris should go to Bern with the brush.
+
+Where is Iris heading?
+Bern
+
+Ian gave Iris a brush.
+Iris received a brush from Ian.
+
+Hari carries the badge.
+
+Hari prefers the key.
+
+Neil gave Hari a badge.
+Hari received a badge from Neil.
+
+Where is Hari heading?
+Dijon
+
+Tell me the destination of Hari.
+Dijon
+
+What is Hari carrying?
+Hari has the badge.
+
+Give Hari directions.
+Hari should go to Dijon with the badge.
+
+What color is the item that Hari carries?
+red
+
+Ann carries the scarf.
+
+Ann prefers the drum.
+
+Give Ann directions.
+Ann should go to Graz with the scarf.
+
+What is Ann carrying?
+Ann has the scarf.
+
+Flo gave Ann a scarf.
+Ann received a scarf from Flo.
+
+Where is Ann heading?
+Graz
+
+What color is the item that Ann carries?
+red
+
+Tell me the destination of Ann.
+Graz
+
+Eli carries the flag.
+
+Eli prefers the cap.
+
+Where is Eli heading?
+Cork
+
+What color is the item that Eli carries?
+silver
+
+What is Eli carrying?
+Eli has the flag.
+
+Lou gave Eli a flag.
+Eli received a flag from Lou.
+
+Tell me the destination of Eli.
+Cork
+
+Give Eli directions.
+Eli should go to Cork with the flag.
+
+Lucy carries the ring.
+
+Lucy prefers the book.
+
+Where is Lucy heading?
+Leeds
+
+What color is the item that Lucy carries?
+blue
+
+Jana gave Lucy a ring.
+Lucy received a ring from Jana.
+
+Give Lucy directions.
+Lucy should go to Leeds with the ring.
+
+What is Lucy carrying?
+Lucy has the ring.
+
+Tell me the destination of Lucy.
+Leeds
+
+Tal carries the bag.
+
+Tal prefers the hat.
+
+Where is Tal heading?
+Rome
+
+Tell me the destination of Tal.
+Rome
+
+Give Tal directions.
+Tal should go to Rome with the bag.
+
+What is Tal carrying?
+Tal has the bag.
+
+Rae gave Tal a bag.
+Tal received a bag from Rae.
+
+What color is the item that Tal carries?
+green

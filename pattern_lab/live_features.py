@@ -1,11 +1,12 @@
 """Common firings, relative bindings and online models of sensor changes."""
 from dataclasses import dataclass
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 import math
 
-from .relations import Value, apply
+from .live_credit import credit
+from .live_arithmetic import LiveArithmetic
 
 
 def identity(value):
@@ -24,6 +25,12 @@ class Firing:
 
 def bindings(values, channel, width=4):
     """Bind the same variable to equal inputs, irrespective of literal identity."""
+    # A position-independent description competes alongside ordered windows.
+    # No count is given a preferred outcome or action.
+    counts = Counter(values)
+    if len(counts) > 1:
+        for token, count in counts.items():
+            yield Firing(f'roles/count/{count}', channel, (token,))
     for start in range(len(values) - 1):
         slots = {}
         roles = []
@@ -35,6 +42,8 @@ def bindings(values, channel, width=4):
 
 
 def observations(item, activations, occurrences):
+    for signal in item.get('timing', {}).get('signals', ()):
+        yield Firing(signal, 'time')
     if item.get('goal'):
         yield Firing('goal/' + item['goal'], 'goal')
     for name in activations:
@@ -51,7 +60,11 @@ def observations(item, activations, occurrences):
     # Preserve position and multiplicity even when one detector fires many times.
     rows = defaultdict(list)
     for occurrence in occurrences:
-        if occurrence['channel'] == 'vision':
+        if occurrence['channel'] == 'sensor':
+            index = occurrence['region'][0]
+            name = occurrence['model_id']
+            yield Firing(f'sensor/{index}/{name}', 'sensor', (name,))
+        elif occurrence['channel'] == 'vision':
             x, y = occurrence['region']
             name = occurrence['model_id']
             rows[y].append((x, name))
@@ -61,68 +74,30 @@ def observations(item, activations, occurrences):
 
 
 class Attention:
-    def __init__(self, db):
+    def __init__(self, db, resources=None):
         self.db = db
-        self.operations = ('add', 'subtract', 'multiply', 'divide')
+        self.arithmetic = LiveArithmetic(db, resources=resources)
         db.executescript("""
             CREATE TABLE IF NOT EXISTS live_attention (
                 node TEXT PRIMARY KEY, uses INTEGER, relevance REAL, progress REAL);
-            CREATE TABLE IF NOT EXISTS live_transforms (
-                action TEXT, width INTEGER, channel INTEGER, op TEXT, lhs INTEGER, rhs INTEGER,
-                gain REAL, trials INTEGER, PRIMARY KEY(action,width,channel,op,lhs,rhs));
-            CREATE INDEX IF NOT EXISTS live_transform_rank ON live_transforms(
-                action,width,channel,gain DESC);
-            CREATE TABLE IF NOT EXISTS transform_search (
-                action TEXT, width INTEGER, cursor INTEGER, PRIMARY KEY(action,width));
+            CREATE TABLE IF NOT EXISTS live_attention_feedback (
+                node TEXT PRIMARY KEY, gain REAL, progress REAL, weight REAL, tick INTEGER);
+            CREATE TABLE IF NOT EXISTS live_attention_outcomes (
+                node TEXT PRIMARY KEY, gain REAL, weight REAL, tick INTEGER);
         """)
 
-    def forecast(self, action, sensors, budget):
-        """Reuse leading rules and rotate through new operand bindings on each visit."""
-        size = len(sensors)
-        if not size:
-            return []
-        numbers = [Value('scalar', '', '', value) for value in sensors]
-        row = self.db.execute('SELECT cursor FROM transform_search WHERE action=? AND width=?',
-                              (action, size)).fetchone()
-        start = row[0] if row else 0
-        trials = min(size**2, max(1, budget // size))
-        predictions = []
-        for channel in range(size):
-            candidates = {}
-            leaders = self.db.execute("""SELECT op,lhs,rhs,gain FROM live_transforms
-                WHERE action=? AND width=? AND channel=? AND gain>0
-                ORDER BY gain DESC LIMIT ?""", (action, size, channel, len(self.operations)))
-            for op, left, right, gain in leaders:
-                candidates[op, left, right] = gain
-            for offset in range(trials):
-                left, right = divmod((start + offset) % (size**2), size)
-                for op in self.operations:
-                    candidates.setdefault((op, left, right), 0.)
-            for (op, left, right), gain in candidates.items():
-                value = apply(op, numbers[left], numbers[right])
-                if value.reason is None and 0 <= value.data <= 1:
-                    predictions.append((channel, op, left, right, value.data, gain))
-        self.db.execute("""INSERT OR REPLACE INTO transform_search VALUES (?,?,?)""",
-                        (action, size, (start+trials) % (size**2)))
-        return predictions
+    def forecast(self, action, sensors, budget, capacity=None):
+        return self.arithmetic.forecast(action, sensors, budget, capacity)
 
     def transforms(self, prior, current):
-        previous = prior['sensors']
-        if len(previous) != len(current):
-            return []
         firings = []
-        for channel, op, left, right, forecast, advantage in prior.get('transforms', ()):
-            actual = current[channel]
-            gain = abs(previous[channel] - actual) - abs(forecast - actual)
-            if advantage > 0:
-                residual = actual - forecast
-                sign = (residual > 0) - (residual < 0)
+        for channel, op, left, right, residual in self.arithmetic.resolve(prior, current):
+            sign = (residual > 0) - (residual < 0)
+            if isinstance(left, int) and isinstance(right, int):
                 name = f'transform/{op}/{left}/{right}/{channel}/{sign}'
-                firings.append(Firing(name, 'sensor', (left, right), residual))
-            self.db.execute("""INSERT INTO live_transforms VALUES (?,?,?,?,?,?,?,1)
-                ON CONFLICT(action,width,channel,op,lhs,rhs) DO UPDATE SET
-                gain=.95*gain+excluded.gain, trials=trials+1""",
-                            (prior['action'], len(current), channel, op, left, right, gain))
+            else:
+                name = f'expression/{identity((op, left, right))}/{channel}/{sign}'
+            firings.append(Firing(name, 'sensor', (left, right), residual))
         return firings
 
     def select(self, firings, limit):
@@ -138,6 +113,12 @@ class Attention:
             for node, uses, relevance, progress in self.db.execute(
                     f'SELECT node,uses,relevance,progress FROM live_attention WHERE node IN ({marks})', keys):
                 evidence[node] = relevance + max(0., progress) + 1 / math.sqrt(1 + uses)
+            for node, gain, progress, weight in self.db.execute(
+                    f'SELECT node,gain,progress,weight FROM live_attention_feedback WHERE node IN ({marks})', keys):
+                evidence[node] = evidence.get(node, 1.) + (gain + max(0., progress)) / (1 + weight)
+            for node, gain, weight in self.db.execute(
+                    f'SELECT node,gain,weight FROM live_attention_outcomes WHERE node IN ({marks})', keys):
+                evidence[node] = evidence.get(node, 1.) + gain / (1 + weight)
         ranked = sorted(unique.values(), key=lambda f: evidence.get(f.name, 1.), reverse=True)
         leaders = {}
         for firing in ranked:
@@ -152,6 +133,10 @@ class Attention:
         self.db.executemany("""INSERT INTO live_attention VALUES (?,1,0,0)
             ON CONFLICT(node) DO UPDATE SET uses=uses+1""", ((f.name,) for f in selected))
         return selected, unique
+
+    def feedback(self, node, gain, progress, tick):
+        credit(self.db, 'live_attention_feedback', dict(node=node),
+               dict(gain=gain, progress=progress, weight=1), tick, decay=.9)
 
     def credit(self, node, gain, progress):
         self.db.execute("""INSERT INTO live_attention VALUES (?,1,?,?)

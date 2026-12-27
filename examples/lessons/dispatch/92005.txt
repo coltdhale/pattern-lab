@@ -1,0 +1,184 @@
+Yuri likes the box.
+
+Wei likes the toy.
+
+The code for Ghent is H5.
+
+The box goes to Ghent.
+
+The rope goes to Kyoto.
+
+The phone goes to Cork.
+
+Tal carries the toy.
+
+The toy goes to Pisa.
+
+The lamp goes to Tunis.
+
+The code for Cork is C7.
+
+Bea likes the lamp.
+
+Rae likes the key.
+
+Dan likes the badge.
+
+The book goes to Leeds.
+
+The code for Leeds is E6.
+
+Milo likes the harp.
+
+The code for Lima is N9.
+
+The bag goes to Rome.
+
+The key goes to Dover.
+
+The code for Pisa is Q6.
+
+The harp goes to Lima.
+
+Yuri carries the badge.
+
+The code for Rome is J4.
+
+Dan carries the bag.
+
+The badge goes to Perth.
+
+Jae likes the bag.
+
+Zed likes the phone.
+
+Bea carries the harp.
+
+Lina likes the book.
+
+The code for Dover is L7.
+
+Wei carries the book.
+
+Rae carries the phone.
+
+Tal likes the rope.
+
+Jae carries the key.
+
+The code for Kyoto is A9.
+
+The code for Perth is F3.
+
+The code for Tunis is M1.
+
+Milo carries the rope.
+
+Lina carries the box.
+
+Zed carries the lamp.
+
+Where should Lina go?
+Lina should travel to Ghent.
+
+Where should Rae go?
+Rae should travel to Cork.
+
+What does Lina carry?
+Lina carries the box.
+
+Which destination for Jae?
+Dover
+
+Announce phone for Rae.
+Rae will receive the phone.
+
+Who carries the badge?
+Yuri
+
+Give the routing code for Rae.
+C7
+
+Who carries the key?
+Jae
+
+Announce bag for Dan.
+Dan will receive the bag.
+
+Where should Yuri go?
+Yuri should travel to Perth.
+
+Which destination for Rae?
+Cork
+
+What does Dan carry?
+Dan carries the bag.
+
+Who carries the phone?
+Rae
+
+Announce key for Jae.
+Jae will receive the key.
+
+What does Yuri carry?
+Yuri carries the badge.
+
+Give the routing code for Jae.
+L7
+
+Which destination for Dan?
+Rome
+
+Which destination for Yuri?
+Perth
+
+Give the routing code for Lina.
+H5
+
+Give the routing code for Dan.
+J4
+
+Who carries the box?
+Lina
+
+Announce box for Lina.
+Lina will receive the box.
+
+Give the routing code for Yuri.
+F3
+
+What does Jae carry?
+Jae carries the key.
+
+Where should Dan go?
+Dan should travel to Rome.
+
+Who carries the bag?
+Dan
+
+What does Rae carry?
+Rae carries the phone.
+
+Announce badge for Yuri.
+Yuri will receive the badge.
+
+Which destination for Lina?
+Ghent
+
+Where should Jae go?
+Jae should travel to Dover.
+
+Where should Rae go?
+Rae should travel to Cork.
+
+Where should Jae go?
+Jae should travel to Dover.
+
+Where should Dan go?
+Dan should travel to Rome.
+
+Where should Yuri go?
+Yuri should travel to Perth.
+
+Where should Lina go?
+Lina should travel to Ghent.

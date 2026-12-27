@@ -1,0 +1,1502 @@
+{
+  "created": "2026-12-27",
+  "instrument": "Playground choices with a simulated awake clock in a network-disabled sandbox",
+  "source": {
+    "checkpoint_utc": 1798332741.3798025,
+    "resident_decisions": 2081,
+    "classroom_inputs": 610
+  },
+  "description": "One starting memory, tested on separate copies. Each choice is a playground action, excluding follow-up observations during exercises, chats and reviews. On the 1600-choice repeat, action and definition counts matched at all six shared checkpoints. SQLite page usage varied slightly. All counts are cumulative.",
+  "limitation": "The planner change followed inspection of the first trial. These are development trials, with no held-out worlds or estimate of generalization.",
+  "prior_planner": [
+    {
+      "steps": 100,
+      "counts": {
+        "talk": 7,
+        "wait": 1,
+        "east": 26,
+        "north": 16,
+        "south": 16,
+        "review": 7,
+        "west": 27
+      },
+      "rooms_seen": [
+        "Garden"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 74
+      },
+      "discoveries": 14,
+      "tiles": 12,
+      "sqlite_bytes": 21983232,
+      "definitions": {
+        "Prototype": 102,
+        "Chunk": 130,
+        "Pattern": 132,
+        "Sequence": 134,
+        "Byte model": 153,
+        "Rule": 41,
+        "Pathway": 283,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 132,
+        "Chunk": 132,
+        "Sequence": 134
+      }
+    },
+    {
+      "steps": 200,
+      "counts": {
+        "talk": 9,
+        "wait": 2,
+        "east": 55,
+        "north": 33,
+        "south": 32,
+        "review": 13,
+        "west": 56
+      },
+      "rooms_seen": [
+        "Garden"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 179
+      },
+      "discoveries": 14,
+      "tiles": 12,
+      "sqlite_bytes": 23367680,
+      "definitions": {
+        "Prototype": 102,
+        "Chunk": 134,
+        "Pattern": 137,
+        "Sequence": 144,
+        "Byte model": 156,
+        "Rule": 41,
+        "Pathway": 292,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 137,
+        "Chunk": 134,
+        "Sequence": 148
+      }
+    },
+    {
+      "steps": 300,
+      "counts": {
+        "talk": 11,
+        "wait": 9,
+        "east": 78,
+        "north": 47,
+        "south": 48,
+        "review": 27,
+        "west": 79,
+        "open south": 1
+      },
+      "rooms_seen": [
+        "Garden"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 295
+      },
+      "discoveries": 15,
+      "tiles": 12,
+      "sqlite_bytes": 24289280,
+      "definitions": {
+        "Prototype": 102,
+        "Chunk": 136,
+        "Pattern": 145,
+        "Sequence": 148,
+        "Byte model": 161,
+        "Rule": 41,
+        "Pathway": 318,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 146,
+        "Chunk": 138,
+        "Sequence": 156
+      }
+    },
+    {
+      "steps": 400,
+      "counts": {
+        "talk": 12,
+        "wait": 13,
+        "east": 99,
+        "north": 69,
+        "south": 72,
+        "review": 32,
+        "west": 97,
+        "open south": 3,
+        "practice": 1,
+        "close south": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 366
+      },
+      "discoveries": 29,
+      "tiles": 24,
+      "sqlite_bytes": 25825280,
+      "definitions": {
+        "Prototype": 107,
+        "Chunk": 138,
+        "Pattern": 150,
+        "Sequence": 164,
+        "Byte model": 163,
+        "Rule": 41,
+        "Pathway": 327,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 150,
+        "Chunk": 138,
+        "Sequence": 164
+      }
+    },
+    {
+      "steps": 500,
+      "counts": {
+        "talk": 13,
+        "wait": 18,
+        "east": 126,
+        "north": 85,
+        "south": 84,
+        "review": 40,
+        "west": 124,
+        "open south": 4,
+        "practice": 3,
+        "close south": 3
+      },
+      "rooms_seen": [
+        "Garden",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 491
+      },
+      "discoveries": 29,
+      "tiles": 24,
+      "sqlite_bytes": 27152384,
+      "definitions": {
+        "Prototype": 107,
+        "Chunk": 140,
+        "Pattern": 159,
+        "Sequence": 94,
+        "Byte model": 165,
+        "Rule": 41,
+        "Pathway": 343,
+        "Skill": 207
+      },
+      "capacities": {
+        "Pattern": 159,
+        "Chunk": 140,
+        "Sequence": 164
+      }
+    },
+    {
+      "steps": 600,
+      "counts": {
+        "talk": 15,
+        "wait": 26,
+        "east": 144,
+        "north": 105,
+        "south": 106,
+        "review": 49,
+        "west": 144,
+        "open south": 4,
+        "practice": 3,
+        "close south": 4
+      },
+      "rooms_seen": [
+        "Garden",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 585
+      },
+      "discoveries": 29,
+      "tiles": 24,
+      "sqlite_bytes": 27967488,
+      "definitions": {
+        "Prototype": 107,
+        "Chunk": 142,
+        "Pattern": 171,
+        "Sequence": 95,
+        "Byte model": 167,
+        "Rule": 41,
+        "Pathway": 358,
+        "Skill": 207
+      },
+      "capacities": {
+        "Pattern": 171,
+        "Chunk": 146,
+        "Sequence": 164
+      }
+    }
+  ],
+  "shared_control_exposure": [
+    {
+      "steps": 100,
+      "counts": {
+        "talk": 7,
+        "wait": 7,
+        "north": 14,
+        "south": 15,
+        "east": 18,
+        "west": 13,
+        "review": 10,
+        "open south": 2,
+        "close south": 1,
+        "open east": 2,
+        "close east": 1,
+        "take": 3,
+        "drop": 3,
+        "close west": 1,
+        "open west": 1,
+        "read": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 68
+      },
+      "discoveries": 30,
+      "tiles": 19,
+      "sqlite_bytes": 22065152,
+      "definitions": {
+        "Prototype": 103,
+        "Chunk": 132,
+        "Pattern": 132,
+        "Sequence": 134,
+        "Byte model": 155,
+        "Rule": 42,
+        "Pathway": 287,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 132,
+        "Chunk": 132,
+        "Sequence": 134
+      }
+    },
+    {
+      "steps": 200,
+      "counts": {
+        "talk": 11,
+        "wait": 11,
+        "north": 25,
+        "south": 27,
+        "east": 32,
+        "west": 30,
+        "review": 16,
+        "open south": 5,
+        "close south": 3,
+        "open east": 3,
+        "close east": 2,
+        "take": 11,
+        "drop": 10,
+        "close west": 3,
+        "open west": 3,
+        "read": 2,
+        "close north": 2,
+        "open north": 2,
+        "listen": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the toy.",
+        "exact": true,
+        "step": 175
+      },
+      "discoveries": 64,
+      "tiles": 40,
+      "sqlite_bytes": 23703552,
+      "definitions": {
+        "Prototype": 122,
+        "Chunk": 136,
+        "Pattern": 139,
+        "Sequence": 148,
+        "Byte model": 172,
+        "Rule": 42,
+        "Pathway": 297,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 139,
+        "Chunk": 136,
+        "Sequence": 148
+      }
+    },
+    {
+      "steps": 300,
+      "counts": {
+        "talk": 18,
+        "wait": 20,
+        "north": 39,
+        "south": 38,
+        "east": 44,
+        "west": 42,
+        "review": 26,
+        "open south": 6,
+        "close south": 4,
+        "open east": 6,
+        "close east": 5,
+        "take": 18,
+        "drop": 18,
+        "close west": 3,
+        "open west": 3,
+        "read": 2,
+        "close north": 2,
+        "open north": 2,
+        "listen": 2,
+        "trade": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 299
+      },
+      "discoveries": 71,
+      "tiles": 41,
+      "sqlite_bytes": 25640960,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 144,
+        "Pattern": 149,
+        "Sequence": 162,
+        "Byte model": 180,
+        "Rule": 42,
+        "Pathway": 316,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 149,
+        "Chunk": 144,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 400,
+      "counts": {
+        "talk": 24,
+        "wait": 24,
+        "north": 53,
+        "south": 52,
+        "east": 60,
+        "west": 55,
+        "review": 31,
+        "open south": 7,
+        "close south": 5,
+        "open east": 6,
+        "close east": 5,
+        "take": 25,
+        "drop": 25,
+        "close west": 4,
+        "open west": 3,
+        "read": 4,
+        "close north": 5,
+        "open north": 4,
+        "listen": 4,
+        "trade": 4
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the toy.",
+        "exact": true,
+        "step": 372
+      },
+      "discoveries": 80,
+      "tiles": 44,
+      "sqlite_bytes": 27123712,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 153,
+        "Pattern": 160,
+        "Sequence": 165,
+        "Byte model": 178,
+        "Rule": 43,
+        "Pathway": 325,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 160,
+        "Chunk": 153,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 500,
+      "counts": {
+        "talk": 26,
+        "wait": 37,
+        "north": 62,
+        "south": 66,
+        "east": 73,
+        "west": 74,
+        "review": 44,
+        "open south": 10,
+        "close south": 8,
+        "open east": 6,
+        "close east": 6,
+        "take": 28,
+        "drop": 27,
+        "close west": 4,
+        "open west": 4,
+        "read": 6,
+        "close north": 5,
+        "open north": 4,
+        "listen": 4,
+        "trade": 4,
+        "practice": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 462
+      },
+      "discoveries": 84,
+      "tiles": 45,
+      "sqlite_bytes": 28913664,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 160,
+        "Pattern": 172,
+        "Sequence": 133,
+        "Byte model": 187,
+        "Rule": 43,
+        "Pathway": 349,
+        "Skill": 207
+      },
+      "capacities": {
+        "Pattern": 172,
+        "Chunk": 161,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 600,
+      "counts": {
+        "talk": 29,
+        "wait": 49,
+        "north": 77,
+        "south": 79,
+        "east": 90,
+        "west": 84,
+        "review": 56,
+        "open south": 10,
+        "close south": 8,
+        "open east": 10,
+        "close east": 9,
+        "take": 31,
+        "drop": 31,
+        "close west": 5,
+        "open west": 5,
+        "read": 6,
+        "close north": 5,
+        "open north": 4,
+        "listen": 4,
+        "trade": 5,
+        "practice": 3
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the bell.",
+        "exact": true,
+        "step": 580
+      },
+      "discoveries": 92,
+      "tiles": 48,
+      "sqlite_bytes": 30101504,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 162,
+        "Pattern": 177,
+        "Sequence": 156,
+        "Byte model": 185,
+        "Rule": 43,
+        "Pathway": 370,
+        "Skill": 208
+      },
+      "capacities": {
+        "Pattern": 183,
+        "Chunk": 167,
+        "Sequence": 165
+      }
+    }
+  ],
+  "extended_run": [
+    {
+      "steps": 100,
+      "counts": {
+        "talk": 7,
+        "wait": 7,
+        "north": 14,
+        "south": 15,
+        "east": 18,
+        "west": 13,
+        "review": 10,
+        "open south": 2,
+        "close south": 1,
+        "open east": 2,
+        "close east": 1,
+        "take": 3,
+        "drop": 3,
+        "close west": 1,
+        "open west": 1,
+        "read": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 68
+      },
+      "discoveries": 30,
+      "tiles": 19,
+      "sqlite_bytes": 22065152,
+      "definitions": {
+        "Prototype": 103,
+        "Chunk": 132,
+        "Pattern": 132,
+        "Sequence": 134,
+        "Byte model": 155,
+        "Rule": 42,
+        "Pathway": 287,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 132,
+        "Chunk": 132,
+        "Sequence": 134
+      }
+    },
+    {
+      "steps": 200,
+      "counts": {
+        "talk": 11,
+        "wait": 11,
+        "north": 25,
+        "south": 27,
+        "east": 32,
+        "west": 30,
+        "review": 16,
+        "open south": 5,
+        "close south": 3,
+        "open east": 3,
+        "close east": 2,
+        "take": 11,
+        "drop": 10,
+        "close west": 3,
+        "open west": 3,
+        "read": 2,
+        "close north": 2,
+        "open north": 2,
+        "listen": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the toy.",
+        "exact": true,
+        "step": 175
+      },
+      "discoveries": 64,
+      "tiles": 40,
+      "sqlite_bytes": 23699456,
+      "definitions": {
+        "Prototype": 122,
+        "Chunk": 136,
+        "Pattern": 139,
+        "Sequence": 148,
+        "Byte model": 172,
+        "Rule": 42,
+        "Pathway": 297,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 139,
+        "Chunk": 136,
+        "Sequence": 148
+      }
+    },
+    {
+      "steps": 300,
+      "counts": {
+        "talk": 18,
+        "wait": 20,
+        "north": 39,
+        "south": 38,
+        "east": 44,
+        "west": 42,
+        "review": 26,
+        "open south": 6,
+        "close south": 4,
+        "open east": 6,
+        "close east": 5,
+        "take": 18,
+        "drop": 18,
+        "close west": 3,
+        "open west": 3,
+        "read": 2,
+        "close north": 2,
+        "open north": 2,
+        "listen": 2,
+        "trade": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 299
+      },
+      "discoveries": 71,
+      "tiles": 41,
+      "sqlite_bytes": 25653248,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 144,
+        "Pattern": 149,
+        "Sequence": 162,
+        "Byte model": 180,
+        "Rule": 42,
+        "Pathway": 316,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 149,
+        "Chunk": 144,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 400,
+      "counts": {
+        "talk": 24,
+        "wait": 24,
+        "north": 53,
+        "south": 52,
+        "east": 60,
+        "west": 55,
+        "review": 31,
+        "open south": 7,
+        "close south": 5,
+        "open east": 6,
+        "close east": 5,
+        "take": 25,
+        "drop": 25,
+        "close west": 4,
+        "open west": 3,
+        "read": 4,
+        "close north": 5,
+        "open north": 4,
+        "listen": 4,
+        "trade": 4
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the toy.",
+        "exact": true,
+        "step": 372
+      },
+      "discoveries": 80,
+      "tiles": 44,
+      "sqlite_bytes": 27131904,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 153,
+        "Pattern": 160,
+        "Sequence": 165,
+        "Byte model": 178,
+        "Rule": 43,
+        "Pathway": 325,
+        "Skill": 205
+      },
+      "capacities": {
+        "Pattern": 160,
+        "Chunk": 153,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 500,
+      "counts": {
+        "talk": 26,
+        "wait": 37,
+        "north": 62,
+        "south": 66,
+        "east": 73,
+        "west": 74,
+        "review": 44,
+        "open south": 10,
+        "close south": 8,
+        "open east": 6,
+        "close east": 6,
+        "take": 28,
+        "drop": 27,
+        "close west": 4,
+        "open west": 4,
+        "read": 6,
+        "close north": 5,
+        "open north": 4,
+        "listen": 4,
+        "trade": 4,
+        "practice": 2
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 462
+      },
+      "discoveries": 84,
+      "tiles": 45,
+      "sqlite_bytes": 28917760,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 160,
+        "Pattern": 172,
+        "Sequence": 133,
+        "Byte model": 187,
+        "Rule": 43,
+        "Pathway": 349,
+        "Skill": 207
+      },
+      "capacities": {
+        "Pattern": 172,
+        "Chunk": 161,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 600,
+      "counts": {
+        "talk": 29,
+        "wait": 49,
+        "north": 77,
+        "south": 79,
+        "east": 90,
+        "west": 84,
+        "review": 56,
+        "open south": 10,
+        "close south": 8,
+        "open east": 10,
+        "close east": 9,
+        "take": 31,
+        "drop": 31,
+        "close west": 5,
+        "open west": 5,
+        "read": 6,
+        "close north": 5,
+        "open north": 4,
+        "listen": 4,
+        "trade": 5,
+        "practice": 3
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the bell.",
+        "exact": true,
+        "step": 580
+      },
+      "discoveries": 92,
+      "tiles": 48,
+      "sqlite_bytes": 30105600,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 162,
+        "Pattern": 177,
+        "Sequence": 156,
+        "Byte model": 185,
+        "Rule": 43,
+        "Pathway": 370,
+        "Skill": 208
+      },
+      "capacities": {
+        "Pattern": 183,
+        "Chunk": 167,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 700,
+      "counts": {
+        "talk": 30,
+        "wait": 59,
+        "north": 89,
+        "south": 91,
+        "east": 98,
+        "west": 98,
+        "review": 68,
+        "open south": 10,
+        "close south": 8,
+        "open east": 11,
+        "close east": 10,
+        "take": 42,
+        "drop": 41,
+        "close west": 6,
+        "open west": 6,
+        "read": 6,
+        "close north": 6,
+        "open north": 4,
+        "listen": 4,
+        "trade": 7,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the bell.",
+        "exact": true,
+        "step": 608
+      },
+      "discoveries": 99,
+      "tiles": 48,
+      "sqlite_bytes": 32022528,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 167,
+        "Pattern": 186,
+        "Sequence": 165,
+        "Byte model": 186,
+        "Rule": 43,
+        "Pathway": 393,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 186,
+        "Chunk": 167,
+        "Sequence": 165
+      }
+    },
+    {
+      "steps": 800,
+      "counts": {
+        "talk": 36,
+        "wait": 67,
+        "north": 95,
+        "south": 94,
+        "east": 104,
+        "west": 102,
+        "review": 74,
+        "open south": 11,
+        "close south": 10,
+        "open east": 11,
+        "close east": 10,
+        "take": 63,
+        "drop": 63,
+        "close west": 6,
+        "open west": 6,
+        "read": 6,
+        "close north": 6,
+        "open north": 5,
+        "listen": 4,
+        "trade": 21,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 797
+      },
+      "discoveries": 113,
+      "tiles": 48,
+      "sqlite_bytes": 33132544,
+      "definitions": {
+        "Prototype": 124,
+        "Chunk": 173,
+        "Pattern": 199,
+        "Sequence": 171,
+        "Byte model": 190,
+        "Rule": 43,
+        "Pathway": 405,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 199,
+        "Chunk": 173,
+        "Sequence": 176
+      }
+    },
+    {
+      "steps": 900,
+      "counts": {
+        "talk": 38,
+        "wait": 84,
+        "north": 106,
+        "south": 105,
+        "east": 119,
+        "west": 116,
+        "review": 92,
+        "open south": 11,
+        "close south": 10,
+        "open east": 13,
+        "close east": 11,
+        "take": 63,
+        "drop": 63,
+        "close west": 10,
+        "open west": 9,
+        "read": 8,
+        "close north": 6,
+        "open north": 5,
+        "listen": 4,
+        "trade": 21,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 804
+      },
+      "discoveries": 113,
+      "tiles": 48,
+      "sqlite_bytes": 34258944,
+      "definitions": {
+        "Prototype": 125,
+        "Chunk": 178,
+        "Pattern": 214,
+        "Sequence": 176,
+        "Byte model": 184,
+        "Rule": 43,
+        "Pathway": 438,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 214,
+        "Chunk": 178,
+        "Sequence": 186
+      }
+    },
+    {
+      "steps": 1000,
+      "counts": {
+        "talk": 43,
+        "wait": 108,
+        "north": 113,
+        "south": 117,
+        "east": 132,
+        "west": 127,
+        "review": 111,
+        "open south": 12,
+        "close south": 10,
+        "open east": 13,
+        "close east": 11,
+        "take": 63,
+        "drop": 63,
+        "close west": 11,
+        "open west": 11,
+        "read": 8,
+        "close north": 7,
+        "open north": 6,
+        "listen": 7,
+        "trade": 21,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the bell.",
+        "exact": true,
+        "step": 993
+      },
+      "discoveries": 113,
+      "tiles": 48,
+      "sqlite_bytes": 35434496,
+      "definitions": {
+        "Prototype": 125,
+        "Chunk": 180,
+        "Pattern": 222,
+        "Sequence": 189,
+        "Byte model": 180,
+        "Rule": 43,
+        "Pathway": 476,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 229,
+        "Chunk": 185,
+        "Sequence": 197
+      }
+    },
+    {
+      "steps": 1100,
+      "counts": {
+        "talk": 49,
+        "wait": 122,
+        "north": 126,
+        "south": 129,
+        "east": 145,
+        "west": 140,
+        "review": 127,
+        "open south": 12,
+        "close south": 10,
+        "open east": 13,
+        "close east": 11,
+        "take": 64,
+        "drop": 64,
+        "close west": 11,
+        "open west": 11,
+        "read": 8,
+        "close north": 12,
+        "open north": 10,
+        "listen": 9,
+        "trade": 21,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the bell.",
+        "exact": true,
+        "step": 1096
+      },
+      "discoveries": 113,
+      "tiles": 48,
+      "sqlite_bytes": 36884480,
+      "definitions": {
+        "Prototype": 125,
+        "Chunk": 185,
+        "Pattern": 233,
+        "Sequence": 197,
+        "Byte model": 184,
+        "Rule": 43,
+        "Pathway": 508,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 233,
+        "Chunk": 185,
+        "Sequence": 197
+      }
+    },
+    {
+      "steps": 1200,
+      "counts": {
+        "talk": 53,
+        "wait": 134,
+        "north": 133,
+        "south": 137,
+        "east": 151,
+        "west": 151,
+        "review": 141,
+        "open south": 12,
+        "close south": 10,
+        "open east": 13,
+        "close east": 12,
+        "take": 76,
+        "drop": 76,
+        "close west": 14,
+        "open west": 14,
+        "read": 8,
+        "close north": 12,
+        "open north": 11,
+        "listen": 10,
+        "trade": 26,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Kit",
+        "question": "What is Kit carrying?",
+        "answer": "Kit has the toy.",
+        "exact": true,
+        "step": 1139
+      },
+      "discoveries": 114,
+      "tiles": 48,
+      "sqlite_bytes": 38428672,
+      "definitions": {
+        "Prototype": 126,
+        "Chunk": 190,
+        "Pattern": 242,
+        "Sequence": 177,
+        "Byte model": 184,
+        "Rule": 43,
+        "Pathway": 533,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 249,
+        "Chunk": 195,
+        "Sequence": 208
+      }
+    },
+    {
+      "steps": 1300,
+      "counts": {
+        "talk": 60,
+        "wait": 144,
+        "north": 144,
+        "south": 148,
+        "east": 162,
+        "west": 161,
+        "review": 151,
+        "open south": 13,
+        "close south": 11,
+        "open east": 14,
+        "close east": 13,
+        "take": 85,
+        "drop": 85,
+        "close west": 14,
+        "open west": 14,
+        "read": 8,
+        "close north": 14,
+        "open north": 13,
+        "listen": 10,
+        "trade": 30,
+        "practice": 6
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 1265
+      },
+      "discoveries": 117,
+      "tiles": 48,
+      "sqlite_bytes": 39710720,
+      "definitions": {
+        "Prototype": 126,
+        "Chunk": 195,
+        "Pattern": 256,
+        "Sequence": 180,
+        "Byte model": 185,
+        "Rule": 43,
+        "Pathway": 549,
+        "Skill": 209
+      },
+      "capacities": {
+        "Pattern": 266,
+        "Chunk": 200,
+        "Sequence": 208
+      }
+    },
+    {
+      "steps": 1400,
+      "counts": {
+        "talk": 60,
+        "wait": 164,
+        "north": 156,
+        "south": 159,
+        "east": 177,
+        "west": 176,
+        "review": 169,
+        "open south": 13,
+        "close south": 11,
+        "open east": 16,
+        "close east": 14,
+        "take": 85,
+        "drop": 85,
+        "close west": 14,
+        "open west": 14,
+        "read": 8,
+        "close north": 15,
+        "open north": 14,
+        "listen": 10,
+        "trade": 30,
+        "practice": 10
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 1265
+      },
+      "discoveries": 117,
+      "tiles": 48,
+      "sqlite_bytes": 41091072,
+      "definitions": {
+        "Prototype": 126,
+        "Chunk": 199,
+        "Pattern": 258,
+        "Sequence": 181,
+        "Byte model": 176,
+        "Rule": 43,
+        "Pathway": 580,
+        "Skill": 218
+      },
+      "capacities": {
+        "Pattern": 266,
+        "Chunk": 200,
+        "Sequence": 208
+      }
+    },
+    {
+      "steps": 1500,
+      "counts": {
+        "talk": 60,
+        "wait": 182,
+        "north": 168,
+        "south": 170,
+        "east": 191,
+        "west": 191,
+        "review": 189,
+        "open south": 14,
+        "close south": 12,
+        "open east": 16,
+        "close east": 15,
+        "take": 86,
+        "drop": 86,
+        "close west": 14,
+        "open west": 14,
+        "read": 8,
+        "close north": 17,
+        "open north": 15,
+        "listen": 10,
+        "trade": 30,
+        "practice": 12
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 1265
+      },
+      "discoveries": 117,
+      "tiles": 48,
+      "sqlite_bytes": 42172416,
+      "definitions": {
+        "Prototype": 126,
+        "Chunk": 200,
+        "Pattern": 259,
+        "Sequence": 208,
+        "Byte model": 177,
+        "Rule": 43,
+        "Pathway": 618,
+        "Skill": 231
+      },
+      "capacities": {
+        "Pattern": 266,
+        "Chunk": 201,
+        "Sequence": 208
+      }
+    },
+    {
+      "steps": 1600,
+      "counts": {
+        "talk": 60,
+        "wait": 198,
+        "north": 181,
+        "south": 185,
+        "east": 208,
+        "west": 208,
+        "review": 207,
+        "open south": 14,
+        "close south": 12,
+        "open east": 17,
+        "close east": 16,
+        "take": 86,
+        "drop": 86,
+        "close west": 14,
+        "open west": 14,
+        "read": 8,
+        "close north": 17,
+        "open north": 15,
+        "listen": 10,
+        "trade": 30,
+        "practice": 14
+      },
+      "rooms_seen": [
+        "Garden",
+        "Library",
+        "Courtyard",
+        "Studio"
+      ],
+      "last_chat": {
+        "name": "Ada",
+        "question": "What is Ada carrying?",
+        "answer": "Ada has the harp.",
+        "exact": true,
+        "step": 1265
+      },
+      "discoveries": 117,
+      "tiles": 48,
+      "sqlite_bytes": 43966464,
+      "definitions": {
+        "Prototype": 126,
+        "Chunk": 201,
+        "Pattern": 260,
+        "Sequence": 208,
+        "Byte model": 177,
+        "Rule": 43,
+        "Pathway": 652,
+        "Skill": 234
+      },
+      "capacities": {
+        "Pattern": 266,
+        "Chunk": 201,
+        "Sequence": 208
+      }
+    }
+  ]
+}

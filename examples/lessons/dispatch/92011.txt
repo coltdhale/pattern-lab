@@ -1,0 +1,184 @@
+Zed carries the scarf.
+
+The code for Riga is F3.
+
+The brush goes to Dover.
+
+The rope goes to Lima.
+
+The lamp goes to Bonn.
+
+Nora carries the drum.
+
+Tal carries the rope.
+
+The bag goes to Tunis.
+
+Nora likes the phone.
+
+The code for Lima is L7.
+
+Milo likes the brush.
+
+Jo likes the cup.
+
+Mara carries the cup.
+
+Zed likes the bag.
+
+The book goes to Oslo.
+
+Ken carries the phone.
+
+The scarf goes to Riga.
+
+The cup goes to Graz.
+
+The code for Oslo is H5.
+
+The code for Bonn is Q6.
+
+The phone goes to Pisa.
+
+The code for Tunis is B2.
+
+Milo carries the book.
+
+The code for Cork is P5.
+
+Tal likes the scarf.
+
+Rae carries the bell.
+
+Asha likes the book.
+
+Jo carries the brush.
+
+Lina likes the drum.
+
+Asha carries the lamp.
+
+The bell goes to Perth.
+
+Ken likes the lamp.
+
+Lina carries the bag.
+
+The code for Pisa is J4.
+
+The code for Graz is G8.
+
+The code for Perth is A9.
+
+The drum goes to Cork.
+
+The code for Dover is N9.
+
+Mara likes the bell.
+
+Rae likes the rope.
+
+Give the routing code for Asha.
+Q6
+
+What does Ken carry?
+Ken carries the phone.
+
+Where should Mara go?
+Mara should travel to Graz.
+
+Announce lamp for Asha.
+Asha will receive the lamp.
+
+Announce phone for Ken.
+Ken will receive the phone.
+
+Who carries the brush?
+Jo
+
+What does Milo carry?
+Milo carries the book.
+
+Who carries the book?
+Milo
+
+What does Asha carry?
+Asha carries the lamp.
+
+Who carries the cup?
+Mara
+
+Who carries the phone?
+Ken
+
+Where should Jo go?
+Jo should travel to Dover.
+
+Which destination for Asha?
+Bonn
+
+Give the routing code for Milo.
+H5
+
+Which destination for Milo?
+Oslo
+
+Which destination for Mara?
+Graz
+
+Where should Milo go?
+Milo should travel to Oslo.
+
+Which destination for Ken?
+Pisa
+
+What does Mara carry?
+Mara carries the cup.
+
+Give the routing code for Jo.
+N9
+
+Announce brush for Jo.
+Jo will receive the brush.
+
+Where should Asha go?
+Asha should travel to Bonn.
+
+Give the routing code for Ken.
+J4
+
+What does Jo carry?
+Jo carries the brush.
+
+Announce book for Milo.
+Milo will receive the book.
+
+Give the routing code for Mara.
+G8
+
+Who carries the lamp?
+Asha
+
+Announce cup for Mara.
+Mara will receive the cup.
+
+Which destination for Jo?
+Dover
+
+Where should Ken go?
+Ken should travel to Pisa.
+
+Where should Ken go?
+Ken should travel to Pisa.
+
+Where should Asha go?
+Asha should travel to Bonn.
+
+Where should Milo go?
+Milo should travel to Oslo.
+
+Where should Jo go?
+Jo should travel to Dover.
+
+Where should Mara go?
+Mara should travel to Graz.

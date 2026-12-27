@@ -1,0 +1,184 @@
+The code for Bern is D1.
+
+The code for Bonn is P5.
+
+Bea carries the badge.
+
+The toy goes to Perth.
+
+Dan carries the rope.
+
+Yuri carries the key.
+
+The rope goes to Bonn.
+
+The cup goes to Leeds.
+
+The code for Dijon is G8.
+
+Jae likes the lamp.
+
+Jo carries the bell.
+
+The lamp goes to Bern.
+
+Nora likes the cup.
+
+Bea likes the rope.
+
+The code for Graz is Q6.
+
+Nora carries the box.
+
+The code for Pisa is F3.
+
+The key goes to Graz.
+
+The code for Ghent is R4.
+
+Ken carries the lamp.
+
+Lina likes the key.
+
+Asha likes the toy.
+
+The badge goes to Ghent.
+
+Yuri likes the phone.
+
+The code for Kyoto is M1.
+
+The code for Dover is E6.
+
+The bell goes to Kyoto.
+
+Dan likes the book.
+
+Lina carries the toy.
+
+Eli carries the cup.
+
+Jae carries the phone.
+
+The book goes to Pisa.
+
+The box goes to Dijon.
+
+Ken likes the box.
+
+The phone goes to Dover.
+
+Jo likes the badge.
+
+Eli likes the bell.
+
+The code for Leeds is N9.
+
+Asha carries the book.
+
+The code for Perth is H5.
+
+Where should Yuri go?
+Yuri should travel to Graz.
+
+What does Jae carry?
+Jae carries the phone.
+
+What does Eli carry?
+Eli carries the cup.
+
+Give the routing code for Ken.
+D1
+
+Which destination for Eli?
+Leeds
+
+Give the routing code for Yuri.
+Q6
+
+What does Ken carry?
+Ken carries the lamp.
+
+Which destination for Nora?
+Dijon
+
+Who carries the box?
+Nora
+
+Where should Jae go?
+Jae should travel to Dover.
+
+Where should Nora go?
+Nora should travel to Dijon.
+
+Give the routing code for Eli.
+N9
+
+Which destination for Jae?
+Dover
+
+Where should Ken go?
+Ken should travel to Bern.
+
+Which destination for Ken?
+Bern
+
+Which destination for Yuri?
+Graz
+
+Where should Eli go?
+Eli should travel to Leeds.
+
+Who carries the cup?
+Eli
+
+What does Yuri carry?
+Yuri carries the key.
+
+Announce cup for Eli.
+Eli will receive the cup.
+
+Announce phone for Jae.
+Jae will receive the phone.
+
+Who carries the phone?
+Jae
+
+Announce key for Yuri.
+Yuri will receive the key.
+
+Who carries the lamp?
+Ken
+
+Who carries the key?
+Yuri
+
+Announce lamp for Ken.
+Ken will receive the lamp.
+
+Give the routing code for Jae.
+E6
+
+Give the routing code for Nora.
+G8
+
+Announce box for Nora.
+Nora will receive the box.
+
+What does Nora carry?
+Nora carries the box.
+
+Where should Yuri go?
+Yuri should travel to Graz.
+
+Where should Jae go?
+Jae should travel to Dover.
+
+Where should Ken go?
+Ken should travel to Bern.
+
+Where should Nora go?
+Nora should travel to Dijon.
+
+Where should Eli go?
+Eli should travel to Leeds.

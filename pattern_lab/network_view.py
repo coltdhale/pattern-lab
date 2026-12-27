@@ -1,0 +1,84 @@
+"""Project real definitions and their inputs, separately from action statistics."""
+from collections import Counter
+import json
+
+
+def graph(engine):
+    nodes = {}
+    depth = {}
+
+    def define(key, kind, label, inputs=(), detail=''):
+        parents = list(dict.fromkeys(inputs))
+        for parent in parents:
+            if parent not in nodes:
+                nodes[parent] = dict(kind='Input', label=parent, parents=[], detail='Observed feature')
+        depth[key] = 1 + max((depth.get(parent, 0) for parent in parents), default=0)
+        nodes[key] = dict(kind=kind, label=label, parents=parents, detail=detail, depth=depth[key])
+
+    lab = engine.sensory.lab
+    for channel, bank in lab.banks.items():
+        for i, prototype in enumerate(bank):
+            name = f'{channel}:{i}'
+            define(name, 'Prototype', name, detail=f'{prototype.observations} observations · {len(prototype.center)} channels')
+    for pair, name in engine.sensory.byte_rules.items():
+        define(name, 'Chunk', name, pair, 'Ordered pair of text fragments')
+    for pair, name in lab.patterns.items():
+        define(name, 'Pattern', name, pair, 'Fires when both inputs occur together')
+    for name, rule in engine.sensory.temporal.rules.items():
+        define(name, 'Sequence', name, [rule.before, rule.after],
+               f'{rule.before} precedes {rule.after} by {rule.lag} observations')
+    for bit, model in enumerate(engine.text_stream.models):
+        for name, pair in model.definitions.items():
+            parents = [f'bit/{bit}/{s}' if s in model.definitions else str(s) for s in pair]
+            define(f'bit/{bit}/{name}', 'Byte model', f'Bit {bit} · {name}', parents,
+                   f'Predicts bit {bit} of a following byte')
+    for i, pattern, recipe, hits, misses in engine.db.execute(
+            'SELECT id,pattern,recipe,hits,misses FROM sequence_rules WHERE hits>misses ORDER BY id'):
+        frame = json.loads(pattern)
+        title = ' '.join(str(s) if isinstance(s, str) else f'[{s+1}]' for s in frame)
+        inputs = ['word/' + s for s in frame if isinstance(s, str)]
+        gaps, parts = json.loads(recipe)
+        output = gaps[0]
+        for part, gap in zip(parts, gaps[1:]):
+            if isinstance(part, str):
+                output += part
+            else:
+                source, path = part
+                output += f'[{source+1}' + (f' + {len(path)} links' if path else '') + ']'
+                for _, _, context in path:
+                    inputs.extend('word/'+s for s in context if s)
+            output += gap
+        define(f'roles/sequence/{i}', 'Rule', title, inputs,
+               f'{hits} confirmations · {misses} misses. Output form {output}')
+    evaluated = 0
+    for i, a, b, utility, scored in engine.db.execute('''SELECT p.id,p.a,p.b,p.utility,
+            (coalesce(q.trials,0)>0 OR coalesce(r.weight,0)>0 OR coalesce(o.weight,0)>0)
+            FROM pathway_pairs p JOIN pathway_usage u ON p.id=u.id
+            LEFT JOIN pathway_quality q ON q.node='pair/'||p.id
+            LEFT JOIN pathway_returns r ON r.id=p.id
+            LEFT JOIN pathway_outcomes o ON o.id=p.id
+            WHERE u.archived=0 ORDER BY p.id'''):
+        evaluated += scored
+        define(f'pair/{i}', 'Pathway', f'Pathway {i}',
+               [p.removeprefix('sense/') for p in (a, b)],
+               f'Evaluated · utility {utility:.3f}' if scored else 'Awaiting evidence')
+    for i, action, child, hits, misses in engine.db.execute('''SELECT id,action,child,successes,failures
+            FROM live_skills WHERE successes>failures ORDER BY id'''):
+        define(f'skill/{i}', 'Skill', f'{action} · {i}', ['act/'+action] + ([f'skill/{child}'] if child else []),
+               f'{hits} successful outcomes · {misses} failures')
+    # Count exactly the definitions that can be drawn, once per identifier.
+    counts = Counter(n['kind'] for n in nodes.values() if n['kind'] != 'Input')
+    return dict(nodes=nodes, counts=counts, evaluated=evaluated, total=sum(counts.values()), capacity=engine.sensory.limits(),
+                edges=sum(len(v['parents']) for v in nodes.values()), depth=max(depth.values(), default=0))
+
+
+def stats(engine):
+    db = engine.db
+    def count(table):
+        return db.execute('SELECT count(*) FROM '+table).fetchone()[0]
+    sequences = engine.sequences.status()
+    return dict(decisions=engine.decisions.next_tick()-1, associations=count('pathway_votes'),
+                transitions=count('live_edges'), pending=count('pathway_experiences'),
+                candidates=sequences['rules']-sequences['confirmed'],
+                archived=db.execute('SELECT count(*) FROM pathway_usage WHERE archived=1').fetchone()[0],
+                bytes=db.execute('PRAGMA page_count').fetchone()[0] * db.execute('PRAGMA page_size').fetchone()[0])

@@ -1,0 +1,184 @@
+Lina likes the box.
+
+The code for Dijon is J4.
+
+Milo carries the box.
+
+The code for Ghent is G8.
+
+The harp goes to Graz.
+
+Dan likes the cup.
+
+Tal carries the brush.
+
+Eli likes the lamp.
+
+Asha carries the bag.
+
+The lamp goes to Rome.
+
+Rae carries the bell.
+
+The bell goes to Kyoto.
+
+Milo likes the brush.
+
+Jae likes the badge.
+
+The badge goes to Pisa.
+
+The code for Graz is M1.
+
+Ken carries the key.
+
+Ken likes the phone.
+
+Jae carries the cup.
+
+The brush goes to Lima.
+
+Dan carries the harp.
+
+Zed likes the key.
+
+The bag goes to Tunis.
+
+Zed carries the badge.
+
+Eli carries the phone.
+
+Tal likes the bell.
+
+The code for Kyoto is L7.
+
+The code for Rome is K2.
+
+The code for Perth is C7.
+
+The cup goes to Ghent.
+
+Rae likes the bag.
+
+The code for Pisa is B2.
+
+The code for Lima is H5.
+
+The phone goes to Dijon.
+
+The code for Oslo is N9.
+
+The box goes to Perth.
+
+The key goes to Oslo.
+
+The code for Tunis is P5.
+
+Asha likes the harp.
+
+Lina carries the lamp.
+
+What does Asha carry?
+Asha carries the bag.
+
+Where should Jae go?
+Jae should travel to Ghent.
+
+Give the routing code for Tal.
+H5
+
+Who carries the brush?
+Tal
+
+Which destination for Rae?
+Kyoto
+
+Who carries the bag?
+Asha
+
+Announce bag for Asha.
+Asha will receive the bag.
+
+Give the routing code for Rae.
+L7
+
+What does Tal carry?
+Tal carries the brush.
+
+Where should Rae go?
+Rae should travel to Kyoto.
+
+What does Rae carry?
+Rae carries the bell.
+
+Announce brush for Tal.
+Tal will receive the brush.
+
+Who carries the bell?
+Rae
+
+Announce harp for Dan.
+Dan will receive the harp.
+
+Where should Tal go?
+Tal should travel to Lima.
+
+Give the routing code for Jae.
+G8
+
+Give the routing code for Asha.
+P5
+
+Announce cup for Jae.
+Jae will receive the cup.
+
+Which destination for Jae?
+Ghent
+
+Who carries the harp?
+Dan
+
+Announce bell for Rae.
+Rae will receive the bell.
+
+Where should Asha go?
+Asha should travel to Tunis.
+
+Where should Dan go?
+Dan should travel to Graz.
+
+Which destination for Asha?
+Tunis
+
+Which destination for Tal?
+Lima
+
+What does Dan carry?
+Dan carries the harp.
+
+Give the routing code for Dan.
+M1
+
+Who carries the cup?
+Jae
+
+What does Jae carry?
+Jae carries the cup.
+
+Which destination for Dan?
+Graz
+
+Where should Tal go?
+Tal should travel to Lima.
+
+Where should Rae go?
+Rae should travel to Kyoto.
+
+Where should Asha go?
+Asha should travel to Tunis.
+
+Where should Dan go?
+Dan should travel to Graz.
+
+Where should Jae go?
+Jae should travel to Ghent.

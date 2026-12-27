@@ -1,0 +1,184 @@
+The phone goes to Graz.
+
+Milo carries the toy.
+
+Eli carries the cup.
+
+Milo likes the scarf.
+
+The harp goes to Pisa.
+
+The code for Graz is N9.
+
+Nora carries the bell.
+
+Dan likes the bell.
+
+The book goes to Bern.
+
+Bea likes the bag.
+
+Asha likes the phone.
+
+Rae likes the toy.
+
+The code for Bern is C7.
+
+The cup goes to Ghent.
+
+Eli likes the book.
+
+The code for Rome is H5.
+
+Zed likes the harp.
+
+The bell goes to Leeds.
+
+Asha carries the book.
+
+The code for Tunis is P5.
+
+Mara carries the harp.
+
+The lamp goes to Tunis.
+
+The toy goes to Rome.
+
+Rae carries the brush.
+
+The code for Pisa is K2.
+
+Dan carries the scarf.
+
+The code for Perth is J4.
+
+Jo likes the brush.
+
+The code for Riga is B2.
+
+The code for Bonn is R4.
+
+Jo carries the bag.
+
+Bea carries the lamp.
+
+Zed carries the phone.
+
+The bag goes to Riga.
+
+The brush goes to Perth.
+
+The code for Leeds is F3.
+
+Mara likes the lamp.
+
+The code for Ghent is D1.
+
+The scarf goes to Bonn.
+
+Nora likes the cup.
+
+Who carries the lamp?
+Bea
+
+Where should Jo go?
+Jo should travel to Riga.
+
+Which destination for Jo?
+Riga
+
+Give the routing code for Dan.
+R4
+
+Where should Bea go?
+Bea should travel to Tunis.
+
+Announce scarf for Dan.
+Dan will receive the scarf.
+
+Where should Milo go?
+Milo should travel to Rome.
+
+What does Milo carry?
+Milo carries the toy.
+
+What does Dan carry?
+Dan carries the scarf.
+
+Announce brush for Rae.
+Rae will receive the brush.
+
+Announce toy for Milo.
+Milo will receive the toy.
+
+Which destination for Dan?
+Bonn
+
+Give the routing code for Jo.
+B2
+
+Announce bag for Jo.
+Jo will receive the bag.
+
+What does Bea carry?
+Bea carries the lamp.
+
+Give the routing code for Bea.
+P5
+
+Who carries the scarf?
+Dan
+
+Which destination for Bea?
+Tunis
+
+What does Rae carry?
+Rae carries the brush.
+
+Where should Dan go?
+Dan should travel to Bonn.
+
+Which destination for Milo?
+Rome
+
+Give the routing code for Rae.
+J4
+
+Who carries the brush?
+Rae
+
+Announce lamp for Bea.
+Bea will receive the lamp.
+
+What does Jo carry?
+Jo carries the bag.
+
+Where should Rae go?
+Rae should travel to Perth.
+
+Which destination for Rae?
+Perth
+
+Who carries the toy?
+Milo
+
+Who carries the bag?
+Jo
+
+Give the routing code for Milo.
+H5
+
+Where should Bea go?
+Bea should travel to Tunis.
+
+Where should Jo go?
+Jo should travel to Riga.
+
+Where should Rae go?
+Rae should travel to Perth.
+
+Where should Milo go?
+Milo should travel to Rome.
+
+Where should Dan go?
+Dan should travel to Bonn.

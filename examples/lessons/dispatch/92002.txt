@@ -1,0 +1,184 @@
+The code for Bern is M1.
+
+The box goes to Ghent.
+
+Asha carries the cup.
+
+Mara carries the scarf.
+
+Nora likes the toy.
+
+Wei likes the box.
+
+Zed carries the cap.
+
+The code for Pisa is L7.
+
+Jae likes the brush.
+
+The cap goes to Dijon.
+
+Rae carries the bell.
+
+Zed likes the scarf.
+
+The code for Dijon is N9.
+
+The code for Lima is J4.
+
+Mara likes the rope.
+
+The harp goes to Oslo.
+
+Wei carries the toy.
+
+Asha likes the drum.
+
+Jae carries the drum.
+
+Milo likes the cap.
+
+The code for Bonn is G8.
+
+Milo carries the brush.
+
+The code for Oslo is E6.
+
+The scarf goes to Kyoto.
+
+The brush goes to Bonn.
+
+The bell goes to Lima.
+
+Bea carries the rope.
+
+The code for Kyoto is R4.
+
+The cup goes to Cork.
+
+Bea likes the harp.
+
+Rae likes the cup.
+
+The rope goes to Bern.
+
+The toy goes to Pisa.
+
+Lina carries the box.
+
+The drum goes to Rome.
+
+Lina likes the bell.
+
+The code for Rome is C7.
+
+The code for Cork is B2.
+
+The code for Ghent is H5.
+
+Nora carries the harp.
+
+Which destination for Zed?
+Dijon
+
+Give the routing code for Bea.
+M1
+
+Who carries the toy?
+Wei
+
+Give the routing code for Nora.
+E6
+
+Where should Nora go?
+Nora should travel to Oslo.
+
+Where should Mara go?
+Mara should travel to Kyoto.
+
+Who carries the harp?
+Nora
+
+Which destination for Mara?
+Kyoto
+
+Where should Zed go?
+Zed should travel to Dijon.
+
+Which destination for Nora?
+Oslo
+
+Where should Bea go?
+Bea should travel to Bern.
+
+Which destination for Wei?
+Pisa
+
+Where should Wei go?
+Wei should travel to Pisa.
+
+Announce toy for Wei.
+Wei will receive the toy.
+
+What does Zed carry?
+Zed carries the cap.
+
+Give the routing code for Zed.
+N9
+
+Who carries the cap?
+Zed
+
+Give the routing code for Mara.
+R4
+
+What does Wei carry?
+Wei carries the toy.
+
+Announce scarf for Mara.
+Mara will receive the scarf.
+
+What does Mara carry?
+Mara carries the scarf.
+
+Announce rope for Bea.
+Bea will receive the rope.
+
+Who carries the scarf?
+Mara
+
+Give the routing code for Wei.
+L7
+
+Who carries the rope?
+Bea
+
+Announce harp for Nora.
+Nora will receive the harp.
+
+What does Bea carry?
+Bea carries the rope.
+
+Announce cap for Zed.
+Zed will receive the cap.
+
+Which destination for Bea?
+Bern
+
+What does Nora carry?
+Nora carries the harp.
+
+Where should Zed go?
+Zed should travel to Dijon.
+
+Where should Mara go?
+Mara should travel to Kyoto.
+
+Where should Bea go?
+Bea should travel to Bern.
+
+Where should Nora go?
+Nora should travel to Oslo.
+
+Where should Wei go?
+Wei should travel to Pisa.

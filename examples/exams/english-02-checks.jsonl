@@ -1,0 +1,33 @@
+{"kind":"boundary","through":0,"stage":0}
+{"kind":"fact","prompt":"Inez carries the bag.","answer":null}
+{"kind":"variation","prompt":"Which city will Inez reach?","answer":"Rome"}
+{"kind":"long_name","prompt":"Gwen gave Milo Kay a bicycle.","answer":"Milo Kay received a bicycle from Gwen."}
+{"kind":"fact","prompt":"Dora carries the box.","answer":null}
+{"kind":"variation","prompt":"Which city will Dora reach?","answer":"Dublin"}
+{"kind":"long_name","prompt":"Toni gave Jade Lake a camera.","answer":"Jade Lake received a camera from Toni."}
+{"kind":"fact","prompt":"Chloe carries the phone.","answer":null}
+{"kind":"variation","prompt":"Which city will Chloe reach?","answer":"Pisa"}
+{"kind":"long_name","prompt":"Wanda gave Burt Jones a key.","answer":"Burt Jones received a key from Wanda."}
+{"kind":"boundary","through":18,"stage":6}
+{"kind":"fact","prompt":"Kaya carries the toy.","answer":null}
+{"kind":"variation","prompt":"Which city will Kaya reach?","answer":"Bonn"}
+{"kind":"retained","prompt":"Where is Kaya heading?","answer":"Bonn"}
+{"kind":"long_name","prompt":"Allan gave Mina Cross a telescope.","answer":"Mina Cross received a telescope from Allan."}
+{"kind":"fact","prompt":"Amir carries the hat.","answer":null}
+{"kind":"variation","prompt":"Which city will Amir reach?","answer":"Dover"}
+{"kind":"retained","prompt":"Where is Amir heading?","answer":"Dover"}
+{"kind":"long_name","prompt":"Jules gave Henry Bright a suitcase.","answer":"Henry Bright received a suitcase from Jules."}
+{"kind":"fact","prompt":"Flora carries the flag.","answer":null}
+{"kind":"variation","prompt":"Which city will Flora reach?","answer":"Cork"}
+{"kind":"retained","prompt":"Where is Flora heading?","answer":"Cork"}
+{"kind":"long_name","prompt":"Kari gave Stella Voss a compass.","answer":"Stella Voss received a compass from Kari."}
+{"kind":"fact","prompt":"Yara carries the brush.","answer":null}
+{"kind":"variation","prompt":"Which city will Yara reach?","answer":"Bern"}
+{"kind":"retained","prompt":"Where is Yara heading?","answer":"Bern"}
+{"kind":"long_name","prompt":"Gavin gave Samira May a magnet.","answer":"Samira May received a magnet from Gavin."}
+{"kind":"fact","prompt":"Josh carries the drum.","answer":null}
+{"kind":"variation","prompt":"Which city will Josh reach?","answer":"Madrid"}
+{"kind":"retained","prompt":"Where is Josh heading?","answer":"Madrid"}
+{"kind":"long_name","prompt":"Eve gave Steven Vale a necklace.","answer":"Steven Vale received a necklace from Eve."}
+{"kind":"longer_name","prompt":"Naomi gave Ana Maria Silva a map.","answer":"Ana Maria Silva received a map from Naomi."}
+{"kind":"unseen","prompt":"Where will Josh end up?","answer":"Madrid"}

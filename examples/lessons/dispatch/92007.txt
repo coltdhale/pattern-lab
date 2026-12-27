@@ -1,0 +1,184 @@
+Tal carries the cap.
+
+Bea likes the cap.
+
+The harp goes to Kyoto.
+
+Lina carries the toy.
+
+Ken likes the bag.
+
+Mara carries the bag.
+
+Eli likes the harp.
+
+Jo carries the cup.
+
+The code for Pisa is M1.
+
+The toy goes to Bern.
+
+Jae likes the box.
+
+Bea carries the scarf.
+
+The code for Cork is H5.
+
+The cap goes to Dover.
+
+Mara likes the scarf.
+
+The box goes to Lima.
+
+Lina likes the lamp.
+
+Eli carries the brush.
+
+Tal likes the brush.
+
+Rae carries the box.
+
+The scarf goes to Riga.
+
+The code for Dover is B2.
+
+The brush goes to Rome.
+
+The code for Bonn is P5.
+
+The bag goes to Bonn.
+
+The code for Lima is A9.
+
+The code for Tunis is G8.
+
+The code for Rome is D1.
+
+Nora carries the harp.
+
+The cup goes to Tunis.
+
+The lamp goes to Cork.
+
+The code for Bern is J4.
+
+Rae likes the book.
+
+The code for Kyoto is F3.
+
+Jae carries the lamp.
+
+Nora likes the cup.
+
+Jo likes the toy.
+
+The code for Riga is E6.
+
+The book goes to Pisa.
+
+Ken carries the book.
+
+Which destination for Tal?
+Dover
+
+Where should Ken go?
+Ken should travel to Pisa.
+
+Give the routing code for Ken.
+M1
+
+Where should Tal go?
+Tal should travel to Dover.
+
+What does Tal carry?
+Tal carries the cap.
+
+Who carries the bag?
+Mara
+
+What does Ken carry?
+Ken carries the book.
+
+What does Bea carry?
+Bea carries the scarf.
+
+Which destination for Bea?
+Riga
+
+Announce book for Ken.
+Ken will receive the book.
+
+Who carries the book?
+Ken
+
+Which destination for Rae?
+Lima
+
+Announce cap for Tal.
+Tal will receive the cap.
+
+Where should Bea go?
+Bea should travel to Riga.
+
+Announce box for Rae.
+Rae will receive the box.
+
+Give the routing code for Rae.
+A9
+
+What does Rae carry?
+Rae carries the box.
+
+Give the routing code for Bea.
+E6
+
+Who carries the scarf?
+Bea
+
+Announce scarf for Bea.
+Bea will receive the scarf.
+
+What does Mara carry?
+Mara carries the bag.
+
+Give the routing code for Mara.
+P5
+
+Give the routing code for Tal.
+B2
+
+Which destination for Ken?
+Pisa
+
+Who carries the box?
+Rae
+
+Announce bag for Mara.
+Mara will receive the bag.
+
+Which destination for Mara?
+Bonn
+
+Where should Mara go?
+Mara should travel to Bonn.
+
+Who carries the cap?
+Tal
+
+Where should Rae go?
+Rae should travel to Lima.
+
+Where should Rae go?
+Rae should travel to Lima.
+
+Where should Ken go?
+Ken should travel to Pisa.
+
+Where should Mara go?
+Mara should travel to Bonn.
+
+Where should Bea go?
+Bea should travel to Riga.
+
+Where should Tal go?
+Tal should travel to Dover.

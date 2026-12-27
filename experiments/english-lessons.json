@@ -1,0 +1,1910 @@
+{
+  "dispatch": {
+    "fresh": {
+      "totals": {
+        "action": {
+          "attempts": 100,
+          "correct": 10,
+          "silent": 0
+        },
+        "two_links": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "new_wording": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "new_sentence": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "reverse": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "three_links": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "unknown": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 100
+        },
+        "repeat": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "one_link": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "changed": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "retained": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 92000,
+          "size": 1716224,
+          "seconds": 3.388,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92001,
+          "size": 1785856,
+          "seconds": 3.359,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92002,
+          "size": 1855488,
+          "seconds": 3.588,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92003,
+          "size": 1728512,
+          "seconds": 3.483,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 2
+          }
+        },
+        {
+          "seed": 92004,
+          "size": 1691648,
+          "seconds": 3.509,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92005,
+          "size": 1712128,
+          "seconds": 3.406,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92006,
+          "size": 1716224,
+          "seconds": 3.461,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92007,
+          "size": 1732608,
+          "seconds": 3.428,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92008,
+          "size": 1802240,
+          "seconds": 3.549,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92009,
+          "size": 1724416,
+          "seconds": 3.459,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92010,
+          "size": 1708032,
+          "seconds": 3.466,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92011,
+          "size": 1798144,
+          "seconds": 3.587,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92012,
+          "size": 1851392,
+          "seconds": 3.499,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92013,
+          "size": 1712128,
+          "seconds": 3.344,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92014,
+          "size": 1708032,
+          "seconds": 3.491,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92015,
+          "size": 1765376,
+          "seconds": 3.407,
+          "decisions": 60,
+          "hits": {
+            "action": 1,
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92016,
+          "size": 1724416,
+          "seconds": 3.346,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92017,
+          "size": 1830912,
+          "seconds": 3.401,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92018,
+          "size": 1687552,
+          "seconds": 3.487,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92019,
+          "size": 1757184,
+          "seconds": 3.363,
+          "decisions": 60,
+          "hits": {
+            "unknown": 5
+          }
+        }
+      ]
+    },
+    "facts_only": {
+      "totals": {
+        "action": {
+          "attempts": 100,
+          "correct": 10,
+          "silent": 0
+        },
+        "two_links": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "new_wording": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "new_sentence": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "reverse": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "three_links": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "unknown": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 100
+        },
+        "repeat": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "one_link": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "changed": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "retained": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 92000,
+          "size": 2326528,
+          "seconds": 5.842,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92001,
+          "size": 2433024,
+          "seconds": 6.266,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92002,
+          "size": 2338816,
+          "seconds": 6.028,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92003,
+          "size": 2334720,
+          "seconds": 6.02,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 2
+          }
+        },
+        {
+          "seed": 92004,
+          "size": 2314240,
+          "seconds": 6.094,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92005,
+          "size": 2387968,
+          "seconds": 6.18,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92006,
+          "size": 2437120,
+          "seconds": 6.14,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92007,
+          "size": 2379776,
+          "seconds": 5.962,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92008,
+          "size": 2330624,
+          "seconds": 5.791,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92009,
+          "size": 2338816,
+          "seconds": 5.696,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92010,
+          "size": 2330624,
+          "seconds": 5.845,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92011,
+          "size": 2371584,
+          "seconds": 5.897,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92012,
+          "size": 2396160,
+          "seconds": 5.89,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92013,
+          "size": 2416640,
+          "seconds": 6.254,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92014,
+          "size": 2338816,
+          "seconds": 5.99,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92015,
+          "size": 2326528,
+          "seconds": 5.857,
+          "decisions": 100,
+          "hits": {
+            "action": 1,
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92016,
+          "size": 2453504,
+          "seconds": 6.328,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92017,
+          "size": 2371584,
+          "seconds": 6.058,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        },
+        {
+          "seed": 92018,
+          "size": 2433024,
+          "seconds": 6.44,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5,
+            "action": 1
+          }
+        },
+        {
+          "seed": 92019,
+          "size": 2330624,
+          "seconds": 5.847,
+          "decisions": 100,
+          "hits": {
+            "unknown": 5
+          }
+        }
+      ]
+    },
+    "disabled": {
+      "totals": {
+        "action": {
+          "attempts": 100,
+          "correct": 10,
+          "silent": 0
+        },
+        "two_links": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 94
+        },
+        "new_wording": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 98
+        },
+        "new_sentence": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "reverse": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "three_links": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 100
+        },
+        "unknown": {
+          "attempts": 100,
+          "correct": 97,
+          "silent": 97
+        },
+        "repeat": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "one_link": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 99
+        },
+        "changed": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 94
+        },
+        "retained": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 92000,
+          "size": 3248128,
+          "seconds": 10.68,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "action": 1,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92001,
+          "size": 3592192,
+          "seconds": 11.165,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92002,
+          "size": 3284992,
+          "seconds": 10.844,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "action": 1,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92003,
+          "size": 3207168,
+          "seconds": 10.619,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "action": 2,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92004,
+          "size": 3211264,
+          "seconds": 10.589,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "action": 1,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92005,
+          "size": 3375104,
+          "seconds": 10.829,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92006,
+          "size": 3538944,
+          "seconds": 11.09,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "action": 1,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92007,
+          "size": 3428352,
+          "seconds": 11.007,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "action": 1,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92008,
+          "size": 3244032,
+          "seconds": 10.472,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "action": 1,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92009,
+          "size": 3284992,
+          "seconds": 10.503,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92010,
+          "size": 3276800,
+          "seconds": 10.642,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92011,
+          "size": 3473408,
+          "seconds": 10.741,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92012,
+          "size": 3424256,
+          "seconds": 10.712,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 2,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92013,
+          "size": 3518464,
+          "seconds": 11.058,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92014,
+          "size": 3280896,
+          "seconds": 10.492,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92015,
+          "size": 3379200,
+          "seconds": 10.502,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "action": 1,
+            "unknown": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92016,
+          "size": 3657728,
+          "seconds": 11.239,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92017,
+          "size": 3313664,
+          "seconds": 10.792,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92018,
+          "size": 3563520,
+          "seconds": 11.482,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "action": 1,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92019,
+          "size": 3194880,
+          "seconds": 10.475,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "unknown": 5,
+            "retained": 5
+          }
+        }
+      ]
+    },
+    "taught": {
+      "totals": {
+        "action": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "two_links": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "new_wording": {
+          "attempts": 100,
+          "correct": 0,
+          "silent": 95
+        },
+        "new_sentence": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "reverse": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "three_links": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "unknown": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 100
+        },
+        "repeat": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "one_link": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        },
+        "changed": {
+          "attempts": 100,
+          "correct": 70,
+          "silent": 30
+        },
+        "retained": {
+          "attempts": 100,
+          "correct": 100,
+          "silent": 0
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 92000,
+          "size": 3452928,
+          "seconds": 10.362,
+          "decisions": 170,
+          "hits": {
+            "action": 5,
+            "two_links": 5,
+            "new_sentence": 5,
+            "reverse": 5,
+            "three_links": 5,
+            "unknown": 5,
+            "repeat": 5,
+            "one_link": 5,
+            "changed": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92001,
+          "size": 3768320,
+          "seconds": 11.333,
+          "decisions": 170,
+          "hits": {
+            "one_link": 5,
+            "action": 5,
+            "repeat": 5,
+            "two_links": 5,
+            "unknown": 5,
+            "new_sentence": 5,
+            "reverse": 5,
+            "three_links": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92002,
+          "size": 3465216,
+          "seconds": 10.974,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "one_link": 5,
+            "action": 5,
+            "two_links": 5,
+            "new_sentence": 5,
+            "reverse": 5,
+            "three_links": 5,
+            "repeat": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92003,
+          "size": 3387392,
+          "seconds": 10.89,
+          "decisions": 170,
+          "hits": {
+            "reverse": 5,
+            "one_link": 5,
+            "unknown": 5,
+            "repeat": 5,
+            "new_sentence": 5,
+            "action": 5,
+            "three_links": 5,
+            "two_links": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92004,
+          "size": 3391488,
+          "seconds": 10.587,
+          "decisions": 170,
+          "hits": {
+            "action": 5,
+            "repeat": 5,
+            "reverse": 5,
+            "new_sentence": 5,
+            "unknown": 5,
+            "three_links": 5,
+            "one_link": 5,
+            "two_links": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92005,
+          "size": 3530752,
+          "seconds": 10.918,
+          "decisions": 170,
+          "hits": {
+            "three_links": 5,
+            "unknown": 5,
+            "action": 5,
+            "new_sentence": 5,
+            "one_link": 5,
+            "repeat": 5,
+            "two_links": 5,
+            "reverse": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92006,
+          "size": 3690496,
+          "seconds": 11.193,
+          "decisions": 170,
+          "hits": {
+            "three_links": 5,
+            "two_links": 5,
+            "repeat": 5,
+            "reverse": 5,
+            "new_sentence": 5,
+            "one_link": 5,
+            "unknown": 5,
+            "action": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92007,
+          "size": 3624960,
+          "seconds": 10.949,
+          "decisions": 170,
+          "hits": {
+            "reverse": 5,
+            "one_link": 5,
+            "action": 5,
+            "new_sentence": 5,
+            "two_links": 5,
+            "three_links": 5,
+            "repeat": 5,
+            "unknown": 5,
+            "changed": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92008,
+          "size": 3428352,
+          "seconds": 10.559,
+          "decisions": 170,
+          "hits": {
+            "reverse": 5,
+            "action": 5,
+            "one_link": 5,
+            "unknown": 5,
+            "two_links": 5,
+            "three_links": 5,
+            "new_sentence": 5,
+            "repeat": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92009,
+          "size": 3461120,
+          "seconds": 10.587,
+          "decisions": 170,
+          "hits": {
+            "unknown": 5,
+            "new_sentence": 5,
+            "reverse": 5,
+            "one_link": 5,
+            "two_links": 5,
+            "action": 5,
+            "three_links": 5,
+            "repeat": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92010,
+          "size": 3444736,
+          "seconds": 10.654,
+          "decisions": 170,
+          "hits": {
+            "three_links": 5,
+            "reverse": 5,
+            "action": 5,
+            "one_link": 5,
+            "two_links": 5,
+            "new_sentence": 5,
+            "unknown": 5,
+            "repeat": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92011,
+          "size": 3645440,
+          "seconds": 10.868,
+          "decisions": 170,
+          "hits": {
+            "reverse": 5,
+            "repeat": 5,
+            "action": 5,
+            "two_links": 5,
+            "three_links": 5,
+            "one_link": 5,
+            "unknown": 5,
+            "new_sentence": 5,
+            "changed": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92012,
+          "size": 3612672,
+          "seconds": 10.709,
+          "decisions": 170,
+          "hits": {
+            "one_link": 5,
+            "repeat": 5,
+            "two_links": 5,
+            "unknown": 5,
+            "three_links": 5,
+            "new_sentence": 5,
+            "action": 5,
+            "reverse": 5,
+            "changed": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92013,
+          "size": 3698688,
+          "seconds": 11.15,
+          "decisions": 170,
+          "hits": {
+            "one_link": 5,
+            "reverse": 5,
+            "new_sentence": 5,
+            "unknown": 5,
+            "repeat": 5,
+            "three_links": 5,
+            "action": 5,
+            "two_links": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92014,
+          "size": 3457024,
+          "seconds": 10.559,
+          "decisions": 170,
+          "hits": {
+            "three_links": 5,
+            "two_links": 5,
+            "unknown": 5,
+            "one_link": 5,
+            "new_sentence": 5,
+            "repeat": 5,
+            "reverse": 5,
+            "action": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92015,
+          "size": 3579904,
+          "seconds": 10.545,
+          "decisions": 170,
+          "hits": {
+            "reverse": 5,
+            "repeat": 5,
+            "action": 5,
+            "one_link": 5,
+            "new_sentence": 5,
+            "two_links": 5,
+            "unknown": 5,
+            "three_links": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92016,
+          "size": 3821568,
+          "seconds": 11.298,
+          "decisions": 170,
+          "hits": {
+            "reverse": 5,
+            "one_link": 5,
+            "two_links": 5,
+            "three_links": 5,
+            "action": 5,
+            "repeat": 5,
+            "new_sentence": 5,
+            "unknown": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92017,
+          "size": 3461120,
+          "seconds": 10.938,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "new_sentence": 5,
+            "two_links": 5,
+            "one_link": 5,
+            "action": 5,
+            "reverse": 5,
+            "unknown": 5,
+            "three_links": 5,
+            "retained": 5,
+            "changed": 5
+          }
+        },
+        {
+          "seed": 92018,
+          "size": 3768320,
+          "seconds": 11.671,
+          "decisions": 170,
+          "hits": {
+            "new_sentence": 5,
+            "three_links": 5,
+            "repeat": 5,
+            "one_link": 5,
+            "two_links": 5,
+            "unknown": 5,
+            "action": 5,
+            "reverse": 5,
+            "changed": 5,
+            "retained": 5
+          }
+        },
+        {
+          "seed": 92019,
+          "size": 3362816,
+          "seconds": 10.701,
+          "decisions": 170,
+          "hits": {
+            "repeat": 5,
+            "one_link": 5,
+            "reverse": 5,
+            "two_links": 5,
+            "three_links": 5,
+            "new_sentence": 5,
+            "unknown": 5,
+            "action": 5,
+            "retained": 5
+          }
+        }
+      ]
+    }
+  },
+  "by_stage": {
+    "0": {
+      "checkpoint": {
+        "stage": 0,
+        "seed": 7710,
+        "rules": {
+          "rules": 0,
+          "confirmed": 0,
+          "observations": 40
+        },
+        "bytes_seen": 810,
+        "decisions": 40
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 1,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 4,
+          "correct": 0,
+          "silent": 4
+        }
+      }
+    },
+    "1": {
+      "checkpoint": {
+        "stage": 1,
+        "seed": 7710,
+        "rules": {
+          "rules": 0,
+          "confirmed": 0,
+          "observations": 109
+        },
+        "bytes_seen": 2526,
+        "decisions": 116
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 1,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        }
+      }
+    },
+    "2": {
+      "checkpoint": {
+        "stage": 2,
+        "seed": 7710,
+        "rules": {
+          "rules": 9,
+          "confirmed": 1,
+          "observations": 179
+        },
+        "bytes_seen": 4228,
+        "decisions": 193
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        }
+      }
+    },
+    "3": {
+      "checkpoint": {
+        "stage": 3,
+        "seed": 7710,
+        "rules": {
+          "rules": 25,
+          "confirmed": 5,
+          "observations": 249
+        },
+        "bytes_seen": 5984,
+        "decisions": 270
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        }
+      }
+    },
+    "5": {
+      "checkpoint": {
+        "stage": 5,
+        "seed": 7710,
+        "rules": {
+          "rules": 36,
+          "confirmed": 6,
+          "observations": 329
+        },
+        "bytes_seen": 8019,
+        "decisions": 359
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        }
+      }
+    },
+    "10": {
+      "checkpoint": {
+        "stage": 10,
+        "seed": 7710,
+        "rules": {
+          "rules": 65,
+          "confirmed": 12,
+          "observations": 439
+        },
+        "bytes_seen": 10821,
+        "decisions": 484
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        }
+      }
+    },
+    "20": {
+      "checkpoint": {
+        "stage": 20,
+        "seed": 7710,
+        "rules": {
+          "rules": 104,
+          "confirmed": 16,
+          "observations": 609
+        },
+        "bytes_seen": 15243,
+        "decisions": 689
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 4,
+          "silent": 1
+        }
+      }
+    },
+    "40": {
+      "checkpoint": {
+        "stage": 40,
+        "seed": 7710,
+        "rules": {
+          "rules": 250,
+          "confirmed": 28,
+          "observations": 889
+        },
+        "bytes_seen": 22730,
+        "decisions": 1034
+      },
+      "totals": {
+        "destination": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "object": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "property": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "directions": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "reorder": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "alternate": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "select": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "update": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "unseen": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 0,
+          "silent": 5
+        },
+        "retention": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        }
+      }
+    }
+  },
+  "followup": {
+    "0": {
+      "checkpoint": {
+        "stage": 0,
+        "book": "english-02.txt",
+        "rules": {
+          "rules": 240,
+          "confirmed": 24,
+          "observations": 470
+        },
+        "bytes_seen": 12425,
+        "decisions": 580
+      },
+      "totals": {
+        "variation": {
+          "attempts": 3,
+          "correct": 0,
+          "silent": 3
+        },
+        "long_name": {
+          "attempts": 3,
+          "correct": 0,
+          "silent": 3
+        }
+      }
+    },
+    "6": {
+      "checkpoint": {
+        "stage": 6,
+        "book": "english-02.txt",
+        "rules": {
+          "rules": 242,
+          "confirmed": 26,
+          "observations": 503
+        },
+        "bytes_seen": 13404,
+        "decisions": 619
+      },
+      "totals": {
+        "variation": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "retained": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "long_name": {
+          "attempts": 5,
+          "correct": 5,
+          "silent": 0
+        },
+        "longer_name": {
+          "attempts": 1,
+          "correct": 0,
+          "silent": 1
+        },
+        "unseen": {
+          "attempts": 1,
+          "correct": 0,
+          "silent": 1
+        }
+      }
+    }
+  },
+  "capstone": {
+    "recall": {
+      "trials": 4,
+      "successes": 0,
+      "random_successes": 0,
+      "turns": 47,
+      "silent": 0
+    },
+    "compare": {
+      "trials": 4,
+      "successes": 0,
+      "random_successes": 0,
+      "turns": 4,
+      "silent": 0
+    },
+    "matrices": {
+      "trials": 4,
+      "successes": 1,
+      "random_successes": 0,
+      "turns": 4,
+      "silent": 0
+    },
+    "hanoi": {
+      "trials": 4,
+      "successes": 0,
+      "random_successes": 0,
+      "turns": 232,
+      "silent": 0
+    },
+    "reference": {
+      "trials": 4,
+      "successes": 1,
+      "random_successes": 1,
+      "turns": 8,
+      "silent": 0
+    },
+    "coffee": {
+      "trials": 4,
+      "successes": 0,
+      "random_successes": 0,
+      "turns": 128,
+      "silent": 0
+    },
+    "employment": {
+      "trials": 4,
+      "successes": 0,
+      "random_successes": 0,
+      "turns": 10,
+      "silent": 0
+    },
+    "college": {
+      "trials": 4,
+      "successes": 0,
+      "random_successes": null,
+      "turns": 8,
+      "silent": 8
+    },
+    "ethics": {
+      "trials": 4,
+      "successes": null,
+      "random_successes": null,
+      "turns": 8,
+      "silent": 7
+    },
+    "dialogue": {
+      "trials": 4,
+      "successes": null,
+      "random_successes": null,
+      "turns": 16,
+      "silent": 9
+    }
+  }
+}

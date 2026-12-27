@@ -1,0 +1,184 @@
+The code for Dover is K2.
+
+Dan carries the toy.
+
+Nora carries the scarf.
+
+The bell goes to Pisa.
+
+The phone goes to Lima.
+
+Rae carries the bag.
+
+The code for Graz is R4.
+
+The code for Oslo is E6.
+
+Yuri likes the cup.
+
+The book goes to Bern.
+
+Nora likes the box.
+
+The code for Kyoto is G8.
+
+Tal likes the phone.
+
+Eli carries the lamp.
+
+The cup goes to Dover.
+
+The rope goes to Cork.
+
+Rae likes the book.
+
+Asha carries the bell.
+
+The scarf goes to Graz.
+
+Jae likes the lamp.
+
+Lina likes the bag.
+
+Jae carries the phone.
+
+Mara likes the bell.
+
+Eli likes the toy.
+
+The code for Pisa is J4.
+
+The code for Tunis is C7.
+
+The code for Bern is B2.
+
+The box goes to Kyoto.
+
+Lina carries the cup.
+
+Dan likes the scarf.
+
+The code for Lima is P5.
+
+The code for Rome is M1.
+
+The bag goes to Oslo.
+
+Yuri carries the rope.
+
+Mara carries the box.
+
+Tal carries the book.
+
+The toy goes to Rome.
+
+Asha likes the rope.
+
+The lamp goes to Tunis.
+
+The code for Cork is D1.
+
+Where should Tal go?
+Tal should travel to Bern.
+
+Announce rope for Yuri.
+Yuri will receive the rope.
+
+Where should Rae go?
+Rae should travel to Oslo.
+
+Who carries the cup?
+Lina
+
+Announce book for Tal.
+Tal will receive the book.
+
+Announce bag for Rae.
+Rae will receive the bag.
+
+What does Rae carry?
+Rae carries the bag.
+
+Announce phone for Jae.
+Jae will receive the phone.
+
+Where should Jae go?
+Jae should travel to Lima.
+
+Who carries the phone?
+Jae
+
+Who carries the bag?
+Rae
+
+Which destination for Lina?
+Dover
+
+Give the routing code for Tal.
+B2
+
+Which destination for Yuri?
+Cork
+
+Who carries the book?
+Tal
+
+Give the routing code for Yuri.
+D1
+
+Which destination for Jae?
+Lima
+
+Announce cup for Lina.
+Lina will receive the cup.
+
+Which destination for Rae?
+Oslo
+
+What does Yuri carry?
+Yuri carries the rope.
+
+Where should Lina go?
+Lina should travel to Dover.
+
+Give the routing code for Lina.
+K2
+
+Which destination for Tal?
+Bern
+
+What does Jae carry?
+Jae carries the phone.
+
+Where should Yuri go?
+Yuri should travel to Cork.
+
+Give the routing code for Rae.
+E6
+
+Give the routing code for Jae.
+P5
+
+Who carries the rope?
+Yuri
+
+What does Tal carry?
+Tal carries the book.
+
+What does Lina carry?
+Lina carries the cup.
+
+Where should Yuri go?
+Yuri should travel to Cork.
+
+Where should Lina go?
+Lina should travel to Dover.
+
+Where should Rae go?
+Rae should travel to Oslo.
+
+Where should Tal go?
+Tal should travel to Bern.
+
+Where should Jae go?
+Jae should travel to Lima.

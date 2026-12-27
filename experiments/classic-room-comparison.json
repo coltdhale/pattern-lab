@@ -1,0 +1,660 @@
+{
+  "classic_seed": 42,
+  "work_shares": 80,
+  "warm_start": false,
+  "learning": true,
+  "first_3000": {
+    "episodes": 3000,
+    "rotations": 50,
+    "rotations_passed": {
+      "before": 0,
+      "after": 46
+    },
+    "rooms": {
+      "Choice": {
+        "before": {
+          "attempts": 600,
+          "wins": 573,
+          "steps": 882,
+          "steps_on_wins": 843,
+          "interior_selections": 0,
+          "timeouts": 0,
+          "wrong_endpoint": 0
+        },
+        "after": {
+          "attempts": 600,
+          "wins": 594,
+          "steps": 604,
+          "steps_on_wins": 594,
+          "interior_selections": 0,
+          "timeouts": 0,
+          "wrong_endpoint": 0
+        }
+      },
+      "Hidden cue": {
+        "before": {
+          "attempts": 600,
+          "wins": 557,
+          "steps": 1420,
+          "steps_on_wins": 1352,
+          "interior_selections": 0,
+          "timeouts": 0,
+          "wrong_endpoint": 0
+        },
+        "after": {
+          "attempts": 600,
+          "wins": 593,
+          "steps": 1195,
+          "steps_on_wins": 1185,
+          "interior_selections": 0,
+          "timeouts": 0,
+          "wrong_endpoint": 0
+        }
+      },
+      "Navigation": {
+        "before": {
+          "attempts": 600,
+          "wins": 429,
+          "steps": 2749,
+          "steps_on_wins": 1866,
+          "interior_selections": 107,
+          "timeouts": 23,
+          "wrong_endpoint": 41
+        },
+        "after": {
+          "attempts": 600,
+          "wins": 565,
+          "steps": 3889,
+          "steps_on_wins": 3658,
+          "interior_selections": 19,
+          "timeouts": 11,
+          "wrong_endpoint": 5
+        }
+      },
+      "Reversal": {
+        "before": {
+          "attempts": 600,
+          "wins": 314,
+          "steps": 3424,
+          "steps_on_wins": 1705,
+          "interior_selections": 147,
+          "timeouts": 51,
+          "wrong_endpoint": 88
+        },
+        "after": {
+          "attempts": 600,
+          "wins": 554,
+          "steps": 4320,
+          "steps_on_wins": 4002,
+          "interior_selections": 26,
+          "timeouts": 15,
+          "wrong_endpoint": 5
+        }
+      },
+      "Recovery": {
+        "before": {
+          "attempts": 600,
+          "wins": 395,
+          "steps": 2999,
+          "steps_on_wins": 1777,
+          "interior_selections": 105,
+          "timeouts": 42,
+          "wrong_endpoint": 58
+        },
+        "after": {
+          "attempts": 600,
+          "wins": 574,
+          "steps": 3891,
+          "steps_on_wins": 3690,
+          "interior_selections": 15,
+          "timeouts": 10,
+          "wrong_endpoint": 1
+        }
+      }
+    },
+    "before": {
+      "wins": 2268,
+      "success_pct": 75.6,
+      "steps": 11474,
+      "steps_per_movement_win": 4.699,
+      "move_failures": {
+        "interior_selections": 359,
+        "wrong_endpoint": 187,
+        "timeouts": 116
+      },
+      "win_counts_per_300": [
+        167,
+        232,
+        222,
+        219,
+        233,
+        257,
+        233,
+        228,
+        240,
+        237
+      ],
+      "final_12_by_room": {
+        "Choice": 12,
+        "Hidden cue": 12,
+        "Navigation": 5,
+        "Reversal": 12,
+        "Recovery": 7
+      }
+    },
+    "after": {
+      "wins": 2880,
+      "success_pct": 96.0,
+      "steps": 13899,
+      "steps_per_movement_win": 6.704,
+      "move_failures": {
+        "interior_selections": 60,
+        "wrong_endpoint": 11,
+        "timeouts": 36
+      },
+      "win_counts_per_300": [
+        222,
+        291,
+        295,
+        294,
+        295,
+        297,
+        297,
+        293,
+        299,
+        297
+      ],
+      "final_12_by_room": {
+        "Choice": 12,
+        "Hidden cue": 12,
+        "Navigation": 12,
+        "Reversal": 12,
+        "Recovery": 12
+      }
+    }
+  },
+  "first_1200_by_decision_seed": {
+    "0": {
+      "episodes": 1200,
+      "rotations": 20,
+      "rotations_passed": {
+        "before": 0,
+        "after": 16
+      },
+      "rooms": {
+        "Choice": {
+          "before": {
+            "attempts": 240,
+            "wins": 223,
+            "steps": 290,
+            "steps_on_wins": 265,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 234,
+            "steps": 244,
+            "steps_on_wins": 234,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          }
+        },
+        "Hidden cue": {
+          "before": {
+            "attempts": 240,
+            "wins": 212,
+            "steps": 490,
+            "steps_on_wins": 448,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 233,
+            "steps": 475,
+            "steps_on_wins": 465,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          }
+        },
+        "Navigation": {
+          "before": {
+            "attempts": 240,
+            "wins": 152,
+            "steps": 1150,
+            "steps_on_wins": 704,
+            "interior_selections": 54,
+            "timeouts": 15,
+            "wrong_endpoint": 19
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 212,
+            "steps": 1350,
+            "steps_on_wins": 1195,
+            "interior_selections": 17,
+            "timeouts": 6,
+            "wrong_endpoint": 5
+          }
+        },
+        "Reversal": {
+          "before": {
+            "attempts": 240,
+            "wins": 110,
+            "steps": 1383,
+            "steps_on_wins": 620,
+            "interior_selections": 71,
+            "timeouts": 23,
+            "wrong_endpoint": 36
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 206,
+            "steps": 1636,
+            "steps_on_wins": 1419,
+            "interior_selections": 21,
+            "timeouts": 8,
+            "wrong_endpoint": 5
+          }
+        },
+        "Recovery": {
+          "before": {
+            "attempts": 240,
+            "wins": 143,
+            "steps": 1205,
+            "steps_on_wins": 675,
+            "interior_selections": 54,
+            "timeouts": 18,
+            "wrong_endpoint": 25
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 217,
+            "steps": 1393,
+            "steps_on_wins": 1217,
+            "interior_selections": 13,
+            "timeouts": 9,
+            "wrong_endpoint": 1
+          }
+        }
+      },
+      "before": {
+        "wins": 840,
+        "success_pct": 70.0,
+        "steps": 4518,
+        "steps_per_movement_win": 4.936,
+        "move_failures": {
+          "interior_selections": 179,
+          "wrong_endpoint": 80,
+          "timeouts": 56
+        },
+        "win_counts_per_300": [
+          167,
+          232,
+          222,
+          219
+        ],
+        "final_12_by_room": {
+          "Choice": 11,
+          "Hidden cue": 12,
+          "Navigation": 6,
+          "Reversal": 7,
+          "Recovery": 6
+        }
+      },
+      "after": {
+        "wins": 1102,
+        "success_pct": 91.83,
+        "steps": 5098,
+        "steps_per_movement_win": 6.033,
+        "move_failures": {
+          "interior_selections": 51,
+          "wrong_endpoint": 11,
+          "timeouts": 23
+        },
+        "win_counts_per_300": [
+          222,
+          291,
+          295,
+          294
+        ],
+        "final_12_by_room": {
+          "Choice": 12,
+          "Hidden cue": 12,
+          "Navigation": 12,
+          "Reversal": 12,
+          "Recovery": 11
+        }
+      }
+    },
+    "1": {
+      "episodes": 1200,
+      "rotations": 20,
+      "rotations_passed": {
+        "before": 1,
+        "after": 15
+      },
+      "rooms": {
+        "Choice": {
+          "before": {
+            "attempts": 240,
+            "wins": 221,
+            "steps": 387,
+            "steps_on_wins": 357,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 233,
+            "steps": 322,
+            "steps_on_wins": 310,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          }
+        },
+        "Hidden cue": {
+          "before": {
+            "attempts": 240,
+            "wins": 217,
+            "steps": 600,
+            "steps_on_wins": 562,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 233,
+            "steps": 558,
+            "steps_on_wins": 545,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          }
+        },
+        "Navigation": {
+          "before": {
+            "attempts": 240,
+            "wins": 150,
+            "steps": 1213,
+            "steps_on_wins": 732,
+            "interior_selections": 52,
+            "timeouts": 15,
+            "wrong_endpoint": 23
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 216,
+            "steps": 1488,
+            "steps_on_wins": 1359,
+            "interior_selections": 15,
+            "timeouts": 4,
+            "wrong_endpoint": 5
+          }
+        },
+        "Reversal": {
+          "before": {
+            "attempts": 240,
+            "wins": 132,
+            "steps": 1259,
+            "steps_on_wins": 681,
+            "interior_selections": 70,
+            "timeouts": 12,
+            "wrong_endpoint": 26
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 206,
+            "steps": 1481,
+            "steps_on_wins": 1251,
+            "interior_selections": 21,
+            "timeouts": 8,
+            "wrong_endpoint": 5
+          }
+        },
+        "Recovery": {
+          "before": {
+            "attempts": 240,
+            "wins": 156,
+            "steps": 1193,
+            "steps_on_wins": 795,
+            "interior_selections": 56,
+            "timeouts": 10,
+            "wrong_endpoint": 18
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 221,
+            "steps": 1468,
+            "steps_on_wins": 1379,
+            "interior_selections": 16,
+            "timeouts": 2,
+            "wrong_endpoint": 1
+          }
+        }
+      },
+      "before": {
+        "wins": 876,
+        "success_pct": 73.0,
+        "steps": 4652,
+        "steps_per_movement_win": 5.041,
+        "move_failures": {
+          "interior_selections": 178,
+          "wrong_endpoint": 67,
+          "timeouts": 37
+        },
+        "win_counts_per_300": [
+          176,
+          229,
+          234,
+          237
+        ],
+        "final_12_by_room": {
+          "Choice": 12,
+          "Hidden cue": 11,
+          "Navigation": 10,
+          "Reversal": 9,
+          "Recovery": 12
+        }
+      },
+      "after": {
+        "wins": 1109,
+        "success_pct": 92.42,
+        "steps": 5317,
+        "steps_per_movement_win": 6.204,
+        "move_failures": {
+          "interior_selections": 52,
+          "wrong_endpoint": 11,
+          "timeouts": 14
+        },
+        "win_counts_per_300": [
+          223,
+          291,
+          296,
+          299
+        ],
+        "final_12_by_room": {
+          "Choice": 12,
+          "Hidden cue": 12,
+          "Navigation": 12,
+          "Reversal": 12,
+          "Recovery": 12
+        }
+      }
+    },
+    "2": {
+      "episodes": 1200,
+      "rotations": 20,
+      "rotations_passed": {
+        "before": 0,
+        "after": 15
+      },
+      "rooms": {
+        "Choice": {
+          "before": {
+            "attempts": 240,
+            "wins": 221,
+            "steps": 330,
+            "steps_on_wins": 301,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 232,
+            "steps": 319,
+            "steps_on_wins": 305,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          }
+        },
+        "Hidden cue": {
+          "before": {
+            "attempts": 240,
+            "wins": 215,
+            "steps": 526,
+            "steps_on_wins": 487,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 235,
+            "steps": 546,
+            "steps_on_wins": 539,
+            "interior_selections": 0,
+            "timeouts": 0,
+            "wrong_endpoint": 0
+          }
+        },
+        "Navigation": {
+          "before": {
+            "attempts": 240,
+            "wins": 140,
+            "steps": 1305,
+            "steps_on_wins": 722,
+            "interior_selections": 54,
+            "timeouts": 19,
+            "wrong_endpoint": 27
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 219,
+            "steps": 1358,
+            "steps_on_wins": 1265,
+            "interior_selections": 14,
+            "timeouts": 3,
+            "wrong_endpoint": 4
+          }
+        },
+        "Reversal": {
+          "before": {
+            "attempts": 240,
+            "wins": 100,
+            "steps": 1204,
+            "steps_on_wins": 487,
+            "interior_selections": 82,
+            "timeouts": 17,
+            "wrong_endpoint": 41
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 206,
+            "steps": 1770,
+            "steps_on_wins": 1567,
+            "interior_selections": 19,
+            "timeouts": 9,
+            "wrong_endpoint": 6
+          }
+        },
+        "Recovery": {
+          "before": {
+            "attempts": 240,
+            "wins": 150,
+            "steps": 1143,
+            "steps_on_wins": 707,
+            "interior_selections": 60,
+            "timeouts": 11,
+            "wrong_endpoint": 19
+          },
+          "after": {
+            "attempts": 240,
+            "wins": 222,
+            "steps": 1406,
+            "steps_on_wins": 1289,
+            "interior_selections": 11,
+            "timeouts": 6,
+            "wrong_endpoint": 1
+          }
+        }
+      },
+      "before": {
+        "wins": 826,
+        "success_pct": 68.83,
+        "steps": 4508,
+        "steps_per_movement_win": 4.913,
+        "move_failures": {
+          "interior_selections": 196,
+          "wrong_endpoint": 87,
+          "timeouts": 47
+        },
+        "win_counts_per_300": [
+          149,
+          214,
+          225,
+          238
+        ],
+        "final_12_by_room": {
+          "Choice": 11,
+          "Hidden cue": 12,
+          "Navigation": 8,
+          "Reversal": 9,
+          "Recovery": 11
+        }
+      },
+      "after": {
+        "wins": 1114,
+        "success_pct": 92.83,
+        "steps": 5399,
+        "steps_per_movement_win": 6.369,
+        "move_failures": {
+          "interior_selections": 44,
+          "wrong_endpoint": 11,
+          "timeouts": 18
+        },
+        "win_counts_per_300": [
+          229,
+          289,
+          296,
+          300
+        ],
+        "final_12_by_room": {
+          "Choice": 12,
+          "Hidden cue": 12,
+          "Navigation": 12,
+          "Reversal": 12,
+          "Recovery": 12
+        }
+      }
+    }
+  },
+  "design_trials_1200": {
+    "original": 840,
+    "retention_only": 844,
+    "route_and_probe_only": 804,
+    "route_probe_retention": 971,
+    "plus_revisit_discount": 1058,
+    "plus_local_reliability": 1102
+  }
+}

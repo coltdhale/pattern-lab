@@ -1,0 +1,184 @@
+The scarf goes to Tunis.
+
+The code for Dover is E6.
+
+The badge goes to Rome.
+
+Yuri likes the scarf.
+
+The harp goes to Dijon.
+
+The code for Rome is C7.
+
+The code for Leeds is M1.
+
+The code for Perth is R4.
+
+The brush goes to Leeds.
+
+Jae carries the harp.
+
+Jo likes the harp.
+
+Tal likes the brush.
+
+Tal carries the phone.
+
+The code for Pisa is D1.
+
+Nora carries the scarf.
+
+The code for Graz is B2.
+
+The cap goes to Ghent.
+
+Milo likes the bell.
+
+Jo carries the badge.
+
+Asha likes the phone.
+
+The rope goes to Pisa.
+
+Bea carries the brush.
+
+The code for Cork is N9.
+
+The code for Tunis is P5.
+
+The phone goes to Cork.
+
+The bell goes to Graz.
+
+Asha carries the rope.
+
+Eli carries the lamp.
+
+Eli likes the rope.
+
+Nora likes the key.
+
+The code for Dijon is Q6.
+
+The lamp goes to Dover.
+
+Bea likes the cap.
+
+Wei carries the key.
+
+Yuri carries the bell.
+
+The key goes to Perth.
+
+The code for Ghent is K2.
+
+Milo carries the cap.
+
+Jae likes the lamp.
+
+Wei likes the badge.
+
+Announce harp for Jae.
+Jae will receive the harp.
+
+Where should Nora go?
+Nora should travel to Tunis.
+
+Who carries the lamp?
+Eli
+
+What does Jae carry?
+Jae carries the harp.
+
+Where should Eli go?
+Eli should travel to Dover.
+
+What does Wei carry?
+Wei carries the key.
+
+Who carries the scarf?
+Nora
+
+Give the routing code for Jo.
+C7
+
+What does Eli carry?
+Eli carries the lamp.
+
+Which destination for Jo?
+Rome
+
+Which destination for Eli?
+Dover
+
+What does Nora carry?
+Nora carries the scarf.
+
+Announce lamp for Eli.
+Eli will receive the lamp.
+
+Announce badge for Jo.
+Jo will receive the badge.
+
+Who carries the harp?
+Jae
+
+Where should Jae go?
+Jae should travel to Dijon.
+
+Which destination for Jae?
+Dijon
+
+Which destination for Nora?
+Tunis
+
+Give the routing code for Wei.
+R4
+
+Who carries the badge?
+Jo
+
+Announce key for Wei.
+Wei will receive the key.
+
+Where should Wei go?
+Wei should travel to Perth.
+
+Give the routing code for Nora.
+P5
+
+What does Jo carry?
+Jo carries the badge.
+
+Give the routing code for Jae.
+Q6
+
+Announce scarf for Nora.
+Nora will receive the scarf.
+
+Give the routing code for Eli.
+E6
+
+Where should Jo go?
+Jo should travel to Rome.
+
+Who carries the key?
+Wei
+
+Which destination for Wei?
+Perth
+
+Where should Nora go?
+Nora should travel to Tunis.
+
+Where should Wei go?
+Wei should travel to Perth.
+
+Where should Jo go?
+Jo should travel to Rome.
+
+Where should Jae go?
+Jae should travel to Dijon.
+
+Where should Eli go?
+Eli should travel to Dover.

@@ -9,3 +9,4 @@ results/
 *.py[cod]
 *.db
 *.sqlite*
+*.kev

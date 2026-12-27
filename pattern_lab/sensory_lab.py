@@ -1,6 +1,7 @@
 """Persistent, bounded sensory experiment with ordered byte patterns."""
 from collections import Counter
 import json
+import math
 
 from .development import DevelopmentLab
 from .observations import sensory_vectors
@@ -17,7 +18,49 @@ class SensoryLab:
         self.byte_pairs = Counter({tuple(key): n for key, n in data.get('pairs', [])})
         self.byte_rules = {tuple(key): name for key, name in data.get('rules', [])}
         self.temporal = TemporalStatistics(data.get('temporal'))
+        self.elastic = False
+        self.can_expand = True
+        self.chunk_limit = data.get('chunk_limit', 128)
+        self.temporal.max_rules = data.get('sequence_limit', self.temporal.max_rules)
+        self.reuse = Counter(data.get('reuse', {}))
+        self._fit_frame()
         db.commit()
+
+    def _fit_frame(self):
+        # Retain space for every simultaneously firing definition, including
+        # the primitive banks, independently of proposal sampling.
+        capacity = sum(self.limits().values()) + 4*self.lab.prototype_limit
+        self.temporal.max_frame_ids = max(768, capacity)
+        self.temporal.max_stats_ids = max(768, capacity)
+
+    def limits(self):
+        return dict(Pattern=self.lab.pattern_limit, Chunk=self.chunk_limit,
+                    Sequence=self.temporal.max_rules)
+
+    def _grow(self, active):
+        self.reuse.update(name for name in active if name.startswith(('pattern:', 'chunk:', 'temporal:')))
+        if self.lab.steps % 64:
+            return
+        uses, self.reuse = self.reuse, Counter()
+        if not self.can_expand:
+            return
+        # A full family earns extra space from demonstrated reuse across
+        # separate frames. The shared reserve bounds memory and frame cost.
+        limits = self.limits()
+        groups = {'Pattern': self.lab.patterns.values(), 'Chunk': self.byte_rules.values(),
+                  'Sequence': self.temporal.rules.keys()}
+        spare = max(0, 4096 - sum(limits.values()))
+        for family, names in groups.items():
+            if len(names) < limits[family]:
+                continue
+            reused = sum(uses[name] >= 2 for name in names)
+            allowance = min(spare, math.isqrt(reused))
+            limits[family] += allowance
+            spare -= allowance
+        self.lab.pattern_limit = limits['Pattern']
+        self.chunk_limit = limits['Chunk']
+        self.temporal.max_rules = limits['Sequence']
+        self._fit_frame()
 
     def observe(self, image=None, text=None, sensors=None, stream='default', *, learn=True, disabled_temporal=(), checkpoint=True):
         vectors = list(sensory_vectors(image, text, sensors))
@@ -50,7 +93,7 @@ class SensoryLab:
             for pair in sorted({(a[0], b[0]) for a, b in zip(sequence, sequence[1:])}):
                 if pair not in self.byte_rules:
                     self.byte_pairs[pair] += 1
-            if len(self.byte_rules) < 128 and self.byte_pairs:
+            if (text or not self.elastic) and len(self.byte_rules) < self.chunk_limit and self.byte_pairs:
                 pair, support = min(self.byte_pairs.items(), key=lambda item: (-item[1], item[0]))
                 if support >= 4:
                     self.byte_rules[pair] = f'chunk:{len(self.byte_rules)}'
@@ -60,6 +103,8 @@ class SensoryLab:
         simultaneous = self.lab.observe_ids(ids, learn)
         temporal = self.temporal.observe_frame(stream, simultaneous, learn=learn,
                                                disabled=disabled_temporal)
+        if learn and self.elastic:
+            self._grow(temporal['active'])
         if learn and checkpoint:
             with self.db:
                 self.checkpoint()
@@ -72,7 +117,8 @@ class SensoryLab:
     def checkpoint(self):
         """Write the current state as part of the caller's transaction."""
         self.lab.save(self.db, commit=False)
-        state = {'pairs': list(self.byte_pairs.items()),
+        state = {'chunk_limit': self.chunk_limit, 'sequence_limit': self.temporal.max_rules,
+                 'reuse': dict(self.reuse), 'pairs': list(self.byte_pairs.items()),
                  'rules': list(self.byte_rules.items()),
                  'temporal': self.temporal.snapshot()}
         self.db.execute('INSERT INTO sensory_state VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET data=excluded.data',

@@ -1,0 +1,527 @@
+{"kind":"boundary","through":40,"stage":0}
+{"kind":"fact","prompt":"Zed carries the drum.","answer":null}
+{"kind":"destination","prompt":"Where is Zed heading?","answer":"Madrid"}
+{"kind":"object","prompt":"What is Zed carrying?","answer":"Zed has the drum."}
+{"kind":"property","prompt":"What color is the item that Zed carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Zed directions.","answer":"Zed should go to Madrid with the drum."}
+{"kind":"reorder","prompt":"Maya gave Zed a drum.","answer":"Zed received a drum from Maya."}
+{"kind":"alternate","prompt":"Tell me the destination of Zed.","answer":"Madrid"}
+{"kind":"select","prompt":[["Where","is","Zed","heading","?"],["Venice","Kyoto","Lima","Dublin","Leeds","Tunis","Oslo","Cork","Ghent","Cardiff","Bonn","Dover","Dijon","Perth","Rome","Bern","Graz","Pisa","Madrid","Riga"]],"answer":"Madrid"}
+{"kind":"fact","prompt":"Zed carries the box.","answer":null}
+{"kind":"update","prompt":"Where is Zed heading?","answer":"Dublin"}
+{"kind":"unseen","prompt":"Which city will Zed reach?","answer":"Dublin"}
+{"kind":"long_name","prompt":"Zed gave Ana Maria a drum.","answer":"Ana Maria received a drum from Zed."}
+{"kind":"fact","prompt":"Luka carries the book.","answer":null}
+{"kind":"destination","prompt":"Where is Luka heading?","answer":"Venice"}
+{"kind":"object","prompt":"What is Luka carrying?","answer":"Luka has the book."}
+{"kind":"property","prompt":"What color is the item that Luka carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Luka directions.","answer":"Luka should go to Venice with the book."}
+{"kind":"reorder","prompt":"Yuri gave Luka a book.","answer":"Luka received a book from Yuri."}
+{"kind":"alternate","prompt":"Tell me the destination of Luka.","answer":"Venice"}
+{"kind":"select","prompt":[["Where","is","Luka","heading","?"],["Cardiff","Dublin","Dijon","Leeds","Kyoto","Dover","Graz","Rome","Riga","Lima","Ghent","Tunis","Bonn","Bern","Venice","Madrid","Oslo","Cork","Perth","Pisa"]],"answer":"Venice"}
+{"kind":"fact","prompt":"Luka carries the badge.","answer":null}
+{"kind":"update","prompt":"Where is Luka heading?","answer":"Dijon"}
+{"kind":"unseen","prompt":"Which city will Luka reach?","answer":"Dijon"}
+{"kind":"long_name","prompt":"Luka gave Ana Maria a book.","answer":"Ana Maria received a book from Luka."}
+{"kind":"retention","prompt":"Where is Zed heading?","answer":"Dublin"}
+{"kind":"fact","prompt":"Ash carries the hat.","answer":null}
+{"kind":"destination","prompt":"Where is Ash heading?","answer":"Dover"}
+{"kind":"object","prompt":"What is Ash carrying?","answer":"Ash has the hat."}
+{"kind":"property","prompt":"What color is the item that Ash carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Ash directions.","answer":"Ash should go to Dover with the hat."}
+{"kind":"reorder","prompt":"Hari gave Ash a hat.","answer":"Ash received a hat from Hari."}
+{"kind":"alternate","prompt":"Tell me the destination of Ash.","answer":"Dover"}
+{"kind":"select","prompt":[["Where","is","Ash","heading","?"],["Ghent","Oslo","Lima","Riga","Cardiff","Madrid","Cork","Leeds","Dijon","Rome","Pisa","Graz","Bonn","Dublin","Dover","Perth","Kyoto","Venice","Tunis","Bern"]],"answer":"Dover"}
+{"kind":"fact","prompt":"Ash carries the rope.","answer":null}
+{"kind":"update","prompt":"Where is Ash heading?","answer":"Lima"}
+{"kind":"unseen","prompt":"Which city will Ash reach?","answer":"Lima"}
+{"kind":"long_name","prompt":"Ash gave Ana Maria a hat.","answer":"Ana Maria received a hat from Ash."}
+{"kind":"retention","prompt":"Where is Luka heading?","answer":"Dijon"}
+{"kind":"fact","prompt":"Ollie carries the harp.","answer":null}
+{"kind":"destination","prompt":"Where is Ollie heading?","answer":"Riga"}
+{"kind":"object","prompt":"What is Ollie carrying?","answer":"Ollie has the harp."}
+{"kind":"property","prompt":"What color is the item that Ollie carries?","answer":"yellow"}
+{"kind":"directions","prompt":"Give Ollie directions.","answer":"Ollie should go to Riga with the harp."}
+{"kind":"reorder","prompt":"Oona gave Ollie a harp.","answer":"Ollie received a harp from Oona."}
+{"kind":"alternate","prompt":"Tell me the destination of Ollie.","answer":"Riga"}
+{"kind":"select","prompt":[["Where","is","Ollie","heading","?"],["Oslo","Graz","Dublin","Tunis","Cork","Bern","Rome","Pisa","Ghent","Dijon","Cardiff","Perth","Riga","Kyoto","Venice","Madrid","Bonn","Leeds","Dover","Lima"]],"answer":"Riga"}
+{"kind":"fact","prompt":"Ollie carries the rope.","answer":null}
+{"kind":"update","prompt":"Where is Ollie heading?","answer":"Lima"}
+{"kind":"unseen","prompt":"Which city will Ollie reach?","answer":"Lima"}
+{"kind":"long_name","prompt":"Ollie gave Ana Maria a harp.","answer":"Ana Maria received a harp from Ollie."}
+{"kind":"retention","prompt":"Where is Ash heading?","answer":"Lima"}
+{"kind":"fact","prompt":"Ada carries the harp.","answer":null}
+{"kind":"destination","prompt":"Where is Ada heading?","answer":"Riga"}
+{"kind":"object","prompt":"What is Ada carrying?","answer":"Ada has the harp."}
+{"kind":"property","prompt":"What color is the item that Ada carries?","answer":"yellow"}
+{"kind":"directions","prompt":"Give Ada directions.","answer":"Ada should go to Riga with the harp."}
+{"kind":"reorder","prompt":"Les gave Ada a harp.","answer":"Ada received a harp from Les."}
+{"kind":"alternate","prompt":"Tell me the destination of Ada.","answer":"Riga"}
+{"kind":"select","prompt":[["Where","is","Ada","heading","?"],["Kyoto","Rome","Lima","Bern","Madrid","Oslo","Ghent","Bonn","Cardiff","Dover","Venice","Leeds","Tunis","Dijon","Graz","Cork","Perth","Riga","Pisa","Dublin"]],"answer":"Riga"}
+{"kind":"fact","prompt":"Ada carries the cap.","answer":null}
+{"kind":"update","prompt":"Where is Ada heading?","answer":"Tunis"}
+{"kind":"unseen","prompt":"Which city will Ada reach?","answer":"Tunis"}
+{"kind":"long_name","prompt":"Ada gave Ana Maria a harp.","answer":"Ana Maria received a harp from Ada."}
+{"kind":"retention","prompt":"Where is Ollie heading?","answer":"Lima"}
+{"kind":"boundary","through":47,"stage":1}
+{"kind":"fact","prompt":"Gus carries the drum.","answer":null}
+{"kind":"destination","prompt":"Where is Gus heading?","answer":"Madrid"}
+{"kind":"object","prompt":"What is Gus carrying?","answer":"Gus has the drum."}
+{"kind":"property","prompt":"What color is the item that Gus carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Gus directions.","answer":"Gus should go to Madrid with the drum."}
+{"kind":"reorder","prompt":"Sal gave Gus a drum.","answer":"Gus received a drum from Sal."}
+{"kind":"alternate","prompt":"Tell me the destination of Gus.","answer":"Madrid"}
+{"kind":"select","prompt":[["Where","is","Gus","heading","?"],["Tunis","Graz","Venice","Dover","Perth","Rome","Bern","Lima","Dijon","Ghent","Dublin","Cardiff","Riga","Oslo","Pisa","Leeds","Madrid","Cork","Bonn","Kyoto"]],"answer":"Madrid"}
+{"kind":"fact","prompt":"Gus carries the bell.","answer":null}
+{"kind":"update","prompt":"Where is Gus heading?","answer":"Oslo"}
+{"kind":"unseen","prompt":"Which city will Gus reach?","answer":"Oslo"}
+{"kind":"long_name","prompt":"Gus gave Ana Maria a drum.","answer":"Ana Maria received a drum from Gus."}
+{"kind":"retention","prompt":"Where is Ada heading?","answer":"Tunis"}
+{"kind":"fact","prompt":"Ava carries the bag.","answer":null}
+{"kind":"destination","prompt":"Where is Ava heading?","answer":"Rome"}
+{"kind":"object","prompt":"What is Ava carrying?","answer":"Ava has the bag."}
+{"kind":"property","prompt":"What color is the item that Ava carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Ava directions.","answer":"Ava should go to Rome with the bag."}
+{"kind":"reorder","prompt":"Pat gave Ava a bag.","answer":"Ava received a bag from Pat."}
+{"kind":"alternate","prompt":"Tell me the destination of Ava.","answer":"Rome"}
+{"kind":"select","prompt":[["Where","is","Ava","heading","?"],["Kyoto","Dover","Bonn","Bern","Tunis","Dijon","Cork","Rome","Lima","Venice","Graz","Dublin","Cardiff","Ghent","Oslo","Madrid","Leeds","Perth","Pisa","Riga"]],"answer":"Rome"}
+{"kind":"fact","prompt":"Ava carries the badge.","answer":null}
+{"kind":"update","prompt":"Where is Ava heading?","answer":"Dijon"}
+{"kind":"unseen","prompt":"Which city will Ava reach?","answer":"Dijon"}
+{"kind":"long_name","prompt":"Ava gave Ana Maria a bag.","answer":"Ana Maria received a bag from Ava."}
+{"kind":"retention","prompt":"Where is Gus heading?","answer":"Oslo"}
+{"kind":"fact","prompt":"Liv carries the ring.","answer":null}
+{"kind":"destination","prompt":"Where is Liv heading?","answer":"Leeds"}
+{"kind":"object","prompt":"What is Liv carrying?","answer":"Liv has the ring."}
+{"kind":"property","prompt":"What color is the item that Liv carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Liv directions.","answer":"Liv should go to Leeds with the ring."}
+{"kind":"reorder","prompt":"Gia gave Liv a ring.","answer":"Liv received a ring from Gia."}
+{"kind":"alternate","prompt":"Tell me the destination of Liv.","answer":"Leeds"}
+{"kind":"select","prompt":[["Where","is","Liv","heading","?"],["Ghent","Dublin","Bern","Cork","Perth","Venice","Oslo","Bonn","Kyoto","Dijon","Riga","Rome","Pisa","Leeds","Tunis","Lima","Madrid","Graz","Dover","Cardiff"]],"answer":"Leeds"}
+{"kind":"fact","prompt":"Liv carries the cap.","answer":null}
+{"kind":"update","prompt":"Where is Liv heading?","answer":"Tunis"}
+{"kind":"unseen","prompt":"Which city will Liv reach?","answer":"Tunis"}
+{"kind":"long_name","prompt":"Liv gave Ana Maria a ring.","answer":"Ana Maria received a ring from Liv."}
+{"kind":"retention","prompt":"Where is Ava heading?","answer":"Dijon"}
+{"kind":"fact","prompt":"Sam carries the rope.","answer":null}
+{"kind":"destination","prompt":"Where is Sam heading?","answer":"Lima"}
+{"kind":"object","prompt":"What is Sam carrying?","answer":"Sam has the rope."}
+{"kind":"property","prompt":"What color is the item that Sam carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Sam directions.","answer":"Sam should go to Lima with the rope."}
+{"kind":"reorder","prompt":"Lina gave Sam a rope.","answer":"Sam received a rope from Lina."}
+{"kind":"alternate","prompt":"Tell me the destination of Sam.","answer":"Lima"}
+{"kind":"select","prompt":[["Where","is","Sam","heading","?"],["Madrid","Oslo","Graz","Bonn","Cardiff","Pisa","Lima","Dover","Kyoto","Perth","Venice","Tunis","Riga","Ghent","Bern","Dijon","Rome","Leeds","Cork","Dublin"]],"answer":"Lima"}
+{"kind":"fact","prompt":"Sam carries the cap.","answer":null}
+{"kind":"update","prompt":"Where is Sam heading?","answer":"Tunis"}
+{"kind":"unseen","prompt":"Which city will Sam reach?","answer":"Tunis"}
+{"kind":"long_name","prompt":"Sam gave Ana Maria a rope.","answer":"Ana Maria received a rope from Sam."}
+{"kind":"retention","prompt":"Where is Liv heading?","answer":"Tunis"}
+{"kind":"fact","prompt":"Ray carries the spoon.","answer":null}
+{"kind":"destination","prompt":"Where is Ray heading?","answer":"Perth"}
+{"kind":"object","prompt":"What is Ray carrying?","answer":"Ray has the spoon."}
+{"kind":"property","prompt":"What color is the item that Ray carries?","answer":"yellow"}
+{"kind":"directions","prompt":"Give Ray directions.","answer":"Ray should go to Perth with the spoon."}
+{"kind":"reorder","prompt":"Omar gave Ray a spoon.","answer":"Ray received a spoon from Omar."}
+{"kind":"alternate","prompt":"Tell me the destination of Ray.","answer":"Perth"}
+{"kind":"select","prompt":[["Where","is","Ray","heading","?"],["Graz","Leeds","Dijon","Ghent","Tunis","Lima","Rome","Bonn","Venice","Oslo","Riga","Kyoto","Perth","Madrid","Cardiff","Pisa","Dover","Dublin","Bern","Cork"]],"answer":"Perth"}
+{"kind":"fact","prompt":"Ray carries the box.","answer":null}
+{"kind":"update","prompt":"Where is Ray heading?","answer":"Dublin"}
+{"kind":"unseen","prompt":"Which city will Ray reach?","answer":"Dublin"}
+{"kind":"long_name","prompt":"Ray gave Ana Maria a spoon.","answer":"Ana Maria received a spoon from Ray."}
+{"kind":"retention","prompt":"Where is Sam heading?","answer":"Tunis"}
+{"kind":"boundary","through":54,"stage":2}
+{"kind":"fact","prompt":"Mei carries the brush.","answer":null}
+{"kind":"destination","prompt":"Where is Mei heading?","answer":"Bern"}
+{"kind":"object","prompt":"What is Mei carrying?","answer":"Mei has the brush."}
+{"kind":"property","prompt":"What color is the item that Mei carries?","answer":"yellow"}
+{"kind":"directions","prompt":"Give Mei directions.","answer":"Mei should go to Bern with the brush."}
+{"kind":"reorder","prompt":"Zach gave Mei a brush.","answer":"Mei received a brush from Zach."}
+{"kind":"alternate","prompt":"Tell me the destination of Mei.","answer":"Bern"}
+{"kind":"select","prompt":[["Where","is","Mei","heading","?"],["Dover","Oslo","Bonn","Tunis","Ghent","Leeds","Riga","Venice","Madrid","Dublin","Lima","Cardiff","Perth","Kyoto","Graz","Rome","Cork","Pisa","Dijon","Bern"]],"answer":"Bern"}
+{"kind":"fact","prompt":"Mei carries the scarf.","answer":null}
+{"kind":"update","prompt":"Where is Mei heading?","answer":"Graz"}
+{"kind":"unseen","prompt":"Which city will Mei reach?","answer":"Graz"}
+{"kind":"long_name","prompt":"Mei gave Ana Maria a brush.","answer":"Ana Maria received a brush from Mei."}
+{"kind":"retention","prompt":"Where is Ray heading?","answer":"Dublin"}
+{"kind":"fact","prompt":"Ron carries the toy.","answer":null}
+{"kind":"destination","prompt":"Where is Ron heading?","answer":"Bonn"}
+{"kind":"object","prompt":"What is Ron carrying?","answer":"Ron has the toy."}
+{"kind":"property","prompt":"What color is the item that Ron carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Ron directions.","answer":"Ron should go to Bonn with the toy."}
+{"kind":"reorder","prompt":"Ariel gave Ron a toy.","answer":"Ron received a toy from Ariel."}
+{"kind":"alternate","prompt":"Tell me the destination of Ron.","answer":"Bonn"}
+{"kind":"select","prompt":[["Where","is","Ron","heading","?"],["Dover","Bern","Cork","Dublin","Cardiff","Rome","Graz","Dijon","Bonn","Perth","Kyoto","Ghent","Madrid","Riga","Oslo","Venice","Pisa","Lima","Tunis","Leeds"]],"answer":"Bonn"}
+{"kind":"fact","prompt":"Ron carries the hat.","answer":null}
+{"kind":"update","prompt":"Where is Ron heading?","answer":"Dover"}
+{"kind":"unseen","prompt":"Which city will Ron reach?","answer":"Dover"}
+{"kind":"long_name","prompt":"Ron gave Ana Maria a toy.","answer":"Ana Maria received a toy from Ron."}
+{"kind":"retention","prompt":"Where is Mei heading?","answer":"Graz"}
+{"kind":"fact","prompt":"Pat carries the ring.","answer":null}
+{"kind":"destination","prompt":"Where is Pat heading?","answer":"Leeds"}
+{"kind":"object","prompt":"What is Pat carrying?","answer":"Pat has the ring."}
+{"kind":"property","prompt":"What color is the item that Pat carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Pat directions.","answer":"Pat should go to Leeds with the ring."}
+{"kind":"reorder","prompt":"Mia gave Pat a ring.","answer":"Pat received a ring from Mia."}
+{"kind":"alternate","prompt":"Tell me the destination of Pat.","answer":"Leeds"}
+{"kind":"select","prompt":[["Where","is","Pat","heading","?"],["Dublin","Bern","Madrid","Perth","Ghent","Dijon","Dover","Oslo","Pisa","Kyoto","Venice","Bonn","Rome","Cardiff","Lima","Graz","Tunis","Leeds","Cork","Riga"]],"answer":"Leeds"}
+{"kind":"fact","prompt":"Pat carries the brush.","answer":null}
+{"kind":"update","prompt":"Where is Pat heading?","answer":"Bern"}
+{"kind":"unseen","prompt":"Which city will Pat reach?","answer":"Bern"}
+{"kind":"long_name","prompt":"Pat gave Ana Maria a ring.","answer":"Ana Maria received a ring from Pat."}
+{"kind":"retention","prompt":"Where is Ron heading?","answer":"Dover"}
+{"kind":"fact","prompt":"Neil carries the toy.","answer":null}
+{"kind":"destination","prompt":"Where is Neil heading?","answer":"Bonn"}
+{"kind":"object","prompt":"What is Neil carrying?","answer":"Neil has the toy."}
+{"kind":"property","prompt":"What color is the item that Neil carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Neil directions.","answer":"Neil should go to Bonn with the toy."}
+{"kind":"reorder","prompt":"Gus gave Neil a toy.","answer":"Neil received a toy from Gus."}
+{"kind":"alternate","prompt":"Tell me the destination of Neil.","answer":"Bonn"}
+{"kind":"select","prompt":[["Where","is","Neil","heading","?"],["Bern","Kyoto","Bonn","Pisa","Riga","Graz","Venice","Madrid","Rome","Oslo","Dijon","Dublin","Cardiff","Dover","Leeds","Perth","Ghent","Lima","Cork","Tunis"]],"answer":"Bonn"}
+{"kind":"fact","prompt":"Neil carries the drum.","answer":null}
+{"kind":"update","prompt":"Where is Neil heading?","answer":"Madrid"}
+{"kind":"unseen","prompt":"Which city will Neil reach?","answer":"Madrid"}
+{"kind":"long_name","prompt":"Neil gave Ana Maria a toy.","answer":"Ana Maria received a toy from Neil."}
+{"kind":"retention","prompt":"Where is Pat heading?","answer":"Bern"}
+{"kind":"fact","prompt":"Jules carries the rope.","answer":null}
+{"kind":"destination","prompt":"Where is Jules heading?","answer":"Lima"}
+{"kind":"object","prompt":"What is Jules carrying?","answer":"Jules has the rope."}
+{"kind":"property","prompt":"What color is the item that Jules carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Jules directions.","answer":"Jules should go to Lima with the rope."}
+{"kind":"reorder","prompt":"Sal gave Jules a rope.","answer":"Jules received a rope from Sal."}
+{"kind":"alternate","prompt":"Tell me the destination of Jules.","answer":"Lima"}
+{"kind":"select","prompt":[["Where","is","Jules","heading","?"],["Ghent","Venice","Madrid","Graz","Riga","Cardiff","Lima","Oslo","Dublin","Leeds","Bonn","Tunis","Kyoto","Dover","Pisa","Perth","Dijon","Bern","Rome","Cork"]],"answer":"Lima"}
+{"kind":"fact","prompt":"Jules carries the lamp.","answer":null}
+{"kind":"update","prompt":"Where is Jules heading?","answer":"Kyoto"}
+{"kind":"unseen","prompt":"Which city will Jules reach?","answer":"Kyoto"}
+{"kind":"long_name","prompt":"Jules gave Ana Maria a rope.","answer":"Ana Maria received a rope from Jules."}
+{"kind":"retention","prompt":"Where is Neil heading?","answer":"Madrid"}
+{"kind":"boundary","through":61,"stage":3}
+{"kind":"fact","prompt":"Maya carries the toy.","answer":null}
+{"kind":"destination","prompt":"Where is Maya heading?","answer":"Bonn"}
+{"kind":"object","prompt":"What is Maya carrying?","answer":"Maya has the toy."}
+{"kind":"property","prompt":"What color is the item that Maya carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Maya directions.","answer":"Maya should go to Bonn with the toy."}
+{"kind":"reorder","prompt":"Mia gave Maya a toy.","answer":"Maya received a toy from Mia."}
+{"kind":"alternate","prompt":"Tell me the destination of Maya.","answer":"Bonn"}
+{"kind":"select","prompt":[["Where","is","Maya","heading","?"],["Madrid","Dover","Dijon","Bern","Venice","Dublin","Leeds","Lima","Oslo","Bonn","Graz","Rome","Kyoto","Cardiff","Cork","Ghent","Pisa","Tunis","Perth","Riga"]],"answer":"Bonn"}
+{"kind":"fact","prompt":"Maya carries the cup.","answer":null}
+{"kind":"update","prompt":"Where is Maya heading?","answer":"Cardiff"}
+{"kind":"unseen","prompt":"Which city will Maya reach?","answer":"Cardiff"}
+{"kind":"long_name","prompt":"Maya gave Ana Maria a toy.","answer":"Ana Maria received a toy from Maya."}
+{"kind":"retention","prompt":"Where is Jules heading?","answer":"Kyoto"}
+{"kind":"fact","prompt":"Asha carries the hat.","answer":null}
+{"kind":"destination","prompt":"Where is Asha heading?","answer":"Dover"}
+{"kind":"object","prompt":"What is Asha carrying?","answer":"Asha has the hat."}
+{"kind":"property","prompt":"What color is the item that Asha carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Asha directions.","answer":"Asha should go to Dover with the hat."}
+{"kind":"reorder","prompt":"Ariel gave Asha a hat.","answer":"Asha received a hat from Ariel."}
+{"kind":"alternate","prompt":"Tell me the destination of Asha.","answer":"Dover"}
+{"kind":"select","prompt":[["Where","is","Asha","heading","?"],["Rome","Riga","Bern","Venice","Dover","Lima","Cardiff","Oslo","Madrid","Dublin","Kyoto","Bonn","Pisa","Ghent","Graz","Perth","Leeds","Tunis","Dijon","Cork"]],"answer":"Dover"}
+{"kind":"fact","prompt":"Asha carries the cap.","answer":null}
+{"kind":"update","prompt":"Where is Asha heading?","answer":"Tunis"}
+{"kind":"unseen","prompt":"Which city will Asha reach?","answer":"Tunis"}
+{"kind":"long_name","prompt":"Asha gave Ana Maria a hat.","answer":"Ana Maria received a hat from Asha."}
+{"kind":"retention","prompt":"Where is Maya heading?","answer":"Cardiff"}
+{"kind":"fact","prompt":"Ken carries the toy.","answer":null}
+{"kind":"destination","prompt":"Where is Ken heading?","answer":"Bonn"}
+{"kind":"object","prompt":"What is Ken carrying?","answer":"Ken has the toy."}
+{"kind":"property","prompt":"What color is the item that Ken carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Ken directions.","answer":"Ken should go to Bonn with the toy."}
+{"kind":"reorder","prompt":"Pia gave Ken a toy.","answer":"Ken received a toy from Pia."}
+{"kind":"alternate","prompt":"Tell me the destination of Ken.","answer":"Bonn"}
+{"kind":"select","prompt":[["Where","is","Ken","heading","?"],["Leeds","Cardiff","Perth","Venice","Dover","Riga","Oslo","Kyoto","Graz","Cork","Tunis","Madrid","Lima","Rome","Dijon","Ghent","Bern","Bonn","Pisa","Dublin"]],"answer":"Bonn"}
+{"kind":"fact","prompt":"Ken carries the badge.","answer":null}
+{"kind":"update","prompt":"Where is Ken heading?","answer":"Dijon"}
+{"kind":"unseen","prompt":"Which city will Ken reach?","answer":"Dijon"}
+{"kind":"long_name","prompt":"Ken gave Ana Maria a toy.","answer":"Ana Maria received a toy from Ken."}
+{"kind":"retention","prompt":"Where is Asha heading?","answer":"Tunis"}
+{"kind":"fact","prompt":"Nora carries the book.","answer":null}
+{"kind":"destination","prompt":"Where is Nora heading?","answer":"Venice"}
+{"kind":"object","prompt":"What is Nora carrying?","answer":"Nora has the book."}
+{"kind":"property","prompt":"What color is the item that Nora carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Nora directions.","answer":"Nora should go to Venice with the book."}
+{"kind":"reorder","prompt":"Lou gave Nora a book.","answer":"Nora received a book from Lou."}
+{"kind":"alternate","prompt":"Tell me the destination of Nora.","answer":"Venice"}
+{"kind":"select","prompt":[["Where","is","Nora","heading","?"],["Riga","Ghent","Oslo","Perth","Madrid","Kyoto","Graz","Dublin","Cardiff","Bern","Tunis","Venice","Dijon","Lima","Cork","Rome","Pisa","Bonn","Leeds","Dover"]],"answer":"Venice"}
+{"kind":"fact","prompt":"Nora carries the cup.","answer":null}
+{"kind":"update","prompt":"Where is Nora heading?","answer":"Cardiff"}
+{"kind":"unseen","prompt":"Which city will Nora reach?","answer":"Cardiff"}
+{"kind":"long_name","prompt":"Nora gave Ana Maria a book.","answer":"Ana Maria received a book from Nora."}
+{"kind":"retention","prompt":"Where is Ken heading?","answer":"Dijon"}
+{"kind":"fact","prompt":"Cameron carries the drum.","answer":null}
+{"kind":"destination","prompt":"Where is Cameron heading?","answer":"Madrid"}
+{"kind":"object","prompt":"What is Cameron carrying?","answer":"Cameron has the drum."}
+{"kind":"property","prompt":"What color is the item that Cameron carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Cameron directions.","answer":"Cameron should go to Madrid with the drum."}
+{"kind":"reorder","prompt":"Ines gave Cameron a drum.","answer":"Cameron received a drum from Ines."}
+{"kind":"alternate","prompt":"Tell me the destination of Cameron.","answer":"Madrid"}
+{"kind":"select","prompt":[["Where","is","Cameron","heading","?"],["Madrid","Perth","Riga","Kyoto","Pisa","Dijon","Graz","Venice","Cardiff","Leeds","Bern","Oslo","Dover","Cork","Rome","Ghent","Dublin","Bonn","Lima","Tunis"]],"answer":"Madrid"}
+{"kind":"fact","prompt":"Cameron carries the cup.","answer":null}
+{"kind":"update","prompt":"Where is Cameron heading?","answer":"Cardiff"}
+{"kind":"unseen","prompt":"Which city will Cameron reach?","answer":"Cardiff"}
+{"kind":"long_name","prompt":"Cameron gave Ana Maria a drum.","answer":"Ana Maria received a drum from Cameron."}
+{"kind":"retention","prompt":"Where is Nora heading?","answer":"Cardiff"}
+{"kind":"boundary","through":75,"stage":5}
+{"kind":"fact","prompt":"Hugo carries the phone.","answer":null}
+{"kind":"destination","prompt":"Where is Hugo heading?","answer":"Pisa"}
+{"kind":"object","prompt":"What is Hugo carrying?","answer":"Hugo has the phone."}
+{"kind":"property","prompt":"What color is the item that Hugo carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Hugo directions.","answer":"Hugo should go to Pisa with the phone."}
+{"kind":"reorder","prompt":"Mei gave Hugo a phone.","answer":"Hugo received a phone from Mei."}
+{"kind":"alternate","prompt":"Tell me the destination of Hugo.","answer":"Pisa"}
+{"kind":"select","prompt":[["Where","is","Hugo","heading","?"],["Cardiff","Oslo","Tunis","Pisa","Dijon","Cork","Venice","Leeds","Graz","Bern","Perth","Madrid","Kyoto","Dublin","Lima","Rome","Bonn","Dover","Ghent","Riga"]],"answer":"Pisa"}
+{"kind":"fact","prompt":"Hugo carries the key.","answer":null}
+{"kind":"update","prompt":"Where is Hugo heading?","answer":"Ghent"}
+{"kind":"unseen","prompt":"Which city will Hugo reach?","answer":"Ghent"}
+{"kind":"long_name","prompt":"Hugo gave Ana Maria a phone.","answer":"Ana Maria received a phone from Hugo."}
+{"kind":"retention","prompt":"Where is Cameron heading?","answer":"Cardiff"}
+{"kind":"fact","prompt":"Fay carries the harp.","answer":null}
+{"kind":"destination","prompt":"Where is Fay heading?","answer":"Riga"}
+{"kind":"object","prompt":"What is Fay carrying?","answer":"Fay has the harp."}
+{"kind":"property","prompt":"What color is the item that Fay carries?","answer":"yellow"}
+{"kind":"directions","prompt":"Give Fay directions.","answer":"Fay should go to Riga with the harp."}
+{"kind":"reorder","prompt":"Sofia gave Fay a harp.","answer":"Fay received a harp from Sofia."}
+{"kind":"alternate","prompt":"Tell me the destination of Fay.","answer":"Riga"}
+{"kind":"select","prompt":[["Where","is","Fay","heading","?"],["Bern","Cardiff","Tunis","Oslo","Kyoto","Dublin","Dover","Venice","Leeds","Ghent","Graz","Cork","Dijon","Bonn","Rome","Lima","Madrid","Perth","Pisa","Riga"]],"answer":"Riga"}
+{"kind":"fact","prompt":"Fay carries the bag.","answer":null}
+{"kind":"update","prompt":"Where is Fay heading?","answer":"Rome"}
+{"kind":"unseen","prompt":"Which city will Fay reach?","answer":"Rome"}
+{"kind":"long_name","prompt":"Fay gave Ana Maria a harp.","answer":"Ana Maria received a harp from Fay."}
+{"kind":"retention","prompt":"Where is Hugo heading?","answer":"Ghent"}
+{"kind":"fact","prompt":"Nico carries the book.","answer":null}
+{"kind":"destination","prompt":"Where is Nico heading?","answer":"Venice"}
+{"kind":"object","prompt":"What is Nico carrying?","answer":"Nico has the book."}
+{"kind":"property","prompt":"What color is the item that Nico carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Nico directions.","answer":"Nico should go to Venice with the book."}
+{"kind":"reorder","prompt":"Dan gave Nico a book.","answer":"Nico received a book from Dan."}
+{"kind":"alternate","prompt":"Tell me the destination of Nico.","answer":"Venice"}
+{"kind":"select","prompt":[["Where","is","Nico","heading","?"],["Oslo","Perth","Dijon","Leeds","Bonn","Lima","Ghent","Bern","Kyoto","Dover","Venice","Pisa","Graz","Cardiff","Tunis","Riga","Madrid","Dublin","Cork","Rome"]],"answer":"Venice"}
+{"kind":"fact","prompt":"Nico carries the brush.","answer":null}
+{"kind":"update","prompt":"Where is Nico heading?","answer":"Bern"}
+{"kind":"unseen","prompt":"Which city will Nico reach?","answer":"Bern"}
+{"kind":"long_name","prompt":"Nico gave Ana Maria a book.","answer":"Ana Maria received a book from Nico."}
+{"kind":"retention","prompt":"Where is Fay heading?","answer":"Rome"}
+{"kind":"fact","prompt":"Sara carries the scarf.","answer":null}
+{"kind":"destination","prompt":"Where is Sara heading?","answer":"Graz"}
+{"kind":"object","prompt":"What is Sara carrying?","answer":"Sara has the scarf."}
+{"kind":"property","prompt":"What color is the item that Sara carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Sara directions.","answer":"Sara should go to Graz with the scarf."}
+{"kind":"reorder","prompt":"Iris gave Sara a scarf.","answer":"Sara received a scarf from Iris."}
+{"kind":"alternate","prompt":"Tell me the destination of Sara.","answer":"Graz"}
+{"kind":"select","prompt":[["Where","is","Sara","heading","?"],["Tunis","Rome","Cork","Perth","Ghent","Pisa","Lima","Oslo","Madrid","Leeds","Kyoto","Cardiff","Graz","Dijon","Riga","Venice","Dover","Dublin","Bonn","Bern"]],"answer":"Graz"}
+{"kind":"fact","prompt":"Sara carries the brush.","answer":null}
+{"kind":"update","prompt":"Where is Sara heading?","answer":"Bern"}
+{"kind":"unseen","prompt":"Which city will Sara reach?","answer":"Bern"}
+{"kind":"long_name","prompt":"Sara gave Ana Maria a scarf.","answer":"Ana Maria received a scarf from Sara."}
+{"kind":"retention","prompt":"Where is Nico heading?","answer":"Bern"}
+{"kind":"fact","prompt":"Ian carries the box.","answer":null}
+{"kind":"destination","prompt":"Where is Ian heading?","answer":"Dublin"}
+{"kind":"object","prompt":"What is Ian carrying?","answer":"Ian has the box."}
+{"kind":"property","prompt":"What color is the item that Ian carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Ian directions.","answer":"Ian should go to Dublin with the box."}
+{"kind":"reorder","prompt":"Tia gave Ian a box.","answer":"Ian received a box from Tia."}
+{"kind":"alternate","prompt":"Tell me the destination of Ian.","answer":"Dublin"}
+{"kind":"select","prompt":[["Where","is","Ian","heading","?"],["Cork","Pisa","Ghent","Lima","Oslo","Dijon","Leeds","Bern","Perth","Riga","Venice","Dublin","Madrid","Graz","Bonn","Dover","Tunis","Cardiff","Kyoto","Rome"]],"answer":"Dublin"}
+{"kind":"fact","prompt":"Ian carries the book.","answer":null}
+{"kind":"update","prompt":"Where is Ian heading?","answer":"Venice"}
+{"kind":"unseen","prompt":"Which city will Ian reach?","answer":"Venice"}
+{"kind":"long_name","prompt":"Ian gave Ana Maria a box.","answer":"Ana Maria received a box from Ian."}
+{"kind":"retention","prompt":"Where is Sara heading?","answer":"Bern"}
+{"kind":"boundary","through":110,"stage":10}
+{"kind":"fact","prompt":"Milo carries the toy.","answer":null}
+{"kind":"destination","prompt":"Where is Milo heading?","answer":"Bonn"}
+{"kind":"object","prompt":"What is Milo carrying?","answer":"Milo has the toy."}
+{"kind":"property","prompt":"What color is the item that Milo carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Milo directions.","answer":"Milo should go to Bonn with the toy."}
+{"kind":"reorder","prompt":"Tara gave Milo a toy.","answer":"Milo received a toy from Tara."}
+{"kind":"alternate","prompt":"Tell me the destination of Milo.","answer":"Bonn"}
+{"kind":"select","prompt":[["Where","is","Milo","heading","?"],["Ghent","Oslo","Lima","Rome","Cardiff","Dublin","Venice","Pisa","Dover","Riga","Perth","Dijon","Graz","Madrid","Leeds","Cork","Bonn","Kyoto","Bern","Tunis"]],"answer":"Bonn"}
+{"kind":"fact","prompt":"Milo carries the bag.","answer":null}
+{"kind":"update","prompt":"Where is Milo heading?","answer":"Rome"}
+{"kind":"unseen","prompt":"Which city will Milo reach?","answer":"Rome"}
+{"kind":"long_name","prompt":"Milo gave Ana Maria a toy.","answer":"Ana Maria received a toy from Milo."}
+{"kind":"retention","prompt":"Where is Ian heading?","answer":"Venice"}
+{"kind":"fact","prompt":"Dev carries the rope.","answer":null}
+{"kind":"destination","prompt":"Where is Dev heading?","answer":"Lima"}
+{"kind":"object","prompt":"What is Dev carrying?","answer":"Dev has the rope."}
+{"kind":"property","prompt":"What color is the item that Dev carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Dev directions.","answer":"Dev should go to Lima with the rope."}
+{"kind":"reorder","prompt":"Ada gave Dev a rope.","answer":"Dev received a rope from Ada."}
+{"kind":"alternate","prompt":"Tell me the destination of Dev.","answer":"Lima"}
+{"kind":"select","prompt":[["Where","is","Dev","heading","?"],["Graz","Dublin","Leeds","Tunis","Madrid","Dover","Perth","Riga","Venice","Lima","Oslo","Rome","Pisa","Bonn","Kyoto","Cork","Bern","Cardiff","Dijon","Ghent"]],"answer":"Lima"}
+{"kind":"fact","prompt":"Dev carries the toy.","answer":null}
+{"kind":"update","prompt":"Where is Dev heading?","answer":"Bonn"}
+{"kind":"unseen","prompt":"Which city will Dev reach?","answer":"Bonn"}
+{"kind":"long_name","prompt":"Dev gave Ana Maria a rope.","answer":"Ana Maria received a rope from Dev."}
+{"kind":"retention","prompt":"Where is Milo heading?","answer":"Rome"}
+{"kind":"fact","prompt":"Kai carries the phone.","answer":null}
+{"kind":"destination","prompt":"Where is Kai heading?","answer":"Pisa"}
+{"kind":"object","prompt":"What is Kai carrying?","answer":"Kai has the phone."}
+{"kind":"property","prompt":"What color is the item that Kai carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Kai directions.","answer":"Kai should go to Pisa with the phone."}
+{"kind":"reorder","prompt":"Neil gave Kai a phone.","answer":"Kai received a phone from Neil."}
+{"kind":"alternate","prompt":"Tell me the destination of Kai.","answer":"Pisa"}
+{"kind":"select","prompt":[["Where","is","Kai","heading","?"],["Graz","Ghent","Dijon","Oslo","Cardiff","Tunis","Rome","Lima","Riga","Leeds","Dover","Dublin","Pisa","Bonn","Venice","Perth","Kyoto","Bern","Cork","Madrid"]],"answer":"Pisa"}
+{"kind":"fact","prompt":"Kai carries the spoon.","answer":null}
+{"kind":"update","prompt":"Where is Kai heading?","answer":"Perth"}
+{"kind":"unseen","prompt":"Which city will Kai reach?","answer":"Perth"}
+{"kind":"long_name","prompt":"Kai gave Ana Maria a phone.","answer":"Ana Maria received a phone from Kai."}
+{"kind":"retention","prompt":"Where is Dev heading?","answer":"Bonn"}
+{"kind":"fact","prompt":"Joy carries the lamp.","answer":null}
+{"kind":"destination","prompt":"Where is Joy heading?","answer":"Kyoto"}
+{"kind":"object","prompt":"What is Joy carrying?","answer":"Joy has the lamp."}
+{"kind":"property","prompt":"What color is the item that Joy carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Joy directions.","answer":"Joy should go to Kyoto with the lamp."}
+{"kind":"reorder","prompt":"Grace gave Joy a lamp.","answer":"Joy received a lamp from Grace."}
+{"kind":"alternate","prompt":"Tell me the destination of Joy.","answer":"Kyoto"}
+{"kind":"select","prompt":[["Where","is","Joy","heading","?"],["Oslo","Cardiff","Ghent","Perth","Dijon","Lima","Dublin","Kyoto","Leeds","Dover","Tunis","Pisa","Rome","Venice","Graz","Bern","Cork","Riga","Madrid","Bonn"]],"answer":"Kyoto"}
+{"kind":"fact","prompt":"Joy carries the harp.","answer":null}
+{"kind":"update","prompt":"Where is Joy heading?","answer":"Riga"}
+{"kind":"unseen","prompt":"Which city will Joy reach?","answer":"Riga"}
+{"kind":"long_name","prompt":"Joy gave Ana Maria a lamp.","answer":"Ana Maria received a lamp from Joy."}
+{"kind":"retention","prompt":"Where is Kai heading?","answer":"Perth"}
+{"kind":"fact","prompt":"Rei carries the bag.","answer":null}
+{"kind":"destination","prompt":"Where is Rei heading?","answer":"Rome"}
+{"kind":"object","prompt":"What is Rei carrying?","answer":"Rei has the bag."}
+{"kind":"property","prompt":"What color is the item that Rei carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Rei directions.","answer":"Rei should go to Rome with the bag."}
+{"kind":"reorder","prompt":"Kai gave Rei a bag.","answer":"Rei received a bag from Kai."}
+{"kind":"alternate","prompt":"Tell me the destination of Rei.","answer":"Rome"}
+{"kind":"select","prompt":[["Where","is","Rei","heading","?"],["Cardiff","Ghent","Leeds","Cork","Bern","Rome","Kyoto","Lima","Dublin","Dover","Oslo","Perth","Riga","Venice","Pisa","Tunis","Bonn","Dijon","Madrid","Graz"]],"answer":"Rome"}
+{"kind":"fact","prompt":"Rei carries the badge.","answer":null}
+{"kind":"update","prompt":"Where is Rei heading?","answer":"Dijon"}
+{"kind":"unseen","prompt":"Which city will Rei reach?","answer":"Dijon"}
+{"kind":"long_name","prompt":"Rei gave Ana Maria a bag.","answer":"Ana Maria received a bag from Rei."}
+{"kind":"retention","prompt":"Where is Joy heading?","answer":"Riga"}
+{"kind":"boundary","through":190,"stage":20}
+{"kind":"fact","prompt":"Ruby carries the bag.","answer":null}
+{"kind":"destination","prompt":"Where is Ruby heading?","answer":"Rome"}
+{"kind":"object","prompt":"What is Ruby carrying?","answer":"Ruby has the bag."}
+{"kind":"property","prompt":"What color is the item that Ruby carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Ruby directions.","answer":"Ruby should go to Rome with the bag."}
+{"kind":"reorder","prompt":"Tia gave Ruby a bag.","answer":"Ruby received a bag from Tia."}
+{"kind":"alternate","prompt":"Tell me the destination of Ruby.","answer":"Rome"}
+{"kind":"select","prompt":[["Where","is","Ruby","heading","?"],["Lima","Perth","Bonn","Dijon","Oslo","Madrid","Bern","Venice","Riga","Rome","Pisa","Dover","Cardiff","Ghent","Dublin","Cork","Tunis","Leeds","Kyoto","Graz"]],"answer":"Rome"}
+{"kind":"fact","prompt":"Ruby carries the key.","answer":null}
+{"kind":"update","prompt":"Where is Ruby heading?","answer":"Ghent"}
+{"kind":"unseen","prompt":"Which city will Ruby reach?","answer":"Ghent"}
+{"kind":"long_name","prompt":"Ruby gave Ana Maria a bag.","answer":"Ana Maria received a bag from Ruby."}
+{"kind":"retention","prompt":"Where is Rei heading?","answer":"Dijon"}
+{"kind":"fact","prompt":"Mia carries the key.","answer":null}
+{"kind":"destination","prompt":"Where is Mia heading?","answer":"Ghent"}
+{"kind":"object","prompt":"What is Mia carrying?","answer":"Mia has the key."}
+{"kind":"property","prompt":"What color is the item that Mia carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Mia directions.","answer":"Mia should go to Ghent with the key."}
+{"kind":"reorder","prompt":"Kit gave Mia a key.","answer":"Mia received a key from Kit."}
+{"kind":"alternate","prompt":"Tell me the destination of Mia.","answer":"Ghent"}
+{"kind":"select","prompt":[["Where","is","Mia","heading","?"],["Kyoto","Dublin","Madrid","Bern","Leeds","Venice","Graz","Rome","Dijon","Riga","Bonn","Lima","Pisa","Tunis","Cork","Oslo","Ghent","Perth","Cardiff","Dover"]],"answer":"Ghent"}
+{"kind":"fact","prompt":"Mia carries the scarf.","answer":null}
+{"kind":"update","prompt":"Where is Mia heading?","answer":"Graz"}
+{"kind":"unseen","prompt":"Which city will Mia reach?","answer":"Graz"}
+{"kind":"long_name","prompt":"Mia gave Ana Maria a key.","answer":"Ana Maria received a key from Mia."}
+{"kind":"retention","prompt":"Where is Ruby heading?","answer":"Ghent"}
+{"kind":"fact","prompt":"Ines carries the badge.","answer":null}
+{"kind":"destination","prompt":"Where is Ines heading?","answer":"Dijon"}
+{"kind":"object","prompt":"What is Ines carrying?","answer":"Ines has the badge."}
+{"kind":"property","prompt":"What color is the item that Ines carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Ines directions.","answer":"Ines should go to Dijon with the badge."}
+{"kind":"reorder","prompt":"Jae gave Ines a badge.","answer":"Ines received a badge from Jae."}
+{"kind":"alternate","prompt":"Tell me the destination of Ines.","answer":"Dijon"}
+{"kind":"select","prompt":[["Where","is","Ines","heading","?"],["Madrid","Dover","Tunis","Lima","Venice","Graz","Leeds","Dijon","Pisa","Ghent","Cardiff","Oslo","Dublin","Rome","Riga","Bern","Perth","Cork","Kyoto","Bonn"]],"answer":"Dijon"}
+{"kind":"fact","prompt":"Ines carries the cap.","answer":null}
+{"kind":"update","prompt":"Where is Ines heading?","answer":"Tunis"}
+{"kind":"unseen","prompt":"Which city will Ines reach?","answer":"Tunis"}
+{"kind":"long_name","prompt":"Ines gave Ana Maria a badge.","answer":"Ana Maria received a badge from Ines."}
+{"kind":"retention","prompt":"Where is Mia heading?","answer":"Graz"}
+{"kind":"fact","prompt":"Wes carries the book.","answer":null}
+{"kind":"destination","prompt":"Where is Wes heading?","answer":"Venice"}
+{"kind":"object","prompt":"What is Wes carrying?","answer":"Wes has the book."}
+{"kind":"property","prompt":"What color is the item that Wes carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Wes directions.","answer":"Wes should go to Venice with the book."}
+{"kind":"reorder","prompt":"Tess gave Wes a book.","answer":"Wes received a book from Tess."}
+{"kind":"alternate","prompt":"Tell me the destination of Wes.","answer":"Venice"}
+{"kind":"select","prompt":[["Where","is","Wes","heading","?"],["Ghent","Leeds","Graz","Riga","Kyoto","Bonn","Madrid","Rome","Dijon","Venice","Dublin","Dover","Oslo","Bern","Perth","Cork","Pisa","Cardiff","Lima","Tunis"]],"answer":"Venice"}
+{"kind":"fact","prompt":"Wes carries the flag.","answer":null}
+{"kind":"update","prompt":"Where is Wes heading?","answer":"Cork"}
+{"kind":"unseen","prompt":"Which city will Wes reach?","answer":"Cork"}
+{"kind":"long_name","prompt":"Wes gave Ana Maria a book.","answer":"Ana Maria received a book from Wes."}
+{"kind":"retention","prompt":"Where is Ines heading?","answer":"Tunis"}
+{"kind":"fact","prompt":"Mo carries the box.","answer":null}
+{"kind":"destination","prompt":"Where is Mo heading?","answer":"Dublin"}
+{"kind":"object","prompt":"What is Mo carrying?","answer":"Mo has the box."}
+{"kind":"property","prompt":"What color is the item that Mo carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Mo directions.","answer":"Mo should go to Dublin with the box."}
+{"kind":"reorder","prompt":"Ian gave Mo a box.","answer":"Mo received a box from Ian."}
+{"kind":"alternate","prompt":"Tell me the destination of Mo.","answer":"Dublin"}
+{"kind":"select","prompt":[["Where","is","Mo","heading","?"],["Dublin","Oslo","Bonn","Bern","Perth","Dover","Cork","Lima","Pisa","Rome","Riga","Venice","Leeds","Ghent","Kyoto","Tunis","Cardiff","Dijon","Graz","Madrid"]],"answer":"Dublin"}
+{"kind":"fact","prompt":"Mo carries the spoon.","answer":null}
+{"kind":"update","prompt":"Where is Mo heading?","answer":"Perth"}
+{"kind":"unseen","prompt":"Which city will Mo reach?","answer":"Perth"}
+{"kind":"long_name","prompt":"Mo gave Ana Maria a box.","answer":"Ana Maria received a box from Mo."}
+{"kind":"retention","prompt":"Where is Wes heading?","answer":"Cork"}
+{"kind":"boundary","through":350,"stage":40}
+{"kind":"fact","prompt":"Sal carries the drum.","answer":null}
+{"kind":"destination","prompt":"Where is Sal heading?","answer":"Madrid"}
+{"kind":"object","prompt":"What is Sal carrying?","answer":"Sal has the drum."}
+{"kind":"property","prompt":"What color is the item that Sal carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Sal directions.","answer":"Sal should go to Madrid with the drum."}
+{"kind":"reorder","prompt":"Zach gave Sal a drum.","answer":"Sal received a drum from Zach."}
+{"kind":"alternate","prompt":"Tell me the destination of Sal.","answer":"Madrid"}
+{"kind":"select","prompt":[["Where","is","Sal","heading","?"],["Madrid","Leeds","Venice","Rome","Dijon","Dublin","Tunis","Dover","Pisa","Cork","Graz","Kyoto","Bern","Oslo","Riga","Perth","Ghent","Lima","Cardiff","Bonn"]],"answer":"Madrid"}
+{"kind":"fact","prompt":"Sal carries the rope.","answer":null}
+{"kind":"update","prompt":"Where is Sal heading?","answer":"Lima"}
+{"kind":"unseen","prompt":"Which city will Sal reach?","answer":"Lima"}
+{"kind":"long_name","prompt":"Sal gave Ana Maria a drum.","answer":"Ana Maria received a drum from Sal."}
+{"kind":"retention","prompt":"Where is Mo heading?","answer":"Perth"}
+{"kind":"fact","prompt":"Anya carries the bell.","answer":null}
+{"kind":"destination","prompt":"Where is Anya heading?","answer":"Oslo"}
+{"kind":"object","prompt":"What is Anya carrying?","answer":"Anya has the bell."}
+{"kind":"property","prompt":"What color is the item that Anya carries?","answer":"green"}
+{"kind":"directions","prompt":"Give Anya directions.","answer":"Anya should go to Oslo with the bell."}
+{"kind":"reorder","prompt":"Mei gave Anya a bell.","answer":"Anya received a bell from Mei."}
+{"kind":"alternate","prompt":"Tell me the destination of Anya.","answer":"Oslo"}
+{"kind":"select","prompt":[["Where","is","Anya","heading","?"],["Riga","Cork","Cardiff","Bonn","Madrid","Rome","Graz","Lima","Ghent","Dublin","Leeds","Dover","Tunis","Bern","Kyoto","Venice","Oslo","Pisa","Perth","Dijon"]],"answer":"Oslo"}
+{"kind":"fact","prompt":"Anya carries the box.","answer":null}
+{"kind":"update","prompt":"Where is Anya heading?","answer":"Dublin"}
+{"kind":"unseen","prompt":"Which city will Anya reach?","answer":"Dublin"}
+{"kind":"long_name","prompt":"Anya gave Ana Maria a bell.","answer":"Ana Maria received a bell from Anya."}
+{"kind":"retention","prompt":"Where is Sal heading?","answer":"Lima"}
+{"kind":"fact","prompt":"Wei carries the toy.","answer":null}
+{"kind":"destination","prompt":"Where is Wei heading?","answer":"Bonn"}
+{"kind":"object","prompt":"What is Wei carrying?","answer":"Wei has the toy."}
+{"kind":"property","prompt":"What color is the item that Wei carries?","answer":"red"}
+{"kind":"directions","prompt":"Give Wei directions.","answer":"Wei should go to Bonn with the toy."}
+{"kind":"reorder","prompt":"Asha gave Wei a toy.","answer":"Wei received a toy from Asha."}
+{"kind":"alternate","prompt":"Tell me the destination of Wei.","answer":"Bonn"}
+{"kind":"select","prompt":[["Where","is","Wei","heading","?"],["Venice","Pisa","Bern","Dover","Madrid","Cardiff","Rome","Graz","Dijon","Kyoto","Riga","Oslo","Dublin","Cork","Tunis","Lima","Ghent","Perth","Bonn","Leeds"]],"answer":"Bonn"}
+{"kind":"fact","prompt":"Wei carries the flag.","answer":null}
+{"kind":"update","prompt":"Where is Wei heading?","answer":"Cork"}
+{"kind":"unseen","prompt":"Which city will Wei reach?","answer":"Cork"}
+{"kind":"long_name","prompt":"Wei gave Ana Maria a toy.","answer":"Ana Maria received a toy from Wei."}
+{"kind":"retention","prompt":"Where is Anya heading?","answer":"Dublin"}
+{"kind":"fact","prompt":"Leo carries the hat.","answer":null}
+{"kind":"destination","prompt":"Where is Leo heading?","answer":"Dover"}
+{"kind":"object","prompt":"What is Leo carrying?","answer":"Leo has the hat."}
+{"kind":"property","prompt":"What color is the item that Leo carries?","answer":"blue"}
+{"kind":"directions","prompt":"Give Leo directions.","answer":"Leo should go to Dover with the hat."}
+{"kind":"reorder","prompt":"Ann gave Leo a hat.","answer":"Leo received a hat from Ann."}
+{"kind":"alternate","prompt":"Tell me the destination of Leo.","answer":"Dover"}
+{"kind":"select","prompt":[["Where","is","Leo","heading","?"],["Dover","Tunis","Leeds","Pisa","Venice","Kyoto","Rome","Cardiff","Lima","Ghent","Dijon","Riga","Madrid","Perth","Graz","Oslo","Dublin","Bern","Cork","Bonn"]],"answer":"Dover"}
+{"kind":"fact","prompt":"Leo carries the rope.","answer":null}
+{"kind":"update","prompt":"Where is Leo heading?","answer":"Lima"}
+{"kind":"unseen","prompt":"Which city will Leo reach?","answer":"Lima"}
+{"kind":"long_name","prompt":"Leo gave Ana Maria a hat.","answer":"Ana Maria received a hat from Leo."}
+{"kind":"retention","prompt":"Where is Wei heading?","answer":"Cork"}
+{"kind":"fact","prompt":"Tess carries the phone.","answer":null}
+{"kind":"destination","prompt":"Where is Tess heading?","answer":"Pisa"}
+{"kind":"object","prompt":"What is Tess carrying?","answer":"Tess has the phone."}
+{"kind":"property","prompt":"What color is the item that Tess carries?","answer":"silver"}
+{"kind":"directions","prompt":"Give Tess directions.","answer":"Tess should go to Pisa with the phone."}
+{"kind":"reorder","prompt":"Gus gave Tess a phone.","answer":"Tess received a phone from Gus."}
+{"kind":"alternate","prompt":"Tell me the destination of Tess.","answer":"Pisa"}
+{"kind":"select","prompt":[["Where","is","Tess","heading","?"],["Dijon","Bonn","Oslo","Graz","Madrid","Rome","Perth","Bern","Tunis","Kyoto","Riga","Pisa","Cork","Lima","Dublin","Leeds","Ghent","Dover","Cardiff","Venice"]],"answer":"Pisa"}
+{"kind":"fact","prompt":"Tess carries the key.","answer":null}
+{"kind":"update","prompt":"Where is Tess heading?","answer":"Ghent"}
+{"kind":"unseen","prompt":"Which city will Tess reach?","answer":"Ghent"}
+{"kind":"long_name","prompt":"Tess gave Ana Maria a phone.","answer":"Ana Maria received a phone from Tess."}
+{"kind":"retention","prompt":"Where is Leo heading?","answer":"Lima"}

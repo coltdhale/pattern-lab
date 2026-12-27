@@ -1,0 +1,184 @@
+Jo carries the harp.
+
+Eli likes the bag.
+
+The cap goes to Cork.
+
+The code for Riga is F3.
+
+The code for Tunis is J4.
+
+The phone goes to Bonn.
+
+Nora carries the cap.
+
+Milo likes the badge.
+
+The code for Dover is K2.
+
+The scarf goes to Lima.
+
+Tal likes the key.
+
+The key goes to Dijon.
+
+Mara likes the lamp.
+
+Bea carries the lamp.
+
+Bea likes the box.
+
+Wei likes the phone.
+
+Rae likes the harp.
+
+Rae carries the box.
+
+The code for Dijon is G8.
+
+Eli carries the badge.
+
+Tal carries the rope.
+
+The code for Perth is N9.
+
+The box goes to Riga.
+
+Milo carries the phone.
+
+The rope goes to Leeds.
+
+The code for Rome is H5.
+
+Wei carries the key.
+
+Dan likes the scarf.
+
+The code for Leeds is A9.
+
+Nora likes the rope.
+
+The code for Lima is P5.
+
+Dan carries the bag.
+
+Mara carries the scarf.
+
+Jo likes the cap.
+
+The bag goes to Perth.
+
+The lamp goes to Tunis.
+
+The code for Bonn is B2.
+
+The harp goes to Dover.
+
+The code for Cork is C7.
+
+The badge goes to Rome.
+
+What does Eli carry?
+Eli carries the badge.
+
+Where should Tal go?
+Tal should travel to Leeds.
+
+Where should Nora go?
+Nora should travel to Cork.
+
+Give the routing code for Milo.
+B2
+
+Which destination for Wei?
+Dijon
+
+Which destination for Milo?
+Bonn
+
+Where should Eli go?
+Eli should travel to Rome.
+
+What does Nora carry?
+Nora carries the cap.
+
+Announce key for Wei.
+Wei will receive the key.
+
+Announce badge for Eli.
+Eli will receive the badge.
+
+What does Wei carry?
+Wei carries the key.
+
+Where should Milo go?
+Milo should travel to Bonn.
+
+Who carries the phone?
+Milo
+
+What does Tal carry?
+Tal carries the rope.
+
+Who carries the badge?
+Eli
+
+Where should Wei go?
+Wei should travel to Dijon.
+
+Announce rope for Tal.
+Tal will receive the rope.
+
+What does Milo carry?
+Milo carries the phone.
+
+Give the routing code for Eli.
+H5
+
+Announce cap for Nora.
+Nora will receive the cap.
+
+Announce phone for Milo.
+Milo will receive the phone.
+
+Which destination for Eli?
+Rome
+
+Give the routing code for Tal.
+A9
+
+Who carries the cap?
+Nora
+
+Which destination for Tal?
+Leeds
+
+Give the routing code for Nora.
+C7
+
+Who carries the rope?
+Tal
+
+Who carries the key?
+Wei
+
+Give the routing code for Wei.
+G8
+
+Which destination for Nora?
+Cork
+
+Where should Nora go?
+Nora should travel to Cork.
+
+Where should Tal go?
+Tal should travel to Leeds.
+
+Where should Wei go?
+Wei should travel to Dijon.
+
+Where should Milo go?
+Milo should travel to Bonn.
+
+Where should Eli go?
+Eli should travel to Rome.

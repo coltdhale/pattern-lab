@@ -12,6 +12,7 @@ from .models import ModelChain
 from .live import LiveEngine
 from .store import connect, DB_PATH
 from .room_lab import RoomLab
+from .arena import router as arena_router
 from .grounded_session import GroundedSessions
 from typing import Literal
 learner=Learner(); chain=ModelChain(); db=connect(); associations=Associations(db); state={'running':False,'started_at':None}; listeners=set()
@@ -31,9 +32,11 @@ class LiveInput(BaseModel):
 
 
 class LiveFeedback(BaseModel):
+    terminal: bool | None = Field(default=None, strict=True)
+    success: bool | None = Field(default=None, strict=True)
     stream: str = Field(min_length=1, max_length=80)
     decision_id: int = Field(gt=0, le=9223372036854775807, strict=True)
-    reward: int = Field(ge=-1, le=1, strict=True)
+    reward: float = Field(ge=-1, le=1, strict=True, allow_inf_nan=False)
 
 
 class RoomRun(BaseModel):
@@ -92,6 +95,7 @@ async def lifespan(app):
     await live.stop()
     db.close()
 app=FastAPI(title='Pattern Lab',version='0.2.0',lifespan=lifespan)
+app.include_router(arena_router)
 @app.get('/',response_class=HTMLResponse)
 async def panel(): return Path(__file__).with_name('panel.html').read_text()
 @app.post('/api/associations/train')
@@ -118,10 +122,9 @@ async def live_input(payload: LiveInput):
 async def live_feedback(payload: LiveFeedback):
     if not state['running']:
         raise HTTPException(409, 'Lab is stopped')
-    if payload.reward == 0:
-        raise HTTPException(422, 'reward must be -1 or 1')
     try:
-        return await live.feedback(payload.stream, payload.decision_id, payload.reward)
+        return await live.feedback(payload.stream, payload.decision_id, payload.reward,
+                                   payload.terminal, payload.success)
     except KeyError as exc:
         raise HTTPException(404, exc.args[0]) from exc
     except ValueError as exc:
@@ -163,7 +166,7 @@ def room_run(payload: RoomRun):
         raise HTTPException(409, str(exc))
 
 @app.get('/api/status')
-async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_pathways':live.pathways.status(), 'decision_models': live.decisions.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
+async def status(): return {**state,'patterns':len(learner.rules),'inputs':db.execute('SELECT count(*) FROM inputs').fetchone()[0],'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'development':live.sensory.status(), 'live_pathways':live.pathways.status(), 'decision_models': live.decisions.status(), 'sequence_learning': live.sequences.status(), 'live_hierarchy': {'patterns':len(live.hierarchy.definitions), 'candidates':len(live.hierarchy.candidates), 'stats':dict(live.hierarchy.stats)}}
 @app.get('/api/models')
 async def models(): return {'models':[{'model_id':m.model_id,'label':m.label} for m in chain.models], 'composites':learner.rules, 'description':'Primitive detectors evaluate the same image; composite discovery is experimental.'}
 @app.post('/api/start')

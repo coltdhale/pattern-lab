@@ -40,6 +40,15 @@ class LiveExperiment(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(output['observation_id'], processed['observation_id'])
         self.assertTrue(processed['learned_pair'])
         self.assertEqual(self.db.execute('SELECT count(*) FROM paired_examples').fetchone()[0], 7)
+        routing = next(e['routing'] for e in self.events if e['type'] == 'pathway_prediction')
+        self.assertEqual(routing['paired_outcomes'], [('visual_association', 0)])
+        self.assertEqual(routing['sources']['visual_association']['weight'], 1.)
+        query = "SELECT hits,misses FROM pathway_strategies WHERE source='visual_association'"
+        before = self.db.execute(query).fetchall()
+        self.assertEqual(len(before), 1)
+        self.assertEqual(before[0][1], 1)
+        await self.submit(text='unrelated')
+        self.assertEqual(self.db.execute(query).fetchall(), before)
 
     async def test_prediction_uses_only_prior_observations(self):
         await self.submit('#','dot')

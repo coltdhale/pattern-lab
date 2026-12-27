@@ -40,12 +40,15 @@ class RoomCondition:
 
 
 class RoomWorld:
-    def __init__(self, seed=0, mode='choice', reverse_controls=False):
+    def __init__(self, seed=0, mode='choice', reverse_controls=False, *, width=ROOM_WIDTH):
         if mode not in ('choice', 'movement'):
             raise ValueError('unknown room mode')
+        if type(width) is not int or not ROOM_WIDTH <= width <= 32:
+            raise ValueError('room width must be an integer from 5 to 32')
+        self.width = width
         self.mode = mode
         self.actions = CHOICE_ACTIONS if mode == 'choice' else MOVEMENT_ACTIONS
-        self.max_steps = 3 if mode == 'choice' else 12
+        self.max_steps = 3 if mode == 'choice' else 2 * (width + 1)
         self.reverse_controls = reverse_controls
         self.cues = tuple(random.Random(seed).sample('abcdefghijklmnopqrstuvwxyz', 2))
         self.done = True
@@ -54,14 +57,14 @@ class RoomWorld:
         rng = random.Random(seed)
         if condition is None:
             condition = RoomCondition(rng.randrange(2), rng.randrange(2),
-                                      rng.randrange(1, ROOM_WIDTH - 1))
+                                      rng.randrange(1, self.width - 1))
         if (condition.target not in (0, 1) or condition.target_side not in (0, 1)
-                or not 0 <= condition.start < ROOM_WIDTH):
+                or not 0 <= condition.start < self.width):
             raise ValueError('invalid room condition')
         self._target_side = condition.target_side
         self._cue = self.cues[condition.target]
         left = condition.target if condition.target_side == 0 else 1 - condition.target
-        self._image = '\n'.join(a + '.' + b for a, b in zip(MARKS[left], MARKS[1-left]))
+        self._image = '\n'.join(a + '.' * (self.width - 4) + b for a, b in zip(MARKS[left], MARKS[1-left]))
         self._position = condition.start
         self._cue_revealed = not condition.delayed
         self.steps = 0
@@ -71,9 +74,13 @@ class RoomWorld:
         # The cue is a separate input and disappears before the first choice.
         return RoomFrame(text=self._cue), self._scene()
 
+    @property
+    def position(self):
+        return self._position
+
     def _scene(self):
         return RoomFrame(image=self._image,
-                         sensors=(self._position / (ROOM_WIDTH - 1),))
+                         sensors=(self._position / (self.width - 1),))
 
     def _terminal(self, success):
         self.done = True
@@ -95,9 +102,9 @@ class RoomWorld:
                 direction = -direction
             if self.mode == 'choice':
                 return self._terminal(int(direction > 0) == self._target_side)
-            self._position = max(0, min(ROOM_WIDTH - 1, self._position + direction))
+            self._position = max(0, min(self.width - 1, self._position + direction))
         elif action == 'touch':
-            target_position = self._target_side * (ROOM_WIDTH - 1)
+            target_position = self._target_side * (self.width - 1)
             return self._terminal(self._position == target_position)
         if self.steps >= self.max_steps:
             return self._terminal(False)

@@ -1,0 +1,461 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const set = (id, text) => {$(id).textContent = text};
+const make = (tag, text='') => {const el=document.createElement(tag); el.textContent=text; return el};
+const num = n => Number(n).toLocaleString('en-US');
+const time = n => new Date(1000*n).toISOString().slice(11,19);
+const date = n => new Date(1000*n).toISOString().slice(0,10);
+const seconds = n => n == null ? '—' : n.toFixed(2)+' s';
+const signed = n => (n>0?'+':'')+num(n);
+const width = n => Math.max(0,n);
+const activities = {
+  Library:'KEV receives a passage as ordinary text. Reading has no answer key.',
+  Playground:'KEV picks the next action. An unfamiliar outcome earns more curiosity credit.',
+  Chat:'A nearby resident asks about its belongings. KEV can answer or stay silent.',
+  Room: 'Seven spaces, up to 16 moves. KEV sees the goal once and chooses left, right, wait or touch.',
+  Timing: 'Two identical pulses. KEV has to learn which color earns a reward for the observed delay.',
+  Lesson: 'KEV hears a fact, tries a question and then sees the expected answer.',
+  Review: 'KEV revisits past experience and proposes connections to try on later decisions.'
+};
+const meanings = {
+  Prototype:'A recurring sensory example',
+  Pattern:'Two features detected together',
+  Chunk:'Two text fragments joined in order',
+  Sequence:'One firing followed by another after a delay',
+  Rule:'A text or symbol rule with more hits than misses',
+  'Byte model':'A combination used in predicting a bit of text',
+  Pathway:'A retained pair of activations',
+  Skill:'An action or action chain with more successes than failures'
+};
+const colors = {'Prototype':'#6fe6cf','Pattern':'#40b6fe','Chunk':'#b5a0fd','Sequence':'#ff9c77',
+  'Rule':'#ffda85','Byte model':'#70a1fb','Pathway':'#56e395','Skill':'#ff90c0','Input':'#688098'};
+const labels = {'Prototype':'Prototypes','Pattern':'Patterns','Chunk':'Text chunks','Sequence':'Sequences',
+  'Rule':'Rules','Byte model':'Byte models','Pathway':'Pathways','Skill':'Skills','Input':'Inputs'};
+let data, graph, held=false, updated, revision, offline=false;
+let picked=null, hovered=null, active=new Set(), zoom=1, pan=[0,0], points=[], byId=new Map(), edges=[];
+const canvas=$('graph');
+const filter=$('filter');
+for (const [key,label] of Object.entries(labels)) if (key!=='Input') filter.append(new Option(label,key));
+function status(s, ok=false) {
+  set('status',s);$('status').classList.toggle('ok',ok);
+}
+function notice(message) {
+  $('alert').hidden=!message;set('alert',message);
+}
+function duration(t){
+  const v=Math.max(0,Math.floor(t));
+  return (v>=86400?Math.floor(v/86400)+'d ':'')+[Math.floor(v/3600)%24,Math.floor(v/60)%60,v%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function clock(){
+  if(!data||data.status==='locked') return;
+  const dt=(performance.now()-updated)/1000;
+  const stale=dt>16 || offline;
+  const now=held||data.status!=='running'||stale?0:dt;
+  set('awake',duration(data.active+now));
+  set('clock',date(data.updated+now)+' · '+time(data.updated+now)+' UTC');
+  if(held){status('Held');return}
+  if(data.status!=='running'){status('Stopped');notice('The resident is stopped. Showing the last saved view.');return}
+  if(stale){status('Stale');notice('No recent heartbeat. This is the last known state.');return}
+  status('Live',true);notice('');
+}
+function score(name){
+  const s=data.scores[name];
+  set('last'+name,s?.recent.length?(100*s.recent.reduce((a,b)=>a+b,0)/s.recent.length).toFixed(1)+'%':'—');
+  set('rate'+name,s?num(s.wins)+' / '+num(s.trials)+' · '+(100*s.wins/s.trials).toFixed(1)+'%':'—');
+}
+function explainSize(){
+  const n=data?.network;
+  if(!n)return;
+  set('countSummary',num(n.total)+' definitions, one colored dot each in All families. Gray squares are additional inputs. Lines show '+num(n.edges)+' recorded dependencies.');
+  if(n.capacity)set('reserve','Current space for active definitions · '+Object.entries(n.capacity).map(([k,v])=>labels[k]+' '+num(n.counts[k]||0)+' / '+num(v)).join(' · ')+'. Reuse earns more space when memory permits.');
+  const box=$('breakdown');box.replaceChildren();
+  for(const [kind,meaning] of Object.entries(meanings)){
+    const row=make('div'), title=make('b',labels[kind]);
+    title.style.color=colors[kind];
+    row.append(title,make('span',meaning),make('b',num(n.counts[kind]||0)));
+    box.append(row);
+  }
+}
+function study(world,network){
+  const desk=world.library;
+  const catalog=desk?.catalog||{};
+  const book=catalog[desk?.current];
+  const titles=Object.values(catalog);
+  const distinct=Object.values(desk?.seen||{}).reduce((sum,marks)=>sum+marks.length,0);
+  set('readCount',num(distinct)+' distinct · '+num((desk?.reads||0)-distinct)+' revisits');
+  const request=world.request||world.last_request;
+  $('request').hidden=!request;
+  if(request)set('request',request.name+' asked for the '+request.item+' · '+
+    (world.request?num(request.due-world.steps)+' choices left':request.success?'delivered':'missed'));
+  set('book',book?book.title+' · '+num(desk.page)+' / '+num(book.pages):titles.length?'No book opened yet':'No books installed');
+  set('excerpt',book?desk.excerpt:'KEV can choose a book anywhere in the Library.');
+  set('shelf',titles.length?num(titles.length)+' books · '+num(titles.reduce((sum,t)=>sum+t.pages,0))+
+      ' passages · Project Gutenberg'+(book?' #'+book.id:''):'');
+  const f=world.forecast;
+  const count=world.forecasts||0;
+  set('accuracy',count?num(world.hits)+' / '+num(count)+' predicted':'No repeats yet');
+  const effect=value=>value?.join(' · ')||'no change';
+  set('guess',!f?'Waiting for an action':world.action+' · '+(f.correct===null?'first try here':f.correct?'prediction matched':'prediction missed'));
+  set('compared',!f?'':(f.correct===null?'':'Expected '+effect(f.expected)+'. ')+
+      'Observed '+effect(world.effect)+'. Learning progress bonus '+f.progress.toFixed(3)+'.');
+  set('evidence',network.evaluated==null?'':num(network.evaluated)+' of '+num(network.counts.Pathway||0)+
+      ' retained pathways have been scored. Scores can be positive or negative.');
+}
+function update(){
+  const d=data,n=d.network,c=d.count;
+  set('size',num(n.total));set('net',signed(n.total-d.baseline)+' since start');
+  set('edges',num(n.edges));set('depth','Max depth '+num(n.depth));
+  set('decisions',num(c.decisions));set('since',num(d.events)+' in residence');
+  set('storage',(c.bytes/1048576).toFixed(1)+' MiB');
+  set('saved',d.saved?'Saved '+time(d.saved)+' UTC':'First cycle in progress');
+  set('born','Since '+date(d.born));set('updated','Last signal '+time(d.updated)+' UTC');
+  for(const k of ['Room','Timing','Lesson','Chat','Delivery'])score(k);
+  set('inventory',num(c.associations)+' association records · '+num(c.candidates)+' unconfirmed rules · '+num(c.archived)+' archived pathways');
+  const t=d.timing;
+  set('gap',seconds(t?.interval));set('expect',seconds(t?.expected));
+  set('pulse',t?.interval===null?'Awaiting pulse':t?(t.success?'Matched':'Missed'):'—');
+  set('timedetail',t?.choice?'Last pair · KEV chose '+t.choice+'. Expected '+t.answer+'.':'Same signal twice. Only the delay changes.');
+  const event=d.recent.at(-1);
+  if(d.playground){playView.show(d.playground);study(d.playground,n)}
+  $('world').hidden=event?.topic!=='Room';
+  if(d.room && !$('world').hidden) room(d.room);
+  if($('countHelp').open)explainSize();
+  if(event){
+    for(const topic in activities){
+      $('stage'+topic).classList.toggle('current',topic===event.topic);
+    }
+    set('task',event.goal==='delivery'?'KEV chose a request. A correct delivery earns credit for the actions leading up to it.':activities[event.topic]);
+    active=new Set(event.active);
+    if(event.skill)active.add('skill/'+event.skill);
+    if(event.rule)active.add('roles/sequence/'+event.rule);
+    explain(event);
+  }
+  renderLog();chart();clock();
+}
+function room(state){
+  set('episode','Episode '+num(state.round));
+  const live=data.recent.at(-1)?.topic==='Room';
+  set('goal',(live?'Touch the ':'Last goal · ')+state.goal);
+  const pos=state.path.at(-1);
+  const tiles=$('tiles');tiles.replaceChildren();
+  for(let i=0;i<state.width;i++){
+    const tile=make('span');
+    if(state.path.includes(i))tile.className='visited';
+    if(pos===i)tile.classList.add('pos');
+    tiles.append(tile);
+  }
+  const marks=$('marks');marks.replaceChildren();
+  for (const [i,name] of [[0,state.left],[state.width-1,state.right]]){
+    const m=make('div');m.className='mark '+name;
+    m.style.left=(100*(i+.5)/state.width)+'%';m.title=name;
+    if(i===pos){m.style.bottom='90px';m.style.width='5%'}
+    for(const v of name==='corner'?'100100111':'010111010'){
+      const s=make('span'); if(v==='1')s.className='lit';m.append(s);
+    }
+    marks.append(m);
+  }
+  $('robot').hidden=false;
+  $('robot').style.left=(100*(pos+.5)/state.width)+'%';
+  $('scene').setAttribute('aria-label','KEV is at position '+(pos+1)+'. '+state.left+' on left, '+state.right+' on right.');
+  set('step','Step '+state.steps+'/'+state.limit+' · '+state.action);
+  set('roomResult',state.success===null?'Position '+(pos+1):state.success?'Goal reached':'Missed goal');
+  $('roomResult').style.color=state.success===null?'':state.success?'var(--mint)':'var(--gold)';
+}
+const output=e=>e.action.startsWith('say/')?e.action.slice(4):e.action;
+function explain(e){
+  set('phase',e.topic);
+  set('input',e.input);set('choice',e.topic==='Review'?'Reviewing memories':output(e));
+  const why={'no_candidate':'No learned reply was available.',ambiguous:'Two possible replies were too close to call.',
+    below_threshold:'The best reply had too little support.',cooldown:'A repeat reply was suppressed.'};
+  const rationale={'sequence_rule':'Built from learned rule '+e.rule+'.','live_pathway':'A learned pathway suggested this continuation.',
+    'observed_text_transition':'This reply followed the same prompt before.','visual_association':'Visual association.'};
+  const notes=[];
+  if(e.reason==='acted'){
+    const ranked=Object.entries(e.votes).sort((a,b)=>b[1]-a[1]);
+    if(ranked.length===1) notes.push('Only one available action.');
+    else if(ranked[0][1]===ranked[1][1]) notes.push('Top planner scores tied.');
+    else notes.push(ranked[0][0]===e.action?'Highest planner score.':'Explored a different option.');
+  } else if(why[e.reason]) notes.push(why[e.reason]);
+  else if(rationale[e.strategy]) notes.push(rationale[e.strategy]);
+  if(e.detail) notes.push(e.detail+'.');
+  if(e.topic==='Playground')notes.push(e.encounters===1?'New effect.':e.encounters?'Effect seen '+num(e.encounters)+' times.':'No change.');
+  if(e.topic==='Review')notes.push('Future experience will test these connections.');
+  set('why',notes.join(' '));
+  const chips=$('votes');chips.replaceChildren();
+  for(const [k,v] of Object.entries(e.votes||{})){
+    const s=make('span',k+' '+v.toFixed(2));
+    if(k===e.action)s.style.color='var(--mint)';chips.append(s);
+  }
+  if(e.score!=null)chips.append(make('span','support '+e.score.toFixed(2)));
+  if(e.reward!=null)chips.append(make('span',(e.topic==='Playground'&&!e.goal?'curiosity ':'reward ')+signed(e.reward)));
+}
+function renderLog(){
+  if(!data?.recent)return;
+  const log=$('rows');log.replaceChildren();
+  const topic=$('topic').value;
+  for(const e of [...data.recent].reverse()){
+    if(topic && topic!==e.topic)continue;
+    const row=make('div');row.className='entry';
+    for(const text of [time(e.at),e.topic,e.input,output(e),e.detail||e.strategy.replaceAll('_',' ')]){
+      row.append(make('span',text));
+    }
+    log.append(row);
+  }
+  if(!log.children.length)log.append(make('div','No matching activity in the last 36 events.'));
+}
+function ctx(el){
+  const w=el.clientWidth,h=el.clientHeight,scale=Math.min(devicePixelRatio||1,2);
+  if(el.width!==Math.round(w*scale)||el.height!==Math.round(h*scale)){
+    el.width=Math.round(w*scale);el.height=Math.round(h*scale);
+  }
+  const c=el.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);
+  return [c,w,h];
+}
+function chart(){
+  if(!data?.history?.length)return;
+  const [c,w,h]=ctx($('plot')),rows=data.history;
+  const metric=$('measure').selectedIndex+1;
+  const values=rows.map(r=>r[metric]);
+  let lo=Math.min(...values),hi=Math.max(...values);
+  const delta=hi-lo||2;
+  lo=Math.max(0,Math.floor(lo-.12*delta));hi=Math.ceil(hi+.12*delta);
+  c.font='11px monospace';c.textBaseline='middle';c.fillStyle='#8da0b8';
+  const y=v=>14+(hi-v)/(hi-lo)*(h-30);
+  for(let i=0;i<=3;i++){
+    const v=Math.round(lo+(hi-lo)*i/3);
+    c.fillText(num(v),0,y(v));c.strokeStyle='#243243';c.beginPath();c.moveTo(53,y(v));c.lineTo(w,y(v));c.stroke();
+  }
+  const t0=rows[0][0],t1=rows.at(-1)[0],x=r=>55+(w-61)*(r[0]-t0)/Math.max(1,t1-t0);
+  c.beginPath();rows.forEach(r=>c.lineTo(x(r),y(r[metric])));
+  c.lineWidth=2;c.strokeStyle='#5ee6c2';c.stroke();c.lineWidth=1;
+  c.lineTo(x(rows.at(-1)),h);c.lineTo(55,h);
+  const wash=c.createLinearGradient(0,10,0,h);
+  wash.addColorStop(0,'#50dab13b');wash.addColorStop(1,'#50dab101');c.fillStyle=wash;c.fill();
+  c.fillStyle='#68eac4';c.beginPath();c.arc(x(rows.at(-1)),y(values.at(-1)),3.5,0,Math.PI*2);c.fill();
+  set('range',date(t0)===date(t1)?time(t0)+' – '+time(t1)+' UTC':date(t0)+' – '+date(t1));set('change',signed(values.at(-1)-values[0])+' total');
+}
+const layout={
+ 'Prototype':[.295,.47,.126,.15], 'Pattern':[.46,.286,.14,.175],
+ 'Chunk':[.18,.32,.135,.19], 'Sequence':[.61,.495,.107,.175],
+ 'Rule':[.813,.615,.096,.15], 'Byte model':[.4,.695,.175,.155],
+ 'Pathway':[.781,.275,.116,.16], 'Skill':[.617,.747,.080,.098],
+ 'Input':[.60,.54,.31,.33]
+};
+function arrange(){
+  if(!graph)return;
+  const nodes=graph.nodes;
+  const family=filter.value;
+  const keep=new Set(),include=id=>{
+    if(keep.has(id)||!nodes[id])return;
+    keep.add(id);nodes[id].parents.forEach(include);
+  };
+  const groups={};
+  for(const [id,node] of Object.entries(nodes)){
+    if(node.kind==='Input')continue;
+    (groups[node.kind]??=[]).push(id);
+  }
+  for(const [kind,ids] of Object.entries(groups)){
+    if(family && kind!==family)continue;
+    ids.forEach(include);
+  }
+  if(picked)include(picked);
+  points=[];edges=[];byId=new Map();
+  const sizes={},steps={};
+  for(const id of keep){const k=nodes[id].kind;sizes[k]=(sizes[k]||0)+1}
+  for(const id of Object.keys(nodes)){
+    if(!keep.has(id))continue;
+    const node=nodes[id],k=node.kind;
+    const primary=family===k;
+    const [cx,cy,rw,rh]=primary?[.47,.449,.295,.315]:layout[k];
+    const i=steps[k]||0;steps[k]=i+1;
+    const theta=i*2.3999632;
+    // Let growing families occupy more space. Retired definitions leave the drawing.
+    const spread=primary?1:Math.min(1.18, Math.pow(sizes[k]/128,.25));
+    const radius=spread*Math.sqrt((i+.6)/sizes[k]);
+    const p={id,...node,children:[],x:cx+rw*radius*Math.cos(theta),y:cy+rh*radius*Math.sin(theta)};
+    points.push(p);byId.set(id,p);
+  }
+  for(const p of points){
+    for(const id of p.parents){
+      const a=byId.get(id);
+      if(a){a.children.push(p);edges.push([a,p])}
+    }
+  }
+  // Position supporting inputs close to their actual dependents.
+  const offsets={};
+  for(const p of points){
+    if(p.kind!=='Input'||!p.children.length)continue;
+    const parent=p.children[0].kind;
+    const i=offsets[parent]||0;offsets[parent]=i+1;
+    const [x,y,rw,rh]=layout[parent];
+    const theta=2.4*i;
+    p.x=Math.max(.04,Math.min(.96,x+(rw+.032)*Math.cos(theta)));
+    p.y=Math.max(.12,Math.min(.84,y+(rh+.04)*Math.sin(theta)));
+  }
+  const count=points.filter(p=>p.kind!=='Input').length;
+  set('scope',(family?num(count)+' of ':'')+num(graph.total)+' dots · '+num(points.length-count)+' input squares');
+  $('key').replaceChildren();
+  for (const [k,label] of Object.entries(labels)){
+    if(!graph.counts[k])continue;
+    const b=make('button',label+' '+num(graph.counts[k]));b.style.setProperty('--dot',colors[k]);
+    b.onclick=()=>{filter.value=filter.value===k?'':k;focusFamily()};
+    if(family&&family!==k)b.style.opacity='.6';
+    $('key').append(b);
+  }
+  inspect();
+}
+function inspect(){
+  const p=byId.get(picked);
+  $('clear').hidden=!p;
+  $('parents').replaceChildren();
+  if(!p){
+    picked=null;
+    set('nodeTitle','Select a node');
+    set('nodeInfo','Each colored dot counts once. Gray squares are supporting inputs. Bright outlines mark recent activity. Tap to inspect or drag to pan.');
+    return;
+  }
+  set('nodeTitle',p.kind+' · '+p.label);
+  set('nodeInfo',p.detail+'  ·  '+p.children.length+' visible dependents');
+  for(const key of p.parents){
+    const b=make('button','← '+byId.get(key).label);
+    b.onclick=()=>{picked=key;inspect()};$('parents').append(b);
+  }
+}
+let lastPaint=0;
+function draw(t){
+  requestAnimationFrame(draw);
+  if(t-lastPaint<68||!points.length||document.hidden)return;
+  lastPaint=t;
+  const [c,w,h]=ctx(canvas);
+  const cursor=hovered||picked;
+  const narrow=w<540;
+  const radius=(narrow?1.9:2.42)*Math.sqrt(zoom)*Math.min(1, Math.sqrt(1500/points.length));
+  const plotHeight=h-$('key').offsetHeight;
+  const plotWidth=w-(narrow?24:0);
+  for(const p of points){
+    p.screenX=plotWidth*(.5+(p.x-.5)*zoom)+pan[0];
+    p.screenY=plotHeight*(.54+(p.y-.46)*zoom)+pan[1];
+    p.on=active.has(p.id);
+    p.off=p.screenX<0||p.screenX>w||p.screenY<0||p.screenY>h;
+  }
+  for(const [a,b] of edges){
+    const chosen=cursor&&(cursor===a.id||cursor===b.id);
+    c.globalAlpha=chosen?.93:cursor?.055:a.on&&b.on?.75:a.on||b.on?.27:.115;
+    c.lineWidth=chosen?1.65:.7;
+    c.strokeStyle=chosen?'#e1fffa':colors[b.kind];
+    c.beginPath();c.moveTo(a.screenX,a.screenY);c.lineTo(b.screenX,b.screenY);c.stroke();
+  }
+  const pulse=held||matchMedia('(prefers-reduced-motion: reduce)').matches?0:.45*Math.sin(t/330);
+  for(const p of points){
+    if(p.off)continue;
+    const chosen=p.id===cursor;
+    const linked=cursor&&(p.parents.includes(cursor)||p.children.some(q=>q.id===cursor));
+    const r=radius*(chosen?2:linked?1.55:p.on?1.55:p.kind==='Input'?.66:1);
+    c.fillStyle=colors[p.kind];
+    if(p.on||chosen){
+      c.globalAlpha=chosen?.45:cursor?.04:.145;
+      c.beginPath();c.arc(p.screenX,p.screenY,r*(2.45+pulse),0,Math.PI*2);c.fill();
+    }
+    c.globalAlpha=chosen||linked?1:cursor?.28:p.on?1:.83;
+    c.beginPath();
+    if(p.kind==='Input')c.rect(p.screenX-r,p.screenY-r,2*r,2*r);
+    else c.arc(p.screenX,p.screenY,r,0,Math.PI*2);
+    c.fill();
+    if(chosen||p.on){c.lineWidth=chosen?2:.7;c.strokeStyle='#eeffff';c.stroke()}
+  }
+  c.globalAlpha=1;
+}
+function nearest(e){
+  const box=canvas.getBoundingClientRect();
+  let d=125,id=null;
+  for(const p of points){
+    const dist=(e.clientX-box.left-p.screenX)**2+(e.clientY-box.top-p.screenY)**2;
+    if(dist<d){d=dist;id=p.id}
+  }
+  return id;
+}
+let drag=null;
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  drag=[e.clientX,e.clientY,...pan];$('hover').hidden=true;
+};
+canvas.onpointermove=e=>{
+  if(drag){pan=[drag[2]+e.clientX-drag[0],drag[3]+e.clientY-drag[1]];return}
+  hovered=nearest(e);
+  const p=byId.get(hovered),tip=$('hover');
+  tip.hidden=!p;
+  if(p){
+    set('hover',p.kind+' · '+p.label);
+    tip.style.top=width(e.offsetY-35)+'px';tip.style.left=width(Math.min(e.offsetX+12,canvas.clientWidth-212))+'px';
+  }
+};
+canvas.onpointerup=e=>{
+  if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){picked=nearest(e);inspect()}
+  drag=null;hovered=null;
+};
+canvas.onpointercancel=()=>{drag=null};
+canvas.onpointerleave=()=>{hovered=null;$('hover').hidden=true};
+function magnify(mult,x=0,y=0){
+  const z=Math.max(.55,Math.min(7,zoom*mult));
+  pan=[x+(pan[0]-x)*z/zoom,y+(pan[1]-y)*z/zoom];zoom=z;
+}
+function fit(){zoom=1;pan=[0,0]}
+function focusFamily(){picked=null;hovered=null;fit();arrange()}
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001),e.offsetX-(canvas.clientWidth-(canvas.clientWidth<540?24:0))*.5,e.offsetY-(canvas.clientHeight-$('key').offsetHeight)*.54)};
+filter.onchange=focusFamily;
+$('clear').onclick=()=>{picked=null;inspect()};
+$('plus').onclick=()=>magnify(1.3);
+$('minus').onclick=()=>magnify(1/1.3);
+$('fit').onclick=fit;
+$('expand').onclick=()=>{$('map').classList.toggle('wide');fit()};
+window.onkeydown=e=>{if(e.key==='Escape')$('map').classList.remove('wide')};
+$('topic').onchange=renderLog;
+$('measure').onchange=chart;
+$('sizeHelp').onclick=()=>{explainSize();$('countHelp').showModal()};
+$('closeCount').onclick=()=>$('countHelp').close();
+$('isolation').onclick=()=>$('about').showModal();
+$('close').onclick=()=>$('about').close();
+$('freeze').onclick=()=>{
+  held=!held;set('freeze',held?'▶  Resume view':'Ⅱ  Hold view');
+  if(held){status('Held');notice('Viewing a snapshot. This control does not stop KEV.')}
+  else {notice('');lastUpdate=null;poll()}
+};
+$('download').onclick=()=>{
+  if(!data)return;
+  const link=make('a');link.download='kev-view-'+Math.floor(data.updated)+'.json';
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({data,graph})],{type:'application/json'}));
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+async function read(path){
+  const resp=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(!resp.ok)throw Error('Feed not available');
+  return [await resp.json(),Date.parse(resp.headers.get('Date'))];
+}
+let lastUpdate=null,busy=false;
+async function poll(){
+  if(held||busy||document.hidden)return;
+  busy=true;
+  try{
+    const [d,stamp]=await read('/live.json');
+    if(held)return;
+    if(d.status==='locked'){
+      data=d;status('Locked');notice('Safety stop. The supervisor halted the learner. Review the private action log.');return;
+    }
+    const next=d.revision!==revision?(await read('/network.json'))[0]:null;
+    // Telemetry is published as two atomic files. Avoid mixing adjacent observations.
+    if(held || (next && (next.total!==d.network.total || (next.revision && next.revision!==d.revision))))return;
+    offline=false;
+    if(lastUpdate!==d.updated){
+      data=d;lastUpdate=d.updated;
+      updated=performance.now()-Math.max(0,(stamp||Date.now())-1000*d.updated);
+      if(next){graph=next;revision=d.revision;arrange()}
+      update();
+    }
+  } catch(err) {
+    offline=true;status('Offline');notice('Activity feed unavailable. Reconnecting…');
+    console.warn(err.message);
+  } finally {busy=false}
+}
+window.addEventListener('resize',chart);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+poll();setInterval(poll,900);setInterval(clock,500);requestAnimationFrame(draw);

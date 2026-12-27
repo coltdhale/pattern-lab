@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEV · Live observatory</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"><script defer src="/play.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8v24m0-12L30 6M8 20l22 14M8 20h17" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><circle cx="8" cy="8" r="3"/><circle cx="8" cy="32" r="3"/><circle cx="8" cy="20" r="4"/><circle cx="30" cy="6" r="4"/><circle cx="30" cy="34" r="4"/><circle cx="25" cy="20" r="3"/></g></svg>KEV</div>
+  <span class="title">Observatory</span>
+  <div class="spacer"></div>
+  <button id="isolation" title="See containment details"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1L2 4v6q0 6 8 10 8-4 8-10V4zM6 10l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Read only</button>
+  <button id="freeze" title="Freeze this view. KEV keeps running.">Ⅱ &nbsp; Hold view</button>
+  <span id="status" role="status">Connecting</span>
+</div></header>
+<main class="shell">
+  <div id="alert" hidden></div>
+  <div class="line intro"><h1>Development <em>live</em></h1><span id="clock">—</span></div>
+  <div class="metrics">
+    <section><label>Time awake</label><strong id="awake">—</strong><small id="born">Resident clock</small></section>
+    <section><button id="sizeHelp" title="What counts toward network size?">Network size <span>?</span></button><strong id="size">—</strong><small id="net">Definitions since start</small></section>
+    <section><label>Dependencies</label><strong id="edges">—</strong><small id="depth">Recorded links</small></section>
+    <section><label>Decisions</label><strong id="decisions">—</strong><small id="since">Including classroom</small></section>
+    <section><label>Learner database</label><strong id="storage">—</strong><small id="saved">Checkpoint pending</small></section>
+  </div>
+  <section id="practice">
+    <div class="stages" aria-label="Current activity">
+      <b>KEV chose</b>
+      <span id="stagePlayground">Explore</span><span id="stageLibrary">Library</span><span id="stageChat">Chat</span>
+      <span id="stageRoom">Room</span> <span id="stageTiming">Timing</span> <span id="stageLesson">English</span> <span id="stageReview">Review</span>
+    </div>
+    <div id="task">Waiting for activity</div>
+  </section>
+  <div class="primary">
+    <section id="habitat">
+      <div class="line sectionhead"><h2>Playground</h2><span id="day"></span><button id="how" title="What KEV sees and learns">How it works</button></div>
+      <canvas id="land" width="820" height="554" role="img" aria-label="KEV's world"></canvas>
+      <div class="worldStats"><div><label>Free choices</label><strong id="steps">—</strong></div><div><label>Explored</label><strong id="coverage">—</strong></div><div><label>Discovered</label><strong id="discoveries">—</strong></div><div><label>Carrying</label><strong id="hand">—</strong></div></div>
+      <div id="look">Select a tile to inspect it.</div>
+      <div id="request" hidden></div>
+      <div id="exchange" hidden></div>
+    </section>
+    <section id="map">
+      <div class="line sectionhead"><h2>Learning network</h2><div class="spacer"></div>
+        <select id="filter" aria-label="Focus on a type of definition"><option value="">All families</option></select>
+        <button id="expand" aria-label="Expand graph" title="Expand graph"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button>
+      </div>
+      <div id="field">
+        <canvas id="graph" aria-label="Network of learned definitions and their inputs"></canvas>
+        <span id="scope">Loading definitions</span>
+        <div id="tools"><button id="plus" title="Zoom in">+</button><button id="minus" title="Zoom out">−</button><button id="fit" title="Fit graph"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 1V7 M10 13V19 M1 10H7 M13 10H19"/></svg></button></div>
+        <span id="hover" hidden></span>
+        <div id="key"></div>
+      </div>
+      <div id="inspect"><div class="line"><i></i><b id="nodeTitle">Select a node</b><div class="spacer"></div><button id="clear" hidden>Clear</button></div>
+      <div id="nodeInfo">Inspect its inputs and see what it contributes. Bright nodes are active in the latest observation.</div><div id="parents"></div></div>
+    </section>
+  </div>
+    <div class="right">
+      <section id="world" hidden>
+        <div class="line sectionhead"><h2>Practice room</h2><span id="episode"></span></div>
+        <div id="scene" aria-label="Live position of KEV in the simulated room">
+          <div id="goal">Waiting for a room</div>
+          <div id="track"><div id="tiles"></div><div id="marks"></div>
+            <div id="robot" hidden><svg viewBox="0 0 64 78" aria-label="KEV">
+              <defs><linearGradient id="shell" x2=".7" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#99b6ca"/></linearGradient></defs>
+              <ellipse cx="32" cy="72" rx="23" ry="4" fill="#050e1c" opacity=".65"/>
+              <path d="M32 14V6" stroke="#d5e6f0" stroke-width="3"/><circle cx="32" cy="5" r="4" fill="#69f6d1"/>
+              <rect x="18" y="60" width="11" height="11" rx="4" fill="#7895ad"/><rect x="35" y="60" width="11" height="11" rx="4" fill="#7895ad"/>
+              <rect x="7" y="45" width="9" height="16" rx="4" fill="#a7c6dc"/><rect x="48" y="45" width="9" height="16" rx="4" fill="#a7c6dc"/>
+              <rect x="16" y="39" width="32" height="26" rx="10" fill="url(#shell)"/>
+              <rect x="24" y="52" width="16" height="5" rx="2.5" fill="#179e90"/>
+              <rect x="4" y="12" width="56" height="36" rx="14" fill="url(#shell)"/>
+              <rect x="10" y="17" width="44" height="25" rx="10" fill="#102334"/>
+              <g fill="#6ff6d9"><rect x="20" y="24" width="5" height="11" rx="2.5"/><rect x="39" y="24" width="5" height="11" rx="2.5"/></g>
+            </svg></div>
+          </div>
+        </div>
+        <div class="line footer"><span id="step">—</span><b id="roomResult">—</b></div>
+      </section>
+      <section id="now"><div class="line sectionhead"><h2>Current decision</h2><span class="tag" id="phase">—</span></div>
+        <div id="explain"><label>Observed</label><div id="input">Waiting for an observation</div><label>KEV chose</label><div id="choice">—</div><div id="why"></div><div id="votes"></div></div>
+      </section>
+    </div>
+  <div class="secondary" id="study">
+    <section>
+      <div class="line sectionhead"><h2>Library</h2><span class="tag" id="readCount">—</span></div>
+      <div class="pad"><strong id="book">Waiting for the library</strong>
+        <p id="excerpt"></p><div id="shelf"></div>
+      </div>
+    </section>
+    <section>
+      <div class="line sectionhead"><h2>Learning from actions</h2><span class="tag" id="accuracy">—</span></div>
+      <div class="pad"><strong id="guess">Waiting for a repeat</strong><p id="compared"></p>
+        <div id="evidence"></div>
+      </div>
+    </section>
+  </div>
+  <div class="secondary">
+    <section id="growth"><div class="line sectionhead"><h2>Network growth</h2><select id="measure" aria-label="Chart metric"><option>Definitions</option><option>Dependencies</option><option>Decisions</option></select></div>
+      <div class="chart"><canvas id="plot"></canvas></div><div class="line footer"><span id="range"></span><b id="change"></b></div>
+      <div class="pad" id="inventory"></div>
+    </section>
+    <section id="time"><div class="line sectionhead"><h2>Time perception</h2><span id="pulse">—</span></div>
+      <div class="pad"><div class="compare"><div><label>Last interval</label><strong id="gap">—</strong></div><div><label>Prior estimate</label><strong id="expect">—</strong></div></div>
+      <div id="timedetail"></div>
+      <div class="score"><span>Practice</span><span>Correct / scored</span><span>Last 100</span></div>
+      <div class="score"><span>Delivery</span><b id="rateDelivery">—</b><b id="lastDelivery">—</b></div>
+      <div class="score"><span>Timing</span><b id="rateTiming">—</b><b id="lastTiming">—</b></div>
+      <div class="score"><span>Room</span><b id="rateRoom">—</b><b id="lastRoom">—</b></div>
+      <div class="score"><span>Chat</span><b id="rateChat">—</b><b id="lastChat">—</b></div>
+      <div class="score"><span>Lesson</span><b id="rateLesson">—</b><b id="lastLesson">—</b></div></div>
+    </section>
+  </div>
+  <section id="log">
+    <div class="line sectionhead"><h2>Activity journal</h2><div class="spacer"></div>
+      <select id="topic" aria-label="Filter activity"><option value="">All activity</option><option>Playground</option><option>Library</option><option>Chat</option><option>Room</option><option>Timing</option><option>Lesson</option><option>Review</option></select>
+      <button id="download">Save view ↓</button>
+    </div>
+    <div id="rows"></div>
+  </section>
+  <div class="foot">KEV · Resident learner &nbsp; / &nbsp; Observation only <span id="updated">—</span></div>
+</main>
+<dialog id="countHelp">
+<div class="line"><h2>Inside the network</h2><button id="closeCount">Close</button></div>
+<p id="countSummary"></p>
+<div id="breakdown"></div><p id="reserve"></p>
+<p>The same pattern can fire thousands of times and still count once. Definitions can disappear when they retire or lose support. Raw observations, unconfirmed suggestions, weights and repeated decisions are excluded. A larger network alone says little about how well KEV performs.</p>
+</dialog>
+<dialog id="guide"><div class="line"><h2>Inside the playground</h2><button id="closeGuide">Close</button></div>
+<p>You can see all 48 tiles. KEV gets its own position, light, local shapes, room name, nearby company, objects at its feet, inventory and available controls. Tap a tile to inspect it. The mint trail follows KEV’s recent moves.</p>
+<p>Gold doors are closed. Mint passages are open. KEV can move objects, trade and talk to two simulated residents. The residents follow simple routines. Day and night alternate every 90 seconds of awake time. At night KEV sees one tile away instead of two.</p>
+<p>The book, target and wave tiles offer optional English, movement and timing practice. KEV can also wait or review past experience anywhere.</p>
+<p>When empty-handed near a resident, KEV can ask for a delivery request. He has 48 choices to trade the right object with that person. Other choices remain available. A wrong delivery or an expired request counts as a miss.</p>
+<p>In the Library KEV can also open downloaded books, turn pages, reread or look up a carried item. The reading count includes revisits. The English drill on the book tile is separate.</p>
+<p>KEV predicts the last effect of the same action at this position and light level. First attempts have no prediction. A drop in prediction errors gives that option a temporary boost. The score counts correct forecasts of effects, including no change. A pathway has evidence once a prediction or action outcome scores it. Evidence can be negative.</p>
+<p>KEV’s planner favors trying unfamiliar controls. The first time an effect occurs, it earns 0.9 curiosity credit. Repeating the same effect earns less. Discoveries count distinct effects including positions and interactions. This measures exploration. Scored exercises appear separately below.</p>
+</dialog>
+<dialog id="about"><div class="line"><h2>How this view works</h2><button id="close">Close</button></div>
+<p>KEV lives in a network-disabled container. A supervisor passes it observations and checks each proposed action. The separate viewer can only read telemetry. Holding the view leaves KEV running.</p>
+<p>Time awake accumulates while the resident is up. KEV can associate elapsed intervals with later outcomes. The pulse exercise gives it two identical signals separated by different delays. The prior estimate is a running average of earlier gaps.</p>
+<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways and successful skills. Links are recorded dependencies. Gray squares represent supporting inputs outside that count. Positions group related kinds of definitions.</p>
+<p>All families shows every counted definition. Select a family to inspect just that group and its inputs. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
+<p>Each room and pulse pair counts once. A lesson counts when KEV answers a question, including when it stays silent. Only exact matches score. Lesson tracking began after the first session. Recent rates use up to 100 scored trials.</p>
+</dialog>
+</body></html>

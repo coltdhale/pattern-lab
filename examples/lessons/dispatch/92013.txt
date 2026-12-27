@@ -1,0 +1,184 @@
+Mara carries the phone.
+
+The phone goes to Graz.
+
+The rope goes to Riga.
+
+Jo likes the toy.
+
+Dan carries the box.
+
+Rae carries the badge.
+
+Bea likes the box.
+
+Bea carries the toy.
+
+The toy goes to Perth.
+
+Dan likes the drum.
+
+The brush goes to Oslo.
+
+The drum goes to Pisa.
+
+Rae likes the phone.
+
+The code for Pisa is J4.
+
+The cap goes to Dover.
+
+Nora likes the brush.
+
+Asha likes the cup.
+
+The code for Bern is K2.
+
+Jo carries the cup.
+
+Nora carries the cap.
+
+The badge goes to Bern.
+
+The code for Dijon is N9.
+
+Yuri likes the cap.
+
+Ken likes the rope.
+
+The bag goes to Dijon.
+
+The code for Leeds is M1.
+
+Ken carries the bag.
+
+Mara likes the bag.
+
+The code for Graz is A9.
+
+Milo carries the drum.
+
+The code for Perth is Q6.
+
+The code for Oslo is P5.
+
+The code for Riga is E6.
+
+Asha carries the brush.
+
+The box goes to Leeds.
+
+The code for Dover is R4.
+
+Yuri carries the rope.
+
+Milo likes the badge.
+
+The cup goes to Kyoto.
+
+The code for Kyoto is H5.
+
+Who carries the rope?
+Yuri
+
+Who carries the cup?
+Jo
+
+Where should Asha go?
+Asha should travel to Oslo.
+
+Announce rope for Yuri.
+Yuri will receive the rope.
+
+Announce cup for Jo.
+Jo will receive the cup.
+
+Announce brush for Asha.
+Asha will receive the brush.
+
+Which destination for Ken?
+Dijon
+
+Where should Yuri go?
+Yuri should travel to Riga.
+
+Announce bag for Ken.
+Ken will receive the bag.
+
+Which destination for Asha?
+Oslo
+
+Give the routing code for Ken.
+N9
+
+Which destination for Nora?
+Dover
+
+Give the routing code for Jo.
+H5
+
+Who carries the bag?
+Ken
+
+Give the routing code for Nora.
+R4
+
+Where should Ken go?
+Ken should travel to Dijon.
+
+Where should Nora go?
+Nora should travel to Dover.
+
+What does Jo carry?
+Jo carries the cup.
+
+What does Asha carry?
+Asha carries the brush.
+
+What does Ken carry?
+Ken carries the bag.
+
+Who carries the brush?
+Asha
+
+Give the routing code for Asha.
+P5
+
+Announce cap for Nora.
+Nora will receive the cap.
+
+What does Nora carry?
+Nora carries the cap.
+
+Where should Jo go?
+Jo should travel to Kyoto.
+
+Who carries the cap?
+Nora
+
+What does Yuri carry?
+Yuri carries the rope.
+
+Which destination for Jo?
+Kyoto
+
+Give the routing code for Yuri.
+E6
+
+Which destination for Yuri?
+Riga
+
+Where should Ken go?
+Ken should travel to Dijon.
+
+Where should Yuri go?
+Yuri should travel to Riga.
+
+Where should Nora go?
+Nora should travel to Dover.
+
+Where should Asha go?
+Asha should travel to Oslo.
+
+Where should Jo go?
+Jo should travel to Kyoto.

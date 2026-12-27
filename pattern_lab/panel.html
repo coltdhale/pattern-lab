@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><details><summary>Goal and available actions</summary>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pattern Lab</title><style>body{font:15px system-ui;max-width:950px;margin:32px auto;padding:0 18px;background:#101820;color:#e7edf2}button,input,textarea{font:inherit;padding:10px;margin:4px;border-radius:6px;border:1px solid #50616c}button{cursor:pointer;background:#227c70;color:white}input,textarea{background:#17232c;color:white}pre{height:300px;overflow:auto;background:#080d11;padding:14px;border-radius:8px;white-space:pre-wrap}.card{background:#192832;padding:16px;border-radius:10px;margin:12px 0}code{color:#a6e3d1}</style></head><body><h1>Live Pattern Lab</h1><p><a style="color:#87eed6" href="/arena">Open KEV room simulations and challenge suite →</a></p><section class="card"><b id="status">Loading…</b><div><button onclick="act('start')">Start</button><button onclick="act('stop')">Stop</button><button onclick="act('restart')">Restart</button></div></section><section class="card"><h2>Live input</h2><p>Send a binary image, text, or both together. Use # and . for image pixels.</p><p><label for="stream">Experiment stream</label> <input id="stream" placeholder="Optional shared stream name" maxlength="80"></p><details><summary>Goal and available actions</summary>
 <label>Goal <input id="goal" maxlength="100" placeholder="Optional goal ID"></label>
 <label>Actions <input id="actions" placeholder="Comma-separated choices"></label>
 <p>Give KEV choices to get an action label. Leave them blank for text responses.</p>
@@ -6,7 +6,7 @@
 </details>
 <form id="form"><textarea id="image" rows="5" placeholder=".#.&#10;###&#10;.#."></textarea><input id="text" placeholder="Optional associated text"><button>Send observation</button></form><p>Supply actions above to let KEV choose. For supervised patterns, select outcome 0 or 1.</p><form id="pattern-form"><input id="symbols" placeholder="Model IDs, comma separated"><select aria-label="Symbol outcome" id="outcome"><option value="">Choose action without a label</option><option value="0">Outcome 0</option><option value="1">Outcome 1</option></select><button>Send pattern observation</button></form><p>REST: <code>POST /api/live</code> · WebSocket: <code>/ws</code> · event history: <code>/api/live/events</code></p></section><section class="card"><h2>Live decisions</h2>
 <p id="decision-models"></p>
-<p>Rate the effect of a decision. Leave it unrated if the outcome is unknown.</p>
+<p>Rate the immediate effect from −1 to +1. Use 0 for a known neutral step. Leave unknown outcomes unrated. Start a new episode after a reset.</p>
 <div id="recent-decisions"></div>
 <code>POST /api/live/feedback</code>
 </section><section class="card"><h2>Developmental memory</h2><p id="development-status">Loading…</p><form id="sensor-form"><input id="sensors" placeholder="Sensor readings, e.g. 0.1, 0.8"><button>Send readings</button></form><p><a href="/api/development">Inspect learned definitions (JSON)</a></p></section><section class="card"><h2>Grounded learning</h2>
@@ -94,7 +94,9 @@ function showDecision(row) {
     if (row.type === 'live_feedback') {
         const rated = document.getElementById(id);
         if (rated) {
-            rated.querySelector('span').textContent = row.reward > 0 ? ' Helpful' : ' Unhelpful';
+            const outcome = row.episode?.outcome;
+            rated.querySelector('span').textContent = ' · Reward ' + row.reward +
+                (row.terminal ? (outcome === 1 ? ' · Completed' : outcome === -1 ? ' · Failed' : ' · Episode ended') : '');
         }
         return;
     }
@@ -103,18 +105,53 @@ function showDecision(row) {
     item.id = id;
     item.style.overflowWrap = 'anywhere';
     item.textContent = '#' + row.decision_id + ' · ' + row.stream + ' · ' + row.action;
+    const choice = row.alternatives?.[row.action];
+    if (row.expected_return != null) {
+        item.textContent += ' · Immediate ' + row.expected_reward.toFixed(2) +
+            ' · With later effects ' + row.expected_return.toFixed(2);
+    }
+    if (choice?.transfer) item.textContent += ' · Reused a similar situation';
+    if (row.expected_completion != null) item.textContent += ' · Completion score ' + row.expected_completion.toFixed(2);
+    if (row.resources) item.textContent += ' · Budgets ' + Object.entries(row.resources).map(([k,v]) => k + ' ' + v).join(', ');
+    if (row.objective) item.textContent += ' · Investigating ' + row.objective.action;
+    if (row.memory?.keys.length) item.textContent += ' · Context signals ' + row.memory.keys.length;
+    if (row.behavior?.pressure) item.textContent += ' · Reconsidering ' + row.behavior.action;
     const controls = document.createElement('span');
     const message = document.createElement('output');
-    for (const [label, reward] of [['Helpful', 1], ['Unhelpful', -1]]) {
+    const end = document.createElement('input');
+    end.type = 'checkbox';
+    const endLabel = document.createElement('label');
+    endLabel.append(end, ' Ends episode');
+    controls.append(endLabel);
+    const outcome = document.createElement('select');
+    outcome.setAttribute('aria-label', 'Episode outcome');
+    outcome.append(new Option('Infer from reward', ''), new Option('Completed', 'yes'), new Option('Failed', 'no'));
+    outcome.hidden = true;
+    end.onchange = () => {outcome.hidden = !end.checked};
+    if (row.strategy === 'planner') controls.append(outcome);
+    const amount = document.createElement('input');
+    amount.type = 'number';
+    amount.min = '-1';
+    amount.max = '1';
+    amount.step = 'any';
+    amount.placeholder = '−1 to 1';
+    amount.style.width = '6em';
+    amount.required = true;
+    amount.setAttribute('aria-label', 'Reward for decision ' + row.decision_id);
+    for (const [label, preset] of [['Helpful', 1], ['Unhelpful', -1], ['Rate', null]]) {
+        if (preset === null) controls.append(amount);
         const button = document.createElement('button');
         button.textContent = label;
         button.onclick = async () => {
+            if (preset === null && !amount.reportValidity()) return;
+            const reward = preset ?? amount.valueAsNumber;
             const buttons = controls.querySelectorAll('button');
             buttons.forEach(b => b.disabled = true);
             try {
                 const response = await request('/api/live/feedback', {
                     method: 'POST', headers: {'Content-Type':'application/json'},
-                    body: JSON.stringify({stream:row.stream, decision_id:row.decision_id, reward})
+                    body: JSON.stringify({stream:row.stream, decision_id:row.decision_id, reward, terminal:end.checked,
+                        success:end.checked && outcome.value ? outcome.value === 'yes' : undefined})
                 });
                 showDecision(response);
                 scheduleRefresh(0);
@@ -149,7 +186,9 @@ async function refresh() {
         const models = status.decision_models;
         document.querySelector('#decision-models').textContent =
             models.decisions + ' decisions · ' + models.transitions + ' observed transitions · ' +
-            models.skills + ' skills · ' + models.roles + ' learned role records';
+            models.skills + ' skills · ' + models.roles + ' learned role records · ' +
+            models.compositions + ' nested formulas · ' + models.recall_cues + ' evaluated recall cues · ' +
+            (models.pending_credit ?? 0) + ' episodes awaiting earlier credit';
         document.querySelector('#status').textContent =
             `${status.running ? 'RUNNING' : 'STOPPED'} · ${status.patterns} patterns`;
         document.querySelector('#development-status').textContent =

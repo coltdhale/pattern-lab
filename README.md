@@ -1,17 +1,27 @@
 # Pattern Lab
 
+[KEV’s persistent childhood](docs/persistent-childhood.md) lays out the next eight phases. The [implementation log](docs/childhood-implementation.md) covers recovery points, independent learners, the downloaded Library, voluntary deliveries, and a repeatable 300-choice trial. The [observatory guide](docs/observatory.md) explains how to watch the resident.
+
 [The full KEV idea](docs/kev-idea.md) traces the project from digit patterns to a network that grows through experience, explains what makes the design distinctive, and separates demonstrated abilities from the long-term vision.
 
 [Abstract relationship discovery · Specification v1](.agents/specs/abstract-relationship-discovery/spec-v1.md) describes how KEV could discover equations such as `A + B = C`, reuse them inside later models and test whether they help it solve unfamiliar tasks.
 
 The [general intelligence research directive](docs/general-intelligence-directive.md) sets the next experiments and criteria for transfer across tasks.
-Pattern Lab explores how small detectors can learn useful relationships from a live stream. The current prototype learns image–word associations and retrieves repeated text continuations. The live worker and the early composite experiment are still separate.
+Pattern Lab explores how small detectors can learn useful relationships from a live stream. The current prototype learns image–word associations, retrieves repeated text continuations and composes new replies from demonstrated relationships. The live worker and the early composite experiment are still separate.
 
 **Start here for the next phase.** The [KEV development directive](docs/development-directive.md) gives the implementation order, experiments and acceptance criteria for transfer, shared decisions, memory and DREAM, communication, a continuous world and learning across tasks.
 
 The [execution report](docs/execution.md) includes the grounded learning panel, feedback API, memory experiments and reproducible transfer results.
 
 The [reward transfer and generation trials](docs/reward-transfer.md) test how many experiences a new task requires, when prior learning interferes, and whether KEV can generate a new image for a cue.
+
+## Watch one KEV learn continuously
+
+The [live observatory](docs/observatory.md) shows KEV exploring a persistent four-room playground. He can move objects, trade with two simulated residents, speak, review memories and choose optional exercises. Tap a tile to inspect the world. Open [the read-only viewer](http://127.0.0.1:8014/) on the host after setup. Click **Network size** to see exactly what the dots count. The resident has its own memory and no network interface beyond loopback. It runs separately from the experimental API below.
+
+## Teach KEV from saved texts
+
+Run `docker compose run --rm --build classroom` to teach the [first](examples/lessons/english-01.txt) and [second](examples/lessons/english-02.txt) English books. The offline worker saves a separate SQLite learner, logs its decisions, and skips previously learned passages on restart. [Teaching KEV](docs/teaching-kev.md) covers adding passages, replaying the saved comparisons, the hard simulations and the measured limits.
 
 ## Proposed architecture
 
@@ -46,7 +56,7 @@ Outputs go to `online_pattern_results/`. Pattern frequencies are exploratory sig
 
 ## Live actions and delayed feedback
 
-Supply optional `goal` and `actions` fields on a live observation to let KEV choose an action label. Rate a specific decision in the panel or via `POST /api/live/feedback`. The [live decision guide](docs/live-pathway-learning.md#outcome-driven-decisions-in-the-live-model) describes decision IDs, episode boundaries, planning, skill reuse and the role of reward in learning.
+Supply optional `goal` and `actions` fields on a live observation to let KEV choose an action label. Rate the immediate effect of a decision from −1 to +1 in the panel or via `POST /api/live/feedback`. Use `reset_context: true` on the first observation of a new episode. KEV can revise skill credit after late ratings, reuse a route in a similar situation and combine learned arithmetic expressions into sensor forecasts. The [live decision guide](docs/live-pathway-learning.md#outcome-driven-decisions-in-the-live-model) describes decision IDs, episode boundaries, planning, skill reuse and the role of reward in learning.
 
 ## Model-ID pattern learning
 
@@ -280,3 +290,53 @@ comparison and the remaining limits of this approach.
 The [arithmetic room series](experiments/arithmetic-room/README.md) tests learned products, quotients, nested expressions and cue-dependent readouts during a switch-and-object navigation task. It includes paired dependency controls, room mechanics and a failure log.
 
 The [continuous workshop](experiments/continuous-workshop/README.md) scores actions and arithmetic outputs from cold start through instruction, hidden-information, memory and control-reversal tasks while learning remains enabled on every step.
+
+### Watch KEV in the room
+
+Open [Room challenges](http://127.0.0.1:8000/arena) on the Docker host. Run one challenge or the full 60-episode suite. Once the run completes, click a score card and pick an episode. Use Play, the arrows or the timeline to inspect every action. The gold outline is visible only to the viewer.
+
+The dedicated arena uses LiveEngine with practice memory in `/data/arena/context.sqlite3`. The previous `learner.sqlite3` and saved reports remain available for comparison. The first practice run uses new memory. Its finite runs operate independently of the main live session. Each decision receives a scene, normalized position, available actions and any cue currently revealed. The evaluator applies the action and supplies immediate feedback. Hidden cues require waiting. Classic navigation uses five positions. Reversal swaps movement controls and Recovery switches them back. Passing requires at least 10 wins in the most recent 12 attempts per challenge.
+
+`POST /api/arena` runs the suite. Add `?challenge=Navigation` to run one room. `GET /api/arena` lists saved reports. Download any run with `GET /api/arena/{id}` or use the panel. Each completed run writes a UTC timestamped JSON file under `/data/arena/` in the persistent Docker volume. Reports include start and end positions, actions, rewards, decision IDs, expected returns and skill IDs. Reports and memory accumulate until removed.
+
+### Layouts and memory
+
+Select the layout in the arena or supply `profile` to `POST /api/arena/live/start`.
+
+| Profile | Track widths | Memory |
+|---|---|---|
+| `classic` | 5 | Original fixed order, shared practice memory |
+| `varied` | 5, 7, 9 | Shuffled trials and action menus, shared practice memory |
+| `transfer` | 6, 8, 10 | Separate learning copy for each run |
+
+Varied and transfer runs use the optional integer `seed` to reproduce the layout sequence. Leaving it blank generates a seed and saves it in the report. The widths cycle in shuffled groups of three. Each suite cycle keeps geometry consistent across control changes. The cue vocabulary stays the same. The learner receives visual spacing, normalized position and the current cue when visible. The viewer alone sees the target, action advice and mapping.
+
+Transfer runs save their learning in `/data/arena/{id}-transfer.sqlite3`. They start from the current practice database if one exists, otherwise from empty memory. New experience stays in the copy. Learning continues throughout, so later scores include adaptation within the transfer run. The panel reports the starting condition. Each copy requires additional disk space.
+
+Room feedback marks completed episodes. KEV uses retained signals, observed control effects and prior returns when selecting actions. The panel displays cue retention, exploration and replay. It also breaks down wins by target side and shows how often the most common second action occurred while KEV was between endpoints. That breakdown works with earlier saved traces too.
+
+### Live long runs
+
+The panel now starts a background job via `POST /api/arena/live/start?episodes=60000`. The total is across rooms, alternating 12-episode blocks. Each full cycle uses 60 episodes. For one room add `&challenge=Navigation`. The browser samples the latest decision every 250 ms and can skip frames. Correct actions use the visible cue, shortest route and current controls, solely for the viewer.
+
+Closing the browser leaves learning active. Use the panel to pause at the next episode boundary, resume or stop. Server restarts interrupt the job. Check `GET /api/arena/live/status` for progress. The JSON summary updates every 12 episodes and keeps the latest 12 per challenge. Counts are cumulative and checkmarks refer to those latest 12. Download the complete action history from `/api/arena/{id}/trace` (one JSON object per episode). The dedicated arena rotates its internal event journal and commits a learner checkpoint and trace record after every episode. Runs stop below 1 GiB available space. The synchronous API above remains available for short batches.
+
+The arena's **Learning progress** table tracks each challenge independently within the selected run. It compares the latest 120 attempts with the first 120 and preceding 120 by default. Choose 12, 600 or 1,200 to adjust sensitivity. With fewer than two windows it withholds trend labels. Stable means a change smaller than five percentage points in either direction. These descriptive changes do not demonstrate transfer to unfamiliar rooms. The chart samples up to 60 rolling windows. Live results use the completed episode records from `GET /api/arena/{id}/outcomes?offset=0`. Pass the returned byte offset to fetch only new outcomes.
+
+### Adaptive learning and recovery
+
+KEV scores task completion separately from efficiency. A live action client can send `"terminal": true, "success": true` with a negative final cost. The [decision guide](docs/live-pathway-learning.md#how-a-decision-changes-the-model) describes terminal credit, reusable relationships, reflection and work allocation. The live journal reports the evidence behind the allocation. The room view displays the resulting budgets, completion score, steps per win and memory that lasted beyond its default lifetime. Its first-encounter table compares wins on previously unseen opening states with repeats. Both groups continue learning during the episode. A first encounter can still use experience from similar observations.
+
+The five work budgets share a pool controlled by `PATTERN_LAB_WORK_SHARES` (default 80, range 40–160). Changing the pool changes search limits, retention and credit chunk size. Longer linked episodes receive additional credit passes. The live journal records `credit_progress` events and the panel shows the number of pending episodes. Docker CPU and memory limits still apply. Larger budgets can increase latency and storage use. Background arena runs save the pool size for recovery.
+
+To resume the latest stopped, interrupted or errored adaptive run, select **Resume saved run** or send `POST /api/arena/{id}/resume`. The private arena database commits model changes, the sensory snapshot, the decision generator's random state, replay position and an episode record together. Recovery regenerates the JSONL export and totals from the committed journal before continuing. An unfinished episode is discarded. The journal takes extra disk space. Starting a newer run ends the earlier run's resume eligibility. Historical reports remain readable. The synchronous short-run endpoint has no resume control.
+
+### Comparing classic room runs
+
+Download the two full episode traces from the arena. Compare equal prefixes from runs that started with the same memory condition and work budget. The checker verifies episode order, observations at the start, targets and available actions. The trace alone cannot prove that both learners started with empty memory. Check the run metadata for `warm_start`, `learning`, `profile` and `work_shares`.
+
+```bash
+python -m examples.compare_room_runs before.jsonl after.jsonl --episodes 3000
+```
+
+The [classic room comparison](experiments/classic-room-comparison.json) includes the matched run totals and shorter checks with different decision seeds. Count a rotation as successful when every room reaches at least 10 wins in its 12 attempts. Use both win rate and steps per win to spot costly detours. The [decision guide](docs/live-pathway-learning.md#how-exploration-changes-with-experience) explains when KEV reduces exploration, declines a proposed switch or discounts a route that led back to the same observation.

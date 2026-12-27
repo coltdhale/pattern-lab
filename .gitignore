@@ -7,3 +7,5 @@ data/
 results/
 *.db
 *.sqlite*
+/library/books/
+*.kev

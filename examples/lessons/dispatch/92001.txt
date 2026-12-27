@@ -1,0 +1,184 @@
+Mara likes the rope.
+
+Lina carries the toy.
+
+The toy goes to Dover.
+
+The rope goes to Dijon.
+
+Zed carries the brush.
+
+The harp goes to Perth.
+
+Milo carries the rope.
+
+The code for Tunis is L7.
+
+Mara carries the cup.
+
+Zed likes the box.
+
+The phone goes to Bern.
+
+Wei likes the key.
+
+The box goes to Tunis.
+
+The book goes to Pisa.
+
+Jae carries the book.
+
+The code for Pisa is C7.
+
+The code for Lima is A9.
+
+Milo likes the brush.
+
+The brush goes to Ghent.
+
+Yuri carries the box.
+
+The code for Perth is F3.
+
+Rae likes the cup.
+
+Dan carries the key.
+
+The code for Dijon is P5.
+
+The code for Ghent is E6.
+
+Jo carries the harp.
+
+Dan likes the book.
+
+The scarf goes to Oslo.
+
+The cup goes to Lima.
+
+The key goes to Leeds.
+
+Jae likes the harp.
+
+Yuri likes the scarf.
+
+Rae carries the phone.
+
+The code for Leeds is G8.
+
+The code for Dover is J4.
+
+The code for Oslo is B2.
+
+Jo likes the toy.
+
+Lina likes the phone.
+
+Wei carries the scarf.
+
+The code for Bern is N9.
+
+Which destination for Jo?
+Perth
+
+Where should Jo go?
+Jo should travel to Perth.
+
+Who carries the phone?
+Rae
+
+Announce key for Dan.
+Dan will receive the key.
+
+What does Jae carry?
+Jae carries the book.
+
+Where should Rae go?
+Rae should travel to Bern.
+
+Which destination for Dan?
+Leeds
+
+What does Jo carry?
+Jo carries the harp.
+
+Who carries the toy?
+Lina
+
+Give the routing code for Jae.
+C7
+
+Who carries the book?
+Jae
+
+Which destination for Rae?
+Bern
+
+Where should Jae go?
+Jae should travel to Pisa.
+
+What does Rae carry?
+Rae carries the phone.
+
+Give the routing code for Jo.
+F3
+
+Which destination for Lina?
+Dover
+
+Announce book for Jae.
+Jae will receive the book.
+
+Announce harp for Jo.
+Jo will receive the harp.
+
+Give the routing code for Dan.
+G8
+
+Announce phone for Rae.
+Rae will receive the phone.
+
+Who carries the key?
+Dan
+
+Who carries the harp?
+Jo
+
+Announce toy for Lina.
+Lina will receive the toy.
+
+Give the routing code for Lina.
+J4
+
+What does Lina carry?
+Lina carries the toy.
+
+Give the routing code for Rae.
+N9
+
+What does Dan carry?
+Dan carries the key.
+
+Where should Lina go?
+Lina should travel to Dover.
+
+Which destination for Jae?
+Pisa
+
+Where should Dan go?
+Dan should travel to Leeds.
+
+Where should Dan go?
+Dan should travel to Leeds.
+
+Where should Jae go?
+Jae should travel to Pisa.
+
+Where should Jo go?
+Jo should travel to Perth.
+
+Where should Lina go?
+Lina should travel to Dover.
+
+Where should Rae go?
+Rae should travel to Bern.

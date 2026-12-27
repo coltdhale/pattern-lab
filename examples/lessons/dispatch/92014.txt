@@ -1,0 +1,184 @@
+Milo carries the bag.
+
+The badge goes to Dover.
+
+The code for Ghent is A9.
+
+The code for Bern is K2.
+
+Wei carries the lamp.
+
+Zed carries the badge.
+
+The drum goes to Pisa.
+
+The code for Rome is L7.
+
+Nora carries the rope.
+
+The code for Pisa is E6.
+
+The code for Dover is M1.
+
+The bag goes to Rome.
+
+The rope goes to Riga.
+
+Zed likes the harp.
+
+The cap goes to Bern.
+
+Wei likes the cap.
+
+Lina likes the drum.
+
+Ken carries the key.
+
+Ken likes the bell.
+
+The lamp goes to Ghent.
+
+The code for Cork is G8.
+
+Jae likes the rope.
+
+The code for Lima is F3.
+
+The bell goes to Kyoto.
+
+Tal likes the key.
+
+The book goes to Lima.
+
+Nora likes the bag.
+
+The harp goes to Perth.
+
+Jae carries the drum.
+
+Eli carries the harp.
+
+The code for Kyoto is N9.
+
+The code for Perth is H5.
+
+Asha carries the book.
+
+Lina carries the bell.
+
+The key goes to Cork.
+
+Eli likes the lamp.
+
+Tal carries the cap.
+
+Milo likes the book.
+
+The code for Riga is C7.
+
+Asha likes the badge.
+
+Which destination for Wei?
+Ghent
+
+Who carries the lamp?
+Wei
+
+Which destination for Eli?
+Perth
+
+What does Zed carry?
+Zed carries the badge.
+
+Where should Wei go?
+Wei should travel to Ghent.
+
+Who carries the badge?
+Zed
+
+Who carries the cap?
+Tal
+
+Give the routing code for Eli.
+H5
+
+Announce book for Asha.
+Asha will receive the book.
+
+Where should Asha go?
+Asha should travel to Lima.
+
+Announce lamp for Wei.
+Wei will receive the lamp.
+
+Give the routing code for Zed.
+M1
+
+Who carries the book?
+Asha
+
+Which destination for Tal?
+Bern
+
+Announce cap for Tal.
+Tal will receive the cap.
+
+Announce harp for Eli.
+Eli will receive the harp.
+
+Which destination for Asha?
+Lima
+
+Who carries the harp?
+Eli
+
+Which destination for Zed?
+Dover
+
+What does Asha carry?
+Asha carries the book.
+
+Where should Zed go?
+Zed should travel to Dover.
+
+Give the routing code for Wei.
+A9
+
+What does Tal carry?
+Tal carries the cap.
+
+What does Eli carry?
+Eli carries the harp.
+
+Where should Eli go?
+Eli should travel to Perth.
+
+Give the routing code for Tal.
+K2
+
+Where should Tal go?
+Tal should travel to Bern.
+
+What does Wei carry?
+Wei carries the lamp.
+
+Give the routing code for Asha.
+F3
+
+Announce badge for Zed.
+Zed will receive the badge.
+
+Where should Asha go?
+Asha should travel to Lima.
+
+Where should Zed go?
+Zed should travel to Dover.
+
+Where should Eli go?
+Eli should travel to Perth.
+
+Where should Wei go?
+Wei should travel to Ghent.
+
+Where should Tal go?
+Tal should travel to Bern.

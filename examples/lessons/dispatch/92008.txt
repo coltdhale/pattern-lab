@@ -1,0 +1,184 @@
+The code for Lima is M1.
+
+The code for Ghent is Q6.
+
+The code for Bern is L7.
+
+Yuri likes the toy.
+
+The book goes to Graz.
+
+Zed likes the rope.
+
+The lamp goes to Ghent.
+
+The bell goes to Rome.
+
+Yuri carries the cup.
+
+The drum goes to Cork.
+
+The code for Perth is J4.
+
+The code for Graz is N9.
+
+The scarf goes to Leeds.
+
+Rae carries the book.
+
+Rae likes the key.
+
+The code for Cork is G8.
+
+The key goes to Bern.
+
+Lina carries the toy.
+
+Dan likes the bag.
+
+Milo carries the drum.
+
+The rope goes to Perth.
+
+The toy goes to Riga.
+
+Wei likes the scarf.
+
+Wei carries the bell.
+
+The code for Dover is B2.
+
+Lina likes the lamp.
+
+Dan carries the key.
+
+The code for Leeds is P5.
+
+Milo likes the bell.
+
+Jo carries the rope.
+
+Jo likes the cup.
+
+The code for Riga is A9.
+
+Bea likes the drum.
+
+Tal carries the scarf.
+
+The bag goes to Dover.
+
+Zed carries the bag.
+
+Bea carries the lamp.
+
+The code for Rome is D1.
+
+Tal likes the book.
+
+The cup goes to Lima.
+
+Which destination for Rae?
+Graz
+
+Give the routing code for Rae.
+N9
+
+Which destination for Milo?
+Cork
+
+Announce book for Rae.
+Rae will receive the book.
+
+Where should Milo go?
+Milo should travel to Cork.
+
+Who carries the bell?
+Wei
+
+What does Wei carry?
+Wei carries the bell.
+
+Where should Tal go?
+Tal should travel to Leeds.
+
+Announce bell for Wei.
+Wei will receive the bell.
+
+Who carries the book?
+Rae
+
+Which destination for Tal?
+Leeds
+
+Give the routing code for Bea.
+Q6
+
+Where should Bea go?
+Bea should travel to Ghent.
+
+Who carries the scarf?
+Tal
+
+Announce lamp for Bea.
+Bea will receive the lamp.
+
+Where should Rae go?
+Rae should travel to Graz.
+
+What does Tal carry?
+Tal carries the scarf.
+
+Which destination for Bea?
+Ghent
+
+Give the routing code for Milo.
+G8
+
+Announce scarf for Tal.
+Tal will receive the scarf.
+
+What does Rae carry?
+Rae carries the book.
+
+Who carries the drum?
+Milo
+
+What does Milo carry?
+Milo carries the drum.
+
+Give the routing code for Tal.
+P5
+
+Who carries the lamp?
+Bea
+
+Give the routing code for Wei.
+D1
+
+Where should Wei go?
+Wei should travel to Rome.
+
+Which destination for Wei?
+Rome
+
+Announce drum for Milo.
+Milo will receive the drum.
+
+What does Bea carry?
+Bea carries the lamp.
+
+Where should Bea go?
+Bea should travel to Ghent.
+
+Where should Milo go?
+Milo should travel to Cork.
+
+Where should Wei go?
+Wei should travel to Rome.
+
+Where should Tal go?
+Tal should travel to Leeds.
+
+Where should Rae go?
+Rae should travel to Graz.

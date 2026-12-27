@@ -1,0 +1,184 @@
+Ken likes the harp.
+
+The code for Perth is D1.
+
+Jae likes the cap.
+
+Asha likes the bell.
+
+The code for Riga is N9.
+
+The code for Kyoto is B2.
+
+The rope goes to Kyoto.
+
+The code for Graz is G8.
+
+The brush goes to Bonn.
+
+Zed likes the lamp.
+
+Milo likes the rope.
+
+Yuri likes the brush.
+
+The cap goes to Rome.
+
+Eli likes the phone.
+
+The code for Pisa is C7.
+
+The lamp goes to Pisa.
+
+The code for Bonn is H5.
+
+Rae carries the cup.
+
+The cup goes to Bern.
+
+Wei carries the cap.
+
+Ken carries the bell.
+
+The harp goes to Ghent.
+
+The code for Leeds is J4.
+
+Tal carries the rope.
+
+Wei likes the box.
+
+Milo carries the lamp.
+
+Rae likes the scarf.
+
+Asha carries the brush.
+
+Yuri carries the phone.
+
+The code for Bern is K2.
+
+Eli carries the box.
+
+The box goes to Riga.
+
+Tal likes the cup.
+
+The bell goes to Perth.
+
+The scarf goes to Graz.
+
+The code for Ghent is P5.
+
+Jae carries the scarf.
+
+The code for Rome is A9.
+
+Zed carries the harp.
+
+The phone goes to Leeds.
+
+Where should Jae go?
+Jae should travel to Graz.
+
+Announce phone for Yuri.
+Yuri will receive the phone.
+
+Where should Wei go?
+Wei should travel to Rome.
+
+Who carries the box?
+Eli
+
+Who carries the cap?
+Wei
+
+What does Yuri carry?
+Yuri carries the phone.
+
+What does Jae carry?
+Jae carries the scarf.
+
+Announce scarf for Jae.
+Jae will receive the scarf.
+
+Give the routing code for Yuri.
+J4
+
+Who carries the phone?
+Yuri
+
+What does Asha carry?
+Asha carries the brush.
+
+Where should Eli go?
+Eli should travel to Riga.
+
+Which destination for Jae?
+Graz
+
+Who carries the scarf?
+Jae
+
+Announce box for Eli.
+Eli will receive the box.
+
+What does Eli carry?
+Eli carries the box.
+
+Who carries the brush?
+Asha
+
+Which destination for Eli?
+Riga
+
+Which destination for Wei?
+Rome
+
+Which destination for Yuri?
+Leeds
+
+Give the routing code for Asha.
+H5
+
+Give the routing code for Wei.
+A9
+
+Give the routing code for Eli.
+N9
+
+Where should Yuri go?
+Yuri should travel to Leeds.
+
+Where should Asha go?
+Asha should travel to Bonn.
+
+What does Wei carry?
+Wei carries the cap.
+
+Give the routing code for Jae.
+G8
+
+Announce cap for Wei.
+Wei will receive the cap.
+
+Which destination for Asha?
+Bonn
+
+Announce brush for Asha.
+Asha will receive the brush.
+
+Where should Jae go?
+Jae should travel to Graz.
+
+Where should Wei go?
+Wei should travel to Rome.
+
+Where should Eli go?
+Eli should travel to Riga.
+
+Where should Yuri go?
+Yuri should travel to Leeds.
+
+Where should Asha go?
+Asha should travel to Bonn.

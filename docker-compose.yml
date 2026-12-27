@@ -1,9 +1,58 @@
 services:
+  resident:
+    profiles: [resident]
+    build:
+      context: .
+      dockerfile: Dockerfile.resident
+    network_mode: none
+    init: true
+    read_only: true
+    volumes: [lifetime:/data, telemetry:/feed]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 12
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 1.0
+    stop_grace_period: 30s
+    restart: "no"
+    logging:
+      options: {max-size: "2m", max-file: "2"}
+  observer:
+    profiles: [resident]
+    build: ./observer
+    ports: ["127.0.0.1:8014:8000"]
+    networks: [view]
+    volumes: [telemetry:/feed:ro]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 8
+    mem_limit: 96m
+    cpus: 0.25
+    restart: unless-stopped
+  classroom:
+    profiles: [lessons]
+    build: .
+    init: true
+    entrypoint: ["python", "-m", "examples.replay_lessons", "--memory", "/data/student.sqlite3"]
+    command: ["examples/lessons/english-01.txt", "examples/lessons/english-02.txt"]
+    network_mode: none
+    volumes: [classroom-data:/data]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,noexec,nosuid,nodev"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    restart: "no"
   pattern-lab:
     build: .
     init: true
     environment:
       PATTERN_LAB_DB: /data/patterns.sqlite3
+      PATTERN_LAB_WORK_SHARES: ${PATTERN_LAB_WORK_SHARES:-80}
       PATTERN_LAB_OLLAMA_URL: http://ollama-gateway:8080
       PATTERN_LAB_OLLAMA_MODEL: qwen2.5:0.5b
     volumes: [pattern-data:/data]
@@ -43,8 +92,12 @@ services:
     cpus: 0.5
     networks: [lab, egress]
 networks:
+  view: {}
   lab: {internal: true}
   egress: {}
   panel-access: {}
 volumes:
+  lifetime:
+  telemetry:
   pattern-data:
+  classroom-data:

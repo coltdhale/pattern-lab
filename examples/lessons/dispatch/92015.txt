@@ -1,0 +1,184 @@
+The code for Dijon is E6.
+
+Milo carries the book.
+
+Jo likes the drum.
+
+Asha carries the key.
+
+The bell goes to Kyoto.
+
+Eli carries the harp.
+
+Zed carries the badge.
+
+Dan carries the cup.
+
+The code for Kyoto is P5.
+
+Yuri likes the harp.
+
+The cup goes to Tunis.
+
+The badge goes to Graz.
+
+The code for Perth is B2.
+
+Dan likes the toy.
+
+The book goes to Leeds.
+
+Wei carries the bell.
+
+The toy goes to Ghent.
+
+The code for Leeds is G8.
+
+The code for Bonn is C7.
+
+Milo likes the badge.
+
+The brush goes to Bonn.
+
+The drum goes to Dijon.
+
+The code for Lima is N9.
+
+Yuri carries the toy.
+
+The code for Tunis is K2.
+
+The code for Graz is J4.
+
+Zed likes the bell.
+
+Mara carries the brush.
+
+Mara likes the cup.
+
+The box goes to Lima.
+
+Asha likes the box.
+
+Jo carries the box.
+
+Wei likes the brush.
+
+Eli likes the key.
+
+Rae carries the drum.
+
+The code for Oslo is M1.
+
+The code for Ghent is D1.
+
+The key goes to Oslo.
+
+Rae likes the book.
+
+The harp goes to Perth.
+
+Which destination for Milo?
+Leeds
+
+What does Mara carry?
+Mara carries the brush.
+
+Announce bell for Wei.
+Wei will receive the bell.
+
+Who carries the bell?
+Wei
+
+What does Wei carry?
+Wei carries the bell.
+
+Announce cup for Dan.
+Dan will receive the cup.
+
+What does Milo carry?
+Milo carries the book.
+
+Give the routing code for Wei.
+P5
+
+Who carries the book?
+Milo
+
+Where should Dan go?
+Dan should travel to Tunis.
+
+Give the routing code for Zed.
+J4
+
+Who carries the cup?
+Dan
+
+Announce badge for Zed.
+Zed will receive the badge.
+
+Who carries the brush?
+Mara
+
+Which destination for Zed?
+Graz
+
+What does Dan carry?
+Dan carries the cup.
+
+Who carries the badge?
+Zed
+
+What does Zed carry?
+Zed carries the badge.
+
+Where should Wei go?
+Wei should travel to Kyoto.
+
+Announce brush for Mara.
+Mara will receive the brush.
+
+Where should Mara go?
+Mara should travel to Bonn.
+
+Which destination for Dan?
+Tunis
+
+Which destination for Mara?
+Bonn
+
+Announce book for Milo.
+Milo will receive the book.
+
+Which destination for Wei?
+Kyoto
+
+Where should Zed go?
+Zed should travel to Graz.
+
+Give the routing code for Milo.
+G8
+
+Give the routing code for Dan.
+K2
+
+Where should Milo go?
+Milo should travel to Leeds.
+
+Give the routing code for Mara.
+C7
+
+Where should Milo go?
+Milo should travel to Leeds.
+
+Where should Zed go?
+Zed should travel to Graz.
+
+Where should Wei go?
+Wei should travel to Kyoto.
+
+Where should Mara go?
+Mara should travel to Bonn.
+
+Where should Dan go?
+Dan should travel to Tunis.

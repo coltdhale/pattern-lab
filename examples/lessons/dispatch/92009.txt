@@ -1,0 +1,184 @@
+The code for Kyoto is F3.
+
+Tal carries the rope.
+
+The code for Leeds is H5.
+
+The cap goes to Kyoto.
+
+Bea carries the badge.
+
+The drum goes to Perth.
+
+The cup goes to Ghent.
+
+The code for Bern is A9.
+
+The bag goes to Graz.
+
+Wei carries the toy.
+
+Mara likes the book.
+
+Tal likes the bell.
+
+The badge goes to Leeds.
+
+Bea likes the toy.
+
+Rae carries the book.
+
+Ken likes the brush.
+
+Ken carries the bell.
+
+The code for Perth is M1.
+
+The code for Cork is N9.
+
+Jo carries the cup.
+
+The rope goes to Bonn.
+
+The bell goes to Rome.
+
+The code for Graz is G8.
+
+The code for Ghent is D1.
+
+Rae likes the cup.
+
+Asha carries the bag.
+
+The book goes to Bern.
+
+Dan carries the brush.
+
+The code for Bonn is P5.
+
+Mara carries the cap.
+
+The toy goes to Cork.
+
+Jo likes the drum.
+
+Milo carries the drum.
+
+The code for Rome is R4.
+
+Wei likes the bag.
+
+Dan likes the badge.
+
+The brush goes to Riga.
+
+Asha likes the cap.
+
+Milo likes the rope.
+
+The code for Riga is E6.
+
+Where should Tal go?
+Tal should travel to Bonn.
+
+Announce brush for Dan.
+Dan will receive the brush.
+
+What does Dan carry?
+Dan carries the brush.
+
+Which destination for Jo?
+Ghent
+
+Announce cup for Jo.
+Jo will receive the cup.
+
+What does Tal carry?
+Tal carries the rope.
+
+Which destination for Dan?
+Riga
+
+Where should Dan go?
+Dan should travel to Riga.
+
+Give the routing code for Tal.
+P5
+
+What does Ken carry?
+Ken carries the bell.
+
+Announce drum for Milo.
+Milo will receive the drum.
+
+What does Jo carry?
+Jo carries the cup.
+
+Which destination for Milo?
+Perth
+
+Give the routing code for Dan.
+E6
+
+Announce rope for Tal.
+Tal will receive the rope.
+
+What does Milo carry?
+Milo carries the drum.
+
+Give the routing code for Milo.
+M1
+
+Who carries the drum?
+Milo
+
+Where should Jo go?
+Jo should travel to Ghent.
+
+Where should Milo go?
+Milo should travel to Perth.
+
+Give the routing code for Ken.
+R4
+
+Who carries the rope?
+Tal
+
+Give the routing code for Jo.
+D1
+
+Where should Ken go?
+Ken should travel to Rome.
+
+Who carries the cup?
+Jo
+
+Who carries the brush?
+Dan
+
+Which destination for Tal?
+Bonn
+
+Announce bell for Ken.
+Ken will receive the bell.
+
+Which destination for Ken?
+Rome
+
+Who carries the bell?
+Ken
+
+Where should Jo go?
+Jo should travel to Ghent.
+
+Where should Milo go?
+Milo should travel to Perth.
+
+Where should Tal go?
+Tal should travel to Bonn.
+
+Where should Ken go?
+Ken should travel to Rome.
+
+Where should Dan go?
+Dan should travel to Riga.

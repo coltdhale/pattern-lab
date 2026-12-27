@@ -1,0 +1,10 @@
+{"seed": 200, "reversed": false, "trials": 100, "without_time": {"wins": 49, "first20": 10, "last20": 10}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 201, "reversed": true, "trials": 100, "without_time": {"wins": 49, "first20": 9, "last20": 10}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 202, "reversed": false, "trials": 100, "without_time": {"wins": 55, "first20": 11, "last20": 12}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 203, "reversed": true, "trials": 100, "without_time": {"wins": 54, "first20": 11, "last20": 13}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 204, "reversed": false, "trials": 100, "without_time": {"wins": 55, "first20": 8, "last20": 12}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 205, "reversed": true, "trials": 100, "without_time": {"wins": 34, "first20": 8, "last20": 7}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 206, "reversed": false, "trials": 100, "without_time": {"wins": 54, "first20": 11, "last20": 10}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 207, "reversed": true, "trials": 100, "without_time": {"wins": 47, "first20": 11, "last20": 7}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 208, "reversed": false, "trials": 100, "without_time": {"wins": 51, "first20": 11, "last20": 11}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
+{"seed": 209, "reversed": true, "trials": 100, "without_time": {"wins": 51, "first20": 11, "last20": 7}, "with_time": {"wins": 98, "first20": 18, "last20": 20}}
