@@ -13,6 +13,7 @@ from .live import LiveEngine
 from .network_view import graph, stats
 from .self_direction import Direction, relations
 from .episodic import EpisodicMemory
+from .prerequisites import Prerequisites
 
 
 def retire_receipts(db, keep=8192):
@@ -164,13 +165,14 @@ class Student:
         self.graph_bytes = 0
         self.database_bytes = stats(self.engine)['bytes']
         self.engine.sensory.elastic = True
-        if variant not in ('reference','context','adaptive','delayed','recall','prospective','intent','masked'):
+        if variant not in ('reference','context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'):
             raise ValueError('Invalid variant')
         self.direction = Direction(db,variant!='context',variant=='delayed') if variant in ('context','adaptive','delayed') else None
-        self.episodic = EpisodicMemory(db) if variant in ('recall','prospective','intent','masked') else None
-        self.prospective = variant in ('prospective','intent','masked')
+        self.episodic = EpisodicMemory(db) if variant in ('recall','prospective','intent','masked','relational','withheld') else None
+        self.prospective = variant in ('prospective','intent','masked','relational','withheld')
         self.intention = variant in ('intent','masked')
-        self.mask_route = variant == 'masked'
+        self.mask_route = variant in ('masked','withheld')
+        self.prerequisites = Prerequisites(db) if variant in ('relational','withheld') else None
         self.episode_previous = {}
         self.explorer = Exploration(db,self.direction)
         self.engine.decisions.exploration['playground'] = self.explorer
@@ -190,12 +192,22 @@ class Student:
         original = inputs
         recalled = []
         trace = None
+        self.explorer.completion_proposal = None
         if self.episodic and inputs.get('symbols'):
             recalled = self.episodic.recall(inputs['symbols'], limit=4)
             additions = []
             route_features = []
             if self.prospective:
-                routes = self.episodic.routes(inputs)
+                routes = []
+                if self.prerequisites:
+                    proposal = self.prerequisites.predict(inputs, stamp[0])
+                    if proposal:
+                        proposal['masked'] = self.mask_route
+                        self.explorer.completion_proposal = proposal
+                        trace = dict(proposal, first=proposal['actions'][0], continued=False,
+                                     length=len(proposal['actions']))
+                else:
+                    routes = self.episodic.routes(inputs)
                 if self.intention:
                     trace = self.episodic.commitment(inputs, routes)
                     routes = [] if self.mask_route else routes[:1]
@@ -247,6 +259,8 @@ class Student:
         if self.episodic:
             result['recall'] = recalled
             if trace:
+                if self.explorer.completion_proposal:
+                    trace.update(self.explorer.completion_proposal)
                 trace['masked'] = self.mask_route
                 trace['followed'] = trace['first'] == d['action']
                 result['route'] = trace

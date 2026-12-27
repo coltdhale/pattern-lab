@@ -125,9 +125,14 @@ def fork(name, branch, variant=None):
     print('Created', project, 'without starting it.')
 
 
-def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False, seconds=None):
+def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False, seconds=None, probes=None, seed=0):
     if save_as and (VAULT/label(save_as)).exists():
         raise FileExistsError(save_as)
+    if probes is not None:
+        if not 1 <= probes <= 140 or not 0 <= seed <= 2147483647 or farm or body or seconds is not None:
+            raise ValueError('Use 1–140 distant probes in the ordinary world with a nonnegative seed')
+        steps = 48 * (probes + 2*((probes+4)//5))
+        history = variant != 'reference'
     if not 1 <= steps <= 10000:
         raise ValueError('Expected 1–10000 choices')
     if seconds is not None and not 0 < seconds <= 604800:
@@ -144,8 +149,8 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
                         '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
                         '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001',
                         '-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
-        if history:
-            if variant not in ('recall','prospective','intent','masked'):
+        if history or probes:
+            if history and variant not in ('recall','prospective','intent','masked','relational','withheld'):
                 raise ValueError('History import requires the recall variant')
             directory = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=VAULT)))
             journal_copy = directory/'actions.jsonl'
@@ -154,6 +159,8 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
             command += ['-v',str(journal_copy)+':/history/actions.jsonl:ro']
         command += ['--entrypoint','python',image,'-B','-m','trial',
                         name,manifest['sha256']['current.kev'],str(steps),variant]
+        if probes:
+            command.extend(['--probes', str(probes), '--seed', str(seed)])
         if farm:
             command.append('--farm')
         if body:
@@ -183,7 +190,8 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
                         dest.write(part)
                         size -= len(part)
             report = json.loads(output.read(1024**2))
-            if (report['choices'] > steps or (seconds is None and report['choices'] != steps)
+            if (report['choices'] > steps or (seconds is None and not probes and report['choices'] != steps)
+                    or (probes and report['probes']['totals']['far']['assigned'] != probes)
                     or report['variant'] != variant):
                 raise ValueError('Trial metadata mismatch')
             capture(save_as,'trial',Path(folder))
@@ -301,11 +309,14 @@ def main():
     branch = commands.add_parser('fork')
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
-    branch.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked'])
+    branch.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
-    run.add_argument('--steps',type=int,default=300)
-    run.add_argument('--variant',choices=['reference','context','adaptive','delayed','recall','prospective','intent','masked'],default='reference')
+    horizon = run.add_mutually_exclusive_group()
+    horizon.add_argument('--steps',type=int,default=300)
+    horizon.add_argument('--probes',type=int,help='Assigned distant requests plus nearby and unseen controls')
+    run.add_argument('--seed',type=int,default=0,help='Paired probe schedule seed')
+    run.add_argument('--variant',choices=['reference','context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'],default='reference')
     run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
     run.add_argument('--body', choices=['restricted', 'control', 'independent', 'reversal'], help='Enable the experimental body')
     run.add_argument('--history', action='store_true', help='Import the parent journal observations into recall')
@@ -326,7 +337,7 @@ def main():
     if args.op == 'shared-trial':
         shared_trial(args.first, args.second, args.steps, args.image, args.save_as, args.resume, args.feed, args.pace, args.messages)
     elif args.op == 'trial':
-        trial(args.name, args.steps, args.variant, args.save_as, args.image, args.farm, args.body, args.history, args.seconds)
+        trial(args.name, args.steps, args.variant, args.save_as, args.image, args.farm, args.body, args.history, args.seconds, args.probes, args.seed)
     elif args.op == 'fork':
         fork(args.name, args.branch, args.variant)
     else:

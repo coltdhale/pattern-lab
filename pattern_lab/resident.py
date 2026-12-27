@@ -166,7 +166,7 @@ def fork(source, parent, digest, variant=None):
     if variant == 'delayed':
         state['with_farm'] = True
     if variant is not None:
-        if variant not in ('context','adaptive','delayed','recall','prospective','intent','masked') or state.get('variant',variant) != variant:
+        if variant not in ('context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld') or state.get('variant',variant) != variant:
             raise ValueError('Start each experiment from the same unmodified parent')
         state['variant'] = variant
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
@@ -519,7 +519,7 @@ def main():
     parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
     parser.add_argument('--parent')
     parser.add_argument('--digest')
-    parser.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked'])
+    parser.add_argument('--variant',choices=['context','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
     args = parser.parse_args()
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

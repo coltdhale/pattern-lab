@@ -6,6 +6,7 @@ from .live_credit import add_clock, credit
 from .live_context import Episodes
 from .live_features import identity
 from .live_world import LiveWorld
+from .prerequisites import apply_forecast
 from .sequence_rules import Prediction
 
 
@@ -147,6 +148,9 @@ class LiveDecisions:
             samples, outcomes, behavior = self.episodes.recent(
                 scope, state, options, visible, depth, menu, matches, history, budget)
             explorer = self.exploration.get(item['stream'])
+            proposal = getattr(explorer, 'completion_proposal', None)
+            if proposal:
+                apply_forecast(proposal, completions)
             curiosity = explorer.bonuses(item, options) if explorer else None
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
