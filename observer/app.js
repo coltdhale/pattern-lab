@@ -1,4 +1,5 @@
 'use strict';
+const farmView=location.pathname==='/farm/';
 const $ = id => document.getElementById(id);
 const set = (id, text) => {$(id).textContent = text};
 const make = (tag, text='') => {const el=document.createElement(tag); el.textContent=text; return el};
@@ -76,7 +77,53 @@ function explainSize(){
     box.append(row);
   }
 }
+function direction(world){
+  const controller=world.controller;
+  $('direction').hidden=!controller;
+  if(!controller)return;
+  set('variant',data.variant==='delayed'?'Delayed outcomes':data.variant==='adaptive'?'Adaptive formulas':'Context only');
+  set('clue',num(controller.contexts)+' saved contexts · Latest prediction cue • '+(world.forecast?.clue||'no prior example'));
+  const banks=$('banks');
+  banks.replaceChildren();
+  $('formulaNote').hidden=data.variant==='context';
+  const later=controller.delayed;
+  if(later)set('formulaNote',num(later.open)+' open plots · '+num(later.settled||0)+' harvests assessed · '+
+    num(later.voting)+' of '+num(later.cues)+' cues currently influence delayed predictions.');
+  for(const [scope,bank] of Object.entries(controller.scopes)){
+    const box=make('div');
+    const [goal]=JSON.parse(scope);
+    box.append(make('h3',goal||'Free exploration'));
+    box.append(make('p',num(bank.created||0)+' created · '+num(bank.retired||0)+' retired · '+num(bank.retained)+' retained'));
+    box.append(make('p',num(bank.voting_formulas)+' formulas voting · '+num(bank.reranked||0)+' ranking changes including learned weights'));
+    const best=bank.leading_formula;
+    if(best){
+      box.append(make('code',best.expression));
+      box.append(make('p','Influence '+best.weight+' · slope '+signed(best.slope)));
+    }else box.append(make('p','No composite has earned a vote yet.'));
+    banks.append(box);
+  }
+}
+function showFarm(world){
+  const farm=world.farm;
+  $('farm').hidden=!farm;
+  if(!farm)return;
+  set('weather',(farm.rain?'Rain':'Dry')+' · '+(world.light?'Day':'Night'));
+  set('supplies',farm.seeds+' seeds · '+farm.water+' water · '+farm.food+' food');
+  const beds=$('beds');beds.replaceChildren();
+  for(const [site,plot] of Object.entries(farm.beds)){
+    const card=make('div');
+    const phase=!plot.planted?'Empty':plot.lost?'Wilted':['Seed','Sprout','Shoot','Flower','Ripe'][plot.growth];
+    card.classList.toggle('here',Number(site)===world.tile);
+    card.append(make('label','Tile '+(Number(site)+1)),make('strong',phase),make('span','Moisture '+plot.moisture+' / 6'));
+    beds.append(card);
+  }
+  const last=farm.last;
+  set('harvest',num(farm.harvests-farm.failures)+' successful harvests in '+num(farm.harvests)+' attempts'+
+     (last?' · Last crop was '+last.stage+' after '+num(last.age)+' choices'+(last.away?' with time away.':'.'):' · No crops collected yet.'));
+}
 function study(world,network){
+  showFarm(world);
+  direction(world);
   const desk=world.library;
   const catalog=desk?.catalog||{};
   const book=catalog[desk?.current];
@@ -97,7 +144,7 @@ function study(world,network){
   const effect=value=>value?.join(' · ')||'no change';
   set('guess',!f?'Waiting for an action':world.action+' · '+(f.correct===null?'first try here':f.correct?'prediction matched':'prediction missed'));
   set('compared',!f?'':(f.correct===null?'':'Expected '+effect(f.expected)+'. ')+
-      'Observed '+effect(world.effect)+'. Learning progress bonus '+f.progress.toFixed(3)+'.');
+      'Observed '+effect(world.effect)+(world.controller?'. Estimated progress ':'. Learning progress bonus ')+f.progress.toFixed(3)+'.');
   set('evidence',network.evaluated==null?'':num(network.evaluated)+' of '+num(network.counts.Pathway||0)+
       ' retained pathways have been scored. Scores can be positive or negative.');
 }
@@ -107,7 +154,8 @@ function update(){
   set('edges',num(n.edges));set('depth','Max depth '+num(n.depth));
   set('decisions',num(c.decisions));set('since',num(d.events)+' in residence');
   set('storage',(c.bytes/1048576).toFixed(1)+' MiB');
-  set('saved',d.saved?'Saved '+time(d.saved)+' UTC':'First cycle in progress');
+  const dbSpace=d.limits?Math.floor((d.limits.database-c.bytes)/1048576)+' MiB free · ':'';
+  set('saved',dbSpace+(d.saved?'Saved '+time(d.saved)+' UTC':'First cycle in progress'));
   set('born','Since '+date(d.born));set('updated','Last signal '+time(d.updated)+' UTC');
   for(const k of ['Room','Timing','Lesson','Chat','Delivery'])score(k);
   set('inventory',num(c.associations)+' association records · '+num(c.candidates)+' unconfirmed rules · '+num(c.archived)+' archived pathways');
@@ -427,7 +475,13 @@ $('download').onclick=()=>{
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 async function read(path){
-  const resp=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  const resp=await fetch((farmView?'/farm':'')+path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(resp.headers.get('X-KEV-Farm')){
+    $('branch').hidden=false;
+    $('branch').href=farmView?'/':'/farm/';
+    set('branch',farmView?'← Main resident':'Farm experiment →');
+    if(farmView)document.querySelector('h1').textContent='Farm experiment';
+  }
   if(!resp.ok)throw Error('Feed not available');
   return [await resp.json(),Date.parse(resp.headers.get('Date'))];
 }

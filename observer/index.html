@@ -16,7 +16,7 @@
 </div></header>
 <main class="shell">
   <div id="alert" hidden></div>
-  <div class="line intro"><h1>Development <em>live</em></h1><span id="clock">—</span></div>
+  <div class="line intro"><h1>Development <em>live</em></h1><a id="branch" hidden></a><span id="clock">—</span></div>
   <div class="metrics">
     <section><label>Time awake</label><strong id="awake">—</strong><small id="born">Resident clock</small></section>
     <section><button id="sizeHelp" title="What counts toward network size?">Network size <span>?</span></button><strong id="size">—</strong><small id="net">Definitions since start</small></section>
@@ -31,6 +31,11 @@
       <span id="stageRoom">Room</span> <span id="stageTiming">Timing</span> <span id="stageLesson">English</span> <span id="stageReview">Review</span>
     </div>
     <div id="task">Waiting for activity</div>
+  </section>
+  <section id="farm" hidden>
+    <div class="line sectionhead"><h2>Garden farm</h2><span class="tag" id="weather"></span><span id="supplies"></span></div>
+    <div id="beds"></div>
+    <div id="harvest"></div>
   </section>
   <div class="primary">
     <section id="habitat">
@@ -97,6 +102,14 @@
       </div>
     </section>
   </div>
+  <section id="direction" hidden>
+    <div class="line sectionhead"><h2>Experimental learner</h2><span class="tag" id="variant"></span></div>
+    <div class="pad">
+      <div id="clue"></div>
+      <div id="banks"></div>
+      <p id="formulaNote">A vote is earned by improving predictions of later rewards. A change in ranking can still lead to a poor outcome.</p>
+    </div>
+  </section>
   <div class="secondary">
     <section id="growth"><div class="line sectionhead"><h2>Network growth</h2><select id="measure" aria-label="Chart metric"><option>Definitions</option><option>Dependencies</option><option>Decisions</option></select></div>
       <div class="chart"><canvas id="plot"></canvas></div><div class="line footer"><span id="range"></span><b id="change"></b></div>

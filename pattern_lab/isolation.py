@@ -4,8 +4,13 @@ import json
 import struct
 
 
-MAX_MEMORY = 128 * 1024**2
+# An in-memory database is also copied during serialization and recovery.
+# The sandbox reserves headroom for those copies. Metadata stays small.
+MAX_MEMORY = 512 * 1024**2
 MAX_REPORT = 2 * 1024**2
+MAX_GRAPH = 8 * 1024**2
+MAX_CHECKPOINT = MAX_REPORT + MAX_MEMORY + 8  # two 4-byte frame headers
+MAX_JOURNAL = 512 * 1024**2
 
 
 def receive(file, limit):

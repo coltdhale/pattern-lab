@@ -1,0 +1,9 @@
+# Optional second read-only feed. The two resident projects share no volumes.
+services:
+  observer:
+    volumes:
+      - farm_telemetry:/farm:ro
+volumes:
+  farm_telemetry:
+    external: true
+    name: kev-farm_telemetry

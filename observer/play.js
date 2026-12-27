@@ -90,7 +90,23 @@ const playView=(()=>{
         const [a,b]=center(id);
         box(a-45,b-33,90,66,8,tile,selected===id?'#ffffff':edge);
         if(s.visited.includes(id))dot(a-34,b-22,3,ink);
-        if(i===0){
+        const plot=s.farm?.beds[id];
+        if(plot){
+          box(a-35,b-23,70,45,7,plot.moisture?'#634f44':'#896644');
+          for(let k=-1;k<=1;k++){
+            const px=a+k*19;
+            path([[px,b-17],[px,b+17]],'#483935',3);
+            if(!plot.planted)continue;
+            const tip=b+9-plot.growth*6,leaf=plot.lost?'#9a8b76':'#90ef94';
+            dot(px,b+10,3,gold);
+            if(plot.growth){
+              path([[px,b+10],[px,tip]],leaf,2);
+              dot(px-3,tip+2,4,leaf);dot(px+4,tip,4,leaf);
+              if(plot.growth>2&&!plot.lost)dot(px,tip-3,5,plot.growth===4?'#ff7c66':'#ffe48a');
+            }
+          }
+          if(plot.moisture)box(a-33,b+16,plot.moisture*11,4,2,'#5ebdfa');
+        }else if(i===0){
           path([[a+24,b+21],[a+30,b+25],[a+35,b+16]],'#386657',2);
         }else if(i===1){
           for(let k=0;k<2;k++)path([[a+15,b+19+k*5],[a+34,b+19+k*5]],edge,2)
@@ -137,6 +153,7 @@ const playView=(()=>{
     const t=selected??s.tile;
     const occupants=Object.entries(s.inhabitants).filter(([,a])=>a.tile===t).map(([k,a])=>k+' holds the '+a.item);
     const contents=Object.entries({...s.items,...s.stations}).filter(([,id])=>id===t).map(([k])=>names[k]||k);
+    if(s.farm?.beds[t])contents.push('Farm bed');
     const info=[s.rooms[zone(t)],'tile '+(t+1),...occupants,...contents];
     if(t===s.tile)info.push(s.detail||'KEV');
     else if(!occupants.length&&!contents.length)info.push(s.visited.includes(t)?'Visited':'Unexplored');

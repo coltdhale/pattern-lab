@@ -159,3 +159,35 @@ class Containment(unittest.TestCase):
                            'confine(); ' + operation)
                 child = subprocess.run([sys.executable, '-B', '-c', program], timeout=5)
                 self.assertEqual(child.returncode, -signal.SIGSYS)
+
+
+class StorageLimits(unittest.TestCase):
+    def test_sqlite_uses_restored_page_size_to_enforce_frame_limit(self):
+        from pattern_lab.resident_worker import configure_database
+        from pattern_lab.isolation import MAX_MEMORY
+        self.assertGreater(MAX_MEMORY, 128 * 1024**2)
+        for page in (1024, 4096, 8192):
+            with self.subTest(page=page), sqlite3.connect(':memory:') as db:
+                self.addCleanup(db.close)
+                db.execute(f'PRAGMA page_size={page}')
+                db.execute('CREATE TABLE example (id INTEGER PRIMARY KEY)')
+                configure_database(db)
+                self.assertEqual(db.execute('PRAGMA max_page_count').fetchone()[0] * page, MAX_MEMORY)
+
+    def test_archive_accepts_larger_images_and_rejects_overflow(self):
+        from ops.lineage import inspect
+        from pattern_lab.isolation import MAX_MEMORY, send
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'sparse.kev'
+            for size in (129 * 1024**2, MAX_MEMORY, MAX_MEMORY + 1):
+                with path.open('wb') as out:
+                    send(out, b'{"version":1}')
+                    out.write(struct.pack('!I', size))
+                    start = out.tell()
+                    out.write(b'SQLite format 3\0')
+                    out.truncate(start + size)
+                if size <= MAX_MEMORY:
+                    self.assertEqual(inspect(path)['version'], 1)
+                else:
+                    with self.assertRaises(ValueError):
+                        inspect(path)

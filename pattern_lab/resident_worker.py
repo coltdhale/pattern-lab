@@ -8,9 +8,10 @@ import sqlite3
 import sys
 
 from .associations import Associations
-from .isolation import confine, encoded, receive, send, MAX_MEMORY, MAX_REPORT
+from .isolation import confine, encoded, receive, send, MAX_MEMORY, MAX_GRAPH
 from .live import LiveEngine
 from .network_view import graph, stats
+from .self_direction import Direction, relations
 
 
 def retire_receipts(db, keep=8192):
@@ -56,7 +57,10 @@ def retire_receipts(db, keep=8192):
 class Exploration:
     """Share exposure across changing memories, lighting and action menus."""
 
-    def __init__(self, db):
+    relations = staticmethod(relations)
+
+    def __init__(self, db, direction=None):
+        self.direction = direction
         self.db = db
         db.execute("""CREATE TABLE IF NOT EXISTS play_exposure (
             context TEXT, action TEXT, visits INTEGER, PRIMARY KEY(context,action))""")
@@ -81,6 +85,8 @@ class Exploration:
         local = counts(self.context(item))
         general = counts('')
         recent = dict(self.db.execute('SELECT action,count(*) FROM play_frames GROUP BY action'))
+        if self.direction:
+            self.direction.prepare(item, options, recent)
         gains = {a: self.progress(fast, slow, n) for a,fast,slow,n in self.db.execute(
             'SELECT action,fast,slow,trials FROM play_predictions WHERE context=?',
             (self.context(item),))}
@@ -144,7 +150,7 @@ class Exploration:
 
 
 class Student:
-    def __init__(self, db):
+    def __init__(self, db, variant='reference'):
         self.events = []
 
         async def publish(event):
@@ -157,7 +163,10 @@ class Student:
         self.graph_bytes = 0
         self.database_bytes = stats(self.engine)['bytes']
         self.engine.sensory.elastic = True
-        self.explorer = Exploration(db)
+        if variant not in ('reference','context','adaptive','delayed'):
+            raise ValueError('Invalid variant')
+        self.direction = Direction(db,variant!='context',variant=='delayed') if variant != 'reference' else None
+        self.explorer = Exploration(db,self.direction)
         self.engine.decisions.exploration['playground'] = self.explorer
         db.execute('CREATE TABLE IF NOT EXISTS play_effects (effect TEXT PRIMARY KEY, encounters INTEGER NOT NULL)')
         db.execute('CREATE TABLE IF NOT EXISTS resident_state (id INTEGER PRIMARY KEY, rng TEXT, cursor INTEGER)')
@@ -172,7 +181,7 @@ class Student:
 
     async def decide(self, inputs, stamp):
         self.stamp = stamp
-        self.engine.sensory.can_expand = (self.graph_bytes < MAX_REPORT * .75 and
+        self.engine.sensory.can_expand = (self.graph_bytes < MAX_GRAPH * .75 and
                                           self.database_bytes < MAX_MEMORY * .75)
         self.events.clear()
         item = await self.engine.submit(**inputs)
@@ -199,7 +208,7 @@ class Student:
             self.engine.decisions.episodes.resume()
         self.last = None
 
-    async def experience(self, effect, task=False, success=None):
+    async def experience(self, effect, task=False, success=None, consequence=None):
         """Separate free exploration from externally verified outcomes."""
         if not self.last or self.last[0] != 'playground':
             raise ValueError('Missing exploration decision')
@@ -209,6 +218,7 @@ class Student:
         nodes = [f.name for f in frame['selected']][:24]
         nodes.extend([n for n in frame['nodes'] if n.startswith('pair/')][:8])
         forecast = self.explorer.observe(effect, nodes)
+        action = frame['decision']['action']
         encounters = 0
         if effect is not None:
             with self.db:
@@ -225,7 +235,12 @@ class Student:
             reward = round((1 / math.sqrt(encounters) if encounters else 0) - .1, 5)
             await self.engine.feedback(*self.last, reward, intrinsic=True)
         self.last = None
-        return dict(reward=reward, encounters=encounters, forecast=forecast)
+        reply = dict(reward=reward, encounters=encounters, forecast=forecast)
+        if self.direction:
+            reply['forecast'] = self.direction.feedback(action, effect, forecast, reward, task, success,
+                                                          self.engine.decisions.episodes.discount,consequence)
+            reply['controller'] = self.direction.summary()
+        return reply
 
     def review(self):
         pathways = self.engine.pathways
@@ -236,6 +251,8 @@ class Student:
 
     def snapshot(self):
         with self.db:
+            if self.direction:
+                self.direction.save()
             self.engine.sensory.checkpoint()
             self.engine.text_stream.save(self.db)
             self.db.execute('INSERT OR REPLACE INTO resident_state VALUES (1,?,?)',
@@ -250,9 +267,36 @@ class Student:
             self.start = end
             self.db.execute('DELETE FROM live_events WHERE id < (SELECT max(id)-256 FROM live_events)')
             retire_receipts(self.db)
+        self.compact()
         image = self.db.serialize()
         self.database_bytes = len(image)
         return image
+
+    def compact(self):
+        """Repack fragmented pages under memory pressure, preserving learned rows."""
+        pages = self.db.execute('PRAGMA page_count').fetchone()[0]
+        size = self.db.execute('PRAGMA page_size').fetchone()[0]
+        if pages * size < min(96 * 1024**2, MAX_MEMORY * .75):
+            return False
+        # Large decision receipts shrink after credit. Include slack inside
+        # used pages to avoid paying for a rebuild when little can be saved.
+        free = self.db.execute('PRAGMA freelist_count').fetchone()[0] * size
+        if self.db.execute("SELECT sqlite_compileoption_used('ENABLE_DBSTAT_VTAB')").fetchone()[0]:
+            free += self.db.execute('SELECT coalesce(sum(unused),0) FROM dbstat').fetchone()[0]
+        if free < pages * size / 4:
+            return False
+        self.db.execute('VACUUM')
+        return True
+
+
+def configure_database(db):
+    db.executescript('PRAGMA temp_store=MEMORY; PRAGMA trusted_schema=OFF;')
+    # The page size comes from the restored SQLite image.
+    page_size = db.execute('PRAGMA page_size').fetchone()[0]
+    pages = MAX_MEMORY // page_size
+    actual = db.execute(f'PRAGMA max_page_count={pages}').fetchone()[0]
+    if actual != pages:
+        raise RuntimeError('Could not enforce database size limit')
 
 
 async def run():
@@ -262,8 +306,8 @@ async def run():
     confine()
     send(sink, b'ready')
     db.deserialize(receive(source, MAX_MEMORY))
-    db.executescript('PRAGMA temp_store=MEMORY; PRAGMA trusted_schema=OFF; PRAGMA max_page_count=32768;')
-    student = Student(db)
+    configure_database(db)
+    student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference')
     engine = student.engine
     await engine.start()
     send(sink, encoded(stats(engine)))
@@ -273,7 +317,8 @@ async def run():
             case 'observe':
                 result = await student.decide(msg['input'], msg['stamp'])
             case 'experience':
-                result = await student.experience(msg['effect'], msg.get('task',False), msg.get('success'))
+                result = await student.experience(msg['effect'], msg.get('task',False), msg.get('success'),
+                                                  msg.get('consequence'))
             case 'rate':
                 await student.rate(*msg['result'])
                 result = True

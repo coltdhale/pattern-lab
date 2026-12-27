@@ -258,7 +258,8 @@ class LiveWorld:
         return max(0., score - immediate) * repeats / (1 + repeats)
 
     def plan(self, scope, state, actions, credit, rng, continuation, matches=None,
-             samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None):
+             samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
+             direction=None, resources=None):
         budget = budget or self.budget
         work = [0]
         moves = self.simulate(scope, state, actions, budget, work)
@@ -394,6 +395,8 @@ class LiveWorld:
             if suggestion and suggestion['dream'] and original and suggestion['utility'] <= original['utility']:
                 suggestion['score'] -= suggestion['dream']['bonus']
                 suggestion.update(dream=None, alternative_from=None)
+        if direction is not None:
+            direction.adjust(scores, scope, resources)
         highest = max(entry['score'] for entry in scores.values())
         chosen = rng.choice([action for action in actions if scores[action]['score'] == highest])
         chosen = self._probe(chosen, scores, behavior, rng)

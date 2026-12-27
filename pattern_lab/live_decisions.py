@@ -151,7 +151,8 @@ class LiveDecisions:
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
-                                           history=history, curiosity=curiosity)
+                                           history=history, curiosity=curiosity,
+                                           direction=getattr(explorer, 'direction', None), resources=resources)
             if explorer:
                 explorer.record(item, action)
             selected = estimates[action]

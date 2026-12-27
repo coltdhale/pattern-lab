@@ -98,3 +98,20 @@ small{font-size:12px;color:var(--muted)}#net,#size,#choice,#inspect i,#change{co
 #shelf,#evidence{font-size:13px;color:var(--muted)}
 #study .tag{color:var(--mint)}
 #request{color:var(--gold);font-size:14px;padding:4px 18px 12px}
+#direction{margin:0 0 16px}
+#direction .sectionhead{flex-wrap:wrap}
+#direction .pad{color:var(--muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+#banks>div{padding:12px;margin:10px 0;border:1px solid var(--border);border-radius:10px}
+#banks h3{font-size:15px;color:#dae6f2;margin:0 0 4px;text-transform:capitalize}
+#banks code{display:block;color:var(--mint);margin-top:7px}
+#branch{font-size:14px;color:var(--mint);text-decoration:none;padding:6px 10px;border:1px solid #28514f;border-radius:8px}
+#farm{margin:0 0 16px}
+#farm .sectionhead,.intro{flex-wrap:wrap}
+#supplies,#harvest,#beds span{font-size:13px;color:var(--muted)}
+#beds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 16px}
+#beds>div{background:#151f2d;border:1px solid var(--border);border-radius:9px;padding:10px 13px;display:grid;gap:5px}
+#beds .here{border-color:var(--mint)}
+#beds strong{color:#b6edb2;font-size:17px}
+#harvest{padding:0 16px 14px}
+@media(max-width:650px){#beds{grid-template-columns:repeat(2,minmax(0,1fr))}#branch{font-size:12px}#farm .sectionhead{gap:6px}}

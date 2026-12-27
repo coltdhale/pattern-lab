@@ -5,6 +5,7 @@ moving through an open door costs the same as moving anywhere else.
 """
 from collections import Counter
 from .library import reading_actions
+from . import farm
 
 WIDTH, HEIGHT = 8, 6
 ROOMS = ('Garden', 'Library', 'Studio', 'Courtyard')
@@ -40,6 +41,8 @@ class Playground:
 
     def advance(self, seconds):
         """Advance the sky and inhabitants from accumulated awake time."""
+        if 'farm' in self.s:
+            farm.advance(self.s['farm'],seconds,HALF_DAY)
         phase = int(seconds // HALF_DAY)
         self.s.update(day=phase//2 + 1, light=phase%2 == 0)
         for name, actor in self.s['inhabitants'].items():
@@ -90,6 +93,8 @@ class Playground:
         actions.extend(key for key, tile in STATIONS.items() if tile == self.s['tile'])
         if self.library and room(self.s['tile']) == 'Library':
             actions.extend(reading_actions(self.s))
+        if 'farm' in self.s:
+            actions.extend(farm.actions(self.s['farm'],str(self.s['tile'])))
         return actions + ['review', 'wait']
 
     def observation(self):
@@ -109,6 +114,8 @@ class Playground:
                    'hand/' + (s['hand'] or 'empty'), 'here/' + (self.at_hand() or 'empty')]
         if self.company():
             symbols.append('near/' + self.company())
+        if 'farm' in s:
+            symbols.extend(farm.symbols(s['farm'],str(tile)))
         if self.library and room(tile) == 'Library' and s['library']['current']:
             symbols.append('book/' + s['library']['current'])
         inputs = dict(stream='playground', sensors=[x/(WIDTH-1),y/(HEIGHT-1),float(s['light'])],
@@ -129,8 +136,15 @@ class Playground:
         effect = None
         request = s.get('request')
         s['delivery'] = None
-        if action in DIRECTIONS:
+        self.consequence = None
+        if 'farm' in s and action in farm.actions(s['farm'],str(tile)):
+            effect, detail, self.consequence = farm.interact(s['farm'],str(tile),action,s['steps']+1)
+        elif action in DIRECTIONS:
             pos, _ = self.neighbor(action)
+            if 'farm' in s:
+                plot = s['farm']['beds'].get(str(tile))
+                if plot and plot['planted']:
+                    plot['away'] = True
             s['tile'] = pos
             s['trail'] = (s['trail'] + [pos])[-12:]
             if pos not in s['visited']:

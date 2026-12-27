@@ -15,10 +15,12 @@ import subprocess
 import sys
 import time
 
-from .isolation import encoded, send, receive, MAX_MEMORY, MAX_REPORT
+from .isolation import (encoded, send, receive, MAX_MEMORY, MAX_REPORT, MAX_GRAPH,
+                        MAX_CHECKPOINT, MAX_JOURNAL)
 from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
+from . import farm
 
 HOME = Path('/data')
 FEED = Path('/feed')
@@ -68,9 +70,9 @@ def check_decision(result, menu):
 
 
 class Worker:
-    def __init__(self, snapshot):
+    def __init__(self, snapshot, variant="reference"):
         self.child = subprocess.Popen(
-            [sys.executable, '-B', '-m', 'pattern_lab.resident_worker'],
+            [sys.executable, '-B', '-m', 'pattern_lab.resident_worker', variant],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             close_fds=True, env={'PYTHONUNBUFFERED':'1', 'PYTHONDONTWRITEBYTECODE':'1'})
         try:
@@ -91,7 +93,7 @@ class Worker:
                 if not data.startswith(b'SQLite format 3\0'):
                     raise ValueError('Invalid snapshot')
                 return data
-            limit = MAX_REPORT if op == 'graph' else 32768
+            limit = MAX_GRAPH if op == 'graph' else 32768
             result = json.loads(receive(self.child.stdout, limit))
             if op == 'rate' and result is not True:
                 raise ValueError('Unexpected feedback response')
@@ -144,18 +146,26 @@ def restore():
         return read_checkpoint(f)
 
 
-def fork(source, parent, digest):
+def fork(source, parent, digest, variant=None):
     if any(p.name != 'owner' for p in HOME.iterdir()):
         raise FileExistsError('A fork needs an empty lifetime volume')
     if not parent or not re.fullmatch('[a-z0-9][a-z0-9-]{0,39}', parent):
         raise ValueError('Invalid parent name')
-    raw = source.read(MAX_REPORT + MAX_MEMORY + 9)
-    if sha256(raw).hexdigest() != digest:
+    raw = source.read(MAX_CHECKPOINT + 1)
+    if len(raw) > MAX_CHECKPOINT or sha256(raw).hexdigest() != digest:
         raise ValueError('Invalid parent digest')
     f = io.BytesIO(raw)
     state, image = read_checkpoint(f)
     if f.read(1) or not image.startswith(b'SQLite format 3\0'):
         raise ValueError('Malformed checkpoint')
+    f.close()
+    del raw
+    if variant == 'delayed':
+        state['with_farm'] = True
+    if variant is not None:
+        if variant not in ('context','adaptive','delayed') or state.get('variant',variant) != variant:
+            raise ValueError('Start each experiment from the same unmodified parent')
+        state['variant'] = variant
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
     state.setdefault('lineage', []).append(entry)
     checkpoint(state, image)
@@ -191,7 +201,9 @@ class Residence:
         if status == 'running':
             self.state['active'] = round(self.active(), 6)
         record = dict(self.state, status=status, updated=time.time(), count=self.count,
-                      revision=self.revision, network=self.network)
+                      revision=self.revision, network=self.network,
+                      limits=dict(database=MAX_MEMORY, graph=MAX_GRAPH),
+                      graph_bytes=len(self.last_graph or b''))
         write(FEED/'live.json', encoded(record))
 
     def refresh_graph(self):
@@ -381,6 +393,9 @@ class Residence:
         s = world.s
         world.advance(self.active() - s['epoch'])
         inputs = world.observation()
+        experiment = self.state.get('variant')
+        if experiment and s.get('request'):
+            inputs['symbols'].append('remaining/'+str(s['request']['due']-s['steps']))
         name = world.company()
         place = f"{room(s['tile'])} · tile {s['tile']+1}"
         if world.at_hand():
@@ -391,11 +406,14 @@ class Residence:
         def result(action):
             effect = world.act(action)
             task = 'goal' in inputs
-            feedback = self.worker.call('experience', effect=effect, task=task, success=s['delivery'])
+            feedback = self.worker.call('experience', effect=effect, task=task, success=s['delivery'],
+                                        consequence=world.consequence)
             reward, encounters = feedback['reward'], feedback['encounters']
             if (type(reward) not in (int, float) or not -1 <= reward <= 1 or
                     type(encounters) is not int or not 0 <= encounters <= s['steps']):
                 raise ValueError('Invalid exploration feedback')
+            if experiment:
+                s['controller'] = feedback['controller']
             forecast = feedback['forecast']
             if (forecast['correct'] is not None and type(forecast['correct']) is not bool
                     or not 0 <= forecast['progress'] <= 1):
@@ -412,7 +430,9 @@ class Residence:
         if s['effect'] and s['effect'][0] == 'reading':
             # Complete the observation before honoring a pending clean stop.
             page = s['library']['excerpt']
-            self.observe('Library', dict(stream='session', text=page, reset_context=True), page)
+            stream = 'book/'+s['library']['current'] if experiment else 'session'
+            self.observe('Library', dict(stream=stream, text=page,
+                                         reset_context=not experiment or event['action']!='next page'), page)
         self.wait(2.)
         if self.stopping:
             return
@@ -432,6 +452,7 @@ class Residence:
 
     def save(self):
         image = self.worker.call('save')
+        self.count['bytes'] = len(image)
         self.state.update(saved=time.time(), active=self.active())
         checkpoint(self.state, image)
 
@@ -444,11 +465,13 @@ class Residence:
         if 'playground' not in self.state:
             self.state['playground'] = dict(create(), epoch=self.active(), discoveries=0)
             self.state['room_number'] = self.state['cycle']
+        if self.state.get('with_farm'):
+            farm.install(self.state['playground'], self.active()-self.state['playground']['epoch'])
         world = Playground(self.state['playground'], Library())
         self.refresh_graph()
         self.publish()
         while not self.stopping:
-            if shutil.disk_usage(HOME).free < 2*1024**3 or (HOME/'actions.jsonl').stat().st_size > 512*1024**2:
+            if shutil.disk_usage(HOME).free < 2*1024**3 or (HOME/'actions.jsonl').stat().st_size > MAX_JOURNAL:
                 raise RuntimeError('Storage reserve reached')
             self.explore(world)
             self.state['cycle'] += 1
@@ -469,7 +492,7 @@ def supervise():
     worker = None
     try:
         state, image = restore()
-        worker = Worker(image)
+        worker = Worker(image, state['variant']) if 'variant' in state else Worker(image)
         del image
         session = Residence(state, worker)
         signal.signal(signal.SIGTERM, session.stop)
@@ -493,11 +516,12 @@ def main():
     parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
     parser.add_argument('--parent')
     parser.add_argument('--digest')
+    parser.add_argument('--variant',choices=['context','adaptive','delayed'])
     args = parser.parse_args()
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.command == 'fork':
-            fork(sys.stdin.buffer, args.parent, args.digest)
+            fork(sys.stdin.buffer, args.parent, args.digest, args.variant)
         elif args.command == 'seed':
             if (HOME/'current.kev').exists():
                 raise SystemExit('A resident already exists')

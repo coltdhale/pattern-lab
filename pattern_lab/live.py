@@ -220,6 +220,9 @@ class LiveEngine:
             with self.db:
                 item = dict(item, timing=self.elapsed.observe(stream, item['stamp']))
         firings = observations(item, activations, occurrences)
+        explorer = self.decisions.exploration.get(stream)
+        if getattr(explorer,'direction',None) is not None:
+            firings = chain(explorer.relations(item.get('symbols')), firings)
         # Rules can fire alongside primitive observations. A firing can be
         # combined, credited or ignored by the ordinary live pathways.
         sequence = text or item.get('symbols')

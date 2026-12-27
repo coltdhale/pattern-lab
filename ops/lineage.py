@@ -12,6 +12,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from pattern_lab.isolation import MAX_MEMORY, MAX_REPORT, MAX_CHECKPOINT, MAX_JOURNAL
+
 VAULT = ROOT / 'data' / 'childhood' / 'checkpoints'
 
 
@@ -38,11 +41,11 @@ def inspect(path):
     # Never open the learner's SQLite database outside its confined worker.
     with path.open('rb') as f:
         size, = struct.unpack('!I', f.read(4))
-        if not 0 < size <= 2*1024**2:
+        if not 0 < size <= MAX_REPORT:
             raise ValueError('Invalid metadata size')
         state = json.loads(f.read(size))
         length, = struct.unpack('!I', f.read(4))
-        if (state['version'] != 1 or not 0 < length <= 128*1024**2
+        if (state['version'] != 1 or not 0 < length <= MAX_MEMORY
                 or f.tell()+length != path.stat().st_size or f.read(16) != b'SQLite format 3\0'):
             raise ValueError('Invalid checkpoint')
     return state
@@ -84,6 +87,7 @@ def capture(name, project=None, source=None):
                 raise ValueError('Journal does not cover checkpoint')
             f.truncate(end)
         manifest = dict(version=1, name=name, source=project or 'resident', saved=state['saved'],
+                        variant=state.get('variant','reference'),
                         lineage=state.get('lineage', []), decisions=state['events'],
                         steps=state.get('playground',{}).get('steps',0),
                         sha256={k:digest(work/k) for k in ('current.kev','actions.jsonl')})
@@ -109,29 +113,63 @@ def verify(name):
     return manifest
 
 
-def fork(name, branch):
+def fork(name, branch, variant=None):
     manifest = verify(name)
     project = 'kev-' + label(branch)
     compose('build','resident',project=project)
     with (VAULT/name/'current.kev').open('rb') as f:
         compose('run','--rm','-T','--no-deps','resident','fork','--parent',name,
-                '--digest',manifest['sha256']['current.kev'],project=project,stdin=f)
+                '--digest',manifest['sha256']['current.kev'],*(['--variant',variant] if variant else []),
+                project=project,stdin=f)
     print('Created', project, 'without starting it.')
 
 
-def trial(name, steps):
+def trial(name, steps, variant, save_as=None, image=None, farm=False):
+    if save_as and (VAULT/label(save_as)).exists():
+        raise FileExistsError(save_as)
+    if not 1 <= steps <= 10000:
+        raise ValueError('Expected 1–10000 choices')
     manifest = verify(name)
-    subprocess.run(['docker','build','-f','Dockerfile.resident','-t','kev-childhood-trial','.'],
-                   cwd=ROOT, stdout=sys.stderr, check=True)
+    if not image:
+        image = subprocess.check_output(['docker','build','-q','-f','Dockerfile.resident','.'],
+                                        cwd=ROOT, text=True).strip()
     with (VAULT/name/'current.kev').open('rb') as source:
-        subprocess.run(['docker','run','-i','--rm','--init','--read-only','--network','none',
+        command = ['docker','run','-i','--rm','--init','--read-only','--network','none',
                         '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
-                        '--memory','768m','--memory-swap','768m','--cpus','1',
+                        '--memory','3g','--memory-swap','3g','--cpus','1',
                         '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
                         '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001',
                         '-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro',
-                        '--entrypoint','python','kev-childhood-trial','-B','-m','trial',
-                        name,manifest['sha256']['current.kev'],str(steps)], check=True, stdin=source)
+                        '--entrypoint','python',image,'-B','-m','trial',
+                        name,manifest['sha256']['current.kev'],str(steps),variant]
+        if farm:
+            command.append('--farm')
+        if not save_as:
+            subprocess.run(command,check=True,stdin=source)
+            return
+        # The container never mounts the host archive. Import only two
+        # size-limited opaque files, with fixed names, after a clean trial.
+        with tempfile.TemporaryDirectory(dir=VAULT) as folder, tempfile.TemporaryFile(dir=VAULT) as output:
+            subprocess.run(command+['--export'], check=True, stdin=source, stdout=output)
+            output.seek(0)
+            for filename, cap in [('current.kev', MAX_CHECKPOINT),
+                                  ('actions.jsonl', MAX_JOURNAL + 1024**2)]:
+                size, = struct.unpack('!I',output.read(4))
+                if not 0 < size <= cap:
+                    raise ValueError('Bad trial export size')
+                with (Path(folder)/filename).open('wb') as dest:
+                    while size:
+                        part = output.read(min(size,1024**2))
+                        if not part:
+                            raise ValueError('Incomplete trial export')
+                        dest.write(part)
+                        size -= len(part)
+            report = json.loads(output.read(1024**2))
+            if report['choices'] != steps or report['variant'] != variant:
+                raise ValueError('Trial metadata mismatch')
+            capture(save_as,'trial',Path(folder))
+            verify(save_as)
+            print(json.dumps(dict(report, snapshot=save_as),indent=2))
 
 
 def main():
@@ -145,14 +183,19 @@ def main():
     branch = commands.add_parser('fork')
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
+    branch.add_argument('--variant',choices=['context','adaptive','delayed'])
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
     run.add_argument('--steps',type=int,default=300)
+    run.add_argument('--variant',choices=['reference','context','adaptive','delayed'],default='reference')
+    run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
+    run.add_argument('--save-as',type=label)
+    run.add_argument('--image',help='Existing resident image for a reproducible comparison')
     args = parser.parse_args()
     if args.op == 'trial':
-        trial(args.name, args.steps)
+        trial(args.name, args.steps, args.variant, args.save_as, args.image, args.farm)
     elif args.op == 'fork':
-        fork(args.name, args.branch)
+        fork(args.name, args.branch, args.variant)
     else:
         print(json.dumps(capture(args.name,args.project) if args.op=='capture'
                          else verify(args.name),indent=2))

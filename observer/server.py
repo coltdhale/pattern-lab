@@ -11,6 +11,12 @@ FILES = {'/': ('index.html', 'text/html; charset=utf-8'),
          '/network.json': ('/feed/network.json','application/json')}
 
 
+if Path('/farm').is_dir():
+    FILES.update({'/farm/':FILES['/'],
+                  '/farm/live.json':('/farm/live.json','application/json'),
+                  '/farm/network.json':('/farm/network.json','application/json')})
+
+
 class Viewer(BaseHTTPRequestHandler):
     def do_GET(self):
         target = FILES.get(urlsplit(self.path).path)
@@ -25,6 +31,8 @@ class Viewer(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header('Content-Type', kind)
+        if '/farm/' in FILES:
+            self.send_header('X-KEV-Farm','1')
         self.send_header('Content-Length', str(len(data)))
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Cache-Control', 'no-store')
