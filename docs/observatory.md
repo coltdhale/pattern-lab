@@ -2,6 +2,25 @@
 
 Open [the observatory on the host](http://127.0.0.1:8014/). It follows one learner over time. The viewer works without a login on the local port, so keep access private. Closing the page, selecting a graph node or pressing **Hold view** leaves KEV running. **Save view** downloads the visible session data and graph. The private learning database stays on the host.
 
+## Relational planner
+
+**27 December 2026.** Both live residents now index their own observations, transitions and settled task results. KEV can infer which relationships were present at successful endings and propose actions using earlier sightings. The proposal adjusts a completion estimate. The regular chooser can still take another action. The farm retains its delayed outcome controller, crops and learned formulas. Both worlds retain their previous rewards and physical rules.
+
+| Live view | Resident decisions at update | Playground observations indexed | Deliveries before update |
+| --- | ---: | ---: | ---: |
+| [Main](http://127.0.0.1:8014/) | 40,068 | 28,617 | 29 / 343 |
+| [Farm](http://127.0.0.1:8014/farm/) | 42,073 | 28,587 | 18 / 290 |
+
+The **Relational planner** panel separates deliveries since the update from lifetime totals. One request can generate many forecasts. Agreement means KEV chose the suggested action. It cannot tell us whether the forecast changed the choice. **Current decision** shows the evidence and estimate for that step. The [delivery tests](http://127.0.0.1:8014/returns/) are recorded comparisons on copies.
+
+### Operator notes for this upgrade
+
+The private archives are named `before-planner-<project>` and `with-planner-<project>` for `kev` and `kev-farm`. The first holds the clean stop. The second holds the same world and journal plus the derived index and planner metadata. The old images have tag `before-ccd8130-rollout`. The normal previous checkpoint rotates on the next save. For recovery after that, restore the named archive into a separate empty project using the [fork instructions](childhood-implementation.md). Preserve later activity before choosing any earlier state.
+
+For another eligible reference or delayed resident, first capture a copy, stage it with `python3 -B ops/promote.py stage SOURCE DESTINATION --image IMAGE`, then try that archive with `ops/lineage.py trial` and variant `relational` or `delayed-relational`. The offline indexer checks the complete chain of journal archives and settled counts. It never runs a decision or assigns credit. A discontinuity or missing parent stops the migration.
+
+After a clean stop, capture again and stage from the new archive using fresh names. Tag the verified image for the Compose project. Run `python3 -B ops/promote.py install DESTINATION --project PROJECT` and `docker compose -p PROJECT up -d --no-deps --no-build resident`. Installation requires the original checkpoint digest, exclusive volume ownership and a clear shutdown lock. Check for advancing decisions and a new save. Future code-only upgrades retain the planner automatically.
+
 ## What the dots count
 
 Click **Network size** for the current breakdown. In **All families**, one colored dot represents one retained definition. A feature that fires a thousand times still counts once. A gray square is a supporting input outside the count. A line is a recorded dependency, including references to supporting inputs. A bright outline marks a reported activation. KEV sends up to 100 activations per observation along with selected rule and skill information.
@@ -128,10 +147,10 @@ docker compose start resident
 
 ## Containment and limits
 
-The resident uses [Docker network mode none](https://docs.docker.com/engine/network/drivers/none/), a read-only root, no host bind mounts during operation, no Docker socket, a non-root account, dropped capabilities, no privilege escalation, one CPU, 768 MiB memory and 12 processes. The model worker loads a default-deny [Linux seccomp filter](https://man7.org/linux/man-pages/man2/seccomp.2.html) before receiving the saved learner. It uses SQLite in memory. Opening files, creating sockets, launching programs and creating child processes are outside its allowed system calls. If the filter cannot load, the session stops.
+The resident uses [Docker network mode none](https://docs.docker.com/engine/network/drivers/none/), a read-only root, no host bind mounts during operation, no Docker socket, a non-root account, dropped capabilities, no privilege escalation, one CPU, 3 GiB memory and 12 processes. The model worker loads a default-deny [Linux seccomp filter](https://man7.org/linux/man-pages/man2/seccomp.2.html) before receiving the saved learner. It uses SQLite in memory. Opening files, creating sockets, launching programs and creating child processes are outside its allowed system calls. If the filter cannot load, the session stops.
 
 A separate supervisor checks menu actions, treats text as data, owns the private files and enforces a 12-second response deadline. Its log includes the actual observation, action, feedback and timing. The observer mounts only the telemetry volume read-only and serves fixed GET routes. It has no commands for KEV. The older API and Ollama experiments remain separate.
 
-The supervisor stops on protocol or storage failures and leaves a persistent lock. The snapshot limit is 128 MiB and the graph message limit is 2 MiB. Between playground choices the supervisor checks for at least 2 GiB free space and stops if the journal exceeds 512 MiB. Archive the private journal securely before replacing it during maintenance. Old decision details are retired after roughly 8,192 decisions, cutting links to retired receipts for continuous streams. Up to 2,048 replay contexts are retained by surprise. Similarity search indexes the most recent 2,048 playground observations. Cue estimates with at most two weighted samples age out after 4,096 decisions. Exact transition records remain available. Skills, weights and the separate action journal survive that cleanup.
+The supervisor stops on protocol or storage failures and leaves a persistent lock. The learner database limit is 512 MiB, the checkpoint metadata limit is 2 MiB and the graph message limit is 8 MiB. Between playground choices the supervisor checks for at least 2 GiB free space and stops if the journal exceeds 512 MiB. Archive the private journal securely before replacing it during maintenance. Old decision details are retired after roughly 8,192 decisions, cutting links to retired receipts for continuous streams. Up to 2,048 replay contexts are retained by surprise. Similarity search indexes the most recent 2,048 playground observations. Cue estimates with at most two weighted samples age out after 4,096 decisions. Exact transition records remain available. Skills, weights and the separate action journal survive that cleanup.
 
 These controls reduce exposure. The [container shares the host kernel](https://docs.docker.com/engine/security/), the supervisor and viewer are trusted components, and telemetry intentionally carries data out. The monitor checks explicit limits and allowed operations. It cannot judge every possible text message or guarantee containment. Keep secrets out of lessons and use a dedicated isolated VM or machine before introducing untrusted code.

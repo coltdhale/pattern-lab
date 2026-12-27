@@ -138,3 +138,4 @@ small{font-size:12px;color:var(--muted)}#net,#size,#choice,#inspect i,#change{co
 .comparison b{text-align:right;font:13px var(--mono)}
 @media(max-width:930px){#returns .secondary{grid-template-columns:1fr}}
 @media(max-width:590px){.comparison{grid-template-columns:1fr auto;gap:6px}.comparison>div{grid-row:2;grid-column:1/-1}#returns .pad{padding:15px}#returns .actions{gap:5px}#returns select{max-width:100%}}
+#planner{margin:16px 0}#planner .pad{font-size:14px}#plannerUse{color:var(--muted);margin:5px 0}#planner .sectionhead{flex-wrap:wrap}

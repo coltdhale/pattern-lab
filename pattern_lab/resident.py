@@ -54,7 +54,7 @@ def write(path, data, durable=False):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    if set(result) not in (required, required | {'anticipation'}, required | {'recall'}, required | {'recall','route'}):
+    if set(result) - {'anticipation'} not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'recall' in result and (not isinstance(result['recall'], list) or len(result['recall']) > 4):
         raise ValueError('Invalid recall sample')
@@ -163,10 +163,10 @@ def fork(source, parent, digest, variant=None):
         raise ValueError('Malformed checkpoint')
     f.close()
     del raw
-    if variant == 'delayed':
+    if variant in ('delayed', 'delayed-relational'):
         state['with_farm'] = True
     if variant is not None:
-        if variant not in ('context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld') or state.get('variant',variant) != variant:
+        if variant not in ('context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld') or state.get('variant',variant) != variant:
             raise ValueError('Start each experiment from the same unmodified parent')
         state['variant'] = variant
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
@@ -267,6 +267,11 @@ class Residence:
                 scores['wins'] += int(success)
                 scores['trials'] += 1
                 scores['recent'] = (scores['recent'] + [int(success)])[-100:]
+        if topic == 'Playground' and 'promotion' in self.state:
+            counters = self.state['promotion']
+            if result.get('route', {}).get('estimate') is not None:
+                counters['forecasts'] += 1
+                counters['agreements'] += int(result['route']['followed'])
         self.report(event, inputs)
         return event
 
@@ -398,7 +403,7 @@ class Residence:
         s = world.s
         world.advance(self.active() - s['epoch'])
         inputs = world.observation()
-        experiment = self.state.get('variant') in ('context', 'elapsed', 'adaptive', 'delayed')
+        experiment = self.state.get('variant') in ('context', 'elapsed', 'adaptive', 'delayed', 'delayed-relational')
         if experiment and s.get('request'):
             inputs['symbols'].append('remaining/'+str(s['request']['due']-s['steps']))
         name = world.company()
@@ -521,7 +526,7 @@ def main():
     parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
     parser.add_argument('--parent')
     parser.add_argument('--digest')
-    parser.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
+    parser.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
     args = parser.parse_args()
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

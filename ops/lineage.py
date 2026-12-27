@@ -125,6 +125,14 @@ def fork(name, branch, variant=None):
     print('Created', project, 'without starting it.')
 
 
+def offline_container():
+    return ['docker','run','-i','--rm','--init','--read-only','--network','none',
+                        '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
+                        '--memory','3g','--memory-swap','3g','--cpus','1',
+                        '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
+                        '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001']
+
+
 def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False,
           seconds=None, probes=None, seed=0, omit_history_symbol=None, load_seed=None,
           recovery_from=None, observed_farm=False, hold_material=None, sampled=False):
@@ -168,17 +176,12 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
     image = subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',image], text=True).strip()
     with ExitStack() as stack:
         source = stack.enter_context((VAULT/name/'current.kev').open('rb'))
-        command = ['docker','run','-i','--rm','--init','--read-only','--network','none',
-                        '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
-                        '--memory','3g','--memory-swap','3g','--cpus','1',
-                        '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
-                        '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001',
-                        '-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
+        command = offline_container() + ['-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
         if omit:
             if not history or not re.fullmatch('[a-zA-Z0-9_-]{1,32}/[a-zA-Z0-9_-]{1,32}', omit):
                 raise ValueError('Mask one historical role/value on a history-enabled copy')
         if history or probes:
-            if history and variant not in ('recall','prospective','intent','masked','relational','withheld'):
+            if history and variant not in ('delayed-relational','recall','prospective','intent','masked','relational','withheld'):
                 raise ValueError('History import requires the recall variant')
             directory = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=VAULT)))
             journal_copy = directory/'actions.jsonl'
@@ -349,14 +352,14 @@ def main():
     branch = commands.add_parser('fork')
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
-    branch.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'])
+    branch.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
     horizon = run.add_mutually_exclusive_group()
     horizon.add_argument('--steps',type=int,default=300)
     horizon.add_argument('--probes',type=int,help='Assigned distant requests plus nearby and unseen controls')
     run.add_argument('--seed',type=int,default=0,help='Paired probe schedule seed')
-    run.add_argument('--variant',choices=['reference','context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'],default='reference')
+    run.add_argument('--variant',choices=['reference','context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'],default='reference')
     run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
     run.add_argument('--observed-farm',action='store_true',help='Present physical harvest effects without signed credit or site IDs')
     run.add_argument('--body', choices=['restricted', 'control', 'independent', 'reversal'], help='Enable the experimental body')

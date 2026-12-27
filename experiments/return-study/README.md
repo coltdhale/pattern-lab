@@ -56,7 +56,7 @@ Repeat with `--seed 1` and fresh snapshot names. Use `--variant reference` for t
 
 ## What would change the conclusion
 
-These tests establish that recorded episodes can guide action in this familiar world. Confirmation needs independent histories, new layouts and controls, longer gaps, misleading sightings, balanced exposures, additional unaffected skills and the paired intervals in the directive. Test whether a witnessed introduction grounds an unfamiliar name, then move the object during uninterrupted play. The longer-term language, social, consolidation and transfer milestones remain open. No experimental policy was promoted.
+These tests establish that recorded episodes can guide action in this familiar world. Confirmation needs independent histories, new layouts and controls, longer gaps, misleading sightings, balanced exposures, additional unaffected skills and the paired intervals in the directive. Test whether a witnessed introduction grounds an unfamiliar name, then move the object during uninterrupted play. The longer-term language, social, consolidation and transfer milestones remain open. These trials ran on disposable copies. The [subsequent live rollout](../../docs/observatory.md#relational-planner) enabled relational planning on both residents. The body and harvest control experiments remain separate.
 
 ## Physical consequences and the farm
 

@@ -165,10 +165,13 @@ class Student:
         self.graph_bytes = 0
         self.database_bytes = stats(self.engine)['bytes']
         self.engine.sensory.elastic = True
+        controller = 'delayed' if variant == 'delayed-relational' else variant
+        if variant == 'delayed-relational':
+            variant = 'relational'
         if variant not in ('reference','context','elapsed','adaptive','delayed','recall','prospective','intent','masked','relational','withheld'):
             raise ValueError('Invalid variant')
-        self.direction = (Direction(db, variant in ('adaptive','delayed'), variant=='delayed', variant=='elapsed')
-                          if variant in ('context','elapsed','adaptive','delayed') else None)
+        self.direction = (Direction(db, controller in ('adaptive','delayed'), controller=='delayed', controller=='elapsed')
+                          if controller in ('context','elapsed','adaptive','delayed') else None)
         self.episodic = EpisodicMemory(db) if variant in ('recall','prospective','intent','masked','relational','withheld') else None
         self.prospective = variant in ('prospective','intent','masked','relational','withheld')
         self.intention = variant in ('intent','masked')
@@ -374,10 +377,14 @@ async def run():
     source, sink = sys.stdin.buffer, sys.stdout.buffer
     db = sqlite3.connect(':memory:')
     db.execute('SELECT randomblob(8)').fetchone()
+    if sys.argv[1:] == ['index']:
+        from .promotion import index_memory
     confine()
     send(sink, b'ready')
     db.deserialize(receive(source, MAX_MEMORY))
     configure_database(db)
+    if sys.argv[1:] == ['index']:
+        return index_memory(db, source, sink)
     student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference')
     engine = student.engine
     await engine.start()

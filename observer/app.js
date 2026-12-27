@@ -81,7 +81,7 @@ function direction(world){
   const controller=world.controller;
   $('direction').hidden=!controller;
   if(!controller)return;
-  set('variant',data.variant==='delayed'?'Delayed outcomes':data.variant==='adaptive'?'Adaptive formulas':data.variant==='elapsed'?'Context and elapsed time':'Context only');
+  set('variant',['delayed','delayed-relational'].includes(data.variant)?'Delayed outcomes':data.variant==='adaptive'?'Adaptive formulas':data.variant==='elapsed'?'Context and elapsed time':'Context only');
   set('clue',num(controller.contexts)+' saved contexts · Latest prediction cue • '+(world.forecast?.clue||'no prior example'));
   const banks=$('banks');
   banks.replaceChildren();
@@ -159,6 +159,18 @@ function study(world,network){
 }
 function update(){
   const d=data,n=d.network,c=d.count;
+  const p=d.promotion;
+  $('planner').hidden=!p;
+  if(p){
+    set('plannerMode',d.variant==='delayed-relational'?'Recall + delayed outcomes':'Recall + planning');
+    set('plannerHistory',num(p.observations)+' past observations indexed at decision '+num(p.decisions)+'.');
+    set('plannerUse',num(p.forecasts)+' action forecasts since the update · '+num(p.agreements)+' matched KEV’s choice.');
+    const score=d.scores.Delivery;
+    const trials=(score?.trials||0)-p.endings;
+    const wins=(score?.wins||0)-p.wins;
+    set('plannerDeliveries','Deliveries before update '+num(p.wins)+' / '+num(p.endings)+' · Since update '+
+      (trials?num(wins)+' / '+num(trials):'no completed requests yet'));
+  }
   set('size',num(n.total));set('net',signed(n.total-d.baseline)+' since start');
   set('edges',num(n.edges));set('depth','Max depth '+num(n.depth));
   set('decisions',num(c.decisions));set('since',num(d.events)+' in residence');
