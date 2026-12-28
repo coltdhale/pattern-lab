@@ -45,6 +45,12 @@ class Beliefs:
             CREATE TABLE IF NOT EXISTS belief_outcomes (
                 state INTEGER, action TEXT, n INTEGER, total REAL, stopped INTEGER,
                 squared REAL, PRIMARY KEY(state,action));
+            CREATE TABLE IF NOT EXISTS belief_shared_outcomes (
+                scope TEXT, observation TEXT, action TEXT, n INTEGER, total REAL,
+                PRIMARY KEY(scope,observation,action));
+            CREATE TABLE IF NOT EXISTS belief_cue_outcomes (
+                scope TEXT, cue TEXT, action TEXT, n INTEGER, total REAL,
+                PRIMARY KEY(scope,cue,action));
             CREATE TABLE IF NOT EXISTS belief_accounts (
                 state INTEGER, action TEXT, result REAL, source TEXT, n INTEGER,
                 first INTEGER, last INTEGER, PRIMARY KEY(state,action,result,source));
@@ -177,11 +183,54 @@ class Beliefs:
     def values(self, key):
         if key == UNKNOWN:
             return {}
-        return {a: total/n for a,n,total in self.db.execute(
+        state = self.db.execute('SELECT scope,observation FROM belief_states WHERE id=?',
+                                (key,)).fetchone()
+        if not state:
+            return {}
+        scope, observation = state
+        cues = self.features(str(key))[0]
+        shared = {a: (n, total) for a,n,total in self.db.execute(
+            'SELECT action,n,total FROM belief_shared_outcomes WHERE scope=? AND observation=?',
+            (scope, observation))}
+        cue_prior = {}
+        for cue in cues[:16]:
+            for action, n, total in self.db.execute(
+                    'SELECT action,n,total FROM belief_cue_outcomes WHERE scope=? AND cue=?',
+                    (scope, cue)):
+                if n < 3:
+                    continue
+                # Use the strongest single cue. Correlated firings from the
+                # same observation cannot masquerade as independent evidence.
+                if n > cue_prior.get(action, (0, 0.))[0]:
+                    cue_prior[action] = (n, total)
+        local = {a: (n,total) for a,n,total in self.db.execute(
             'SELECT action,n,total FROM belief_outcomes WHERE state=?', (key,))}
+        result = {}
+        for action in local.keys() | shared.keys() | cue_prior.keys():
+            n, total = local.get(action, (0, 0.))
+            shared_n, shared_total = shared.get(action, (0, 0.))
+            if not shared_n:
+                shared_n, shared_total = cue_prior.get(action, (0, 0.))
+            # The shared estimate is a prior. A frequently visited exact
+            # state can override it, and unrelated observations never mix.
+            strength = min(4., shared_n / (1 + shared_n))
+            prior = shared_total / shared_n if shared_n else 0.
+            result[action] = (total + strength * prior) / (n + strength) if n + strength else 0.
+        return result
 
     def rate(self, situation, decision, action, reward, terminal, source):
         z = situation['state']
+        context = self.db.execute('SELECT scope,observation FROM belief_states WHERE id=?',
+                                  (z,)).fetchone()
+        if context:
+            self.db.execute("""INSERT INTO belief_shared_outcomes VALUES (?,?,?,1,?)
+                ON CONFLICT(scope,observation,action) DO UPDATE SET
+                n=n+1,total=total+excluded.total""", (*context, action, reward))
+            cues = self.features(str(z))[0]
+            self.db.executemany("""INSERT INTO belief_cue_outcomes VALUES (?,?,?,1,?)
+                ON CONFLICT(scope,cue,action) DO UPDATE SET
+                n=n+1,total=total+excluded.total""",
+                ((context[0], cue, action, reward) for cue in dict.fromkeys(cues[:16])))
         self.db.execute("""INSERT INTO belief_outcomes VALUES (?,?,1,?,?,?)
             ON CONFLICT(state,action) DO UPDATE SET n=n+1,total=total+excluded.total,
             stopped=stopped+excluded.stopped,squared=squared+excluded.squared""",

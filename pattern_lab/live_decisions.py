@@ -178,6 +178,17 @@ class LiveDecisions:
             proposal = getattr(explorer, 'completion_proposal', None)
             if proposal:
                 apply_forecast(proposal, completions)
+            intention = None
+            if proposal and item.get('goal') and proposal['actions'][0] in options:
+                target = sorted(s for s in item.get('symbols', ())
+                                if s.startswith(('wanted/', 'recipient/')))
+                destination = proposal.get('destination')
+                key = [item['goal'], target, list(destination) if destination else None]
+                old = (previous or {}).get('intention') or {}
+                intention = dict(key=key, action=proposal['actions'][0],
+                                 estimate=proposal.get('estimate', 0.),
+                                 support=proposal.get('support', 0),
+                                 continued=old.get('key') == key and old.get('followed', False))
             if experts:
                 imagination = Imagination(experts, situation, scope, allocation, self.world.discount)
                 inquiry = imagination.evaluate(options, local_credit)
@@ -209,7 +220,8 @@ class LiveDecisions:
                                            budget=budget, completions=completions, outcomes=outcomes,
                                            history=history, curiosity=curiosity,
                                            direction=getattr(explorer, 'direction', None), resources=resources,
-                                           inquiry=inquiry, regulation=allocation if experts else None)
+                                           inquiry=inquiry, regulation=allocation if experts else None,
+                                           intention=intention)
             if experts:
                 action, routing, pending_trial = experts.observer.rank(
                     frame, scope, action, plan, forecasts, allocation, self.world.utility,
@@ -346,6 +358,9 @@ class LiveDecisions:
         decision_state = dict(id=ident, scope=scope, action=action, state=state, skill=skill,
                               depth=depth, history=[*history, (state, action)],
                               transfer=selected.get('transfer'), tick=tick)
+        if options and intention:
+            decision_state['intention'] = dict(key=intention['key'],
+                                               followed=action == intention['action'])
         receipt = dict(decision_id=ident, observation_id=ident, stream=item['stream'],
                        action=action, decision=reason,
                        strategy=strategy, expected_reward=selected.get('world', selected)['value'],
@@ -358,6 +373,9 @@ class LiveDecisions:
                        memory=dict(ages=memory['ages'], focus=memory['focus'], expired=memory['expired'],
                                    extended=memory['extended'],
                                    keys=memory['keys'], effect=memory['effect']))
+        if options and intention:
+            receipt['intention'] = dict(intention, followed=action == intention['action'],
+                                        bonus=plan[intention['action']].get('intention_bonus', 0.))
         if selected.get('proposal'):
             receipt['proposal'] = selected['proposal']
         if experts:

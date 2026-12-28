@@ -259,7 +259,8 @@ class LiveWorld:
 
     def plan(self, scope, state, actions, credit, rng, continuation, matches=None,
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
-             direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False):
+             direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
+             intention=None):
         budget = budget or self.budget
         work = [0]
         moves = self.simulate(scope, state, actions, budget, work)
@@ -419,6 +420,17 @@ class LiveWorld:
                 suggestion.update(dream=None, alternative_from=None)
         if direction is not None:
             direction.adjust(scores, scope, resources)
+        if intention and intention['action'] in scores:
+            candidate = scores[intention['action']]
+            best_utility = max(row['utility'] for row in scores.values())
+            if candidate['utility'] >= best_utility - .5:
+                confidence = max(0., min(1., intention['estimate']))
+                support = max(0, intention['support'])
+                bonus = .25 * confidence * support / (1 + support)
+                if intention['continued']:
+                    bonus *= 1.5
+                candidate['score'] += bonus
+                candidate['intention_bonus'] = bonus
         highest = max(entry['score'] for entry in scores.values())
         chosen = rng.choice([action for action in actions if scores[action]['score'] == highest])
         chosen = self._probe(chosen, scores, behavior, rng)
