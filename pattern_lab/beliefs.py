@@ -51,6 +51,8 @@ class Beliefs:
             CREATE TABLE IF NOT EXISTS belief_cue_outcomes (
                 scope TEXT, cue TEXT, action TEXT, n INTEGER, total REAL,
                 PRIMARY KEY(scope,cue,action));
+            CREATE TABLE IF NOT EXISTS belief_sharing (
+                scope TEXT PRIMARY KEY, comparisons INTEGER, gain REAL);
             CREATE TABLE IF NOT EXISTS belief_accounts (
                 state INTEGER, action TEXT, result REAL, source TEXT, n INTEGER,
                 first INTEGER, last INTEGER, PRIMARY KEY(state,action,result,source));
@@ -188,45 +190,58 @@ class Beliefs:
         if not state:
             return {}
         scope, observation = state
-        cues = self.features(str(key))[0]
-        shared = {a: (n, total) for a,n,total in self.db.execute(
+        shared = self.shared(scope, observation, self.features(str(key))[0])
+        local = {a: (n,total) for a,n,total in self.db.execute(
+            'SELECT action,n,total FROM belief_outcomes WHERE state=?', (key,))}
+        learning = self.db.execute('SELECT comparisons,gain FROM belief_sharing WHERE scope=?',
+                                   (scope,)).fetchone()
+        strength = max(0., min(4., 2. + 4 * learning[1])) if learning and learning[0] >= 4 else 2.
+        result = {}
+        for action in local.keys() | shared.keys():
+            n, total = local.get(action, (0, 0.))
+            shared_n, shared_total = shared.get(action, (0, 0.))
+            # The shared estimate is a prior. A frequently visited exact
+            # state can override it, and unrelated observations never mix.
+            weight = strength * shared_n / (1 + shared_n)
+            prior = shared_total / shared_n if shared_n else 0.
+            result[action] = (total + weight * prior) / (n + weight) if n + weight else 0.
+        return result
+
+    def shared(self, scope, observation, cues):
+        exact = {a: (n, total) for a,n,total in self.db.execute(
             'SELECT action,n,total FROM belief_shared_outcomes WHERE scope=? AND observation=?',
             (scope, observation))}
-        cue_prior = {}
+        nominated = {}
         for cue in cues[:16]:
             for action, n, total in self.db.execute(
                     'SELECT action,n,total FROM belief_cue_outcomes WHERE scope=? AND cue=?',
                     (scope, cue)):
-                if n < 3:
-                    continue
-                # Use the strongest single cue. Correlated firings from the
-                # same observation cannot masquerade as independent evidence.
-                if n > cue_prior.get(action, (0, 0.))[0]:
-                    cue_prior[action] = (n, total)
-        local = {a: (n,total) for a,n,total in self.db.execute(
-            'SELECT action,n,total FROM belief_outcomes WHERE state=?', (key,))}
-        result = {}
-        for action in local.keys() | shared.keys() | cue_prior.keys():
-            n, total = local.get(action, (0, 0.))
-            shared_n, shared_total = shared.get(action, (0, 0.))
-            if not shared_n:
-                shared_n, shared_total = cue_prior.get(action, (0, 0.))
-            # The shared estimate is a prior. A frequently visited exact
-            # state can override it, and unrelated observations never mix.
-            strength = min(4., shared_n / (1 + shared_n))
-            prior = shared_total / shared_n if shared_n else 0.
-            result[action] = (total + strength * prior) / (n + strength) if n + strength else 0.
-        return result
+                # One correlated cue contributes at most one prior.
+                if action not in exact and n >= 3 and n > nominated.get(action, (0, 0.))[0]:
+                    nominated[action] = (n, total)
+        exact.update(nominated)
+        return exact
 
     def rate(self, situation, decision, action, reward, terminal, source):
         z = situation['state']
         context = self.db.execute('SELECT scope,observation FROM belief_states WHERE id=?',
                                   (z,)).fetchone()
         if context:
+            scope, observation = context
+            cues = self.features(str(z))[0]
+            local = self.db.execute('SELECT n,total FROM belief_outcomes WHERE state=? AND action=?',
+                                    (z, action)).fetchone()
+            shared = self.shared(scope, observation, cues).get(action)
+            if local and shared:
+                ordinary = local[1] / local[0]
+                borrowed = (local[1] + 2 * shared[1] / shared[0]) / (local[0] + 2)
+                gain = (ordinary - reward)**2 - (borrowed - reward)**2
+                self.db.execute("""INSERT INTO belief_sharing VALUES (?,1,?)
+                    ON CONFLICT(scope) DO UPDATE SET comparisons=comparisons+1,
+                    gain=.9*gain+.1*excluded.gain""", (scope, .1 * gain))
             self.db.execute("""INSERT INTO belief_shared_outcomes VALUES (?,?,?,1,?)
                 ON CONFLICT(scope,observation,action) DO UPDATE SET
                 n=n+1,total=total+excluded.total""", (*context, action, reward))
-            cues = self.features(str(z))[0]
             self.db.executemany("""INSERT INTO belief_cue_outcomes VALUES (?,?,?,1,?)
                 ON CONFLICT(scope,cue,action) DO UPDATE SET
                 n=n+1,total=total+excluded.total""",
