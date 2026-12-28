@@ -54,7 +54,8 @@ def main():
     workers = {}
     try:
         for name, (state, image) in zip(('a', 'b'), saved):
-            workers[name] = resident.Worker(image, state.get('variant', 'reference'))
+            flags = dict(discover=True) if 'discovery' in state else {}
+            workers[name] = resident.Worker(image, state.get('variant', 'reference'), **flags)
         # Shared time starts after both parent lifetimes so neither worker's
         # monotonic clock moves backwards.
         start = max(state['active'] for state, _ in saved)

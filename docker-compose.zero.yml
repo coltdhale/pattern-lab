@@ -1,0 +1,16 @@
+# Layer over docker-compose.yml and docker-compose.farm.yml on the observer project.
+# The viewer only reads telemetry. No lifetime volume moves between residents.
+services:
+  observer:
+    volumes:
+      - zero_telemetry:/feed:ro
+      - zero_farm_telemetry:/farm:ro
+      - telemetry:/paused:ro
+      - farm_telemetry:/paused-farm:ro
+volumes:
+  zero_telemetry:
+    external: true
+    name: kev-zero_telemetry
+  zero_farm_telemetry:
+    external: true
+    name: kev-zero-farm_telemetry

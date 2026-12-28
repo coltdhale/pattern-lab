@@ -2,14 +2,18 @@
 
 Open [the observatory on the host](http://127.0.0.1:8014/). It follows one learner over time. The viewer works without a login on the local port, so keep access private. Closing the page, selecting a graph node or pressing **Hold view** leaves KEV running. **Save view** downloads the visible session data and graph. The private learning database stays on the host.
 
+## Current residents
+
+The [28 December fresh start](fresh-start.md) uses the projects `kev-zero` and `kev-zero-farm`. Use the explicit project commands in that guide when operating this pair. **Previous run** opens the paused resident in the same world. The rollout below describes those earlier residents.
+
 ## Relational planner
 
-**27 December 2026.** Both live residents now index their own observations, transitions and settled task results. KEV can infer which relationships were present at successful endings and propose actions using earlier sightings. The proposal adjusts a completion estimate. The regular chooser can still take another action. The farm retains its delayed outcome controller, crops and learned formulas. Both worlds retain their previous rewards and physical rules.
+**27 December 2026.** Both previous residents index their own observations, transitions and settled task results. KEV can infer which relationships were present at successful endings and propose actions using earlier sightings. The proposal adjusts a completion estimate. The regular chooser can still take another action. The farm retains its delayed outcome controller, crops and learned formulas. Both worlds retain their previous rewards and physical rules.
 
 | Live view | Resident decisions at update | Playground observations indexed | Deliveries before update |
 | --- | ---: | ---: | ---: |
-| [Main](http://127.0.0.1:8014/) | 40,068 | 28,617 | 29 / 343 |
-| [Farm](http://127.0.0.1:8014/farm/) | 42,073 | 28,587 | 18 / 290 |
+| [Main](http://127.0.0.1:8014/paused/) | 40,068 | 28,617 | 29 / 343 |
+| [Farm](http://127.0.0.1:8014/paused/farm/) | 42,073 | 28,587 | 18 / 290 |
 
 The **Relational planner** panel separates deliveries since the update from lifetime totals. One request can generate many forecasts. Agreement means KEV chose the suggested action. It cannot tell us whether the forecast changed the choice. **Current decision** shows the evidence and estimate for that step. The [delivery tests](http://127.0.0.1:8014/returns/) are recorded comparisons on copies.
 

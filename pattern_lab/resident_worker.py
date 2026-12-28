@@ -71,6 +71,7 @@ class Exploration:
             trials INTEGER, hits INTEGER, PRIMARY KEY(context,action))""")
         db.execute('CREATE TABLE IF NOT EXISTS play_frames (id INTEGER PRIMARY KEY, nodes TEXT, action TEXT)')
         self.pending = None
+        self.opportunity = None
 
     @staticmethod
     def context(item):
@@ -97,9 +98,12 @@ class Exploration:
         trials = math.log(2 + sum(local.values()))
         # A control first introduced late in life can otherwise monopolize
         # exploration until it catches up with years of accumulated exposure.
-        return {a: (math.sqrt(trials / (1 + local.get(a, 0))) +
+        bonuses = {a: (math.sqrt(trials / (1 + local.get(a, 0))) +
                     1 / math.sqrt(1 + general.get(a, 0))) / math.sqrt(1 + recent.get(a, 0))
                    + gains.get(a, 0.) for a in options}
+        if self.opportunity:
+            bonuses[self.opportunity['first']] += self.opportunity['bonus']
+        return bonuses
 
     def record(self, item, action):
         key = (self.context(item), action)
@@ -152,7 +156,7 @@ class Exploration:
 
 
 class Student:
-    def __init__(self, db, variant='reference'):
+    def __init__(self, db, variant='reference', *, discover=False):
         self.events = []
 
         async def publish(event):
@@ -176,7 +180,7 @@ class Student:
         self.prospective = variant in ('prospective','intent','masked','relational','withheld')
         self.intention = variant in ('intent','masked')
         self.mask_route = variant in ('masked','withheld')
-        self.prerequisites = Prerequisites(db) if variant in ('relational','withheld') else None
+        self.prerequisites = Prerequisites(db, discover=discover) if variant in ('relational','withheld') else None
         self.episode_previous = {}
         self.explorer = Exploration(db,self.direction)
         self.engine.decisions.exploration['playground'] = self.explorer
@@ -197,6 +201,7 @@ class Student:
         recalled = []
         trace = None
         self.explorer.completion_proposal = None
+        self.explorer.opportunity = None
         if self.episodic and inputs.get('symbols'):
             recalled = self.episodic.recall(inputs['symbols'], limit=4)
             additions = []
@@ -205,6 +210,8 @@ class Student:
                 routes = []
                 if self.prerequisites:
                     proposal = self.prerequisites.predict(inputs, stamp[0])
+                    if self.prerequisites.discover and not inputs.get('goal') and inputs.get('stream') == 'playground':
+                        self.explorer.opportunity = self.prerequisites.opportunity(inputs)
                     if proposal:
                         proposal['masked'] = self.mask_route
                         self.explorer.completion_proposal = proposal
@@ -266,6 +273,9 @@ class Student:
             result['anticipation'] = dict(
                 known=bool(candidates or previous), clue=candidates[0][1] if candidates else None,
                 expected=candidates[0][2] if candidates else json.loads(previous[0]) if previous else None)
+        if self.explorer.opportunity:
+            tip = self.explorer.opportunity
+            result['opportunity'] = dict(tip, followed=tip['first']==d['action'])
         if self.episodic:
             result['recall'] = recalled
             if trace:
@@ -381,11 +391,19 @@ async def run():
         from .promotion import index_memory
     confine()
     send(sink, b'ready')
-    db.deserialize(receive(source, MAX_MEMORY))
+    image = receive(source, MAX_MEMORY)
+    if '--blank' in sys.argv[2:]:
+        if image:
+            raise ValueError('A blank start cannot import a database')
+    else:
+        if not image.startswith(b'SQLite format 3\0'):
+            raise ValueError('Missing or malformed resident database')
+        db.deserialize(image)
+    del image
     configure_database(db)
     if sys.argv[1:] == ['index']:
         return index_memory(db, source, sink)
-    student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference')
+    student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference', discover='--discover' in sys.argv[2:])
     engine = student.engine
     await engine.start()
     send(sink, encoded(stats(engine)))

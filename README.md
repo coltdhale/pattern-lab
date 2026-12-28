@@ -1,6 +1,6 @@
 # Pattern Lab
 
-The [learning from experience directive](docs/motivated-learning-directive.md) and [matched delivery study](experiments/return-study/README.md) cover the latest experimental planner, physical controls and farm results. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare the recorded runs. The main and farm residents now use the relational planner. The farm also retains its delayed outcome controller. See the [live rollout and recovery guide](docs/observatory.md#relational-planner) for the upgrade boundary and how to read the counters.
+The [learning from experience directive](docs/motivated-learning-directive.md) and [matched delivery study](experiments/return-study/README.md) cover the latest experimental planner, physical controls and farm results. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare the recorded runs. The [new main and farm runs](docs/fresh-start.md) started with no classroom training or inherited memories. Both use relational planning. The previous pair is paused and available through **Previous run** in the live viewer.
 
 [KEV’s persistent childhood](docs/persistent-childhood.md) lays out the next eight phases. The [implementation log](docs/childhood-implementation.md) covers recovery points, independent learners, the downloaded Library, voluntary deliveries, and a repeatable 300-choice trial. The [observatory guide](docs/observatory.md) explains how to watch the resident.
 

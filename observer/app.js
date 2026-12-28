@@ -1,5 +1,7 @@
 'use strict';
-const farmView=location.pathname==='/farm/';
+const farmView=location.pathname.endsWith('/farm/');
+const pausedView=location.pathname.startsWith('/paused/');
+const viewRoot=pausedView?'/paused':'';
 const $ = id => document.getElementById(id);
 const set = (id, text) => {$(id).textContent = text};
 const make = (tag, text='') => {const el=document.createElement(tag); el.textContent=text; return el};
@@ -159,9 +161,20 @@ function study(world,network){
 }
 function update(){
   const d=data,n=d.network,c=d.count;
-  const p=d.promotion;
+  const p=d.promotion||d.discovery;
   $('planner').hidden=!p;
-  if(p){
+  $('milestones').hidden=!d.discovery;
+  if(d.discovery){
+    set('plannerMode',farmView?'Fresh start · Farm':'Fresh start · Main');
+    set('plannerHistory','Started with '+num(p.initial_definitions)+' learned definitions and '+num(p.initial_decisions)+' decisions. Milestones show playground steps.');
+    set('plannerUse',num(p.explored)+' of '+num(p.opportunities)+' exploration suggestions matched KEV’s choice · '+
+      num(p.agreements)+' of '+num(p.forecasts)+' completion forecasts matched.');
+    const outcomes=d.scores.Delivery;
+    set('plannerDeliveries',outcomes?'Deliveries completed '+num(outcomes.wins)+' / '+num(outcomes.trials):'No delivery requests settled yet.');
+    for(const [id,key] of [['Recall','recall'],['Delivery','success'],['Forecast','forecast'],['Contrast','contrast']]){
+      set('first'+id,p.first[key]?'#'+num(p.first[key]):'—');
+    }
+  }else if(p){
     set('plannerMode',d.variant==='delayed-relational'?'Recall + delayed outcomes':'Recall + planning');
     set('plannerHistory',num(p.observations)+' past observations indexed at decision '+num(p.decisions)+'.');
     set('plannerUse',num(p.forecasts)+' action forecasts since the update · '+num(p.agreements)+' matched KEV’s choice.');
@@ -234,13 +247,20 @@ const output=e=>e.action.startsWith('say/')?e.action.slice(4):e.action;
 function explain(e){
   set('phase',e.topic);
   const box=$('recalled');
-  box.hidden=!e.recall?.length && !e.route?.first;
+  box.hidden=!e.recall?.length && !e.route?.first && !e.opportunity;
   box.replaceChildren();
+  if(e.opportunity){
+    const t=e.opportunity;
+    box.append(make('label','Exploration suggestion'));
+    box.append(make('p',t.first+' · '+(t.followed?'matched choice':'different choice')+
+      ' · '+num(t.hops)+' steps toward a previous option · '+t.option+' ('+num(t.trials)+' past tries there)'));
+  }
   if(e.route?.first){
     const r=e.route;
     box.append(make('label',r.masked?'Withheld proposal':'Suggested next action'));
     box.append(make('p',r.first+' · '+(r.followed?'matched choice':'different choice')+
       ' · evidence #'+r.evidence+(r.age!=null?' · '+duration(r.age)+' earlier':'')));
+    if(r.contrast?.length)box.append(make('p','Matched against earlier misses · '+r.contrast.map(i=>'#'+i).join(', ')));
     if(r.estimate!=null)box.append(make('p','Completion estimate '+r.prior.toFixed(2)+' → '+
       r.estimate.toFixed(2)+' · '+num(r.support)+' outcomes · '+(r.masked?'hidden from planner':'available to planner')));
   }
@@ -515,13 +535,19 @@ $('download').onclick=()=>{
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 async function read(path){
-  const resp=await fetch((farmView?'/farm':'')+path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  const resp=await fetch(viewRoot+(farmView?'/farm':'')+path,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(resp.headers.get('X-KEV-Paused')==='1'){
+    $('previousRun').hidden=false;
+    $('previousRun').href=(pausedView?'':'/paused')+(farmView?'/farm/':'/');
+    set('previousRun',pausedView?'Live run →':'Previous run →');
+  }
   if(resp.headers.get('X-KEV-Shared')==='1') $('sharedLink').hidden=false;
   if(resp.headers.get('X-KEV-Farm')){
     $('branch').hidden=false;
-    $('branch').href=farmView?'/':'/farm/';
+    $('branch').href=viewRoot+(farmView?'/':'/farm/');
     set('branch',farmView?'← Main resident':'Farm experiment →');
-    if(farmView)document.querySelector('h1').textContent='Farm experiment';
+    if(pausedView)document.querySelector('h1').textContent=farmView?'Previous farm':'Previous main';
+    else if(farmView)document.querySelector('h1').textContent='Farm experiment';
   }
   if(!resp.ok)throw Error('Feed not available');
   return [await resp.json(),Date.parse(resp.headers.get('Date'))];

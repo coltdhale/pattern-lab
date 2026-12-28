@@ -6,6 +6,7 @@ ones used for episodic search. All action names, fields and bindings are data.
 from collections import Counter, defaultdict, deque
 from itertools import combinations
 import json
+import math
 
 from .episodic import EpisodicMemory
 
@@ -26,8 +27,10 @@ def pairs(frame):
 class Prerequisites:
     """A derived index over observations and the learner's own settled receipts."""
 
-    def __init__(self, db):
+    def __init__(self, db, *, discover=False):
         self.db = db
+        self.discover = discover
+        self.offers = defaultdict(Counter)
         db.execute('''CREATE TABLE IF NOT EXISTS episode_endings (
             id INTEGER PRIMARY KEY, stream TEXT, scope TEXT, action TEXT, success INTEGER)''')
         self.cursor = 0
@@ -80,9 +83,71 @@ class Prerequisites:
             origin, target = tuple((json.loads(x) or [])[:2]), tuple((json.loads(y) or [])[:2])
             if len(origin) == len(target) == 2:
                 self.edges[stream, origin][action][target] += 1
+                if self.discover and old_menu:
+                    self.offers[stream, origin].update(set(json.loads(old_menu)))
                 if origin == target and old_menu and new_menu:
                     for enabled in set(json.loads(new_menu)) - set(json.loads(old_menu)):
                         self.enables[stream, enabled][action] += 1
+
+    def opportunity(self, item, budget=64):
+        """Look for an observed, less tried option elsewhere during free exploration."""
+        if not self.discover or item.get('goal') or len(item.get('sensors') or []) < 2:
+            return None
+        self.update()
+        stream, menu = item['stream'], item['actions']
+        origin = tuple(item['sensors'][:2])
+        local = self.edges.get((stream, origin), {})
+        least = min((sum(local.get(a, {}).values()) for a in menu), default=0)
+        if not least:
+            return None  # unexplored options already within reach
+        queue = deque([(origin, None, 0, 1.)])
+        visited = {origin}
+        best = None
+        while queue:
+            point, first, hops, confidence = queue.popleft()
+            key = stream, point
+            transitions = self.edges.get(key, {})
+            if hops:
+                visits = sum(sum(targets.values()) for targets in transitions.values())
+                for option, available in sorted(self.offers.get(key, {}).items()):
+                    trials = sum(transitions.get(option, {}).values())
+                    if trials >= least:
+                        continue
+                    # Use the best opportunity per site. A long menu does not
+                    # get a larger vote just for having more entries.
+                    gain = 1/math.sqrt(1+trials) - 1/math.sqrt(1+least)
+                    bonus = gain * confidence * available / visits / hops
+                    if best is None or bonus > best['bonus']:
+                        best = dict(first=first, option=option, hops=hops, trials=trials, bonus=bonus)
+            for action, targets in sorted(transitions.items()):
+                if not hops and action not in menu:
+                    continue
+                dest, hits = targets.most_common(1)[0]
+                if dest in visited or len(visited) >= budget:
+                    continue
+                visited.add(dest)
+                support = confidence * hits / sum(targets.values())
+                queue.append((dest, first or action, hops+1, support))
+        return best
+
+    @staticmethod
+    def contrast(pair, example, failures, frame):
+        """A local hypothesis only. Do not extrapolate a single binding to new values."""
+        a, b = pair
+        value = example[a]
+        if value not in (frame.get(a), frame.get(b)):
+            return None
+        for ident, failed in reversed(failures):
+            if a not in failed or b not in failed or failed[a] == failed[b]:
+                continue
+            # At least one endpoint stayed fixed, and no other observed field
+            # changed. Confounded examples cannot establish a contrast.
+            if (value in (failed[a], failed[b]) and example.keys() == failed.keys()
+                    and all(example[k] == failed[k] for k in example if k not in pair)):
+                fixed, changed = (a,b) if failed[a] == value else (b,a)
+                if frame.get(fixed) == value:
+                    return ident, fixed, changed
+        return None
 
     def path(self, stream, origin, target, menu, budget):
         """Use only observed directed transitions, rechecking each first action."""
@@ -148,10 +213,20 @@ class Prerequisites:
         proposals = []
         for terminal in sorted({a for _, a, success, _ in ends if success}):
             examples = [(i, f) for i, a, ok, f in ends if a == terminal and ok]
-            # A name appearing once cannot establish a variable. Keep only
-            # equalities shared by successes across different bound values.
+            # Only varying bindings establish variables. Discovery runs can
+            # also test a known value against a matched negative example.
             common = set.intersection(*(pairs(f) for _, f in examples))
-            common = sorted((a,b) for a,b in common if len({f[a] for _, f in examples}) >= 2)
+            varying = {p for p in common if len({f[p[0]] for _, f in examples}) >= 2}
+            contrasts = {}
+            if self.discover:
+                failed = [(i, f) for i, a, ok, f in ends if a == terminal and not ok]
+                for pair in sorted(common - varying):
+                    for _, sample in reversed(examples):
+                        witness = self.contrast(pair, sample, failed, frame)
+                        if witness is not None:
+                            contrasts[pair] = witness
+                            break
+            common = sorted(varying | contrasts.keys())
             if not common:
                 continue
             misses = sum(1 for _, a, ok, f in ends if a == terminal and not ok
@@ -161,6 +236,7 @@ class Prerequisites:
             if value <= 0:
                 continue
             missing = []
+            start = len(proposals)
             for a, b in common:
                 if a in frame and frame[a] == frame.get(b):
                     continue
@@ -168,7 +244,10 @@ class Prerequisites:
                 # transient sensory field may occur less often than its cue.
                 def volatility(role):
                     return self.changes[stream, role] / max(1, self.roles[stream, role])
-                source, dest = sorted((a, b), key=lambda r: (volatility(r), r))
+                if (a, b) in contrasts:
+                    _, source, dest = contrasts[a, b]
+                else:
+                    source, dest = sorted((a, b), key=lambda r: (volatility(r), r))
                 if source not in frame:
                     source, dest = dest, source
                 if source not in frame:
@@ -206,6 +285,9 @@ class Prerequisites:
                                               value=value*probability*reliability,
                                               support=support, stage='recall'))
                         break
+            if contrasts:
+                for proposal in proposals[start:]:
+                    proposal['contrast'] = [i for i, _, _ in contrasts.values()]
         return max(proposals, key=lambda p: p['value'], default=None)
 
 

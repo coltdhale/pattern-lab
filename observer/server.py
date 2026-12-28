@@ -19,6 +19,13 @@ if Path('/farm').is_dir():
                   '/farm/live.json':('/farm/live.json','application/json'),
                   '/farm/network.json':('/farm/network.json','application/json')})
 
+if Path('/paused').is_dir() and Path('/paused-farm').is_dir():
+    for prefix, folder in [('/paused/', '/paused/'), ('/paused/farm/', '/paused-farm/')]:
+        FILES[prefix] = FILES['/']
+        for name in ('live.json','network.json'):
+            FILES[prefix+name] = (folder+name, 'application/json')
+
+
 if Path('/shared').is_dir():
     FILES.update({'/shared/':('shared.html','text/html; charset=utf-8'),
                   '/shared.js':('shared.js','text/javascript; charset=utf-8'),
@@ -41,6 +48,8 @@ class Viewer(BaseHTTPRequestHandler):
         self.send_header('Content-Type', kind)
         if '/farm/' in FILES:
             self.send_header('X-KEV-Farm','1')
+        if '/paused/' in FILES:
+            self.send_header('X-KEV-Paused','1')
         if '/shared/' in FILES:
             self.send_header('X-KEV-Shared','1')
         self.send_header('Content-Length', str(len(data)))

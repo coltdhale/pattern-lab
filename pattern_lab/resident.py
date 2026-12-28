@@ -54,10 +54,17 @@ def write(path, data, durable=False):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    if set(result) - {'anticipation'} not in (required, required | {'recall'}, required | {'recall','route'}):
+    if set(result) - {'anticipation', 'opportunity'} not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'recall' in result and (not isinstance(result['recall'], list) or len(result['recall']) > 4):
         raise ValueError('Invalid recall sample')
+    if 'opportunity' in result:
+        tip = result['opportunity']
+        if (not isinstance(tip, dict) or not menu or tip.get('first') not in menu
+                or 'recall' not in result or 'route' in result
+                or type(tip.get('followed')) is not bool or tip['followed'] != (tip['first']==result['action'])
+                or not 0 < tip['bonus'] <= 1):
+            raise ValueError('Invalid exploration evidence')
     action = result['action']
     if not isinstance(action, str) or not action.isprintable() or len(action) > 512:
         raise ValueError('Invalid action')
@@ -73,16 +80,19 @@ def check_decision(result, menu):
 
 
 class Worker:
-    def __init__(self, snapshot, variant="reference"):
+    def __init__(self, snapshot, variant="reference", *, discover=False):
+        flags = ['--discover'] if discover else []
+        if snapshot is None:
+            flags.append('--blank')
         self.child = subprocess.Popen(
-            [sys.executable, '-B', '-m', 'pattern_lab.resident_worker', variant],
+            [sys.executable, '-B', '-m', 'pattern_lab.resident_worker', variant, *flags],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             close_fds=True, env={'PYTHONUNBUFFERED':'1', 'PYTHONDONTWRITEBYTECODE':'1'})
         try:
             with deadline(DEADLINE):
                 if receive(self.child.stdout, 32) != b'ready':
                     raise RuntimeError('Sandbox did not start')
-                send(self.child.stdin, snapshot)
+                send(self.child.stdin, b'' if snapshot is None else snapshot)
                 self.initial = json.loads(receive(self.child.stdout, 4096))
         except BaseException:
             self.close()
@@ -114,6 +124,34 @@ def initial_state():
     return dict(version=1, born=time.time(), active=0., cycle=0, events=0, saved=None,
                 history=[], recent=[], scores={}, room=None, timing=None, review=None,
                 baseline=None, created=0, removed=0)
+
+
+def blank(variant):
+    """Create a new resident only on an unused volume, without opening a seed."""
+    if any(p.name != 'owner' for p in HOME.iterdir()):
+        raise FileExistsError('Blank start requires an empty lifetime volume')
+    if variant not in ('relational', 'delayed-relational'):
+        raise ValueError('Choose the main or farm planner')
+    worker = Worker(None, variant, discover=True)
+    try:
+        initial = worker.initial
+        definitions = worker.call('graph')['total']
+        if definitions or any(initial[k] for k in initial if k != 'bytes'):
+            raise ValueError('Expected zero learned state')
+        image = worker.call('save')
+    finally:
+        worker.close()
+    state = initial_state()
+    world = dict(create(), epoch=0., discoveries=0)
+    if variant == 'delayed-relational':
+        farm.install(world, 0.)
+        state['with_farm'] = True
+    state.update(variant=variant, playground=world, room_number=0, saved=state['born'],
+                 discovery=dict(forecasts=0, agreements=0, opportunities=0, explored=0,
+                                first={}, initial_definitions=definitions, initial_decisions=initial['decisions']))
+    checkpoint(state, image)
+    journal(dict(topic='Blank start', at=state['born'], variant=variant, definitions=definitions,
+                 decisions=initial['decisions']))
 
 
 def checkpoint(state, image):
@@ -267,11 +305,20 @@ class Residence:
                 scores['wins'] += int(success)
                 scores['trials'] += 1
                 scores['recent'] = (scores['recent'] + [int(success)])[-100:]
-        if topic == 'Playground' and 'promotion' in self.state:
-            counters = self.state['promotion']
-            if result.get('route', {}).get('estimate') is not None:
+        counters = self.state.get('discovery') or self.state.get('promotion')
+        if topic == 'Playground' and counters:
+            forecast = result.get('route', {}).get('estimate') is not None
+            if forecast:
                 counters['forecasts'] += 1
                 counters['agreements'] += int(result['route']['followed'])
+            if 'discovery' in self.state:
+                if 'opportunity' in result:
+                    counters['opportunities'] += 1
+                    counters['explored'] += int(result['opportunity']['followed'])
+                for key, happened in [('recall', result.get('recall')), ('success', event.get('success')),
+                                      ('forecast', forecast), ('contrast', result.get('route', {}).get('contrast'))]:
+                    if happened:
+                        counters['first'].setdefault(key, self.state['playground']['steps'])
         self.report(event, inputs)
         return event
 
@@ -502,7 +549,10 @@ def supervise():
     worker = None
     try:
         state, image = restore()
-        worker = Worker(image, state['variant']) if 'variant' in state else Worker(image)
+        if 'discovery' in state:
+            worker = Worker(image, state['variant'], discover=True)
+        else:
+            worker = Worker(image, state['variant']) if 'variant' in state else Worker(image)
         del image
         session = Residence(state, worker)
         signal.signal(signal.SIGTERM, session.stop)
@@ -523,7 +573,7 @@ def supervise():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['seed','run','rearm','rollback','fork'])
+    parser.add_argument('command', choices=['blank','seed','run','rearm','rollback','fork'])
     parser.add_argument('--parent')
     parser.add_argument('--digest')
     parser.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
@@ -532,6 +582,8 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.command == 'fork':
             fork(sys.stdin.buffer, args.parent, args.digest, args.variant)
+        elif args.command == 'blank':
+            blank(args.variant)
         elif args.command == 'seed':
             if (HOME/'current.kev').exists():
                 raise SystemExit('A resident already exists')

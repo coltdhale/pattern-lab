@@ -13,8 +13,8 @@ from pattern_lab.return_probe import ReturnProbes
 
 
 class TrialWorker(resident.Worker):
-    def __init__(self, snapshot, variant='reference'):
-        super().__init__(snapshot, variant)
+    def __init__(self, snapshot, variant='reference', **flags):
+        super().__init__(snapshot, variant, **flags)
         if options.history:
             # Recreate only observations actually presented in the parent journal.
             # The confined learner never receives the journal path or evaluator state.
@@ -155,6 +155,11 @@ def summarize():
                 passages.add(event['input'])
             elif event['topic'] == 'Playground':
                 actions[event['action']] += 1
+                if 'opportunity' in event:
+                    counts['opportunities'] += 1
+                    counts['explored'] += int(event['opportunity']['followed'])
+                if event.get('route',{}).get('contrast'):
+                    counts['contrast_proposals'] += 1
                 if state['playground'].get('body'):
                     energy = event['observation']['sensors'][-1]
                     diagnostic = event['physics']
