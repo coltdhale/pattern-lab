@@ -33,6 +33,10 @@ class LiveDecisions:
             CREATE TABLE IF NOT EXISTS live_credit (
                 scope TEXT, action TEXT, feature TEXT, value REAL, weight REAL,
                 gain REAL, PRIMARY KEY(scope,action,feature));
+            CREATE TABLE IF NOT EXISTS live_intentions (
+                stream TEXT, scope TEXT, target TEXT, action TEXT,
+                followed INTEGER, decision INTEGER,
+                PRIMARY KEY(stream,scope));
         """)
 
         if not any(row[1] == 'terminal' for row in db.execute('PRAGMA table_info(live_decisions)')):
@@ -185,6 +189,11 @@ class LiveDecisions:
                 destination = proposal.get('destination')
                 key = [item['goal'], target, list(destination) if destination else None]
                 old = (previous or {}).get('intention') or {}
+                if not old:
+                    saved = self.db.execute("""SELECT target,followed FROM live_intentions
+                        WHERE stream=? AND scope=?""", (item['stream'], scope)).fetchone()
+                    if saved:
+                        old = dict(key=json.loads(saved[0]), followed=bool(saved[1]))
                 intention = dict(key=key, action=proposal['actions'][0],
                                  estimate=proposal.get('estimate', 0.),
                                  support=proposal.get('support', 0),
@@ -361,6 +370,12 @@ class LiveDecisions:
         if options and intention:
             decision_state['intention'] = dict(key=intention['key'],
                                                followed=action == intention['action'])
+            self.db.execute("""INSERT INTO live_intentions VALUES (?,?,?,?,?,?)
+                ON CONFLICT(stream,scope) DO UPDATE SET target=excluded.target,
+                action=excluded.action,followed=excluded.followed,
+                decision=excluded.decision""",
+                (item['stream'], scope, json.dumps(intention['key']),
+                 intention['action'], int(action == intention['action']), ident))
         receipt = dict(decision_id=ident, observation_id=ident, stream=item['stream'],
                        action=action, decision=reason,
                        strategy=strategy, expected_reward=selected.get('world', selected)['value'],
@@ -466,6 +481,9 @@ class LiveDecisions:
             if terminal and self.db.execute(
                     'SELECT 1 FROM live_decisions WHERE parent=? LIMIT 1', (ident,)).fetchone():
                 raise ValueError('terminal must end a trajectory; reset before starting another')
+            if terminal:
+                self.db.execute('DELETE FROM live_intentions WHERE stream=? AND scope=?',
+                                (stream, scope))
             trace = json.loads(evidence)
             if self.pathways.experts:
                 experts = self.pathways.experts
