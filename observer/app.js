@@ -31,8 +31,8 @@ const meanings = {
   Specialist:'A saved predictor for a recurring combination of firings. Includes candidates and unplugged definitions.',
   Skill:'An action or action chain with more successes than failures'
 };
-const colors = {'Prototype':'#6fe6cf','Pattern':'#40b6fe','Chunk':'#b5a0fd','Sequence':'#ff9c77',
-  'Rule':'#ffda85','Byte model':'#70a1fb','Pathway':'#56e395','Skill':'#ff90c0','Specialist':'#ff996d','Input':'#688098'};
+const colors = {'Prototype':'#6fe6cf','Pattern':'#40b6fe','Chunk':'#b5a0fd','Sequence':'#e882b2',
+  'Rule':'#ffee9d','Byte model':'#70a1fb','Pathway':'#56e395','Skill':'#d2a4f3','Specialist':'#ffac69','Input':'#688098'};
 const labels = {'Prototype':'Prototypes','Pattern':'Patterns','Chunk':'Text chunks','Sequence':'Sequences',
   'Rule':'Rules','Byte model':'Byte models','Pathway':'Pathways','Skill':'Skills','Specialist':'Specialists','Input':'Inputs'};
 let data, graph, held=false, updated, revision, offline=false;
@@ -219,7 +219,8 @@ function showSpecialists(summary, event){
   set('effort','Planning horizon '+num(view.horizon)+' · Work allocation · '+
     Object.entries(view.budget).map(([name,units])=>name+' '+num(units)).join(' · ')+
     (planning?.scored?' · '+num(planning.scored)+' settled plans · Mean squared error reduction '+
-     planning.improvement.toFixed(4):''));
+     planning.improvement.toFixed(4):'')+
+    (view.associations!=null?' · '+num(view.associations)+' recalled associations':''));
   const table=$('calibration');
   table.replaceChildren();
   for(const [head,bins] of Object.entries(summary.calibration||{})){
@@ -285,7 +286,7 @@ function update(){
     if(event.rule)active.add('roles/sequence/'+event.rule);
     explain(event);
   }
-  renderLog();chart();clock();
+  renderLog();chart();clock();agentView.refresh();
 }
 function room(state){
   set('episode','Episode '+num(state.round));
@@ -422,10 +423,18 @@ const layout={
  'Pathway':[.781,.275,.116,.16], 'Skill':[.617,.747,.080,.098],
  'Specialist':[.32,.845,.128,.075], 'Input':[.60,.54,.31,.33]
 };
+const agentLayout={
+  Prototype:[.18,.30,.095,.115], Pattern:[.37,.16,.094,.097],
+  Chunk:[.62,.155,.105,.092], Sequence:[.802,.30,.094,.106],
+  Rule:[.83,.60,.090,.102], 'Byte model':[.65,.775,.111,.088],
+  Pathway:[.343,.775,.125,.091], Skill:[.157,.591,.082,.103],
+  Specialist:[.5,.46,.20,.217], Input:[.5,.46,.35,.35]
+};
 function arrange(){
   if(!graph)return;
   const nodes=graph.nodes;
   const family=filter.value;
+  const scheme=agentView.visible?agentLayout:layout;
   const keep=new Set(),include=id=>{
     if(keep.has(id)||!nodes[id])return;
     keep.add(id);nodes[id].parents.forEach(include);
@@ -447,12 +456,13 @@ function arrange(){
     if(!keep.has(id))continue;
     const node=nodes[id],k=node.kind;
     const primary=family===k;
-    const [cx,cy,rw,rh]=primary?[.47,.449,.295,.315]:layout[k];
+    const [cx,cy,rw,rh]=primary?[.47,.449,.295,.315]:scheme[k];
     const i=steps[k]||0;steps[k]=i+1;
     const theta=i*2.3999632;
     // Let growing families occupy more space. Retired definitions leave the drawing.
     const spread=primary?1:Math.min(1.18, Math.pow(sizes[k]/128,.25));
-    const radius=spread*Math.sqrt((i+.6)/sizes[k]);
+    const radius=agentView.visible&&!family&&k==='Specialist'?
+      Math.sqrt(.36+.64*(i+.5)/sizes[k]):spread*Math.sqrt((i+.6)/sizes[k]);
     const p={id,...node,children:[],x:cx+rw*radius*Math.cos(theta),y:cy+rh*radius*Math.sin(theta)};
     points.push(p);byId.set(id,p);
   }
@@ -468,7 +478,7 @@ function arrange(){
     if(p.kind!=='Input'||!p.children.length)continue;
     const parent=p.children[0].kind;
     const i=offsets[parent]||0;offsets[parent]=i+1;
-    const [x,y,rw,rh]=layout[parent];
+    const [x,y,rw,rh]=scheme[parent];
     const theta=2.4*i;
     p.x=Math.max(.04,Math.min(.96,x+(rw+.032)*Math.cos(theta)));
     p.y=Math.max(.12,Math.min(.84,y+(rh+.04)*Math.sin(theta)));
@@ -486,6 +496,7 @@ function arrange(){
   inspect();
 }
 function inspect(){
+  agentView.details();
   const p=byId.get(picked);
   $('clear').hidden=!p;
   $('parents').replaceChildren();
@@ -505,7 +516,7 @@ function inspect(){
 let lastPaint=0;
 function draw(t){
   requestAnimationFrame(draw);
-  if(t-lastPaint<68||!points.length||document.hidden)return;
+  if(t-lastPaint<48||!graph||document.hidden)return;
   lastPaint=t;
   const [c,w,h]=ctx(canvas);
   const cursor=hovered||picked;
@@ -513,6 +524,13 @@ function draw(t){
   const radius=(narrow?1.9:2.42)*Math.sqrt(zoom)*Math.min(1, Math.sqrt(1500/points.length));
   const plotHeight=h-$('key').offsetHeight;
   const plotWidth=w-(narrow?24:0);
+  const agents=agentView.visible, hub=agents&&!filter.value;
+  const hx=plotWidth*.5+pan[0],hy=plotHeight*.54+pan[1];
+  const moving=!held&&!offline&&data?.status==='running'&&performance.now()-updated<16000&&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phase=moving?Math.min(1,Math.max(0,(t-agentView.arrival)/1450)):1;
+  const activeRoutes=agentView.paths;
+  const traced=agents?agentView.highlights:new Set();
   for(const p of points){
     p.screenX=plotWidth*(.5+(p.x-.5)*zoom)+pan[0];
     p.screenY=plotHeight*(.54+(p.y-.46)*zoom)+pan[1];
@@ -521,28 +539,66 @@ function draw(t){
   }
   for(const [a,b] of edges){
     const chosen=cursor&&(cursor===a.id||cursor===b.id);
-    c.globalAlpha=chosen?.93:cursor?.055:a.on&&b.on?.75:a.on||b.on?.27:.115;
-    c.lineWidth=chosen?1.65:.7;
-    c.strokeStyle=chosen?'#e1fffa':colors[b.kind];
+    const highlighted=traced.has(a.id)&&traced.has(b.id);
+    c.globalAlpha=chosen?.93:highlighted?.84:cursor?.045:a.on&&b.on?.75:a.on||b.on?.27:agents?.055:.115;
+    c.lineWidth=chosen||highlighted?1.65:.7;
+    c.strokeStyle=chosen?'#e1fffa':highlighted?agentView.peach:colors[b.kind];
     c.beginPath();c.moveTo(a.screenX,a.screenY);c.lineTo(b.screenX,b.screenY);c.stroke();
+    if(agents&&activeRoutes.has(b.id)&&phase<.5){
+      c.fillStyle=agentView.peach;c.globalAlpha=.96;
+      c.beginPath();c.arc(a.screenX+(b.screenX-a.screenX)*phase*2,a.screenY+(b.screenY-a.screenY)*phase*2,2.5,0,7);c.fill();
+    }
   }
-  const pulse=held||matchMedia('(prefers-reduced-motion: reduce)').matches?0:.45*Math.sin(t/330);
+  const pulse=moving?.45*Math.sin(t/330):0;
+  if(hub){
+    for(const [id,vote] of activeRoutes){
+      const p=byId.get(id);if(!p)continue;
+      const borrowed=vote.weight>0&&data.mixture_mode==='active';
+      c.strokeStyle=borrowed?agentView.mint:agentView.blue;c.fillStyle=c.strokeStyle;
+      c.lineWidth=borrowed?2.7:1.4;c.globalAlpha=.92;
+      if(!borrowed)c.setLineDash([4,4]);
+      c.beginPath();c.moveTo(p.screenX,p.screenY);c.lineTo(hx,hy);c.stroke();c.setLineDash([]);
+      if(phase>=.5&&phase<1){
+        const u=2*phase-1;
+        c.beginPath();c.arc(p.screenX+(hx-p.screenX)*u,p.screenY+(hy-p.screenY)*u,3.5,0,7);c.fill();
+      }
+    }
+    c.globalAlpha=1;
+    const size=Math.min(plotHeight*.075,plotWidth*.079,31);
+    c.fillStyle='#0d2929';c.strokeStyle=agentView.mint;c.lineWidth=1.8;
+    c.beginPath();c.arc(hx,hy,size,0,7);c.fill();c.stroke();
+    c.globalAlpha=.2;c.beginPath();c.arc(hx,hy,size+5+pulse*2,0,7);c.stroke();
+    c.globalAlpha=1;c.fillStyle='#9ffce1';c.textAlign='center';c.textBaseline='middle';
+    c.font='bold 13px system-ui';c.fillText('KEV',hx,hy);
+  }
   for(const p of points){
     if(p.off)continue;
     const chosen=p.id===cursor;
     const linked=cursor&&(p.parents.includes(cursor)||p.children.some(q=>q.id===cursor));
-    const r=radius*(chosen?2:linked?1.55:p.on?1.55:p.kind==='Input'?.66:1);
-    c.fillStyle=colors[p.kind];
+    const vote=agents&&activeRoutes.get(p.id);
+    const r=Math.max(vote?5:traced.has(p.id)?3:0,radius*(chosen?2:linked?1.55:p.on?1.55:p.kind==='Input'?.66:1));
+    c.fillStyle=vote?(vote.weight>0&&data.mixture_mode==='active'?agentView.mint:agentView.blue):colors[p.kind];
     if(p.on||chosen){
       c.globalAlpha=chosen?.45:cursor?.04:.145;
       c.beginPath();c.arc(p.screenX,p.screenY,r*(2.45+pulse),0,Math.PI*2);c.fill();
     }
-    c.globalAlpha=chosen||linked?1:cursor?.28:p.on?1:.83;
+    c.globalAlpha=chosen||linked||vote||traced.has(p.id)?1:cursor?.26:p.on?1:.83;
     c.beginPath();
     if(p.kind==='Input')c.rect(p.screenX-r,p.screenY-r,2*r,2*r);
     else c.arc(p.screenX,p.screenY,r,0,Math.PI*2);
     c.fill();
     if(chosen||p.on){c.lineWidth=chosen?2:.7;c.strokeStyle='#eeffff';c.stroke()}
+  }
+  if(agents){
+    c.font='bold 11px monospace';c.textBaseline='middle';c.textAlign='center';
+    for(const id of new Set([picked,...activeRoutes.keys()])){
+      const p=byId.get(id);if(!p||p.kind!=='Specialist'||p.off)continue;
+      const text='S'+id.split('/')[1],size=c.measureText(text).width+10;
+      const x=p.screenX+(p.screenX<hx?-1:1)*(size*.5+9),y=p.screenY;
+      c.globalAlpha=.94;c.fillStyle='#07121e';c.fillRect(x-size/2,y-8,size,16);
+      c.fillStyle=picked===id?agentView.peach:activeRoutes.get(id)?.weight?agentView.mint:agentView.blue;
+      c.fillText(text,x,y);
+    }
   }
   c.globalAlpha=1;
 }
@@ -652,4 +708,5 @@ async function poll(){
 }
 window.addEventListener('resize',chart);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+agentView.mount();
 poll();setInterval(poll,900);setInterval(clock,500);requestAnimationFrame(draw);

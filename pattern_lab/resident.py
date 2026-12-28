@@ -61,9 +61,13 @@ def check_decision(result, menu):
         reasoning = result['reasoning']
         fields = {'state','entropy','unknown','surprised','accounts','leaders','horizon','budget',
                   'disagreement','information','change','expected','alternative','changed'}
+        fields.update(('alternatives','weights','associations'))
         if (not isinstance(reasoning,dict) or set(reasoning) != fields or 'mixture' not in result
                 or type(reasoning['state']) is not int or not 0 <= reasoning['unknown'] <= 1
-                or len(reasoning['leaders']) > 4 or len(encoded(reasoning)) > 2048):
+                or len(reasoning['leaders']) > 4 or len(encoded(reasoning)) > 2048
+                or len(reasoning['alternatives']) > 5
+                or any(len(row)!=5 or type(row[0]) is not int or not 0 <= row[0] < len(result['votes'])
+                       or not all(type(n) in (int,float) for n in row[1:]) for row in reasoning['alternatives'])):
             raise ValueError('Invalid reasoning summary')
     if 'mixture' in result:
         if not isinstance(result['mixture'], dict) or set(result['mixture']) - set(HEADS):
@@ -309,6 +313,11 @@ class Residence:
         stamp = [self.active(), time.time()]
         result = self.worker.call('observe', input=inputs, stamp=stamp)
         action = check_decision(result, inputs.get('actions'))
+        if 'reasoning' in result:
+            # JSON consumers can reorder numeric-looking action keys.
+            actions = list(result['votes'])
+            rows = result['reasoning']['alternatives']
+            result['reasoning']['alternatives'] = [[actions[i],*forecast] for i,*forecast in rows]
         self.count = result.pop('count')
         self.state['events'] += 1
         event = dict(number=self.state['events'], at=stamp[1], topic=topic,

@@ -9,6 +9,8 @@ FILES = {'/': ('index.html', 'text/html; charset=utf-8'),
          '/returns.json': ('returns.json','application/json'),
          '/play.js': ('play.js','text/javascript; charset=utf-8'),
          '/app.js': ('app.js','text/javascript; charset=utf-8'),
+         '/agents.js': ('agents.js','text/javascript; charset=utf-8'),
+         '/agents.css': ('agents.css','text/css; charset=utf-8'),
          '/app.css': ('app.css','text/css; charset=utf-8'),
          '/live.json': ('/feed/live.json','application/json'),
          '/network.json': ('/feed/network.json','application/json')}

@@ -68,9 +68,14 @@ def graph(engine):
                f'{hits} successful outcomes · {misses} failures')
     if getattr(engine.pathways, 'experts', None):
         names = {}
-        for i, key, head, action, terms, parents, visits, source, on, earned in engine.db.execute("""
+        for i, key, head, action, terms, parents, visits, source, on, earned, depth_i, portable, \
+                last, priority, samples, started, learned, teachers in engine.db.execute("""
                 SELECT k.id,k.signature,k.head,k.action,k.terms,k.parents,k.visits,k.source,k.enabled,
-                       r.decision FROM expert_keys k LEFT JOIN expert_revisions r
+                       r.decision,k.depth,k.portable,k.last,k.priority,json_extract(m.body,'$.count'),
+                       k.started,t.decision,(SELECT count(*) FROM specialist_sources s WHERE s.expert=k.id)
+                FROM expert_keys k JOIN expert_models m ON m.id=k.id
+                LEFT JOIN expert_revisions t ON t.expert=k.id AND t.stage='teachable'
+                LEFT JOIN expert_revisions r
                        ON r.expert=k.id AND r.stage='breakthrough' ORDER BY k.id"""):
             names[key] = f'expert/{i}'
             parts = [names[p] for p in json.loads(parents)]
@@ -80,6 +85,11 @@ def graph(engine):
             record = f'first advantage at decision {earned}' if earned is not None else 'awaiting advantage'
             define(names[key], 'Specialist', f'S{i} · {head} · {action[:48]}', parts,
                    f'{source} · {state} · {visits} consultations · {record}')
+            # Compact, read-only projection. No raw teaching records or
+            # checkpoint paths go to the observer. Depth counts experts only.
+            nodes[names[key]]['agent'] = dict(id=i, head=head, enabled=bool(on), depth=depth_i,
+                origin=source, portable=bool(portable), visits=visits, trials=samples, priority=round(priority,7),
+                started=started, last=last, earned=earned, teachable=learned, teachers=teachers)
     # Count exactly the definitions that can be drawn, once per identifier.
     counts = Counter(n['kind'] for n in nodes.values() if n['kind'] != 'Input')
     return dict(nodes=nodes, counts=counts, evaluated=evaluated, total=sum(counts.values()), capacity=engine.sensory.limits(),

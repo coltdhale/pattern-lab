@@ -3,13 +3,30 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export COMPOSE_PROFILES=resident
-export KEV_MIXTURE="$1"
+export KEV_MIXTURE="${1:-}"
 case "$KEV_MIXTURE" in
     active|shadow|off) ;;
     *) echo "Usage: bash ops/update-residents.sh active|shadow|off" >&2; exit 2 ;;
 esac
 stamp=$(date -u +%Y%m%d%H%M%S)
-projects=(kev-zero kev-zero-farm)
+pair="${KEV_PAIR:-}"
+if [[ -z "$pair" ]]; then
+    if docker volume inspect kev-agents_lifetime >/dev/null 2>&1; then
+        pair=agents
+    else
+        pair=zero
+    fi
+fi
+case "$pair" in
+    agents|zero) projects=("kev-$pair" "kev-$pair-farm") ;;
+    *) echo "Unknown KEV_PAIR" >&2; exit 2 ;;
+esac
+for project in "${projects[@]}"; do
+    if [[ -z "$(docker compose -p "$project" ps --all --quiet resident)" ]]; then
+        echo "Missing resident for $project. No containers stopped." >&2
+        exit 1
+    fi
+done
 for project in "${projects[@]}"; do
     docker compose -p "$project" stop --timeout 120 resident
 done
@@ -25,4 +42,4 @@ for project in "${projects[@]}"; do
     docker compose -p "$project" up -d --no-build --force-recreate --no-deps resident
 done
 docker compose -p kev -f docker-compose.yml -f docker-compose.farm.yml \
-    -f docker-compose.shared.yml -f docker-compose.zero.yml up -d --build --no-deps observer
+    -f docker-compose.shared.yml -f "docker-compose.$pair.yml" up -d --build --no-deps observer

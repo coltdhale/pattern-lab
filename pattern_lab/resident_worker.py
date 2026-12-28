@@ -282,6 +282,14 @@ class Student:
             result['mixture'] = sample
             belief = d['belief']
             inquiry = d.get('investigation') or {}
+            futures = d.get('futures', {})
+            # Use menu indices instead of relaying another set of strings.
+            # Preserve the worker's menu order for the supervisor.
+            options = list(votes)
+            best = sorted(options, key=lambda a: (a == d['action'],votes[a]), reverse=True)[:5]
+            branches = [[options.index(a), round(futures[a]['return_estimate'],6),
+                         round(futures[a]['voi'],6),round(futures[a]['change'],6),
+                         round(futures[a]['uncertainty'],6)] for a in best if a in futures]
             result['reasoning'] = dict(
                 state=belief['state'], entropy=belief['entropy'], unknown=belief['unknown'],
                 surprised=belief['surprised'], accounts=len(belief['posterior']),
@@ -290,7 +298,9 @@ class Student:
                 disagreement=inquiry.get('disagreement'), information=inquiry.get('information'),
                 change=inquiry.get('changed'), expected=inquiry.get('simulated'),
                 alternative=inquiry.get('simple'),
-                changed=(inquiry.get('answer') or {}).get('changed'))
+                changed=(inquiry.get('answer') or {}).get('changed'),
+                alternatives=branches, weights=d['effort']['weights'],
+                associations=len(d.get('associations', ())))
             result['active'] = list(dict.fromkeys(fired + active))[:100]
         if self.direction and item['stream']=='playground' and self.explorer.pending:
             candidates = self.direction.context.issued[d['action']]

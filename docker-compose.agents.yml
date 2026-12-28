@@ -1,0 +1,21 @@
+# Live learners own their lifetimes. The viewer only mounts read-only feeds.
+services:
+  observer:
+    volumes:
+      - agents_main:/feed:ro
+      - agents_farm:/farm:ro
+      - agents_prior_main:/paused:ro
+      - agents_prior_farm:/paused-farm:ro
+volumes:
+  agents_main:
+    external: true
+    name: kev-agents_telemetry
+  agents_farm:
+    external: true
+    name: kev-agents-farm_telemetry
+  agents_prior_main:
+    external: true
+    name: kev-zero_telemetry
+  agents_prior_farm:
+    external: true
+    name: kev-zero-farm_telemetry
