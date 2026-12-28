@@ -133,9 +133,27 @@ def offline_container():
                         '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001']
 
 
+def specialists(name, image=None, ident=None, after=0):
+    verify(name)
+    if image is None:
+        image = subprocess.check_output(['docker','build','-q','-f','Dockerfile.resident','.'],
+                                        cwd=ROOT, text=True).strip()
+    command = offline_container() + ['--entrypoint','python',image,'-B','-m',
+                                      'pattern_lab.specialist_report','--after',str(after)]
+    if ident is not None:
+        command.extend(['--ident',str(ident)])
+    with (VAULT/name/'current.kev').open('rb') as source:
+        subprocess.run(command,stdin=source,check=True)
+
+
 def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False,
           seconds=None, probes=None, seed=0, omit_history_symbol=None, load_seed=None,
-          recovery_from=None, observed_farm=False, hold_material=None, sampled=False):
+          recovery_from=None, observed_farm=False, hold_material=None, sampled=False,
+          mixture=None, teacher=(), teaching='both', skills=16, unplug=(), plug=()):
+    if (teacher or unplug or plug) and mixture not in ('active', 'shadow'):
+        raise ValueError('Select active or shadow routing to change specialists')
+    if len(teacher) > 16 or not 1 <= skills <= 128:
+        raise ValueError('Use up to 16 teachers and 1 to 128 roots per teacher')
     held, omit = hold_material, omit_history_symbol
     if save_as and (VAULT/label(save_as)).exists():
         raise FileExistsError(save_as)
@@ -177,6 +195,24 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
     with ExitStack() as stack:
         source = stack.enter_context((VAULT/name/'current.kev').open('rb'))
         command = offline_container() + ['-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
+        # Only immutable copies of the selected snapshots enter a disposable
+        # container. Each source is opened by a separate confined worker.
+        teachers = []
+        for i, entry in enumerate(teacher):
+            source_name, _, choice = entry.partition(':')
+            label(source_name)
+            if choice and (not choice.isdecimal() or not 0 < int(choice) < 2**63):
+                raise ValueError('Use a checkpoint name and optional numeric specialist ID')
+            manifest_source = verify(source_name)
+            directory = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=VAULT)))
+            staged = directory/'teacher.kev'
+            shutil.copyfile(VAULT/source_name/'current.kev', staged)
+            staged.chmod(0o444)
+            command += ['-v',str(staged)+f':/teachers/{i}.kev:ro']
+            teachers.append(json.dumps(dict(name=source_name, ident=int(choice) if choice else None,
+                                           digest=manifest_source['sha256']['current.kev'])))
+        if mixture:
+            command += ['-e', 'KEV_MIXTURE=' + mixture]
         if omit:
             if not history or not re.fullmatch('[a-zA-Z0-9_-]{1,32}/[a-zA-Z0-9_-]{1,32}', omit):
                 raise ValueError('Mask one historical role/value on a history-enabled copy')
@@ -190,6 +226,14 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
             command += ['-v',str(journal_copy)+':/history/actions.jsonl:ro']
         command += ['--entrypoint','python',image,'-B','-m','trial',
                         name,manifest['sha256']['current.kev'],str(steps),variant,'--image-id',image]
+        if teachers:
+            command += ['--teaching',teaching,'--skills',str(skills)]
+            for record in teachers:
+                command += ['--teacher',record]
+        for ident in unplug:
+            command += ['--unplug',str(ident)]
+        for ident in plug:
+            command += ['--plug',str(ident)]
         if sampled or held:
             command.append('--sampled')
         if probes:
@@ -349,12 +393,24 @@ def main():
     save.add_argument('name',type=label)
     save.add_argument('--project',type=label)
     commands.add_parser('verify').add_argument('name',type=label)
+    catalogue = commands.add_parser('specialists')
+    catalogue.add_argument('name',type=label)
+    catalogue.add_argument('--id', type=int, dest='ident')
+    catalogue.add_argument('--after', type=int, default=0)
+    catalogue.add_argument('--image')
     branch = commands.add_parser('fork')
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
     branch.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
+    run.add_argument('--mixture', choices=['off','shadow','active'])
+    run.add_argument('--teacher', action='append', default=[], metavar='CHECKPOINT[:ID]',
+                     help='Import transferable specialists from a saved KEV. Repeat for several teachers.')
+    run.add_argument('--teaching', choices=['skill','lesson','both'], default='both')
+    run.add_argument('--skills', type=int, default=16, help='Maximum root specialists per teacher')
+    run.add_argument('--unplug', action='append', type=int, default=[])
+    run.add_argument('--plug', action='append', type=int, default=[])
     horizon = run.add_mutually_exclusive_group()
     horizon.add_argument('--steps',type=int,default=300)
     horizon.add_argument('--probes',type=int,help='Assigned distant requests plus nearby and unseen controls')
@@ -383,7 +439,9 @@ def main():
     shared.add_argument('--pace', type=float, default=0, help='Seconds between shared world steps')
     shared.add_argument('--messages', choices=['intact','silent'], default='intact')
     args = parser.parse_args()
-    if args.op == 'shared-trial':
+    if args.op == 'specialists':
+        specialists(args.name, args.image, args.ident, args.after)
+    elif args.op == 'shared-trial':
         shared_trial(args.first, args.second, args.steps, args.image, args.save_as, args.resume, args.feed, args.pace, args.messages)
     elif args.op == 'trial':
         trial(**{key:value for key, value in vars(args).items() if key != 'op'})

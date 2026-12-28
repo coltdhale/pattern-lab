@@ -1,6 +1,8 @@
 services:
   resident:
     profiles: [resident]
+    environment:
+      KEV_MIXTURE: ${KEV_MIXTURE:-inherit}
     build:
       context: .
       dockerfile: Dockerfile.resident
@@ -52,6 +54,7 @@ services:
     init: true
     environment:
       PATTERN_LAB_DB: /data/patterns.sqlite3
+      KEV_MIXTURE: ${KEV_MIXTURE:-off}
       PATTERN_LAB_WORK_SHARES: ${PATTERN_LAB_WORK_SHARES:-80}
       PATTERN_LAB_OLLAMA_URL: http://ollama-gateway:8080
       PATTERN_LAB_OLLAMA_MODEL: qwen2.5:0.5b

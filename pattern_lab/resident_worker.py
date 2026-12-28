@@ -14,6 +14,7 @@ from .network_view import graph, stats
 from .self_direction import Direction, relations
 from .episodic import EpisodicMemory
 from .prerequisites import Prerequisites
+from .expert_library import PACKET_BYTES
 
 
 def retire_receipts(db, keep=8192):
@@ -156,14 +157,14 @@ class Exploration:
 
 
 class Student:
-    def __init__(self, db, variant='reference', *, discover=False):
+    def __init__(self, db, variant='reference', *, discover=False, mixture='off'):
         self.events = []
 
         async def publish(event):
             self.events.append(event)
 
         self.engine = LiveEngine(db, Associations(db), publish, cooldown=0, allow_external=False,
-                                 background_credit=False, clock=lambda: self.stamp)
+                                 background_credit=False, clock=lambda: self.stamp, mixture=mixture)
         self.engine.defer_sensory_checkpoint = True
         self.db = db
         self.graph_bytes = 0
@@ -242,6 +243,9 @@ class Student:
             inputs = dict(inputs, symbols=list(inputs['symbols']) + cues)
         self.engine.sensory.can_expand = (self.graph_bytes < MAX_GRAPH * .75 and
                                           self.database_bytes < MAX_MEMORY * .75)
+        experts = self.engine.pathways.experts
+        if experts:
+            experts.can_expand = self.engine.sensory.can_expand
         self.events.clear()
         item = await self.engine.submit(**inputs)
         await self.engine.queue.join()
@@ -267,6 +271,27 @@ class Student:
                     rule=evidence.get('rule') if isinstance(evidence, dict) else None,
                     active=active[:100], resources=d['resources'], memory=len(d['memory']['ages']),
                     skill=d['skill'], count=stats(self.engine))
+        if experts:
+            sample = {}
+            fired = []
+            for head, forecast in d['mixture']['forecasts'].items():
+                consulted = forecast['specialists']
+                fired.extend('expert/' + str(r['id']) for r in consulted)
+                sample[head] = dict(base=forecast['baseline'], combined=forecast['combined'],
+                                    votes=[[r['id'], r['influence']] for r in consulted])
+            result['mixture'] = sample
+            belief = d['belief']
+            inquiry = d.get('investigation') or {}
+            result['reasoning'] = dict(
+                state=belief['state'], entropy=belief['entropy'], unknown=belief['unknown'],
+                surprised=belief['surprised'], accounts=len(belief['posterior']),
+                leaders=sorted(belief['posterior'].items(), key=lambda pair: -pair[1])[:4],
+                horizon=d['effort']['horizon'], budget=d['effort']['budget'],
+                disagreement=inquiry.get('disagreement'), information=inquiry.get('information'),
+                change=inquiry.get('changed'), expected=inquiry.get('simulated'),
+                alternative=inquiry.get('simple'),
+                changed=(inquiry.get('answer') or {}).get('changed'))
+            result['active'] = list(dict.fromkeys(fired + active))[:100]
         if self.direction and item['stream']=='playground' and self.explorer.pending:
             candidates = self.direction.context.issued[d['action']]
             _, previous = self.explorer.pending
@@ -351,6 +376,8 @@ class Student:
             self.start = end
             self.db.execute('DELETE FROM live_events WHERE id < (SELECT max(id)-256 FROM live_events)')
             retire_receipts(self.db)
+            if self.engine.pathways.experts:
+                self.engine.pathways.experts.returns.retire()
         self.compact()
         image = self.db.serialize()
         self.database_bytes = len(image)
@@ -403,12 +430,15 @@ async def run():
     configure_database(db)
     if sys.argv[1:] == ['index']:
         return index_memory(db, source, sink)
-    student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference', discover='--discover' in sys.argv[2:])
+    mixture = next((v.split('=',1)[1] for v in sys.argv[2:] if v.startswith('--mixture=')), 'off')
+    student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference',
+                      discover='--discover' in sys.argv[2:], mixture=mixture)
     engine = student.engine
+    experts = engine.pathways.experts
     await engine.start()
     send(sink, encoded(stats(engine)))
     while True:
-        msg = json.loads(receive(source, 8192))
+        msg = json.loads(receive(source, PACKET_BYTES + 1024 if experts else 8192))
         match msg['op']:
             case 'observe':
                 result = await student.decide(msg['input'], msg['stamp'])
@@ -428,6 +458,25 @@ async def run():
                 result = True
             case 'review':
                 result = student.review()
+            case 'consolidate' if experts:
+                created = experts.dream()
+                result = dict(created=created)
+                if msg.get('summary'):
+                    result['summary'] = experts.status()
+            case 'specialists' if experts:
+                result = dict(summary=experts.status(), latest=experts.events(),
+                              records=experts.catalogue(msg.get('after', 0), limit=16))
+            case 'explain' if experts:
+                result = experts.explain(msg['ident'])
+            case 'teach' if experts:
+                result = experts.pack(msg.get('ident'), method=msg.get('method', 'both'),
+                                      limit=msg.get('limit', 16))
+            case 'learn' if experts:
+                with db:
+                    result = experts.attach(msg['packet'], msg.get('origin', 'external'))
+            case 'specialist' if experts:
+                with db:
+                    result = experts.enable(msg['ident'], msg['enabled'])
             case 'graph':
                 payload = encoded(graph(engine))
                 student.graph_bytes = len(payload)

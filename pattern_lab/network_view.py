@@ -66,6 +66,20 @@ def graph(engine):
             FROM live_skills WHERE successes>failures ORDER BY id'''):
         define(f'skill/{i}', 'Skill', f'{action} · {i}', ['act/'+action] + ([f'skill/{child}'] if child else []),
                f'{hits} successful outcomes · {misses} failures')
+    if getattr(engine.pathways, 'experts', None):
+        names = {}
+        for i, key, head, action, terms, parents, visits, source, on, earned in engine.db.execute("""
+                SELECT k.id,k.signature,k.head,k.action,k.terms,k.parents,k.visits,k.source,k.enabled,
+                       r.decision FROM expert_keys k LEFT JOIN expert_revisions r
+                       ON r.expert=k.id AND r.stage='breakthrough' ORDER BY k.id"""):
+            names[key] = f'expert/{i}'
+            parts = [names[p] for p in json.loads(parents)]
+            parts.extend(t.removeprefix('sense/') for t in json.loads(terms)
+                         if not t.startswith('prior/'))
+            state = 'available' if on else 'unplugged'
+            record = f'first advantage at decision {earned}' if earned is not None else 'awaiting advantage'
+            define(names[key], 'Specialist', f'S{i} · {head} · {action[:48]}', parts,
+                   f'{source} · {state} · {visits} consultations · {record}')
     # Count exactly the definitions that can be drawn, once per identifier.
     counts = Counter(n['kind'] for n in nodes.values() if n['kind'] != 'Input')
     return dict(nodes=nodes, counts=counts, evaluated=evaluated, total=sum(counts.values()), capacity=engine.sensory.limits(),

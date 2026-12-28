@@ -28,12 +28,13 @@ const meanings = {
   Rule:'A text or symbol rule with more hits than misses',
   'Byte model':'A combination used in predicting a bit of text',
   Pathway:'A retained pair of activations',
+  Specialist:'A saved predictor for a recurring combination of firings. Includes candidates and unplugged definitions.',
   Skill:'An action or action chain with more successes than failures'
 };
 const colors = {'Prototype':'#6fe6cf','Pattern':'#40b6fe','Chunk':'#b5a0fd','Sequence':'#ff9c77',
-  'Rule':'#ffda85','Byte model':'#70a1fb','Pathway':'#56e395','Skill':'#ff90c0','Input':'#688098'};
+  'Rule':'#ffda85','Byte model':'#70a1fb','Pathway':'#56e395','Skill':'#ff90c0','Specialist':'#ff996d','Input':'#688098'};
 const labels = {'Prototype':'Prototypes','Pattern':'Patterns','Chunk':'Text chunks','Sequence':'Sequences',
-  'Rule':'Rules','Byte model':'Byte models','Pathway':'Pathways','Skill':'Skills','Input':'Inputs'};
+  'Rule':'Rules','Byte model':'Byte models','Pathway':'Pathways','Skill':'Skills','Specialist':'Specialists','Input':'Inputs'};
 let data, graph, held=false, updated, revision, offline=false;
 let picked=null, hovered=null, active=new Set(), zoom=1, pan=[0,0], points=[], byId=new Map(), edges=[];
 const canvas=$('graph');
@@ -159,8 +160,80 @@ function study(world,network){
   set('evidence',network.evaluated==null?'':num(network.evaluated)+' of '+num(network.counts.Pathway||0)+
       ' retained pathways have been scored. Scores can be positive or negative.');
 }
+function showSpecialists(summary, event){
+  $('specialists').hidden=!summary;
+  if(!summary)return;
+  const active=summary.mode==='active';
+  set('specialistMode',active?'Active · eligible to vote':'Shadow · forecasts only');
+  set('specialistTotals',[
+    num(summary.total)+' saved',num(summary.evaluated)+' evaluated',
+    num(summary.breakthroughs)+' showed an advantage',num(summary.imported)+' imported',
+    num(summary.nested)+' use other specialists','Depth '+num(summary.depth),
+    num(summary.waiting)+' pending review'
+  ].join(' · '));
+  const box=$('specialistForecasts');
+  box.replaceChildren();
+  const names={immediate:'Immediate outcome',completion:'Task completion',continuation:'Next text',inquiry:'Usefulness of the answer'};
+  for(const [head,record] of Object.entries(summary.outcomes)){
+    const row=make('div');
+    row.className=record.gain>0?'better':record.gain<0?'worse':'';
+    row.append(make('label',names[head]||head),
+      make('b',record.baseline.toFixed(4)+' → '+record.combined.toFixed(4)),
+      make('small',num(record.rated)+' forecasts · '+num(record.worse)+' worsened'));
+    box.append(row);
+  }
+  const notes=[];
+  for(const [head,f] of Object.entries(event?.mixture||{})){
+    if(!f.votes.length)continue;
+    notes.push(names[head]+' · '+f.votes.map(([id,weight])=>
+      'S'+id+(weight?' '+(100*weight).toFixed(1)+'%':' observing')).join(', '));
+  }
+  if(event?.discovered_specialist)notes.push('Discovered S'+event.discovered_specialist.id);
+  set('specialistNow',notes.join('   /   ')||'No specialists matched the latest choice.');
+  set('specialistNote','Mean squared error before and after blending on the same outcomes. Lower is better. Percentages show forecast influence'+(active?'.':' in shadow mode only.'));
+  const view=event?.reasoning;
+  $('hypotheses').hidden=!view;
+  if(!view)return;
+  const pct=x=>(100*x).toFixed(1)+'%';
+  const bar=$('beliefBar'),keys=$('beliefKeys');
+  bar.replaceChildren();keys.replaceChildren();
+  set('situationTotal',num(summary.situations)+' recorded · entropy '+view.entropy.toFixed(2));
+  const leaders=view.leaders.filter(([id])=>id!=='0');
+  const other=Math.max(0,1-view.unknown-leaders.reduce((s,[id,p])=>s+p,0));
+  if(other>.0001)leaders.push(['other',other]);
+  leaders.push(['0',view.unknown]);
+  const palette=['#77d8c0','#89bcff','#ce9cfd','#e8a1bf','#889ab4'];
+  leaders.forEach(([id,p],i)=>{
+    const name=id==='0'?'Unfamiliar':id==='other'?'Others':'Situation '+id;
+    const color=id==='0'?'#f2ba74':palette[i%palette.length];
+    const mark=make('span'),key=make('span',name+' '+pct(p));
+    mark.style.width=pct(p);mark.style.background=color;key.style.color=color;
+    bar.append(mark);keys.append(key);
+  });
+  set('inquiry',view.expected==null?'Listening for the next observation.':
+    'Forecast spread '+view.disagreement.toFixed(3)+' · Estimated value of a free answer '+view.information.toFixed(3)+
+    ' · Chance of revising the choice '+pct(view.change)+
+    ' · Return estimate '+view.alternative.toFixed(3)+' → '+view.expected.toFixed(3)+
+    (view.changed==null?'':view.changed?' · Last answer changed the predicted choice.':' · Last answer preserved the predicted choice.'));
+  const planning=summary.planning;
+  set('effort','Planning horizon '+num(view.horizon)+' · Work allocation · '+
+    Object.entries(view.budget).map(([name,units])=>name+' '+num(units)).join(' · ')+
+    (planning?.scored?' · '+num(planning.scored)+' settled plans · Mean squared error reduction '+
+     planning.improvement.toFixed(4):''));
+  const table=$('calibration');
+  table.replaceChildren();
+  for(const [head,bins] of Object.entries(summary.calibration||{})){
+    table.append(make('label',names[head]||head));
+    for(const record of bins){
+      table.append(make('div',pct(record.predicted)+' predicted · '+pct(record.observed)+' observed · '+
+        num(record.trials)+' forecasts'));
+    }
+  }
+  if(!table.children.length)table.append(make('small','Waiting for outcomes.'));
+}
 function update(){
   const d=data,n=d.network,c=d.count;
+  showSpecialists(d.specialists,d.recent.at(-1));
   const p=d.promotion||d.discovery;
   $('planner').hidden=!p;
   $('milestones').hidden=!d.discovery;
@@ -347,7 +420,7 @@ const layout={
  'Chunk':[.18,.32,.135,.19], 'Sequence':[.61,.495,.107,.175],
  'Rule':[.813,.615,.096,.15], 'Byte model':[.4,.695,.175,.155],
  'Pathway':[.781,.275,.116,.16], 'Skill':[.617,.747,.080,.098],
- 'Input':[.60,.54,.31,.33]
+ 'Specialist':[.32,.845,.128,.075], 'Input':[.60,.54,.31,.33]
 };
 function arrange(){
   if(!graph)return;

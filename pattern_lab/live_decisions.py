@@ -8,6 +8,7 @@ from .live_features import identity
 from .live_world import LiveWorld
 from .prerequisites import apply_forecast
 from .sequence_rules import Prediction
+from .investigation import Imagination, snapshot, learn_answer
 
 
 class LiveDecisions:
@@ -116,6 +117,25 @@ class LiveDecisions:
         behavior = None
         nodes = working['nodes']
         previous = working.pop('previous_decision', None)
+        experts = self.pathways.experts
+        next_expert = None
+        forecasts = {}
+        inquiry = None
+        situation = None
+        if experts:
+            pending = (previous or {}).get('next_expert')
+            if pending and item.get('text'):
+                correct = pending['guess'] == item['text']
+                experts.settle(pending['trace'], previous['scope'], 'continuation',
+                               pending['source'], 1. if correct else -1.)
+            frame = experts.begin(item, working, previous)
+            allocation = experts.effort.allocate(scope, resources)
+            situation = experts.beliefs.observe(frame, scope, previous, working, item, options, allocation)
+            frame['allocation'] = allocation
+            frame['terms'].extend(allocation['signals'])
+            if situation['surprised']:
+                frame['terms'].append('observer/unexplained')
+            frame['terms'].append('observer/entropy/' + str(round(situation['entropy'])))
         parent = None
         continuation = None
         bindings = working.pop('bindings')
@@ -151,15 +171,55 @@ class LiveDecisions:
             proposal = getattr(explorer, 'completion_proposal', None)
             if proposal:
                 apply_forecast(proposal, completions)
+            if experts:
+                imagination = Imagination(experts, situation, scope, allocation, self.world.discount)
+                inquiry = imagination.evaluate(options, local_credit)
+                for option in options:
+                    forecast_frame = dict(frame, terms=list(frame['terms']))
+                    inquiry_result = inquiry[option]
+                    if inquiry_result['changed'] > 0:
+                        forecast_frame['terms'].append('observer/possible-revision')
+                    if inquiry_result['previous_gain'] > 0:
+                        forecast_frame['terms'].append('observer/useful-inquiry')
+                    completion = completions[option]
+                    step = experts.advise(forecast_frame, scope, 'immediate', option, local_credit[option],
+                                          estimates[option]['estimates'])
+                    finish = experts.advise(forecast_frame, scope, 'completion', option, completion['value'],
+                                            completion['local']['predictions'])
+                    forecasts[option] = experts.choose(forecast_frame, dict(immediate=step, completion=finish))
+                    if inquiry_result['blind']:
+                        # An answer can improve a forecast or make it worse.
+                        # This target is never added to the environment reward.
+                        gain = inquiry_result['previous_gain'] / 4.
+                        question = experts.advise(forecast_frame, scope, 'inquiry', option, gain)
+                        forecasts[option]['inquiry'] = question
+                        inquiry_result['resolution'] = question['value']
+                        inquiry_result['resolution_support'] = sum(r['share'] for r in question['offers'])
+                    if experts.mode == 'active':
+                        local_credit[option] = step['value']
+                        completion['value'] = finish['value']
+                        completion['support'] += sum(r['share'] for r in finish['offers'])
+                imagination.arbitrate(inquiry, forecasts)
             curiosity = explorer.bonuses(item, options) if explorer else None
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
                                            history=history, curiosity=curiosity,
-                                           direction=getattr(explorer, 'direction', None), resources=resources)
+                                           direction=getattr(explorer, 'direction', None), resources=resources,
+                                           inquiry=inquiry, regulation=allocation if experts else None,
+                                           use_inquiry=bool(experts and experts.mode == 'active'))
             if explorer:
                 explorer.record(item, action)
             selected = estimates[action]
+            if experts:
+                selected['mixture'] = forecasts[action]
+                selected['investigation'] = snapshot(situation, action, inquiry[action], plan[action], allocation)
+                experts.returns.issue(item['id'], parent, scope, selected['investigation'],
+                                      item.get('timing') or {}, self.world.discount)
+                if 'inquiry' in forecasts[action]:
+                    issued = forecasts[action]
+                    situation['pending_inquiry']['trace'] = {
+                        k:issued[k] for k in ('decision','terms','mode','inquiry','effort')}
             # For a one-step decision keep the original prediction until
             # feedback. Never reconstruct it from what has been learned since.
             sequence = item.get('text') or item.get('symbols')
@@ -184,6 +244,12 @@ class LiveDecisions:
             skill = None
             action = 'wait'
             selected = self.estimate(scope, action, nodes)
+            wait_estimate = selected['value']
+            if experts:
+                waiting = experts.advise(frame, scope, 'immediate', action, wait_estimate)
+                selected['mixture'] = experts.choose(frame, dict(immediate=waiting))
+                if experts.mode == 'active':
+                    wait_estimate = waiting['value']
             strategy = 'wait'
             reason = 'no_candidate'
             winner = None
@@ -193,9 +259,36 @@ class LiveDecisions:
                 evidence = self.estimate(scope, proposal, [*nodes, 'source/' + candidate['source']])
                 # Explicit outcomes gradually supersede the text forecast as a decision signal.
                 support = evidence['support']
-                usefulness = (1 + evidence['value']) / 2
+                expected = evidence['value']
+                if experts:
+                    if proposal not in forecasts:
+                        forecasts[proposal] = experts.advise(frame, scope, 'immediate', proposal, expected)
+                    rating = forecasts[proposal]
+                    evidence['mixture'] = experts.choose(frame, dict(immediate=rating))
+                    if experts.mode == 'active':
+                        expected = rating['value']
+                        support += sum(r['share'] for r in rating['offers'])
+                usefulness = (1 + expected) / 2
                 candidate['score'] = (candidate['score'] + support * usefulness) / (1 + support)
                 candidate['credit'] = evidence
+            if experts:
+                # One prospective proposal per source. A later observation
+                # tests the prediction even if KEV elected to stay silent.
+                leaders = {}
+                for c in sorted(candidates, key=lambda v: v['score'], reverse=True):
+                    source = c['source']
+                    if source in leaders:
+                        continue
+                    leaders[source] = c
+                    prediction = experts.advise(frame, scope, 'continuation', source,
+                                                2 * min(1., max(0., c['score'])) - 1)
+                    c['continuation'] = prediction
+                    if experts.mode == 'active' and any(r['share'] for r in prediction['offers']):
+                        c['score'] = (1 + prediction['value']) / 2
+                if leaders:
+                    lead = max(leaders.values(), key=lambda c: c['score'])
+                    next_expert = dict(source=lead['source'], guess=lead['text'],
+                                       trace=experts.choose(frame, dict(continuation=lead['continuation'])))
             by_text = {}
             for candidate in candidates:
                 if candidate['score'] > by_text.get(candidate['text'], {}).get('score', -1):
@@ -204,7 +297,7 @@ class LiveDecisions:
             if ranked:
                 best = ranked[0]
                 second = ranked[1]['score'] if len(ranked) > 1 else 0.
-                if best['score'] < threshold * (1 + selected['value']):
+                if best['score'] < threshold * (1 + wait_estimate):
                     reason = 'below_threshold'
                 elif best['score'] - second < margin:
                     reason = 'ambiguous'
@@ -244,6 +337,29 @@ class LiveDecisions:
                                    keys=memory['keys'], effect=memory['effect']))
         if selected.get('proposal'):
             receipt['proposal'] = selected['proposal']
+        if experts:
+            mixture = selected['mixture']
+            mixture['situation'] = situation['state']
+            receipt['mixture'] = experts.public(mixture)
+            receipt['associations'] = frame['associated']
+            decision_state['belief'] = situation
+            receipt['belief'] = {k:situation[k] for k in ('state','prior','posterior','unknown','entropy','surprised')}
+            receipt['effort'] = allocation
+            if inquiry:
+                receipt['investigation'] = selected['investigation']
+                receipt['futures'] = {a:dict(voi=f['information'], change=f['changed'],
+                                            return_estimate=plan[a]['imagined_return'],
+                                            terminal=f['terminal'], uncertainty=f['uncertainty'])
+                                      for a,f in inquiry.items()}
+            decision_state['specialists'] = experts.fired(mixture)
+            if next_expert:
+                decision_state['next_expert'] = next_expert
+                decision_state['specialists'].extend(experts.fired(next_expert['trace']))
+                receipt['mixture']['forecasts'].update(experts.public(next_expert['trace'])['forecasts'])
+            if experts.mode == 'active':
+                decision_state['expert_firings'] = list(dict.fromkeys(
+                    r['id'] for f in receipt['mixture']['forecasts'].values()
+                    for r in f['specialists'] if r['influence'] > 0))
         return receipt, winner, decision_state
 
     def sequence_votes(self, scope, working, estimates, credit, completions):
@@ -304,6 +420,20 @@ class LiveDecisions:
                     'SELECT 1 FROM live_decisions WHERE parent=? LIMIT 1', (ident,)).fetchone():
                 raise ValueError('terminal must end a trajectory; reset before starting another')
             trace = json.loads(evidence)
+            if self.pathways.experts:
+                experts = self.pathways.experts
+                mixture = trace.get('mixture')
+                experts.settle(mixture, scope, 'immediate', action, reward)
+                if mixture and 'situation' in mixture:
+                    experts.beliefs.rate(dict(state=mixture['situation']), ident, action,
+                                         reward, terminal, stream)
+                investigation = trace.get('investigation')
+                if investigation:
+                    experts.returns.observe(ident, reward, terminal)
+                    experts.effort.learn(scope, 'recall', investigation['recall_base'],
+                                         investigation['recalled'], reward,
+                                         len(investigation['posterior']))
+                    learn_answer(experts, scope, investigation, reward)
             progress = 0.
             options = json.loads(options)
             if options:

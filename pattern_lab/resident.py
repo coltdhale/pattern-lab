@@ -21,6 +21,7 @@ from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
 from . import farm
+from .expert_library import HEADS, PACKET_BYTES
 
 HOME = Path('/data')
 FEED = Path('/feed')
@@ -54,8 +55,26 @@ def write(path, data, durable=False):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    if set(result) - {'anticipation', 'opportunity'} not in (required, required | {'recall'}, required | {'recall','route'}):
+    if set(result) - {'anticipation', 'opportunity', 'mixture', 'reasoning'} not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
+    if 'reasoning' in result:
+        reasoning = result['reasoning']
+        fields = {'state','entropy','unknown','surprised','accounts','leaders','horizon','budget',
+                  'disagreement','information','change','expected','alternative','changed'}
+        if (not isinstance(reasoning,dict) or set(reasoning) != fields or 'mixture' not in result
+                or type(reasoning['state']) is not int or not 0 <= reasoning['unknown'] <= 1
+                or len(reasoning['leaders']) > 4 or len(encoded(reasoning)) > 2048):
+            raise ValueError('Invalid reasoning summary')
+    if 'mixture' in result:
+        if not isinstance(result['mixture'], dict) or set(result['mixture']) - set(HEADS):
+            raise ValueError('Unexpected specialist output')
+        for value in result['mixture'].values():
+            if (not isinstance(value, dict) or set(value) != {'base','combined','votes'}
+                    or type(value['base']) not in (int,float) or type(value['combined']) not in (int,float)
+                    or not isinstance(value['votes'], list) or len(value['votes']) > 32
+                    or any(not isinstance(v,list) or len(v)!=2 or type(v[0]) is not int or v[0]<1
+                           or type(v[1]) not in (float,int) or not 0 <= v[1] <= 1 for v in value['votes'])):
+                raise ValueError('Malformed specialist forecast')
     if 'recall' in result and (not isinstance(result['recall'], list) or len(result['recall']) > 4):
         raise ValueError('Invalid recall sample')
     if 'opportunity' in result:
@@ -80,8 +99,12 @@ def check_decision(result, menu):
 
 
 class Worker:
-    def __init__(self, snapshot, variant="reference", *, discover=False):
+    def __init__(self, snapshot, variant="reference", *, discover=False, mixture='off'):
         flags = ['--discover'] if discover else []
+        if mixture not in ('off', 'active', 'shadow'):
+            raise ValueError('Unknown mixture mode')
+        if mixture != 'off':
+            flags.append('--mixture=' + mixture)
         if snapshot is None:
             flags.append('--blank')
         self.child = subprocess.Popen(
@@ -106,7 +129,7 @@ class Worker:
                 if not data.startswith(b'SQLite format 3\0'):
                     raise ValueError('Invalid snapshot')
                 return data
-            limit = MAX_GRAPH if op == 'graph' else 32768
+            limit = MAX_GRAPH if op == 'graph' else PACKET_BYTES if op in ('teach','explain') else 32768
             result = json.loads(receive(self.child.stdout, limit))
             if op == 'rate' and result is not True:
                 raise ValueError('Unexpected feedback response')
@@ -273,6 +296,10 @@ class Residence:
 
     def wait(self, delay):
         until = time.monotonic() + delay
+        if delay > 0 and not self.stopping and self.state.get('mixture_mode') in ('active','shadow'):
+            # One extra unit of quiet work within an existing wait. Never act
+            # through this channel or advance the simulated world for a dream.
+            self.worker.call('consolidate')
         while not self.stopping and time.monotonic() < until:
             if self.worker.child.poll() is not None:
                 raise RuntimeError('Learner exited during rest')
@@ -319,6 +346,11 @@ class Residence:
                                       ('forecast', forecast), ('contrast', result.get('route', {}).get('contrast'))]:
                     if happened:
                         counters['first'].setdefault(key, self.state['playground']['steps'])
+        if self.state.get('mixture_mode') in ('active','shadow'):
+            idle = self.worker.call('consolidate', summary=True)
+            self.state['specialists'] = idle['summary']
+            if idle['created']:
+                event['discovered_specialist'] = idle['created']
         self.report(event, inputs)
         return event
 
@@ -549,10 +581,22 @@ def supervise():
     worker = None
     try:
         state, image = restore()
-        if 'discovery' in state:
+        mode = os.environ.get('KEV_MIXTURE', 'inherit')
+        if mode == 'inherit':
+            mode = state.get('mixture_mode', 'off')
+        if mode not in ('off', 'active', 'shadow'):
+            raise ValueError('Unknown KEV_MIXTURE setting')
+        if mode != 'off':
+            state['mixture_mode'] = mode
+            worker = Worker(image, state.get('variant','reference'),
+                            discover='discovery' in state, mixture=mode)
+        elif 'discovery' in state:
             worker = Worker(image, state['variant'], discover=True)
         else:
             worker = Worker(image, state['variant']) if 'variant' in state else Worker(image)
+        if mode == 'off':
+            state.pop('mixture_mode', None)
+            state.pop('specialists', None)
         del image
         session = Residence(state, worker)
         signal.signal(signal.SIGTERM, session.stop)

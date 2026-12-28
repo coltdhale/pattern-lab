@@ -19,7 +19,8 @@ from .ollama_client import stream_chat, MODEL, URL
 class LiveEngine:
     defer_sensory_checkpoint = False
     def __init__(self, db, associations, publish, threshold=0.25, margin=0.1, cooldown=3.0,
-                 *, background_credit=True, allow_external=True, sequence_rules=True, clock=None):
+                 *, background_credit=True, allow_external=True, sequence_rules=True, clock=None,
+                 mixture='off'):
         self.db=db; self.associations=associations; self.publish=publish
         self.threshold=threshold; self.margin=margin; self.cooldown=cooldown
         self.queue=asyncio.Queue(maxsize=128); self.task=None; self.last_sent={}
@@ -28,7 +29,7 @@ class LiveEngine:
         self.text_stream=TextStream.load(db); self.generation=None
         self.saved_bytes = self.text_stream.bytes_seen
         self.sensory=SensoryLab(db)
-        self.pathways=LivePathways(db)
+        self.pathways=LivePathways(db, mixture=mixture)
         self.sequences = SequenceRules(db, self.pathways.budget) if sequence_rules else None
         self.decisions = LiveDecisions(db, self.pathways, self.sequences)
         self.elapsed = ElapsedSense(db, clock) if clock else None

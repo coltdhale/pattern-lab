@@ -422,6 +422,8 @@ class Episodes:
                                            len(saved['predictions']) / 16, clock, prior=old_gain)
         if not outcome:
             return 0.
+        if self.pathways.experts:
+            self.pathways.experts.settle(step.get('mixture'), scope, 'completion', option, outcome)
         completion = step.get('completion')
         improvement = self.pathways.outcomes.learn(scope, option, completion, outcome, clock)
         if completion and completion['value'] * outcome <= 0:

@@ -32,6 +32,23 @@
     </div>
     <div id="task">Waiting for activity</div>
   </section>
+  <section id="specialists" hidden>
+    <div class="line sectionhead"><h2>Specialists</h2><span class="tag" id="specialistMode"></span></div>
+    <div class="pad">
+      <div id="specialistTotals"></div>
+      <div id="specialistForecasts"></div>
+      <p id="specialistNow"></p>
+      <small id="specialistNote"></small>
+      <div id="hypotheses" hidden>
+        <div class="line"><h2>Possible situations</h2><span class="tag" id="situationTotal"></span></div>
+        <div id="beliefBar"></div>
+        <div id="beliefKeys"></div>
+        <div id="inquiry"></div>
+        <small id="effort"></small>
+        <details><summary>Forecast calibration</summary><div id="calibration"></div></details>
+      </div>
+    </div>
+  </section>
   <section id="planner" hidden>
     <div class="line sectionhead"><h2>Relational planner</h2><span class="tag" id="plannerMode"></span></div>
     <div class="pad">
@@ -171,7 +188,7 @@
 <dialog id="about"><div class="line"><h2>How this view works</h2><button id="close">Close</button></div>
 <p>KEV lives in a network-disabled container. A supervisor passes it observations and checks each proposed action. The separate viewer can only read telemetry. Holding the view leaves KEV running.</p>
 <p>Time awake accumulates while the resident is up. KEV can associate elapsed intervals with later outcomes. The pulse exercise gives it two identical signals separated by different delays. The prior estimate is a running average of earlier gaps.</p>
-<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways and successful skills. Links are recorded dependencies. Gray squares represent supporting inputs outside that count. Positions group related kinds of definitions.</p>
+<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. Links are recorded dependencies. Gray squares represent supporting inputs outside that count. Positions group related kinds of definitions.</p>
 <p>All families shows every counted definition. Select a family to inspect just that group and its inputs. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
 <p>Each room and pulse pair counts once. A lesson counts when KEV answers a question, including when it stays silent. Only exact matches score. Lesson tracking began after the first session. Recent rates use up to 100 scored trials.</p>
 </dialog>

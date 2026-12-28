@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -54,7 +55,7 @@ async def broadcast(event):
     for ws in tuple(listeners):
         try: await ws.send_json(event)
         except Exception: listeners.discard(ws)
-live=LiveEngine(db, associations, broadcast)
+live=LiveEngine(db, associations, broadcast, mixture=os.getenv('KEV_MIXTURE', 'off'))
 room_lab=RoomLab(DB_PATH)
 @asynccontextmanager
 async def lifespan(app):
@@ -66,6 +67,10 @@ async def lifespan(app):
                 if emitted:
                     await broadcast(emitted)
             if state['running'] and live.queue.empty() and not live.processing:
+                if live.pathways.experts:
+                    addition = live.pathways.experts.dream()
+                    if addition:
+                        await broadcast(live.record('specialist_discovered', addition))
                 proposal = live.decisions.world.dream()
                 if proposal:
                     await broadcast(live.record('live_counterfactual', proposal))
@@ -98,6 +103,45 @@ app=FastAPI(title='Pattern Lab',version='0.2.0',lifespan=lifespan)
 app.include_router(arena_router)
 @app.get('/',response_class=HTMLResponse)
 async def panel(): return Path(__file__).with_name('panel.html').read_text()
+
+
+def expert_pool():
+    if not live.pathways.experts:
+        raise HTTPException(409, 'Start the lab with KEV_MIXTURE=active or shadow')
+    return live.pathways.experts
+
+
+@app.get('/api/live/specialists')
+async def specialists(after: int = 0, limit: int = 50):
+    pool = expert_pool()
+    if not 0 <= after < 2**63 or not 1 <= limit <= 128:
+        raise HTTPException(422, 'Invalid catalogue window')
+    return dict(summary=pool.status(), records=pool.catalogue(after, limit), activity=pool.events())
+
+
+@app.get('/api/live/specialists/{ident}')
+async def specialist(ident: int):
+    try:
+        return expert_pool().explain(ident)
+    except (KeyError, OverflowError):
+        raise HTTPException(404, 'Unknown specialist')
+
+
+@app.post('/api/live/specialists/{ident}/{switch}')
+async def specialist_switch(ident: int, switch: Literal['enable', 'offload']):
+    try:
+        with db:
+            return expert_pool().enable(ident, switch == 'enable')
+    except (KeyError, OverflowError):
+        raise HTTPException(404, 'Unknown specialist')
+
+
+@app.get('/api/live/beliefs/{ident}')
+async def beliefs(ident: int):
+    if not 1 <= ident < 2**63:
+        raise HTTPException(422, 'Invalid situation ID')
+    return expert_pool().beliefs.accounts(ident)
+
 @app.post('/api/associations/train')
 async def train_pair(payload: PairInput):
     if not state['running']: raise HTTPException(409, 'Lab is stopped')

@@ -259,7 +259,7 @@ class LiveWorld:
 
     def plan(self, scope, state, actions, credit, rng, continuation, matches=None,
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
-             direction=None, resources=None):
+             direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False):
         budget = budget or self.budget
         work = [0]
         moves = self.simulate(scope, state, actions, budget, work)
@@ -304,6 +304,11 @@ class LiveWorld:
             seen = move.get('visits', 0)
             confidence = move.get('rated', 0)
             immediate = (confidence * move.get('value', 0.) + credit[action]) / (1 + confidence)
+            if inquiry:
+                recall_base = immediate
+                recalled = (confidence * move.get('value', 0.) + inquiry[action]['recall']) / (1 + confidence)
+                if use_inquiry:
+                    immediate += regulation['weights']['recall'] * (recalled - immediate)
             future = move.get('future', 0.)
             transfer = transfers.get(action)
             if transfer:
@@ -320,6 +325,20 @@ class LiveWorld:
             if returns:
                 weight = len(returns) / (1 + len(returns))
                 value += .5 * weight * (observed - rollout)
+            if inquiry:
+                simple_return = value
+                blind_return = immediate + inquiry[action].get('unconditional', inquiry[action]['future'])
+                informed_return = immediate + inquiry[action]['future']
+                investigation_weight = regulation['weights']['investigation']
+                if inquiry[action].get('resolution_support', 0.):
+                    # Interpolate between blind and answer-conditioned plans.
+                    # Unsupported questions retain the ordinary estimator.
+                    trust = inquiry[action]['resolution_support']
+                    resolution = max(0., inquiry[action]['resolution'])
+                    investigation_weight += trust * (resolution-investigation_weight)
+                imagined_return = blind_return + investigation_weight * (informed_return - blind_return)
+                if use_inquiry:
+                    value += regulation['weights']['simulation'] * (imagined_return - value)
             # Estimate completion and efficiency separately. A long but
             # successful route keeps a positive completion vote.
             forecast = (completions or {}).get(action)
@@ -387,6 +406,9 @@ class LiveWorld:
                                   alternative_from=dream['origin'] if dream else None,
                                   exploration=exploration, progress=progress, skill=skill,
                                   outcomes=move.get('outcomes', {}))
+            if inquiry:
+                scores[action].update(recall_base=recall_base, recalled=recalled, blind_return=blind_return,
+                                      simple_return=simple_return, imagined_return=imagined_return)
         if alternative:
             # A newer local feature or return can overturn a plausible graph
             # proposal even when the simulated comparison still favors it.

@@ -5,12 +5,13 @@ from .live_features import Attention, Firing
 from .live_context import WorkingMemory
 from .live_resources import Resources
 from .live_outcomes import OutcomeCredit
+from .experts import build_pool
 import json
 import math
 
 
 class LivePathways:
-    def __init__(self, db, budget=16, streams=128):
+    def __init__(self, db, budget=16, streams=128, *, mixture='off'):
         self.db = db
         self.budget = budget
         self.streams = streams
@@ -35,6 +36,7 @@ class LivePathways:
         """)
 
         self.memory = PathwayMemory(db)
+        self.experts = build_pool(db, self.memory, mixture)
         self.resources = Resources(db)
         self.outcomes = OutcomeCredit(db, self.memory)
         self.attention = Attention(db, self.resources)
@@ -76,6 +78,13 @@ class LivePathways:
                 signals.append(f'delta/{index}/{direction}')
             if prior.get('decision', {}).get('skill'):
                 signals.insert(0, 'skill/' + str(prior['decision']['skill'][0]))
+            # Paid attention on the preceding decision becomes an ordinary
+            # input to pathway formation. Shadow forecasts stay isolated.
+            if self.experts and self.experts.mode == 'active':
+                for ident in (prior.get('decision') or {}).get('expert_firings', ()):
+                    if self.db.execute('SELECT 1 FROM expert_keys WHERE id=? AND enabled=1',
+                                       (ident,)).fetchone():
+                        signals.append(f'expert/{ident}')
         with self.db:
             if prior and sensors:
                 firings.extend(self.attention.transforms(prior, sensors))

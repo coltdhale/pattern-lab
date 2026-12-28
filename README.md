@@ -1,6 +1,6 @@
 # Pattern Lab
 
-The [learning from experience directive](docs/motivated-learning-directive.md) and [matched delivery study](experiments/return-study/README.md) cover the latest experimental planner, physical controls and farm results. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare the recorded runs. The [new main and farm runs](docs/fresh-start.md) started with no classroom training or inherited memories. Both use relational planning. The previous pair is paused and available through **Previous run** in the live viewer.
+The [specialist learning directive](docs/motivated-learning-directive.md) takes priority. The [earlier body and recall directive](docs/body-and-recall-directive.md) and [matched delivery study](experiments/return-study/README.md) cover the latest experimental planner, physical controls and farm results. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare the recorded runs. The [new main and farm runs](docs/fresh-start.md) started with no classroom training or inherited memories. Both use relational planning. The previous pair is paused and available through **Previous run** in the live viewer.
 
 [KEV’s persistent childhood](docs/persistent-childhood.md) lays out the next eight phases. The [implementation log](docs/childhood-implementation.md) covers recovery points, independent learners, the downloaded Library, voluntary deliveries, and a repeatable 300-choice trial. The [observatory guide](docs/observatory.md) explains how to watch the resident.
 
@@ -11,7 +11,7 @@ The [learning from experience directive](docs/motivated-learning-directive.md) a
 The [general intelligence research directive](docs/general-intelligence-directive.md) sets the next experiments and criteria for transfer across tasks.
 Pattern Lab explores how small detectors can learn useful relationships from a live stream. The current prototype learns image–word associations, retrieves repeated text continuations and composes new replies from demonstrated relationships. The live worker and the early composite experiment are still separate.
 
-**Start here for the next phase.** The [KEV development directive](docs/development-directive.md) gives the implementation order, experiments and acceptance criteria for transfer, shared decisions, memory and DREAM, communication, a continuous world and learning across tasks.
+**Background.** The [KEV development directive](docs/development-directive.md) gives the implementation order, experiments and acceptance criteria for transfer, shared decisions, memory and DREAM, communication, a continuous world and learning across tasks.
 
 The [execution report](docs/execution.md) includes the grounded learning panel, feedback API, memory experiments and reproducible transfer results.
 
@@ -342,3 +342,25 @@ python -m examples.compare_room_runs before.jsonl after.jsonl --episodes 3000
 ```
 
 The [classic room comparison](experiments/classic-room-comparison.json) includes the matched run totals and shorter checks with different decision seeds. Count a rotation as successful when every room reaches at least 10 wins in its 12 attempts. Use both win rate and steps per win to spot costly detours. The [decision guide](docs/live-pathway-learning.md#how-exploration-changes-with-experience) explains when KEV reduces exploration, declines a proposed switch or discounts a route that led back to the same observation.
+
+## Specialist learning
+
+The [current directive](docs/motivated-learning-directive.md) covers skill discovery, competing explanations, investigations and imagined consequences. This implementation is experimental and untested.
+
+To update both existing residents from the local checkout, run the following from the repository root.
+
+```sh
+bash ops/update-residents.sh active
+```
+
+The helper stops `kev-zero` and `kev-zero-farm`, captures each checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds both images, recreates the two workers on their original volumes and refreshes the read-only observatory. A failed capture or build stops the script. It does not initialize a new learner. Use `shadow` for forecast-only routing or `off` to disable specialist computation. Switching off preserves learned data. To pause without updating, use `docker compose -p kev-zero stop --timeout 120 resident` and `docker compose -p kev-zero-farm stop --timeout 120 resident`.
+
+The [main](http://127.0.0.1:8014/) and [farm](http://127.0.0.1:8014/farm/) panels show specialist activity, competing situations, forecast errors, plan estimates and calibration. Select a specialist on the network map to see its dependencies. A recorded advantage is a local measurement on decisions KEV actually made. It does not establish mastery.
+
+### Private skill transfer
+
+`python3 -B ops/lineage.py specialists NAME` shows a saved resident's catalogue. Add `--after ID` for the next page or `--id ID` for a definition, versions, teaching examples, sources and local reliability. Treat the output as private. The database stays in a confined worker.
+
+For a disposable recipient, the existing `ops/lineage.py trial` command accepts `--mixture active`, repeated `--teacher NAME` or `--teacher NAME:ID`, `--teaching skill|lesson|both`, `--skills N`, `--unplug ID` and `--plug ID`. Use `--save-as NAME` to retain that separate history. Teaching brings over compatible definitions and their dependencies as data. The recipient must learn its own routing weights. Teachers using incompatible local prototype IDs cannot export those definitions.
+
+The separate FastAPI lab accepts `KEV_MIXTURE=active` or `shadow` at startup. Its catalogue is at `GET /api/live/specialists`. Inspect `GET /api/live/specialists/{id}` and `GET /api/live/beliefs/{id}`. Use `POST /api/live/specialists/{id}/offload` or `POST /api/live/specialists/{id}/enable` to change eligibility in that lab. The resident viewer remains read-only.

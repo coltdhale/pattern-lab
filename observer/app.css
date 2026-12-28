@@ -142,3 +142,23 @@ small{font-size:12px;color:var(--muted)}#net,#size,#choice,#inspect i,#change{co
 #milestones:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;font-size:13px;color:var(--muted)}
 #milestones b{color:var(--mint);font:600 14px var(--mono);margin-left:5px}
 @media(max-width:760px){#milestones:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}#milestones b{display:block;margin:3px 0 0}}
+
+#specialists{margin-top:16px}
+#specialists .pad{padding:14px 20px}
+#specialistTotals,#specialistNow{font-size:14px;line-height:1.7}
+#specialistForecasts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:12px 0}
+#specialistForecasts div{border-left:2px solid var(--border);padding:3px 12px}
+#specialistForecasts b{font:15px var(--mono);display:block;margin:4px 0}
+#specialistForecasts .better{border-color:var(--mint)}
+#specialistForecasts .worse{border-color:var(--gold)}
+#specialistNow{color:var(--blue);overflow-wrap:anywhere}
+#hypotheses{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+#hypotheses h2{font-size:15px}
+#beliefBar{display:flex;overflow:hidden;height:9px;border-radius:6px;margin:12px 0 7px;background:var(--border)}
+#beliefBar span{min-width:0;flex-shrink:1}
+#beliefKeys{display:flex;flex-wrap:wrap;gap:5px 18px;font:12px var(--mono)}
+#inquiry{margin:14px 0 4px;color:#d6e4ec;font-size:14px}
+#hypotheses details{margin:10px 0 0;font-size:13px;color:var(--muted)}
+#hypotheses summary{cursor:pointer;color:var(--blue)}
+#calibration label{margin:12px 0 3px}
+#calibration div{font:12px/1.8 var(--mono)}
