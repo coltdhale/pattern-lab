@@ -28,8 +28,9 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 #flowKey span:before{content:"";display:inline-block;height:7px;width:7px;background:#8298ae;margin-right:7px}
 #flowKey span:nth-child(2):before{background:var(--blue);border-radius:50%}
 #flowKey span:nth-child(3):before{background:var(--mint);border-radius:50%;box-shadow:0 0 8px #60ffdca6}
-#followLive{margin-left:auto;font-size:12px;min-height:25px;padding:4px 9px}
-#followLive[aria-pressed=true]{color:var(--mint);border-color:#34665c;background:#132d2c}
+#trace{margin-left:auto}
+#flowKey button{font-size:12px;min-height:25px;padding:4px 9px}
+#flowKey button[aria-pressed=true]{color:var(--mint);border-color:#34665c;background:#132d2c}
 .agents #agentWorkspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #agentRange,#agentPage,#agentHorizon,#agentState{font:12px/1.5 var(--mono);color:var(--muted)}
 #searchRow,.agentPages{display:flex;gap:8px;padding:12px 16px}
@@ -104,8 +105,41 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
  #agentList button span{font-size:13px}
  .agents #flowKey{font-size:10.5px;gap:6px 9px;padding:7px 10px}
  #flowKey span:before{margin-right:4px}
- #followLive{padding:4px 6px;font-size:11px}
+ #flowKey button{padding:4px 6px;font-size:11px}
+ #flowKey #trace{margin:0}
  .agents h2{font-size:15px}
  .agents #map .sectionhead{gap:4px}
  .agents #filter{max-width:38%}
 }
+
+/* The globe and the activity list share a single observer revision. */
+#field{background:radial-gradient(ellipse at 50% 45%,#28201b,#101927 51%,#080f19 82%);min-height:440px}
+.agents #field{min-height:clamp(440px,38vw,574px)}
+#graph:focus-visible{outline:1px solid var(--mint);outline-offset:-2px}
+#spin{min-height:30px;font-size:12px;background:#10202b}
+#spin[aria-pressed=true]{color:var(--mint);border-color:#356b62}
+#map .sectionhead{flex-wrap:wrap}
+#layerBar{border-top:1px solid var(--border);padding:10px 16px 12px}
+#layerBar b{font-size:13px;font-weight:600}
+#layerBar small{font-size:12px;color:#a4b6cc}
+#layerButtons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#layerButtons button{font:12px var(--mono);display:flex;align-items:center;gap:6px;min-height:29px;padding:5px 9px}
+#layerButtons strong{color:#ffc481;font:600 13px var(--mono);margin:0}
+#layerButtons button[aria-pressed=true]{border-color:#c08a50;background:#2a2118}
+#layerButtons em{font-style:normal;color:var(--mint)}
+#key button[aria-pressed=true]{color:var(--gold)}
+#scope{max-width:calc(100% - 76px);line-height:1.4}
+#hover{z-index:2}
+#agentBody>small{color:var(--gold)}
+@media(max-width:640px){
+ #map .sectionhead{gap:5px}
+ #spin{padding:4px 6px}
+ #map #filter{max-width:32%;min-width:0}
+ #map .sectionhead h2{font-size:14px}
+ #map #field{min-height:402px}
+ #map.wide #field{min-height:100px}
+ #layerBar{padding:9px 10px}
+ #layerBar .line{flex-wrap:wrap;gap:4px}
+ #layerButtons button{font-size:11px}
+}
+@media(max-height:570px){#map.wide{overflow-y:auto}#map.wide #field{min-height:265px}}

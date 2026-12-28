@@ -70,7 +70,7 @@ function score(name){
 function explainSize(){
   const n=data?.network;
   if(!n)return;
-  set('countSummary',num(n.total)+' definitions, one colored dot each in All families. Gray squares are additional inputs. Lines show '+num(n.edges)+' recorded dependencies.');
+  set('countSummary',num(n.total)+' definitions, one colored dot each in All families. Gray squares are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
   if(n.capacity)set('reserve','Current space for active definitions · '+Object.entries(n.capacity).map(([k,v])=>labels[k]+' '+num(n.counts[k]||0)+' / '+num(v)).join(' · ')+'. Reuse earns more space when memory permits.');
   const box=$('breakdown');box.replaceChildren();
   for(const [kind,meaning] of Object.entries(meanings)){
@@ -286,7 +286,7 @@ function update(){
     if(event.rule)active.add('roles/sequence/'+event.rule);
     explain(event);
   }
-  renderLog();chart();clock();agentView.refresh();
+  renderLog();chart();clock();agentView.refresh();globe.invalidate();
 }
 function room(state){
   set('episode','Episode '+num(state.round));
@@ -416,233 +416,52 @@ function chart(){
   c.fillStyle='#68eac4';c.beginPath();c.arc(x(rows.at(-1)),y(values.at(-1)),3.5,0,Math.PI*2);c.fill();
   set('range',date(t0)===date(t1)?time(t0)+' – '+time(t1)+' UTC':date(t0)+' – '+date(t1));set('change',signed(values.at(-1)-values[0])+' total');
 }
-const layout={
- 'Prototype':[.295,.47,.126,.15], 'Pattern':[.46,.286,.14,.175],
- 'Chunk':[.18,.32,.135,.19], 'Sequence':[.61,.495,.107,.175],
- 'Rule':[.813,.615,.096,.15], 'Byte model':[.4,.695,.175,.155],
- 'Pathway':[.781,.275,.116,.16], 'Skill':[.617,.747,.080,.098],
- 'Specialist':[.32,.845,.128,.075], 'Input':[.60,.54,.31,.33]
-};
-const agentLayout={
-  Prototype:[.18,.30,.095,.115], Pattern:[.37,.16,.094,.097],
-  Chunk:[.62,.155,.105,.092], Sequence:[.802,.30,.094,.106],
-  Rule:[.83,.60,.090,.102], 'Byte model':[.65,.775,.111,.088],
-  Pathway:[.343,.775,.125,.091], Skill:[.157,.591,.082,.103],
-  Specialist:[.5,.46,.20,.217], Input:[.5,.46,.35,.35]
-};
 function arrange(){
   if(!graph)return;
-  const nodes=graph.nodes;
-  const family=filter.value;
-  const scheme=agentView.visible?agentLayout:layout;
-  const keep=new Set(),include=id=>{
-    if(keep.has(id)||!nodes[id])return;
-    keep.add(id);nodes[id].parents.forEach(include);
-  };
-  const groups={};
-  for(const [id,node] of Object.entries(nodes)){
-    if(node.kind==='Input')continue;
-    (groups[node.kind]??=[]).push(id);
-  }
-  for(const [kind,ids] of Object.entries(groups)){
-    if(family && kind!==family)continue;
-    ids.forEach(include);
-  }
-  if(picked)include(picked);
-  points=[];edges=[];byId=new Map();
-  const sizes={},steps={};
-  for(const id of keep){const k=nodes[id].kind;sizes[k]=(sizes[k]||0)+1}
-  for(const id of Object.keys(nodes)){
-    if(!keep.has(id))continue;
-    const node=nodes[id],k=node.kind;
-    const primary=family===k;
-    const [cx,cy,rw,rh]=primary?[.47,.449,.295,.315]:scheme[k];
-    const i=steps[k]||0;steps[k]=i+1;
-    const theta=i*2.3999632;
-    // Let growing families occupy more space. Retired definitions leave the drawing.
-    const spread=primary?1:Math.min(1.18, Math.pow(sizes[k]/128,.25));
-    const radius=agentView.visible&&!family&&k==='Specialist'?
-      Math.sqrt(.36+.64*(i+.5)/sizes[k]):spread*Math.sqrt((i+.6)/sizes[k]);
-    const p={id,...node,children:[],x:cx+rw*radius*Math.cos(theta),y:cy+rh*radius*Math.sin(theta)};
-    points.push(p);byId.set(id,p);
-  }
-  for(const p of points){
-    for(const id of p.parents){
-      const a=byId.get(id);
-      if(a){a.children.push(p);edges.push([a,p])}
-    }
-  }
-  // Position supporting inputs close to their actual dependents.
-  const offsets={};
-  for(const p of points){
-    if(p.kind!=='Input'||!p.children.length)continue;
-    const parent=p.children[0].kind;
-    const i=offsets[parent]||0;offsets[parent]=i+1;
-    const [x,y,rw,rh]=scheme[parent];
-    const theta=2.4*i;
-    p.x=Math.max(.04,Math.min(.96,x+(rw+.032)*Math.cos(theta)));
-    p.y=Math.max(.12,Math.min(.84,y+(rh+.04)*Math.sin(theta)));
-  }
-  const count=points.filter(p=>p.kind!=='Input').length;
-  set('scope',(family?num(count)+' of ':'')+num(graph.total)+' dots · '+num(points.length-count)+' input squares');
+  globe.arrange();
   $('key').replaceChildren();
-  for (const [k,label] of Object.entries(labels)){
+  for(const [k,label] of Object.entries(labels)){
     if(!graph.counts[k])continue;
     const b=make('button',label+' '+num(graph.counts[k]));b.style.setProperty('--dot',colors[k]);
     b.onclick=()=>{filter.value=filter.value===k?'':k;focusFamily()};
-    if(family&&family!==k)b.style.opacity='.6';
+    b.setAttribute('aria-pressed',String(filter.value===k));
+    if(filter.value&&filter.value!==k)b.style.opacity='.6';
     $('key').append(b);
   }
   inspect();
 }
+function selectNode(id){
+  picked=id;
+  if(globe.tracing){arrange();agentView.refresh()}
+  else inspect();
+}
 function inspect(){
-  agentView.details();
   const p=byId.get(picked);
+  if(!p)picked=null;
   $('clear').hidden=!p;
   $('parents').replaceChildren();
   if(!p){
-    picked=null;
     set('nodeTitle','Select a node');
-    set('nodeInfo','Each colored dot counts once. Gray squares are supporting inputs. Bright outlines mark recent activity. Tap to inspect or drag to pan.');
-    return;
-  }
-  set('nodeTitle',p.kind+' · '+p.label);
-  set('nodeInfo',p.detail+'  ·  '+p.children.length+' visible dependents');
-  for(const key of p.parents){
-    const b=make('button','← '+byId.get(key).label);
-    b.onclick=()=>{picked=key;inspect()};$('parents').append(b);
-  }
-}
-let lastPaint=0;
-function draw(t){
-  requestAnimationFrame(draw);
-  if(t-lastPaint<48||!graph||document.hidden)return;
-  lastPaint=t;
-  const [c,w,h]=ctx(canvas);
-  const cursor=hovered||picked;
-  const narrow=w<540;
-  const radius=(narrow?1.9:2.42)*Math.sqrt(zoom)*Math.min(1, Math.sqrt(1500/points.length));
-  const plotHeight=h-$('key').offsetHeight;
-  const plotWidth=w-(narrow?24:0);
-  const agents=agentView.visible, hub=agents&&!filter.value;
-  const hx=plotWidth*.5+pan[0],hy=plotHeight*.54+pan[1];
-  const moving=!held&&!offline&&data?.status==='running'&&performance.now()-updated<16000&&
-    !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const phase=moving?Math.min(1,Math.max(0,(t-agentView.arrival)/1450)):1;
-  const activeRoutes=agentView.paths;
-  const traced=agents?agentView.highlights:new Set();
-  for(const p of points){
-    p.screenX=plotWidth*(.5+(p.x-.5)*zoom)+pan[0];
-    p.screenY=plotHeight*(.54+(p.y-.46)*zoom)+pan[1];
-    p.on=active.has(p.id);
-    p.off=p.screenX<0||p.screenX>w||p.screenY<0||p.screenY>h;
-  }
-  for(const [a,b] of edges){
-    const chosen=cursor&&(cursor===a.id||cursor===b.id);
-    const highlighted=traced.has(a.id)&&traced.has(b.id);
-    c.globalAlpha=chosen?.93:highlighted?.84:cursor?.045:a.on&&b.on?.75:a.on||b.on?.27:agents?.055:.115;
-    c.lineWidth=chosen||highlighted?1.65:.7;
-    c.strokeStyle=chosen?'#e1fffa':highlighted?agentView.peach:colors[b.kind];
-    c.beginPath();c.moveTo(a.screenX,a.screenY);c.lineTo(b.screenX,b.screenY);c.stroke();
-    if(agents&&activeRoutes.has(b.id)&&phase<.5){
-      c.fillStyle=agentView.peach;c.globalAlpha=.96;
-      c.beginPath();c.arc(a.screenX+(b.screenX-a.screenX)*phase*2,a.screenY+(b.screenY-a.screenY)*phase*2,2.5,0,7);c.fill();
+    set('nodeInfo','Outer shells combine earlier definitions. Drag to turn, Shift-drag to pan, or select a dot to trace its inputs.');
+  }else{
+    set('nodeTitle',p.kind+' · '+p.label);
+    set('nodeInfo',globe.caption(p)+' · '+p.detail+' · '+num(p.children.length)+' visible dependents');
+    for(const key of p.parents){
+      const b=make('button','← '+byId.get(key).label);
+      b.onclick=()=>selectNode(key);$('parents').append(b);
     }
   }
-  const pulse=moving?.45*Math.sin(t/330):0;
-  if(hub){
-    for(const [id,vote] of activeRoutes){
-      const p=byId.get(id);if(!p)continue;
-      const borrowed=vote.weight>0&&data.mixture_mode==='active';
-      c.strokeStyle=borrowed?agentView.mint:agentView.blue;c.fillStyle=c.strokeStyle;
-      c.lineWidth=borrowed?2.7:1.4;c.globalAlpha=.92;
-      if(!borrowed)c.setLineDash([4,4]);
-      c.beginPath();c.moveTo(p.screenX,p.screenY);c.lineTo(hx,hy);c.stroke();c.setLineDash([]);
-      if(phase>=.5&&phase<1){
-        const u=2*phase-1;
-        c.beginPath();c.arc(p.screenX+(hx-p.screenX)*u,p.screenY+(hy-p.screenY)*u,3.5,0,7);c.fill();
-      }
-    }
-    c.globalAlpha=1;
-    const size=Math.min(plotHeight*.075,plotWidth*.079,31);
-    c.fillStyle='#0d2929';c.strokeStyle=agentView.mint;c.lineWidth=1.8;
-    c.beginPath();c.arc(hx,hy,size,0,7);c.fill();c.stroke();
-    c.globalAlpha=.2;c.beginPath();c.arc(hx,hy,size+5+pulse*2,0,7);c.stroke();
-    c.globalAlpha=1;c.fillStyle='#9ffce1';c.textAlign='center';c.textBaseline='middle';
-    c.font='bold 13px system-ui';c.fillText('KEV',hx,hy);
-  }
-  for(const p of points){
-    if(p.off)continue;
-    const chosen=p.id===cursor;
-    const linked=cursor&&(p.parents.includes(cursor)||p.children.some(q=>q.id===cursor));
-    const vote=agents&&activeRoutes.get(p.id);
-    const r=Math.max(vote?5:traced.has(p.id)?3:0,radius*(chosen?2:linked?1.55:p.on?1.55:p.kind==='Input'?.66:1));
-    c.fillStyle=vote?(vote.weight>0&&data.mixture_mode==='active'?agentView.mint:agentView.blue):colors[p.kind];
-    if(p.on||chosen){
-      c.globalAlpha=chosen?.45:cursor?.04:.145;
-      c.beginPath();c.arc(p.screenX,p.screenY,r*(2.45+pulse),0,Math.PI*2);c.fill();
-    }
-    c.globalAlpha=chosen||linked||vote||traced.has(p.id)?1:cursor?.26:p.on?1:.83;
-    c.beginPath();
-    if(p.kind==='Input')c.rect(p.screenX-r,p.screenY-r,2*r,2*r);
-    else c.arc(p.screenX,p.screenY,r,0,Math.PI*2);
-    c.fill();
-    if(chosen||p.on){c.lineWidth=chosen?2:.7;c.strokeStyle='#eeffff';c.stroke()}
-  }
-  if(agents){
-    c.font='bold 11px monospace';c.textBaseline='middle';c.textAlign='center';
-    for(const id of new Set([picked,...activeRoutes.keys()])){
-      const p=byId.get(id);if(!p||p.kind!=='Specialist'||p.off)continue;
-      const text='S'+id.split('/')[1],size=c.measureText(text).width+10;
-      const x=p.screenX+(p.screenX<hx?-1:1)*(size*.5+9),y=p.screenY;
-      c.globalAlpha=.94;c.fillStyle='#07121e';c.fillRect(x-size/2,y-8,size,16);
-      c.fillStyle=picked===id?agentView.peach:activeRoutes.get(id)?.weight?agentView.mint:agentView.blue;
-      c.fillText(text,x,y);
-    }
-  }
-  c.globalAlpha=1;
+  agentView.details();
+  globe.invalidate();
 }
-function nearest(e){
-  const box=canvas.getBoundingClientRect();
-  let d=125,id=null;
-  for(const p of points){
-    const dist=(e.clientX-box.left-p.screenX)**2+(e.clientY-box.top-p.screenY)**2;
-    if(dist<d){d=dist;id=p.id}
-  }
-  return id;
+function fit(){globe.fit()}
+function focusFamily(){
+  picked=hovered=null;
+  globe.resetLevel();
+  fit();arrange();agentView.refresh();
 }
-let drag=null;
-canvas.onpointerdown=e=>{
-  canvas.setPointerCapture(e.pointerId);
-  drag=[e.clientX,e.clientY,...pan];$('hover').hidden=true;
-};
-canvas.onpointermove=e=>{
-  if(drag){pan=[drag[2]+e.clientX-drag[0],drag[3]+e.clientY-drag[1]];return}
-  hovered=nearest(e);
-  const p=byId.get(hovered),tip=$('hover');
-  tip.hidden=!p;
-  if(p){
-    set('hover',p.kind+' · '+p.label);
-    tip.style.top=width(e.offsetY-35)+'px';tip.style.left=width(Math.min(e.offsetX+12,canvas.clientWidth-212))+'px';
-  }
-};
-canvas.onpointerup=e=>{
-  if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){picked=nearest(e);inspect()}
-  drag=null;hovered=null;
-};
-canvas.onpointercancel=()=>{drag=null};
-canvas.onpointerleave=()=>{hovered=null;$('hover').hidden=true};
-function magnify(mult,x=0,y=0){
-  const z=Math.max(.55,Math.min(7,zoom*mult));
-  pan=[x+(pan[0]-x)*z/zoom,y+(pan[1]-y)*z/zoom];zoom=z;
-}
-function fit(){zoom=1;pan=[0,0]}
-function focusFamily(){picked=null;hovered=null;fit();arrange()}
-canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001),e.offsetX-(canvas.clientWidth-(canvas.clientWidth<540?24:0))*.5,e.offsetY-(canvas.clientHeight-$('key').offsetHeight)*.54)};
 filter.onchange=focusFamily;
-$('clear').onclick=()=>{picked=null;inspect()};
-$('plus').onclick=()=>magnify(1.3);
-$('minus').onclick=()=>magnify(1/1.3);
+$('clear').onclick=()=>selectNode(null);
 $('fit').onclick=fit;
 $('expand').onclick=()=>{$('map').classList.toggle('wide');fit()};
 window.onkeydown=e=>{if(e.key==='Escape')$('map').classList.remove('wide')};
@@ -653,7 +472,7 @@ $('closeCount').onclick=()=>$('countHelp').close();
 $('isolation').onclick=()=>$('about').showModal();
 $('close').onclick=()=>$('about').close();
 $('freeze').onclick=()=>{
-  held=!held;set('freeze',held?'▶  Resume view':'Ⅱ  Hold view');
+  held=!held;globe.invalidate();set('freeze',held?'▶  Resume view':'Ⅱ  Hold view');
   if(held){status('Held');notice('Viewing a snapshot. This control does not stop KEV.')}
   else {notice('');lastUpdate=null;poll()}
 };
@@ -698,7 +517,8 @@ async function poll(){
     if(lastUpdate!==d.updated){
       data=d;lastUpdate=d.updated;
       updated=performance.now()-Math.max(0,(stamp||Date.now())-1000*d.updated);
-      if(next){graph=next;revision=d.revision;arrange()}
+      if(next){graph=next;revision=d.revision}
+      if(next||globe.tracing)arrange();
       update();
     }
   } catch(err) {
@@ -708,5 +528,5 @@ async function poll(){
 }
 window.addEventListener('resize',chart);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
-agentView.mount();
-poll();setInterval(poll,900);setInterval(clock,500);requestAnimationFrame(draw);
+globe.mount();agentView.mount();
+poll();setInterval(poll,900);setInterval(clock,500);requestAnimationFrame(globe.draw);

@@ -4,7 +4,35 @@ Open [the observatory on the host](http://127.0.0.1:8014/). It follows one learn
 
 ## Current residents
 
-The [28 December fresh start](fresh-start.md) uses the projects `kev-zero` and `kev-zero-farm`. Use the explicit project commands in that guide when operating this pair. **Previous run** opens the paused resident in the same world. The rollout below describes those earlier residents.
+Open [Main Agents](http://127.0.0.1:8014/#agents) or [Farm Agents](http://127.0.0.1:8014/farm/#agents). Both began at zero decisions with active routing. The new pair uses independent lifetime and telemetry volumes. **Previous run** shows the [earlier pair](fresh-start.md) after the specialist upgrade. The [evaluation](specialist-review.md) separates lifetime scores from gains since that upgrade.
+
+| World | Running project | Blank checkpoint | Paused project | Final checkpoint |
+| --- | --- | --- | --- | --- |
+| Main | `kev-agents` | `start-kev-agents` | `kev-zero` | `paused-specialists-kev-zero` |
+| Farm | `kev-agents-farm` | `start-kev-agents-farm` | `kev-zero-farm` | `paused-specialists-kev-zero-farm` |
+
+The agent directory, network globe and moving playground share one feed. Each dot represents one stored definition. Input squares and the central KEV marker are excluded from the count. A specialist estimates an outcome from a pattern and a candidate action. Its parents can include other specialists. A blue dashed path means KEV consulted the specialist for the displayed choice. A mint path means it received a positive share in an active forecast. The path alone cannot tell you whether KEV would have chosen differently without the specialist. In shadow mode all paths remain blue and forecast shares are for comparison only.
+
+### Reading a decision
+
+1. **Trace inputs** reduces the globe to the specialists on the current choice and their recorded dependencies. If KEV consulted nobody, you see only central KEV. Choose **Hold view** for time to inspect one decision. This pauses the browser alone.
+2. Tap a dot or choose a specialist in the directory to pin it. The inspector shows its inputs, depth, consultations, ratings and share of the current forecast. The before and after values describe the whole group. A specialist can have a tiny share, or be consulted with zero weight. A parent link can reflect shared triggers or an earlier consultation. It does not prove that a child used its parent's numerical output.
+3. In the whole network, **D1** means a definition built directly from inputs or with no recorded parents. Each further shell takes one more step from the deepest parent. **Specialist depth** counts just specialist layers. **L2** means a specialist built using an earlier specialist. In a depth button such as **L2 31 · 2**, 31 are stored and two distinct specialists had positive forecast weight among the last 36 displayed events. Tap the button to show that level plus all its inputs. Older histories lacking depth metadata use the visible links to estimate specialist depth.
+4. **Follow KEV** clears the pin and the graph filters. **Resume view** resumes the feed. The observer samples updates and can miss intermediate moves. The private journal is the complete record.
+
+Drag to turn the globe, Shift-drag to pan, or use the arrow keys with the canvas focused. Use the wheel or **+** and **−** to zoom. The crosshair restores the camera. **Rotate** toggles automatic motion while live. Rotation pauses when inspecting a dot, holding the view or receiving stale data. The viewer starts with rotation off for browsers that request reduced motion. Motion is a display aid. Only the reported consultations produce pulses. All rendering runs locally in the browser, with no external scripts or command interface.
+
+See [update and pause commands](../README.md#specialist-learning) to operate the workers.
+
+To rebuild only the current viewer while the workers continue running, use the following command.
+
+```sh
+docker compose -p kev -f docker-compose.yml -f docker-compose.farm.yml -f docker-compose.shared.yml -f docker-compose.agents.yml up -d --build --no-deps observer
+```
+
+To verify both feeds and their saved histories from the host, use `python ops/check_globe.py --previous` in an environment with Playwright and Chromium installed. Omit `--previous` on installations without the historical volumes. This read-only check compares the rendered nodes, links, consultations and traced dependencies against the feed, tests the controls and checks for mobile overflow. It expects both live feeds to be advancing.
+
+The rollout below predates both fresh starts. Its counts and project names are historical.
 
 ## Relational planner
 
@@ -39,10 +67,11 @@ Click **Network size** for the current breakdown. In **All families**, one color
 | Rules | A text or symbol transformation with more hits than misses |
 | Pathways | A pair of activations retained outside the archive |
 | Skills | An action or chain with more successes than failures |
+| Specialists | A retained predictor, including candidates and unplugged definitions |
 
 The count can drop as rules lose support and patterns retire. The database also stores evidence, association weights, hypothetical rules and other state outside this graph. Network size measures the repertoire above. It does not measure intelligence, parameter count or memory usage.
 
-Choose a color or family to focus on those definitions and their inputs. Tap a dot to inspect its components. Positions organize the drawing by family. Use **Network growth** for changes in overall size, dependency count or decisions. The chart keeps a denser sample of recent history. **Decisions** includes the starting classroom experience. The journal lists the last 36 activities and includes review steps separately.
+Choose a color or family to focus on those definitions and their inputs. Tap a dot to inspect its components. Color shows family, radius shows depth, and the drawing groups definitions around their first recorded input. Angular proximity is illustrative. Use **Network growth** for changes in overall size, dependency count or decisions. The chart keeps a denser sample of recent history. **Decisions** includes any starting classroom experience. The journal lists the last 36 activities and includes review steps separately.
 
 ## What KEV does without a viewer
 

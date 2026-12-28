@@ -1,6 +1,8 @@
 # Pattern Lab
 
-The [specialist learning directive](docs/motivated-learning-directive.md) takes priority. The [earlier body and recall directive](docs/body-and-recall-directive.md) and [matched delivery study](experiments/return-study/README.md) cover the latest experimental planner, physical controls and farm results. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare the recorded runs. The [new main and farm runs](docs/fresh-start.md) started with no classroom training or inherited memories. Both use relational planning. The previous pair is paused and available through **Previous run** in the live viewer.
+The [specialist learning directive](docs/motivated-learning-directive.md) takes priority. Open [Main Agents](http://127.0.0.1:8014/#agents) or [Farm Agents](http://127.0.0.1:8014/farm/#agents) on the host. Both learners started with active specialist routing and no inherited memories. **Previous run** shows the saved pair. The [specialist review](docs/specialist-review.md) compares forecasts and actual decisions on matched tasks.
+
+The [earlier body and recall directive](docs/body-and-recall-directive.md), [first fresh start](docs/fresh-start.md) and [matched delivery study](experiments/return-study/README.md) document previous experiments. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare those recorded runs.
 
 [KEV’s persistent childhood](docs/persistent-childhood.md) lays out the next eight phases. The [implementation log](docs/childhood-implementation.md) covers recovery points, independent learners, the downloaded Library, voluntary deliveries, and a repeatable 300-choice trial. The [observatory guide](docs/observatory.md) explains how to watch the resident.
 
@@ -345,7 +347,7 @@ The [classic room comparison](experiments/classic-room-comparison.json) includes
 
 ## Specialist learning
 
-The [current directive](docs/motivated-learning-directive.md) covers skill discovery, competing explanations, investigations and imagined consequences. This implementation is experimental and untested.
+The [current directive](docs/motivated-learning-directive.md) covers skill discovery, competing explanations, investigations and imagined consequences. The [evaluation](docs/specialist-review.md) covers tests, limitations and proposed changes.
 
 To update both existing residents from the local checkout, run the following from the repository root.
 
@@ -353,9 +355,16 @@ To update both existing residents from the local checkout, run the following fro
 bash ops/update-residents.sh active
 ```
 
-The helper stops `kev-zero` and `kev-zero-farm`, captures each checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds both images, recreates the two workers on their original volumes and refreshes the read-only observatory. A failed capture or build stops the script. It does not initialize a new learner. Use `shadow` for forecast-only routing or `off` to disable specialist computation. Switching off preserves learned data. To pause without updating, use `docker compose -p kev-zero stop --timeout 120 resident` and `docker compose -p kev-zero-farm stop --timeout 120 resident`.
+When the `kev-agents_lifetime` volume exists the helper updates `kev-agents` and `kev-agents-farm`. Older installations default to the `kev-zero` pair. Set `KEV_PAIR=agents` or `KEV_PAIR=zero` to select explicitly. Updating a paused pair starts it and points the viewer at it.
 
-The [main](http://127.0.0.1:8014/) and [farm](http://127.0.0.1:8014/farm/) panels show specialist activity, competing situations, forecast errors, plan estimates and calibration. Select a specialist on the network map to see its dependencies. A recorded advantage is a local measurement on decisions KEV actually made. It does not establish mastery.
+The helper stops both workers, captures each checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds both images, recreates the workers on their original volumes and refreshes the read-only observatory. A failed capture or build stops the script. Use `shadow` to record forecasts while withholding their direct control of choices or `off` to disable specialist computation. Both preserve learned data. To pause the current pair without updating, run the following commands.
+
+```sh
+docker compose -p kev-agents stop --timeout 120 resident
+docker compose -p kev-agents-farm stop --timeout 120 resident
+```
+
+In **Agents**, the moving playground and network globe follow the same feed. **Trace inputs** isolates the current decision or a pinned specialist. Blue dashed links show consultations. Mint links show a nonzero share in an active forecast. Select a specialist depth to compare how many exist with how many recently received weight. **Follow KEV** returns to the whole network. **Overview** shows lifetime outcomes. The [observatory guide](docs/observatory.md#reading-a-decision) explains the counts and controls. The [three-KEV proposal](docs/specialist-review.md#three-kevs-one-action) lays out the next experiment.
 
 ### Private skill transfer
 

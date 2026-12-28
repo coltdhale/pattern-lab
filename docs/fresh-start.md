@@ -1,5 +1,7 @@
 # KEV from zero · 28 December 2026
 
+> Historical run. These residents are now paused. Use the [current observatory guide](observatory.md#current-residents) for the active projects and the [specialist review](specialist-review.md) for their comparison. The commands below operate on older volumes.
+
 The live pair started in new worlds with zero learned definitions, decisions, associations, transitions and classroom examples. Each learner has its own empty database, action journal and telemetry. They retain the program's built-in detectors, spatial channels, learning rules, legal controls, feedback and clocks. Lessons, conversations and books become observations during play. The farm keeps the delayed consequence controller. No delivery, harvest or speech routine was added.
 
 | Resident | Live project | Blank archive | Previous project | Paused archive | Decisions in previous residence |
