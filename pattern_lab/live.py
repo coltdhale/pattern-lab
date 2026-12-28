@@ -257,9 +257,10 @@ class LiveEngine:
         with self.db:
             routes, pathway['routing'] = self.pathways.memory.route(
                 context, candidates, working.pop('previous_routes'), text)
+            now = item['timing']['active'] if self.elapsed else time.monotonic()
             receipt, winner, decision_state = self.decisions.choose(
                 item, working, candidates, self.threshold, self.margin, self.last_sent,
-                self.cooldown, time.monotonic())
+                self.cooldown, now)
             if self.elapsed:
                 receipt['timing'] = item['timing']
             if paired:
@@ -297,7 +298,7 @@ class LiveEngine:
                                      source=winner['source']), commit=False)
         working.update(decision=decision_state, routes=routes, transforms=transforms)
         if winner:
-            self.last_sent[winner['text']] = time.monotonic()
+            self.last_sent[winner['text']] = now
         if winner or decision == 'acted':
             self.pathways.acted(stream, effect_action, receipt['strategy'])
             if receipt['skill']:

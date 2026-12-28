@@ -249,7 +249,10 @@ def journal(event):
 
 class Residence:
     """The evaluator presents observations. It never sends labels before action."""
-    def __init__(self, state, worker):
+    def __init__(self, state, worker, speed=1.):
+        if not 0 < speed <= 16:
+            raise ValueError('Expected a finite simulation speed in (0, 16]')
+        self.speed = speed
         self.state, self.worker = state, worker
         self.started = time.monotonic()
         self.offset = state['active']
@@ -263,12 +266,12 @@ class Residence:
         self.stopping = True
 
     def active(self):
-        return self.offset + time.monotonic() - self.started
+        return self.offset + (time.monotonic() - self.started) * self.speed
 
     def publish(self, status='running'):
         if status == 'running':
             self.state['active'] = round(self.active(), 6)
-        record = dict(self.state, status=status, updated=time.time(), count=self.count,
+        record = dict(self.state, status=status, updated=time.time(), count=self.count, speed=self.speed,
                       revision=self.revision, network=self.network,
                       limits=dict(database=MAX_MEMORY, graph=MAX_GRAPH),
                       graph_bytes=len(self.last_graph or b''))
@@ -299,7 +302,7 @@ class Residence:
                 series[:240] = series[:240:2]
 
     def wait(self, delay):
-        until = time.monotonic() + delay
+        until = time.monotonic() + delay / self.speed
         if delay > 0 and not self.stopping and self.state.get('mixture_mode') in ('active','shadow'):
             # One extra unit of quiet work within an existing wait. Never act
             # through this channel or advance the simulated world for a dream.
@@ -582,6 +585,9 @@ class Residence:
 
 
 def supervise():
+    speed = float(os.environ.get('KEV_SPEED', '1'))
+    if not 0 < speed <= 16:
+        raise ValueError('Expected KEV_SPEED in (0, 16]')
     latch = HOME / 'lockdown'
     if latch.exists():
         raise SystemExit('Locked after an unclean exit. Inspect the action log before rearming.')
@@ -607,10 +613,10 @@ def supervise():
             state.pop('mixture_mode', None)
             state.pop('specialists', None)
         del image
-        session = Residence(state, worker)
+        session = Residence(state, worker, speed)
         signal.signal(signal.SIGTERM, session.stop)
         signal.signal(signal.SIGINT, session.stop)
-        journal(dict(at=time.time(), topic='Start', cycle=state['cycle']))
+        journal(dict(at=time.time(), topic='Start', cycle=state['cycle'], speed=speed))
         session.run()
         worker.close()
         journal(dict(at=time.time(), topic='Stop', cycle=state['cycle']))

@@ -3,6 +3,7 @@ services:
     profiles: [resident]
     environment:
       KEV_MIXTURE: ${KEV_MIXTURE:-inherit}
+      KEV_SPEED: ${KEV_SPEED:-4}
     build:
       context: .
       dockerfile: Dockerfile.resident

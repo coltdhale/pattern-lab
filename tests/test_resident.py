@@ -25,6 +25,26 @@ if sys.platform == 'linux':
 
 
 class Development(unittest.IsolatedAsyncioTestCase):
+    @unittest.skipUnless(sys.platform == 'linux', 'Linux supervisor')
+    def test_speed_scales_only_simulation_time(self):
+        worker = unittest.mock.Mock()
+        worker.child.poll.return_value = None
+        with patch.object(time, 'monotonic', return_value=30.) as clock:
+            session = resident.Residence({'active': 15.}, worker, speed=4)
+            clock.return_value = 33.
+            self.assertEqual(session.active(), 27.)
+            waits = []
+            def sleep(delay):
+                waits.append(delay)
+                clock.return_value += delay
+            with patch.object(time, 'sleep', sleep):
+                session.wait(2.)
+            self.assertEqual(sum(waits), .5)
+            self.assertEqual(session.active(), 29.)
+        for speed in (float('nan'), float('inf'), -1., 0.):
+            with self.assertRaises(ValueError):
+                resident.Residence({'active': 0}, worker, speed)
+
     def test_clock_only_counts_within_stream_and_keeps_prior_estimate(self):
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)

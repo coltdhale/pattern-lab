@@ -55,8 +55,9 @@ function clock(){
   const dt=(performance.now()-updated)/1000;
   const stale=dt>16 || offline;
   const now=held||data.status!=='running'||stale?0:dt;
-  set('awake',duration(data.active+now));
-  set('clock',date(data.updated+now)+' · '+time(data.updated+now)+' UTC');
+  const speed=data.speed||1;
+  set('awake',duration(data.active+now*speed));
+  set('clock',(data.status==='running'?speed+'× simulation · ':'')+date(data.updated+now)+' · '+time(data.updated+now)+' UTC');
   if(held){status('Held');return}
   if(data.status!=='running'){status('Stopped');notice('The resident is stopped. Showing the last saved view.');return}
   if(stale){status('Stale');notice('No recent heartbeat. This is the last known state.');return}
@@ -529,4 +530,9 @@ async function poll(){
 window.addEventListener('resize',chart);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 globe.mount();agentView.mount();
-poll();setInterval(poll,900);setInterval(clock,500);requestAnimationFrame(globe.draw);
+async function follow(){
+  await poll();
+  setTimeout(follow,data?.status==='running'&&data.speed>1?360:900);
+}
+follow();
+setInterval(clock,500);requestAnimationFrame(globe.draw);
