@@ -71,7 +71,7 @@ const globe=(()=>{
     const pending=[];
     if(tracing){
       if(picked&&!all.has(picked))picked=null;
-      if(!picked)for(const v of agentView.votes(data.recent.at(-1))){
+      if(!picked)for(const v of agentView.routes(data.recent.at(-1))){
         if(all.has('expert/'+v.id))pending.push('expert/'+v.id);
       }
     }else for(const p of all.values()){
@@ -229,7 +229,7 @@ const globe=(()=>{
     for(const [id,v] of paths){
       const p=byId.get(id);if(!p)continue;
       const use=v.weight>0&&data.mixture_mode==='active';
-      c.strokeStyle=c.fillStyle=use?agentView.mint:agentView.blue;
+      c.strokeStyle=c.fillStyle=v.head==='signal'?'#cca4ff':use?agentView.mint:agentView.blue;
       c.globalAlpha=.97;c.lineWidth=use?2.65:1.6;
       if(!use)c.setLineDash([5,4]);
       c.beginPath();c.moveTo(p.screenX,p.screenY);c.lineTo(x,y);c.stroke();c.setLineDash([]);
@@ -250,7 +250,7 @@ const globe=(()=>{
     c.textAlign='left';c.textBaseline='middle';c.font='bold 11px monospace';
     for(const p of high){
       const x=p.screenX,y=p.screenY,vote=paths.get(p.id),pickedHere=p.id===cursor;
-      const color=vote?(vote.weight>0&&data.mixture_mode==='active'?agentView.mint:agentView.blue):
+      const color=vote?.head==='signal'?'#cca4ff':vote?(vote.weight>0&&data.mixture_mode==='active'?agentView.mint:agentView.blue):
         p.kind==='Input'?'#92a9bb':colors[p.kind];
       const size=Math.max(r+.5,pickedHere?6:vote?5:tracing?3.4:2);
       c.fillStyle=color;c.globalAlpha=cursor&&!pickedHere&&!vote&&!trace.has(p.id)?.45:1;
@@ -297,7 +297,7 @@ const globe=(()=>{
     const r=baseRadius*zoom,hub=w>440?22:18;
     const ct=Math.cos(yaw),st=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
     const cursor=hovered||picked,trace=agentView.visible?agentView.highlights:empty;
-    const paths=agentView.visible?agentView.paths:empty;
+    const paths=agentView.visible?agentView.connections:empty;
     for(const p of points){
       [p.screenX,p.screenY,p.front]=project(p.x,p.y,p.z,r,ct,st,cp,sp);
       // A callout just behind KEV would disappear. Keep a narrow opening

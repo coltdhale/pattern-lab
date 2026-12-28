@@ -77,6 +77,7 @@ class ReturnWindows:
         if first is not None:
             self.db.execute('DELETE FROM specialist_windows WHERE decision<?', (first,))
             self.db.execute('DELETE FROM specialist_forecast_results WHERE decision<?', (first,))
+            self.db.execute('DELETE FROM routing_trials WHERE decision<?', (first,))
 
     def summary(self):
         n, work, gain = self.db.execute("""SELECT count(*),avg(steps),avg(gain)

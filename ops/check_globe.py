@@ -26,6 +26,13 @@ def check(browser, url, live):
         assert page.evaluate("held && graph.total === points.filter(p=>p.kind!=='Input').length"
                              " && graph.edges === edges.length && points.length === byId.size")
         assert page.locator("#map").is_visible() and page.locator("#land").is_visible()
+        if page.evaluate("!!data.specialists?.observer"):
+            assert page.locator("#council").is_visible()
+            assert page.evaluate("""() => {
+              const t=data.recent.at(-1)?.routing_trial;
+              return !t || (document.querySelector('#firstChoice').textContent.endsWith(t.central)
+                && document.querySelector('#secondChoice').textContent.endsWith(t.proposed));
+            }""")
         assert page.evaluate("""() => {
           const ids = new Set(Object.values(data.recent.at(-1)?.mixture || {})
             .flatMap(head => head.votes.map(v => 'expert/'+v[0])));
@@ -35,6 +42,8 @@ def check(browser, url, live):
         page.click("#trace")
         assert page.evaluate("""() => {
           const ids = new Set(agentView.paths.keys());
+          for (const [id] of data.recent.at(-1)?.signal_forecasts || []) ids.add('expert/'+id);
+          if (ids.size !== agentView.connections.size) return false;
           for (const id of ids) for (const parent of graph.nodes[id].parents) ids.add(parent);
           return globe.tracing && ids.size === points.length && [...ids].every(id=>byId.has(id));
         }""")

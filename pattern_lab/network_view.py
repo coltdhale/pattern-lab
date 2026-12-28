@@ -3,7 +3,7 @@ from collections import Counter
 import json
 
 
-def graph(engine):
+def graph(engine, *, compact=False):
     nodes = {}
     depth = {}
 
@@ -68,6 +68,8 @@ def graph(engine):
                f'{hits} successful outcomes · {misses} failures')
     if getattr(engine.pathways, 'experts', None):
         names = {}
+        questions = {i: (target, lag, round(bits, 5)) for i,target,lag,bits in
+                     engine.db.execute('SELECT expert,target,lag,bits FROM signal_models')}
         for i, key, head, action, terms, parents, visits, source, on, earned, depth_i, portable, \
                 last, priority, samples, started, learned, teachers in engine.db.execute("""
                 SELECT k.id,k.signature,k.head,k.action,k.terms,k.parents,k.visits,k.source,k.enabled,
@@ -80,16 +82,29 @@ def graph(engine):
             names[key] = f'expert/{i}'
             parts = [names[p] for p in json.loads(parents)]
             parts.extend(t.removeprefix('sense/') for t in json.loads(terms)
-                         if not t.startswith('prior/'))
+                         if not t.startswith(('prior/', 'question/')))
             state = 'available' if on else 'unplugged'
             record = f'first advantage at decision {earned}' if earned is not None else 'awaiting advantage'
             define(names[key], 'Specialist', f'S{i} · {head} · {action[:48]}', parts,
                    f'{source} · {state} · {visits} consultations · {record}')
             # Compact, read-only projection. No raw teaching records or
             # checkpoint paths go to the observer. Depth counts experts only.
-            nodes[names[key]]['agent'] = dict(id=i, head=head, enabled=bool(on), depth=depth_i,
+            node = nodes[names[key]]
+            if compact:
+                # Repeated labels and JSON fields used to exhaust the graph
+                # budget even with plenty of learning storage remaining.
+                # observer/agents.js expands this tuple for the live view.
+                node['agent'] = [i,head,action[:48],on,depth_i,source,portable,visits,
+                                 samples,last,earned,learned,teachers,started,round(priority,7),
+                                 node['depth'], *questions.get(i,())]
+                del node['label'],node['detail'],node['depth']
+                continue
+            node['agent'] = dict(id=i, head=head, enabled=bool(on), depth=depth_i,
                 origin=source, portable=bool(portable), visits=visits, trials=samples, priority=round(priority,7),
                 started=started, last=last, earned=earned, teachable=learned, teachers=teachers)
+            if i in questions:
+                target, lag, bits = questions[i]
+                node['agent'].update(target=target,lag=lag,bits=bits)
     # Count exactly the definitions that can be drawn, once per identifier.
     counts = Counter(n['kind'] for n in nodes.values() if n['kind'] != 'Input')
     return dict(nodes=nodes, counts=counts, evaluated=evaluated, total=sum(counts.values()), capacity=engine.sensory.limits(),

@@ -2,10 +2,10 @@
 // The two tabs share the graph, the animated playground and the same feed
 // revision. The central KEV marker is an annotation, never a learned node.
 const agentView=(()=>{
-  const heads={immediate:'Immediate outcome',completion:'Completion',continuation:'Next text',inquiry:'Usefulness of an answer'};
+  const heads={immediate:'Immediate outcome',completion:'Completion',continuation:'Next text',inquiry:'Usefulness of an answer',signal:'Future firing'};
   const mint='#63e7c2', blue='#89bcff', peach='#ffae7d';
   const perPage=7;
-  let visible=false, page=0, agents=[], paths=new Map(), highlights=new Set(), lastId, arrival=0;
+  let visible=false, page=0, agents=[], paths=new Map(), connections=new Map(), highlights=new Set(), lastId, arrival=0;
   const key=id=>'expert/'+id;
   const idOf=name=>Number(name.split('/')[1]);
   const percent=n=>n>0&&n<.0001?'<0.01%':(100*n).toFixed(n<.01?2:1)+'%';
@@ -40,6 +40,37 @@ const agentView=(()=>{
     set(name,text);
     $(name).title=text;
   }
+  // Expand the compact network_view projection once, leaving older saved
+  // graphs (with named fields or only labels) intact.
+  function expand(next){
+    for(const n of Object.values(next.nodes)){
+      if(!Array.isArray(n.agent))continue;
+      const [id,head,action,on,depth,origin,portable,visits,trials,last,earned,teachable,teachers,
+        started,priority,layer,target,lag,bits]=n.agent;
+      n.agent={id,head,enabled:!!on,depth,origin,portable:!!portable,visits,trials,last,earned,
+        teachable,teachers,started,priority,target,lag,bits};
+      n.depth=layer;
+      n.label='S'+id+' · '+head+' · '+action;
+      n.detail=origin+' · '+(on?'available':'unplugged')+' · '+num(visits)+' consultations';
+    }
+    return next;
+  }
+  function council(e,s){
+    const t=e?.routing_trial, q=s?.challenger, o=s?.observer;
+    $('council').hidden=!q||!o;
+    if(!q||!o)return;
+    const names={agree:'Agreed',pending:'Awaiting task outcome',withheld:'Kept original choice',
+      trial:'Trying advice',trusted:'Followed advice',shadow:'Shadow comparison'};
+    stamp('firstChoice',t?'First choice · '+t.central:'Between choices');
+    stamp('secondChoice',t?'With advice · '+t.proposed:'Waiting for a decision');
+    const source=t?.source?(' · '+t.source+(t.expert?' / S'+t.expert:'')):'';
+    stamp('advice',(names[t?.status]||'Observing')+source);
+    stamp('comparisons',num(o.settled)+' comparisons scored · '+num(o.redirected)+' followed advice');
+    if(t?.probability)$('advice').title+=' · Chance of trying advice '+percent(t.probability)+
+      ' · Estimated change in outcome '+amount(t.advantage)+' · Effective support '+amount(t.evidence);
+    stamp('predicting',num(e?.signal_forecasts?.length||0)+' forecasts now · '+num(q.useful)+' eligible as inputs');
+    stamp('signals',num(q.rated)+' of '+num(q.total)+' evaluated · '+num(q.nested)+' use another prediction');
+  }
   function votes(event){
     const list=[];
     for(const [head,forecast] of Object.entries(event?.mixture||{})){
@@ -49,6 +80,13 @@ const agentView=(()=>{
     }
     return list.sort((a,b)=>b.weight-a.weight);
   }
+  function routes(event){
+    const list=votes(event);
+    for(const [id,p,base,used,parent,x] of event?.signal_forecasts||[]){
+      list.push({id,head:'signal',base,combined:p,used,parent,x,weight:0});
+    }
+    return list;
+  }
   function refresh(){
     if(!data||!graph)return;
     const e=data.recent.at(-1), s=data.specialists;
@@ -56,6 +94,8 @@ const agentView=(()=>{
     $('previousRun').hash=visible?'agents':'overview';
     if(lastId!==e?.number){lastId=e?.number;arrival=performance.now()}
     paths=new Map(votes(e).map(v=>[key(v.id),v]));
+    connections=new Map(routes(e).map(v=>[key(v.id),v]));
+    council(e,s);
     agents=Object.entries(graph.nodes).filter(([,n])=>n.kind==='Specialist')
       .map(([id,n])=>({id,...n,meta:n.agent||{id:idOf(id),head:n.label.split(' · ')[1],depth:globe.agentDepth(id)}}));
     const blended=[...paths.values()].filter(v=>v.weight>0);
@@ -90,13 +130,13 @@ const agentView=(()=>{
   function directory(){
     const query=$('agentSearch').value.trim().toLowerCase(), filterBy=$('agentFilter').value;
     const results=agents.filter(p=>{
-      const a=p.meta, vote=paths.get(p.id);
+      const a=p.meta, vote=connections.get(p.id);
       if(globe.level&&globe.agentDepth(p.id)!==globe.level)return false;
       const passes={all:true,now:!!vote,used:vote?.weight>0,new:a.trials===0,earned:a.earned!=null,
-        nested:a.depth>1,teacher:a.teachers>0,off:a.enabled===false};
-      return passes[filterBy]&&(!query||[p.label,p.id,...p.parents].join(' ').toLowerCase().includes(query));
+        signal:a.head==='signal',nested:a.depth>1,teacher:a.teachers>0,off:a.enabled===false};
+      return passes[filterBy]&&(!query||[p.label,p.id,a.target,...p.parents].join(' ').toLowerCase().includes(query));
     });
-    const rank=p=>paths.has(p.id)?2+paths.get(p.id).weight:0;
+    const rank=p=>connections.has(p.id)?2+connections.get(p.id).weight:0;
     results.sort((a,b)=>rank(b)-rank(a)||(b.meta.last||0)-(a.meta.last||0)||b.meta.id-a.meta.id);
     const count=Math.max(1,Math.ceil(results.length/perPage));
     page=Math.min(Math.max(0,page),count-1);
@@ -106,8 +146,8 @@ const agentView=(()=>{
     const box=$('agentList');
     box.replaceChildren();
     for(const p of results.slice(page*perPage,(page+1)*perPage)){
-      const a=p.meta, v=paths.get(p.id), b=link('',p.id,false);
-      const state=v?(v.weight?percent(v.weight)+' weight':'Consulted'):
+      const a=p.meta, v=connections.get(p.id), b=link('',p.id,false);
+      const state=v?.head==='signal'?percent(v.combined)+' predicted':v?(v.weight?percent(v.weight)+' weight':'Consulted'):
         a.enabled===false?'Unplugged':a.trials==null?'Saved':a.trials?num(a.trials)+' rated':'Unrated';
       const tag=make('small',state);
       if(v)tag.className=v.weight?'voting':'watching';
@@ -124,7 +164,7 @@ const agentView=(()=>{
   }
   function details(){
     if(!visible)return;
-    const primary=picked||paths.keys().next().value;
+    const primary=picked||connections.keys().next().value;
     highlights=new Set();
     const pending=primary?[primary]:[];
     while(pending.length){
@@ -138,6 +178,7 @@ const agentView=(()=>{
       set('nodeTitle',paths.size?'KEV consulted '+num(paths.size)+(paths.size===1?' specialist':' specialists')+
         (inView<paths.size?' · '+inView+' in view':''):'Central KEV');
       const labels=[...paths.values()].map(v=>'S'+v.id+' · '+heads[v.head]+' · '+percent(v.weight));
+      for(const v of connections.values())if(v.head==='signal')labels.push('S'+v.id+' · Future firing · '+percent(v.combined));
       set('nodeInfo',labels.length?labels.join('   /   '):'Following live decisions. Select a dot to trace its inputs and pin it here.');
     }
     for(const row of $('agentList').children){
@@ -149,9 +190,16 @@ const agentView=(()=>{
     set('agentState',picked?'Pinned':'Following KEV');
     if(node){
       box.append(make('h3',node.kind==='Specialist'?agentName(node):node.label));
-      const v=paths.get(primary);
+      const v=connections.get(primary);
       if(byId.has(primary))box.append(make('small',globe.caption(byId.get(primary))));
-      if(v){
+      if(a?.head==='signal'){
+        box.append(make('p','Predicts '+a.target+' after '+num(a.lag)+' more observations on this stream. Net gain over its baseline · '+amount(a.bits)+' bits.'));
+        if(v){
+          box.append(make('p','Baseline '+percent(v.base)+' → forecast '+percent(v.combined)+
+            (v.used?' · Eligible for the next observation.':' · Still gathering evidence.')));
+          if(v.parent)box.append(link('Used S'+v.parent+' output of '+percent(v.x),key(v.parent)));
+        }
+      }else if(v){
         const measure=make('p',heads[v.head]+' · '+amount(v.base)+' → '+amount(v.combined)+
           ' across all votes. S'+v.id+' weight '+percent(v.weight)+(data.mixture_mode==='shadow'?' in shadow mode.':'.'));
         measure.className='voting';box.append(measure);
@@ -162,10 +210,10 @@ const agentView=(()=>{
           const part=make('small',name);part.append(make('b',num(value)));facts.append(part);
         }
         box.append(facts,make('p',(a.origin==='discovery'?'Discovered here':'Imported by '+a.origin)+
-          (a.portable?' · Portable':' · Local inputs')+(a.earned?' · First advantage at #'+num(a.earned):' · No measured advantage yet')+
+          (a.portable?' · Portable':' · Local inputs')+(a.head==='signal'?'':a.earned?' · First advantage at #'+num(a.earned):' · No measured advantage yet')+
           (a.teachable?' · Teaching snapshot saved':'')));
       }
-      if(node.kind==='Specialist'){
+      if(node.kind==='Specialist'&&a?.head!=='signal'){
         const history=data.recent.flatMap(votes).filter(v=>key(v.id)===primary);
         box.append(make('p','In the last '+num(data.recent.length)+' events, KEV consulted this specialist '+
           num(history.length)+' times and gave it weight '+num(history.filter(v=>v.weight>0).length)+' times.'));
@@ -210,6 +258,7 @@ const agentView=(()=>{
     for(const [action,value,info,change] of rows)
       addRow([(action===e.action?'✓ ':'')+action,amount(value),amount(info),percent(change)],action===e.action);
   }
-  return {mount,refresh,details,votes,get visible(){return visible},get highlights(){return highlights},
+  return {mount,refresh,details,votes,routes,expand,get connections(){return connections},
+          get visible(){return visible},get highlights(){return highlights},
           get paths(){return paths},get arrival(){return arrival},mint,blue,peach};
 })();

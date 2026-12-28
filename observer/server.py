@@ -1,4 +1,5 @@
 """Fixed GET endpoints only. No path traversal, form handling or learner RPC."""
+import gzip
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -49,6 +50,11 @@ class Viewer(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header('Content-Type', kind)
+        if kind == 'application/json' and len(data) >= 16384:
+            self.send_header('Vary', 'Accept-Encoding')
+            if 'gzip' in self.headers.get('Accept-Encoding','').replace(' ', '').split(','):
+                data = gzip.compress(data, compresslevel=1)
+                self.send_header('Content-Encoding','gzip')
         if '/farm/' in FILES:
             self.send_header('X-KEV-Farm','1')
         if '/paused/' in FILES:

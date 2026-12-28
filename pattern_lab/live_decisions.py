@@ -122,6 +122,7 @@ class LiveDecisions:
         forecasts = {}
         inquiry = None
         situation = None
+        routing = pending_trial = None
         if experts:
             pending = (previous or {}).get('next_expert')
             if pending and item.get('text'):
@@ -129,6 +130,12 @@ class LiveDecisions:
                 experts.settle(pending['trace'], previous['scope'], 'continuation',
                                pending['source'], 1. if correct else -1.)
             frame = experts.begin(item, working, previous)
+            signal_history, cues = experts.challenger.observe(working, previous, scope)
+            # A useful sensory forecast can become a new trigger for another
+            # specialist. It cannot vote directly on the value of an outcome.
+            if signal_history:
+                frame['terms'].extend('prior/'+f['key'] for f in signal_history[-1]['forecasts']
+                                      if f['p'] > f['base'] and 'expert/'+str(f['id']) in cues)
             allocation = experts.effort.allocate(scope, resources)
             situation = experts.beliefs.observe(frame, scope, previous, working, item, options, allocation)
             frame['allocation'] = allocation
@@ -195,10 +202,6 @@ class LiveDecisions:
                         forecasts[option]['inquiry'] = question
                         inquiry_result['resolution'] = question['value']
                         inquiry_result['resolution_support'] = sum(r['share'] for r in question['offers'])
-                    if experts.mode == 'active':
-                        local_credit[option] = step['value']
-                        completion['value'] = finish['value']
-                        completion['support'] += sum(r['share'] for r in finish['offers'])
                 imagination.arbitrate(inquiry, forecasts)
             curiosity = explorer.bonuses(item, options) if explorer else None
             action, plan = self.world.plan(scope, state, options, local_credit,
@@ -206,8 +209,16 @@ class LiveDecisions:
                                            budget=budget, completions=completions, outcomes=outcomes,
                                            history=history, curiosity=curiosity,
                                            direction=getattr(explorer, 'direction', None), resources=resources,
-                                           inquiry=inquiry, regulation=allocation if experts else None,
-                                           use_inquiry=bool(experts and experts.mode == 'active'))
+                                           inquiry=inquiry, regulation=allocation if experts else None)
+            if experts:
+                action, routing, pending_trial = experts.observer.rank(
+                    frame, scope, action, plan, forecasts, allocation, self.world.utility,
+                    experts.mode == 'active', previous.get('trial') if parent else None,
+                    bool(behavior and behavior.get('probe')))
+                if routing['changed']:
+                    # A trial overrides the planner. No dream gets credit for
+                    # deciding a choice made by the routing experiment.
+                    plan[action]['dream'] = None
             if explorer:
                 explorer.record(item, action)
             selected = estimates[action]
@@ -248,8 +259,7 @@ class LiveDecisions:
             if experts:
                 waiting = experts.advise(frame, scope, 'immediate', action, wait_estimate)
                 selected['mixture'] = experts.choose(frame, dict(immediate=waiting))
-                if experts.mode == 'active':
-                    wait_estimate = waiting['value']
+                advised_wait = waiting['value']
             strategy = 'wait'
             reason = 'no_candidate'
             winner = None
@@ -265,9 +275,9 @@ class LiveDecisions:
                         forecasts[proposal] = experts.advise(frame, scope, 'immediate', proposal, expected)
                     rating = forecasts[proposal]
                     evidence['mixture'] = experts.choose(frame, dict(immediate=rating))
-                    if experts.mode == 'active':
-                        expected = rating['value']
-                        support += sum(r['share'] for r in rating['offers'])
+                    advised_support = support + sum(r['share'] for r in rating['offers'])
+                    candidate['advised'] = (candidate['score'] + advised_support *
+                                            (1+rating['value'])/2) / (1+advised_support)
                 usefulness = (1 + expected) / 2
                 candidate['score'] = (candidate['score'] + support * usefulness) / (1 + support)
                 candidate['credit'] = evidence
@@ -283,32 +293,45 @@ class LiveDecisions:
                     prediction = experts.advise(frame, scope, 'continuation', source,
                                                 2 * min(1., max(0., c['score'])) - 1)
                     c['continuation'] = prediction
-                    if experts.mode == 'active' and any(r['share'] for r in prediction['offers']):
-                        c['score'] = (1 + prediction['value']) / 2
+                    if any(r['share'] for r in prediction['offers']):
+                        c['advised'] = (1 + prediction['value']) / 2
                 if leaders:
                     lead = max(leaders.values(), key=lambda c: c['score'])
                     next_expert = dict(source=lead['source'], guess=lead['text'],
                                        trace=experts.choose(frame, dict(continuation=lead['continuation'])))
-            by_text = {}
-            for candidate in candidates:
-                if candidate['score'] > by_text.get(candidate['text'], {}).get('score', -1):
-                    by_text[candidate['text']] = candidate
-            ranked = sorted(by_text.values(), key=lambda c: c['score'], reverse=True)
-            if ranked:
+            def reply(field, silence):
+                by_text = {}
+                for c in candidates:
+                    if c[field] > by_text.get(c['text'], {}).get(field, -1):
+                        by_text[c['text']] = c
+                ranked = sorted(by_text.values(), key=lambda c: c[field], reverse=True)
+                if not ranked:
+                    return None, 'no_candidate'
                 best = ranked[0]
-                second = ranked[1]['score'] if len(ranked) > 1 else 0.
-                if best['score'] < threshold * (1 + wait_estimate):
-                    reason = 'below_threshold'
-                elif best['score'] - second < margin:
-                    reason = 'ambiguous'
-                elif now - last_sent.get(best['text'], -1e9) < cooldown:
-                    reason = 'cooldown'
-                else:
-                    winner = best
-                    selected = winner['credit']
-                    action = 'say/' + winner['text']
-                    strategy = winner['source']
-                    reason = 'emitted'
+                second = ranked[1][field] if len(ranked) > 1 else 0.
+                if best[field] < threshold * (1 + silence):
+                    return None, 'below_threshold'
+                if best[field] - second < margin:
+                    return None, 'ambiguous'
+                if now - last_sent.get(best['text'], -1e9) < cooldown:
+                    return None, 'cooldown'
+                return best, 'emitted'
+
+            winner, reason = reply('score', wait_estimate)
+            if experts:
+                proposed, alternative = reply('advised', advised_wait)
+                central = 'say/' + winner['text'] if winner else 'wait'
+                suggestion = 'say/' + proposed['text'] if proposed else 'wait'
+                _, routing, _ = experts.observer.decide(
+                    frame, scope, central, suggestion, 'reply', None, experts.mode=='active')
+                if routing['changed']:
+                    winner, reason = proposed, alternative
+                    if winner:
+                        winner['score'] = winner['advised']
+            if winner:
+                selected = winner['credit']
+                action = 'say/' + winner['text']
+                strategy = winner['source']
 
         selected['memory'] = self.pathways.working_memory.forecast(memory, visible, action)
         selected['resources'] = resources
@@ -339,6 +362,12 @@ class LiveDecisions:
             receipt['proposal'] = selected['proposal']
         if experts:
             mixture = selected['mixture']
+            signals, issued = experts.challenger.issue(frame, action, signal_history, cues,
+                                                       resources['memory'])
+            decision_state.update(signals=signals, trial=pending_trial)
+            receipt['routing_trial'] = routing
+            receipt['signal_forecasts'] = [[r['id'], r['p'], r['base'], r['used'],
+                                            r['parent'], r['x']] for r in issued]
             mixture['situation'] = situation['state']
             receipt['mixture'] = experts.public(mixture)
             receipt['associations'] = frame['associated']
@@ -356,7 +385,7 @@ class LiveDecisions:
                 decision_state['next_expert'] = next_expert
                 decision_state['specialists'].extend(experts.fired(next_expert['trace']))
                 receipt['mixture']['forecasts'].update(experts.public(next_expert['trace'])['forecasts'])
-            if experts.mode == 'active':
+            if experts.mode == 'active' and (not routing or routing['changed']):
                 decision_state['expert_firings'] = list(dict.fromkeys(
                     r['id'] for f in receipt['mixture']['forecasts'].values()
                     for r in f['specialists'] if r['influence'] > 0))
@@ -424,6 +453,8 @@ class LiveDecisions:
                 experts = self.pathways.experts
                 mixture = trace.get('mixture')
                 experts.settle(mixture, scope, 'immediate', action, reward)
+                if terminal is None or not json.loads(options):
+                    experts.observer.settle(ident, reward)
                 if mixture and 'situation' in mixture:
                     experts.beliefs.rate(dict(state=mixture['situation']), ident, action,
                                          reward, terminal, stream)

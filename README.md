@@ -360,11 +360,13 @@ When the `kev-agents_lifetime` volume exists the helper updates `kev-agents` and
 The helper stops both workers, captures each checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds both images, recreates the workers on their original volumes and refreshes the read-only observatory. A failed capture or build stops the script. Use `shadow` to record forecasts while withholding their direct control of choices or `off` to disable specialist computation. Both preserve learned data. To pause the current pair without updating, run the following commands.
 
 ```sh
-docker compose -p kev-agents stop --timeout 120 resident
-docker compose -p kev-agents-farm stop --timeout 120 resident
+docker compose -p kev-agents stop --timeout 150 resident
+docker compose -p kev-agents-farm stop --timeout 150 resident
 ```
 
-In **Agents**, the moving playground and network globe follow the same feed. **Trace inputs** isolates the current decision or a pinned specialist. Blue dashed links show consultations. Mint links show a nonzero share in an active forecast. Select a specialist depth to compare how many exist with how many recently received weight. **Follow KEV** returns to the whole network. **Overview** shows lifetime outcomes. The [observatory guide](docs/observatory.md#reading-a-decision) explains the counts and controls. The [three-KEV proposal](docs/specialist-review.md#three-kevs-one-action) lays out the next experiment.
+The clock defaults to **4×**. Override it with `KEV_SPEED=1 bash ops/update-residents.sh active`. Each resident can grow its SQLite database to **5 GiB**. Checkpoints, the separate journal and backup archives also need disk space. Keep enough room for the previous, current and staged saves. The live container memory ceiling is 12 GiB per resident to allow a large database and its temporary restoration copy.
+
+In **Agents**, the moving playground and network globe follow the same feed. **Trace inputs** isolates the current decision or a pinned specialist. Blue dashed links show consultations. Mint links show a nonzero share in an active forecast. Purple links identify predictions about later firings. The Observer row shows whether advice changed the action. Select a specialist depth to compare how many exist with how many recently received weight. **Follow KEV** returns to the whole network. **Overview** shows lifetime outcomes. The [observatory guide](docs/observatory.md#reading-a-decision) explains the counts and controls. The [three roles](docs/specialist-review.md#three-kevs-one-action) share one learner and a single action channel.
 
 ### Private skill transfer
 

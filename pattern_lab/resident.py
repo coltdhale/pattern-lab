@@ -3,7 +3,7 @@ import argparse
 from contextlib import contextmanager
 import fcntl
 import json
-import io
+import math
 from hashlib import sha256
 import re
 import os
@@ -15,8 +15,8 @@ import subprocess
 import sys
 import time
 
-from .isolation import (encoded, send, receive, MAX_MEMORY, MAX_REPORT, MAX_GRAPH,
-                        MAX_CHECKPOINT, MAX_JOURNAL)
+from .isolation import (encoded, send, receive, read_length, send_length, MAX_MEMORY, MAX_REPORT, MAX_GRAPH,
+                        MAX_JOURNAL)
 from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
@@ -27,6 +27,26 @@ HOME = Path('/data')
 FEED = Path('/feed')
 WAIT = 3.0
 DEADLINE = 12
+CHECKPOINT_DEADLINE = 120
+
+
+def transfer_image(source, sink):
+    """Forward one bounded SQLite frame without buffering the whole learner."""
+    size = read_length(source, MAX_MEMORY)
+    send_length(sink, size)
+    left = size
+    while left:
+        part = source.read(min(left, 1024**2))
+        if not part:
+            raise EOFError('Short database frame')
+        if left == size and not part.startswith(b'SQLite format 3\0'):
+            raise ValueError('Invalid snapshot')
+        sink.write(part)
+        left -= len(part)
+    if not size:
+        raise ValueError('Empty snapshot')
+    sink.flush()
+    return size
 
 
 @contextmanager
@@ -52,11 +72,47 @@ def write(path, data, durable=False):
     temp.replace(path)
 
 
+def check_specialist_activity(result, menu):
+    def number(x):
+        return type(x) in (int, float) and math.isfinite(x)
+
+    def valid_id(x):
+        return type(x) is int and 0 < x < 2**53
+
+    if 'mixture' not in result:
+        raise ValueError('Specialist activity without a mixture')
+    trial = result.get('routing_trial')
+    fields = {'central','proposed','expert','source','probability','advantage','evidence','status','changed'}
+    if (not isinstance(trial, dict) or set(trial) != fields
+            or trial['status'] not in ('agree','pending','shadow','trial','withheld','trusted')
+            or trial['source'] not in ('','reply','immediate','completion','recall','simulation')
+            or type(trial['changed']) is not bool
+            or trial['changed'] != (trial['status'] in ('trial','trusted'))
+            or trial['expert'] is not None and not valid_id(trial['expert'])
+            or not all(number(trial[k]) for k in ('probability','advantage','evidence'))
+            or not 0 <= trial['probability'] <= 1 or trial['evidence'] < 0
+            or result['action'] != trial['proposed' if trial['changed'] else 'central']):
+        raise ValueError('Invalid routing trial')
+    for action in (trial['central'],trial['proposed']):
+        if (not isinstance(action, str) or not action.isprintable() or len(action)>512
+                or (action not in menu if menu else action != 'wait' and not action.startswith('say/'))):
+            raise ValueError('Invalid routing alternative')
+    signals = result.get('signal_forecasts')
+    if (not isinstance(signals, list) or len(signals)>32
+            or any(not isinstance(f,list) or len(f)!=6 or not valid_id(f[0])
+                   or type(f[3]) is not bool or f[4] is not None and not valid_id(f[4])
+                   or not all(number(f[j]) and 0 <= f[j] <= 1 for j in (1,2,5)) for f in signals)):
+        raise ValueError('Invalid firing predictions')
+
+
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    if set(result) - {'anticipation', 'opportunity', 'mixture', 'reasoning'} not in (required, required | {'recall'}, required | {'recall','route'}):
+    optional = {'anticipation','opportunity','mixture','reasoning','routing_trial','signal_forecasts'}
+    if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
+    if 'routing_trial' in result or 'signal_forecasts' in result:
+        check_specialist_activity(result,menu)
     if 'reasoning' in result:
         reasoning = result['reasoning']
         fields = {'state','entropy','unknown','surprised','accounts','leaders','horizon','budget',
@@ -116,17 +172,25 @@ class Worker:
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             close_fds=True, env={'PYTHONUNBUFFERED':'1', 'PYTHONDONTWRITEBYTECODE':'1'})
         try:
-            with deadline(DEADLINE):
+            with deadline(CHECKPOINT_DEADLINE):
                 if receive(self.child.stdout, 32) != b'ready':
                     raise RuntimeError('Sandbox did not start')
-                send(self.child.stdin, b'' if snapshot is None else snapshot)
+                if hasattr(snapshot, 'read'):
+                    transfer_image(snapshot, self.child.stdin)
+                else:
+                    send(self.child.stdin, b'' if snapshot is None else snapshot)
                 self.initial = json.loads(receive(self.child.stdout, 4096))
         except BaseException:
             self.close()
             raise
 
+    def save_to(self, file):
+        with deadline(CHECKPOINT_DEADLINE):
+            send(self.child.stdin, encoded(dict(op='save')))
+            return transfer_image(self.child.stdout, file)
+
     def call(self, op, **parameters):
-        with deadline(DEADLINE):
+        with deadline(CHECKPOINT_DEADLINE if op == 'save' else DEADLINE):
             send(self.child.stdin, encoded(dict(op=op, **parameters)))
             if op == 'save':
                 data = receive(self.child.stdout, MAX_MEMORY)
@@ -185,10 +249,23 @@ def checkpoint(state, image):
     # Metadata and learner always refer to the same completed cycle.
     path = HOME / 'current.kev'
     temp = HOME / 'staging'
-    with temp.open('wb') as f:
-        send(f, encoded(state))
-        send(f, image)
-        os.fsync(f.fileno())
+    meta = encoded(state)
+    if len(meta)>MAX_REPORT:
+        raise ValueError('Oversize checkpoint metadata')
+    try:
+        with temp.open('wb') as f:
+            send(f, meta)
+            if hasattr(image, 'save_to'):
+                size = image.save_to(f)
+            else:
+                if len(image)>MAX_MEMORY:
+                    raise ValueError('Oversize database')
+                send(f, image)
+                size = len(image)
+            os.fsync(f.fileno())
+    except BaseException:
+        temp.unlink(missing_ok=True)
+        raise
     if path.exists():
         link = HOME / 'prior'
         link.unlink(missing_ok=True)
@@ -200,13 +277,18 @@ def checkpoint(state, image):
         os.fsync(fd)
     finally:
         os.close(fd)
+    return size
 
 
-def read_checkpoint(f):
+def read_metadata(f):
     state = json.loads(receive(f, MAX_REPORT))
     if state['version'] != 1:
         raise ValueError('Unsupported memory version')
-    return state, receive(f, MAX_MEMORY)
+    return state
+
+
+def read_checkpoint(f):
+    return read_metadata(f), receive(f, MAX_MEMORY)
 
 
 def restore():
@@ -214,20 +296,32 @@ def restore():
         return read_checkpoint(f)
 
 
+class ParentImage:
+    """Authenticate the complete source frame before promoting the staged fork."""
+    def __init__(self, stream, digest):
+        self.stream = stream
+        self.expected = digest
+        self.hash = sha256()
+
+    def read(self, size):
+        chunk = self.stream.read(size)
+        self.hash.update(chunk)
+        return chunk
+
+    def save_to(self, sink):
+        size = transfer_image(self, sink)
+        if self.stream.read(1) or self.hash.hexdigest() != self.expected:
+            raise ValueError('Invalid parent digest')
+        return size
+
+
 def fork(source, parent, digest, variant=None):
     if any(p.name != 'owner' for p in HOME.iterdir()):
         raise FileExistsError('A fork needs an empty lifetime volume')
     if not parent or not re.fullmatch('[a-z0-9][a-z0-9-]{0,39}', parent):
         raise ValueError('Invalid parent name')
-    raw = source.read(MAX_CHECKPOINT + 1)
-    if len(raw) > MAX_CHECKPOINT or sha256(raw).hexdigest() != digest:
-        raise ValueError('Invalid parent digest')
-    f = io.BytesIO(raw)
-    state, image = read_checkpoint(f)
-    if f.read(1) or not image.startswith(b'SQLite format 3\0'):
-        raise ValueError('Malformed checkpoint')
-    f.close()
-    del raw
+    image = ParentImage(source, digest)
+    state = read_metadata(image)
     if variant in ('delayed', 'delayed-relational'):
         state['with_farm'] = True
     if variant is not None:
@@ -255,6 +349,7 @@ class Residence:
         self.speed = speed
         self.state, self.worker = state, worker
         self.started = time.monotonic()
+        self.pace_anchor = None
         self.offset = state['active']
         self.stopping = False
         self.known = None
@@ -278,7 +373,7 @@ class Residence:
         write(FEED/'live.json', encoded(record))
 
     def refresh_graph(self):
-        graph = self.worker.call('graph')
+        graph = self.worker.call('graph', compact=True)
         keys = {k for k, n in graph['nodes'].items() if n['kind'] != 'Input'}
         if len(keys) != graph['total']:
             raise ValueError('Network projection does not match its count')
@@ -302,7 +397,11 @@ class Residence:
                 series[:240] = series[:240:2]
 
     def wait(self, delay):
-        until = time.monotonic() + delay / self.speed
+        # At accelerated speeds include processing in the time between
+        # observations. A slow step never creates a backlog of catch-up steps.
+        start = self.pace_anchor if self.pace_anchor is not None else time.monotonic()
+        self.pace_anchor = None
+        until = start + delay / self.speed
         if delay > 0 and not self.stopping and self.state.get('mixture_mode') in ('active','shadow'):
             # One extra unit of quiet work within an existing wait. Never act
             # through this channel or advance the simulated world for a dream.
@@ -313,6 +412,8 @@ class Residence:
             time.sleep(min(.25, max(0, until - time.monotonic())))
 
     def observe(self, topic, inputs, describe, evaluate=None):
+        if self.speed > 1:
+            self.pace_anchor = time.monotonic()
         stamp = [self.active(), time.time()]
         result = self.worker.call('observe', input=inputs, stamp=stamp)
         action = check_decision(result, inputs.get('actions'))
@@ -418,6 +519,7 @@ class Residence:
         self.observe('Timing', dict(stream='pulse', goal='interval', sensors=[1.],
                              actions=['watch'], reset_context=True), 'First pulse',
                              lambda _: (0., False, None, 'Waiting for the second pulse'))
+        self.pace_anchor = None  # pulse explicitly subtracts its processing time
         self.wait(delay - (self.active() - onset))
         if self.stopping:
             return
@@ -552,10 +654,8 @@ class Residence:
             self.lesson(rng)
 
     def save(self):
-        image = self.worker.call('save')
-        self.count['bytes'] = len(image)
         self.state.update(saved=time.time(), active=self.active())
-        checkpoint(self.state, image)
+        self.count['bytes'] = checkpoint(self.state, self.worker)
 
     def run(self):
         self.assignments = []
@@ -572,7 +672,8 @@ class Residence:
         self.refresh_graph()
         self.publish()
         while not self.stopping:
-            if shutil.disk_usage(HOME).free < 2*1024**3 or (HOME/'actions.jsonl').stat().st_size > MAX_JOURNAL:
+            reserve = 2*1024**3 + self.count.get('bytes',0)
+            if shutil.disk_usage(HOME).free < reserve or (HOME/'actions.jsonl').stat().st_size > MAX_JOURNAL:
                 raise RuntimeError('Storage reserve reached')
             self.explore(world)
             self.state['cycle'] += 1
@@ -595,24 +696,20 @@ def supervise():
     write(latch, b'Started. A clean stop will clear this file.', True)
     worker = None
     try:
-        state, image = restore()
-        mode = os.environ.get('KEV_MIXTURE', 'inherit')
-        if mode == 'inherit':
-            mode = state.get('mixture_mode', 'off')
-        if mode not in ('off', 'active', 'shadow'):
-            raise ValueError('Unknown KEV_MIXTURE setting')
-        if mode != 'off':
-            state['mixture_mode'] = mode
+        with (HOME/'current.kev').open('rb') as image:
+            state = read_metadata(image)
+            mode = os.environ.get('KEV_MIXTURE', 'inherit')
+            if mode == 'inherit':
+                mode = state.get('mixture_mode', 'off')
+            if mode not in ('off', 'active', 'shadow'):
+                raise ValueError('Unknown KEV_MIXTURE setting')
+            if mode != 'off':
+                state['mixture_mode'] = mode
             worker = Worker(image, state.get('variant','reference'),
                             discover='discovery' in state, mixture=mode)
-        elif 'discovery' in state:
-            worker = Worker(image, state['variant'], discover=True)
-        else:
-            worker = Worker(image, state['variant']) if 'variant' in state else Worker(image)
         if mode == 'off':
             state.pop('mixture_mode', None)
             state.pop('specialists', None)
-        del image
         session = Residence(state, worker, speed)
         signal.signal(signal.SIGTERM, session.stop)
         signal.signal(signal.SIGINT, session.stop)

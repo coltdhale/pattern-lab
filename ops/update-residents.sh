@@ -28,7 +28,7 @@ for project in "${projects[@]}"; do
     fi
 done
 for project in "${projects[@]}"; do
-    docker compose -p "$project" stop --timeout 120 resident
+    docker compose -p "$project" stop --timeout 150 resident
 done
 for project in "${projects[@]}"; do
     archive="pre-$project-$stamp"

@@ -2,13 +2,13 @@
 import argparse
 from contextlib import closing
 import fcntl
-from hashlib import file_digest, sha256
-import io
+from hashlib import file_digest
 import json
 import sys
 import time
 
 from . import resident
+from .checkpoint_pages import send_database
 from .episodic import EpisodicMemory
 from .isolation import encoded, receive, send
 from .prerequisites import Prerequisites
@@ -27,7 +27,7 @@ def index_memory(db, source, sink):
         if msg['op'] == 'save':
             if db.execute('PRAGMA quick_check').fetchone() != ('ok',):
                 raise ValueError('Database integrity check failed')
-            send(sink, db.serialize())
+            send_database(db, sink)
             return
         if msg['op'] != 'index':
             raise ValueError('Index only')
@@ -126,16 +126,10 @@ def install(source, parent, expected):
         with (home/'current.kev').open('rb') as f:
             if file_digest(f, 'sha256').hexdigest() != parent:
                 raise ValueError('Resident advanced or wrong volume')
-        old, image = resident.restore()
-        del image
-        raw = source.read(resident.MAX_CHECKPOINT + 1)
-        if len(raw) > resident.MAX_CHECKPOINT or sha256(raw).hexdigest() != expected:
-            raise ValueError('Staged image changed')
-        with io.BytesIO(raw) as f:
-            state, image = resident.read_checkpoint(f)
-            if f.read(1) or not image.startswith(b'SQLite format 3\0'):
-                raise ValueError('Malformed checkpoint')
-        del raw
+            f.seek(0)
+            old = resident.read_metadata(f)
+        image = resident.ParentImage(source, expected)
+        state = resident.read_metadata(image)
         summary = state['promotion']
         if state != dict(old, variant=target(old), promotion=summary) or summary['parent'] != parent:
             raise ValueError('Original state changed')

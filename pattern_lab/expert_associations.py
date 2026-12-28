@@ -6,14 +6,37 @@ import math
 class Associations:
     def __init__(self, db):
         self.db = db
-        db.executescript("""
-            CREATE TABLE IF NOT EXISTS specialist_exposure (
-                feature TEXT PRIMARY KEY, n INTEGER);
-            CREATE TABLE IF NOT EXISTS specialist_links (
-                source TEXT, target TEXT, n INTEGER,
-                PRIMARY KEY(source,target));
-            CREATE INDEX IF NOT EXISTS specialist_neighbors ON specialist_links(source,n DESC);
-        """)
+        # String keys were copied into both sides of every pair and both
+        # indexes. Give a feature a permanent integer ID, including over VACUUM.
+        columns = [r[1] for r in db.execute('PRAGMA table_info(specialist_exposure)')]
+        legacy = columns == ['feature', 'n']
+        with db:
+            if legacy:
+                db.execute('SAVEPOINT intern_features')
+                # Release this redundant index first to make room on full saves.
+                db.execute('DROP INDEX IF EXISTS specialist_neighbors')
+                db.execute('ALTER TABLE specialist_exposure RENAME TO old_exposure')
+                db.execute('ALTER TABLE specialist_links RENAME TO old_links')
+            db.execute("""CREATE TABLE IF NOT EXISTS specialist_exposure (
+                id INTEGER PRIMARY KEY, feature TEXT UNIQUE NOT NULL, n INTEGER NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS specialist_links (
+                source INTEGER, target INTEGER, n INTEGER NOT NULL,
+                PRIMARY KEY(source,target)) WITHOUT ROWID""")
+            if legacy:
+                db.execute('INSERT INTO specialist_exposure SELECT rowid,feature,n FROM old_exposure')
+                db.execute("""INSERT INTO specialist_links
+                    SELECT a.id,b.id,l.n FROM old_links l
+                    JOIN specialist_exposure a ON a.feature=l.source
+                    JOIN specialist_exposure b ON b.feature=l.target""")
+                if db.execute('SELECT count(*) FROM old_links').fetchone() != db.execute(
+                        'SELECT count(*) FROM specialist_links').fetchone():
+                    raise ValueError('Unresolved specialist association during migration')
+                db.execute('DROP TABLE old_links')
+                db.execute('DROP TABLE old_exposure')
+            db.execute("""CREATE INDEX IF NOT EXISTS specialist_neighbors
+                       ON specialist_links(source,n DESC)""")
+        if legacy:
+            db.execute('VACUUM')
 
     def recall(self, cues, limit):
         # Rank potential associates by lift over the independent background.
@@ -23,10 +46,10 @@ class Associations:
             return []
         proposed = {}
         for source in cues:
-            rows = self.db.execute("""SELECT l.target,l.n,s.n,t.n FROM specialist_links l
-                JOIN specialist_exposure s ON s.feature=l.source
-                JOIN specialist_exposure t ON t.feature=l.target
-                WHERE l.source=? ORDER BY l.n DESC LIMIT ?""", (source,limit))
+            rows = self.db.execute("""SELECT t.feature,l.n,s.n,t.n FROM specialist_exposure s
+                JOIN specialist_links l ON s.id=l.source
+                JOIN specialist_exposure t ON t.id=l.target
+                WHERE s.feature=? ORDER BY l.n DESC,l.target LIMIT ?""", (source,limit))
             for target, together, left, right in rows:
                 if target in cues or together < 2:
                     continue
@@ -55,9 +78,11 @@ class Associations:
             for feature in entries[:limit]:
                 cues.setdefault(feature,channel)
         recalled = self.recall(cues,limit)
-        self.db.executemany("""INSERT INTO specialist_exposure VALUES (?,1)
+        self.db.executemany("""INSERT INTO specialist_exposure(feature,n) VALUES (?,1)
             ON CONFLICT(feature) DO UPDATE SET n=n+1""", ((k,) for k in ['',*cues]))
+        ids = dict(self.db.execute('SELECT feature,id FROM specialist_exposure WHERE feature IN (' +
+                                   ','.join('?' for _ in cues) + ')', tuple(cues)))
         self.db.executemany("""INSERT INTO specialist_links VALUES (?,?,1)
             ON CONFLICT(source,target) DO UPDATE SET n=n+1""",
-            ((a,b) for a,first in cues.items() for b,second in cues.items() if first!=second))
+            ((ids[a],ids[b]) for a,first in cues.items() for b,second in cues.items() if first!=second))
         return ['associate/' + k for k in recalled]

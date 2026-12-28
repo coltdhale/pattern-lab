@@ -263,6 +263,7 @@ function update(){
   set('edges',num(n.edges));set('depth','Max depth '+num(n.depth));
   set('decisions',num(c.decisions));set('since',num(d.events)+' in residence');
   set('storage',(c.bytes/1048576).toFixed(1)+' MiB');
+  if(data.limits?.database)$('storage').title='Database cap per learner · '+num(data.limits.database/1048576)+' MiB';
   const dbSpace=d.limits?Math.floor((d.limits.database-c.bytes)/1048576)+' MiB free · ':'';
   set('saved',dbSpace+(d.saved?'Saved '+time(d.saved)+' UTC':'First cycle in progress'));
   set('born','Since '+date(d.born));set('updated','Last signal '+time(d.updated)+' UTC');
@@ -518,7 +519,7 @@ async function poll(){
     if(lastUpdate!==d.updated){
       data=d;lastUpdate=d.updated;
       updated=performance.now()-Math.max(0,(stamp||Date.now())-1000*d.updated);
-      if(next){graph=next;revision=d.revision}
+      if(next){graph=agentView.expand(next);revision=d.revision}
       if(next||globe.tracing)arrange();
       update();
     }

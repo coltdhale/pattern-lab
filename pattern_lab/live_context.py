@@ -368,6 +368,8 @@ class Episodes:
                 if previous is not None and previous < 0:
                     self.skills.undo_provisional(decision)
                 improvement += self._teach(scope, option, step, outcome, previous, clock)
+                if self.pathways.experts:
+                    self.pathways.experts.observer.settle(decision, outcome)
             elif prior != value:
                 self.db.execute('UPDATE live_returns SET value=?,surprise=? WHERE decision=?',
                                 (value, surprise, decision))

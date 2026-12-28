@@ -1,6 +1,6 @@
 # KEV · What should a specialist learn?
 
-28 December 2026 · Assessment of `a87f164` and the [specialist directive](motivated-learning-directive.md). Recommendations only. Neither live learner was modified for this review.
+28 December 2026 · Assessment of `a87f164` and the [specialist directive](motivated-learning-directive.md). The initial review used isolated copies. See [what changed](#three-kevs-one-action) for the subsequent implementation.
 
 **Keep the idea that a useful pattern becomes a working part of the network. Give central KEV the ability to discover what to predict and which smaller models to combine. Require separate evidence before those predictions control behavior.** The most important result is that better forecasts coincided with worse decisions.
 
@@ -73,9 +73,21 @@ The [sandbox](../pattern_lab/isolation.py), supervisor, legal-action checks, res
 
 ## Three KEVs, one action
 
-The present worker has [an effort allocator](../pattern_lab/expert_effort.py), [prediction statistics](../pattern_lab/expert_learning.py), [associations](../pattern_lab/expert_associations.py) and [quiet-time discovery](../pattern_lab/expert_discovery.py). These are useful beginnings. Three independently adapting roles are a proposal. The web observer remains a separate read-only application.
+The current experiment runs three roles in each resident. They share a database and one action channel. The roles are different algorithms inside one learner. Only the central planner can return an action to the supervisor. The web observatory stays separate and read-only.
 
-I would run the same small pattern learner over three streams inside **one resident**, sharing a versioned library and a single clock. Main and Farm would each have their own three roles. No model gets a shell, a second output channel or access to the other resident. Three is a division of responsibility. The number, subject and depth of specialists can all grow within the resource budget.
+- **Central KEV** calculates the usual ranking once. It then considers a ranking with advice from the same observations, actions, exploration and memories. The two choices go into the log before feedback. The text stream makes the corresponding comparison between speaking and waiting. An existing exploration probe keeps its choice.
+- **[Observer](../pattern_lab/decision_observer.py)** randomizes access to advice when choices differ. It scores a linked trial once when the outcome arrives. A one-step decision uses its ordinary feedback. An episode uses its existing terminal outcome. It records the probability of trying the proposal and uses inverse-probability weights to estimate both groups' means. It discounts sparse local evidence toward the broader source average. The trial measures the whole proposal. A named specialist identifies a large contribution and cannot establish causality on its own.
+- **[Challenger](../pattern_lab/signal_questions.py)** proposes questions from changes in observed firings and sensor deltas during idle work. It selects a cue, an action, a target and a lag from real transitions. Its tiny regularized predictor competes against a smoothed frequency of that target on the same opportunities. Each forecast is stored before the answer arrives. The model accumulates log likelihood gain in bits. Once cumulative gain exceeds $\log_2(1+n)$ and recent gain is positive, a higher-than-baseline prediction can trigger another specialist. A child can also use the actual numeric prediction, including values below baseline. The learner can withdraw that eligibility as the evidence changes. Replaying a discovery example contributes zero prospective evidence.
+
+The three roles still use engineered choices. The trial probability starts at one third and declines with evidence unless the estimated benefit clears an uncertainty threshold. The threshold is a heuristic. The challenger samples delays within current working memory and searches recent examples with the same action and delay. Its signal models are local. The current version does not establish transfer, learn a goal from scratch, or demonstrate that deeper models outperform their inputs. No reward for a particular activity was introduced.
+
+### First comparison after the change
+
+The [same seven cases on seed 28](../experiments/specialist-roles-seed28.csv) used the same parent and schedule digests as the earlier study. The updated learner completed four of five distant requests in a total of 141 moves across all seven cases. The earlier active learner completed one of five in 230 moves across all cases. The earlier shadow learner also completed four of five and took 138 moves. All three failed the renamed-item case.
+
+Observer settled seven comparisons and followed advice in one. Challenger proposed 43 models, scored 39 and had zero eligible for reuse by the end of this short run. The result is consistent with avoiding damaging advice. It provides no evidence yet that a new specialist learned a useful deeper computation. This schedule informed the changes, so it cannot serve as a fresh generalization test.
+
+### Longer-term design
 
 | Role | Its input stream | What it can change | What would justify keeping it |
 | --- | --- | --- | --- |
@@ -127,7 +139,7 @@ For a first trace rule, let $x_i$ be an input firing and $x_j$ a downstream acti
 
 Use **Trace inputs** during a decision. Pin one of the specialists and inspect its triggers. Compare the group's before and after forecast with that specialist's actual share. Select a specialist depth to see which deeper definitions exist and which received any weight over the displayed window. **Follow KEV** restores the whole graph. The shells are views of the existing network. A definition's network depth is one plus the deepest parent, with external inputs at zero. Specialist depth uses only the specialist hierarchy. Parents can include inputs from several families. Angular clustering is a drawing aid.
 
-The next telemetry change I would make is a single trace with separate fields for proposed, consulted, forecast weight, parent value consumed, action with and without the proposal, delayed effect and independent evidence count. Preserve the original outcome and prediction timestamp. Never animate imagined work as an observed result. The current feed cannot prove that a vote changed an action.
+The [Agents view](observatory.md#reading-a-decision) shows the original and proposed actions, the route taken, trial counts and current prospective forecasts. A child inspector can show the numeric prediction consumed from a parent. A changed choice shows influence. Only one outcome occurs in the live world. Comparing alternatives still needs repeated trials.
 
 ### Order of work and a decisive test
 
@@ -136,7 +148,7 @@ The next telemetry change I would make is a single trace with separate fields fo
 3. **Run a continuous transfer challenge.** Give independent learners the same amount of experience in different worlds. In one long session vary names, locations, availability of controls and the delay between an action and its effects. Mix familiar and new combinations. Use a separate renamed-only control that preserves location evidence. Reverse a previously reliable association and later restore it. Ask for a new combination that requires a remembered request, perception, motion, waiting and a response. Keep scoring before each update, with uninterrupted learning.
 4. **Decide based on reuse.** Count how many independent episodes, steps and milliseconds it takes to adapt and recover. Report completion by difficulty, prediction error, changes caused by disabling a parent, new versus reused models, successful old behavior retained, working memory and checkpoint size. Report variation across independently raised KEVs. Keep the three-role system only if it improves transfer or recovery for comparable cost. If all the apparent gains survive masking the specialist outputs, the claim of useful composition has failed.
 
-Storage is already relevant. The paused databases were about 283 and 352 MiB. [Cross-channel links](../pattern_lab/expert_associations.py) store both directions of many co-occurring string pairs. Lookup already loads just shortlisted model parameters. Unloading those models from the working set alone cannot reclaim growing SQLite tables. Intern repeated feature strings to integer IDs, retain sparse counts and store cold definitions separately from the active index. Keep explicit external limits and validate restored forecasts and evidence before migrating a live checkpoint. Current boundaries are 512 MiB per learner database and 8 MiB per graph message.
+The old 512 MiB database cap stopped both live learners. [Cross-channel links](../pattern_lab/expert_associations.py) now use integer IDs for repeated names. The database limit is 5 GiB for each resident. The [graph projection](../pattern_lab/network_view.py) packs the same specialist definitions into shorter records before applying the 8 MiB message boundary. Growth still pauses at 75% of either boundary. The graph can therefore fill before the database. See [storage and supervision](observatory.md#containment-and-limits) for operational limits.
 
 ### Reproducing the matched test
 

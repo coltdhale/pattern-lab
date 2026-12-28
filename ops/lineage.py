@@ -14,7 +14,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pattern_lab.isolation import MAX_MEMORY, MAX_REPORT, MAX_CHECKPOINT, MAX_JOURNAL
+from pattern_lab.isolation import MAX_MEMORY, MAX_REPORT, MAX_CHECKPOINT, MAX_JOURNAL, read_length
 
 VAULT = ROOT / 'data' / 'childhood' / 'checkpoints'
 
@@ -45,7 +45,7 @@ def inspect(path):
         if not 0 < size <= MAX_REPORT:
             raise ValueError('Invalid metadata size')
         state = json.loads(f.read(size))
-        length, = struct.unpack('!I', f.read(4))
+        length = read_length(f, MAX_MEMORY)
         if (state['version'] != 1 or not 0 < length <= MAX_MEMORY
                 or f.tell()+length != path.stat().st_size or f.read(16) != b'SQLite format 3\0'):
             raise ValueError('Invalid checkpoint')
@@ -128,8 +128,8 @@ def fork(name, branch, variant=None):
 def offline_container():
     return ['docker','run','-i','--rm','--init','--read-only','--network','none',
                         '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
-                        '--memory','3g','--memory-swap','3g','--cpus','1',
-                        '--tmpfs','/data:rw,noexec,nosuid,nodev,size=3g,uid=10001,gid=10001',
+                        '--memory','12g','--memory-swap','12g','--cpus','1',
+                        '--tmpfs','/data:rw,noexec,nosuid,nodev,size=16g,uid=10001,gid=10001',
                         '--tmpfs','/feed:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001']
 
 
@@ -266,7 +266,7 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
             output.seek(0)
             for filename, cap in [('current.kev', MAX_CHECKPOINT),
                                   ('actions.jsonl', MAX_JOURNAL + 1024**2)]:
-                size, = struct.unpack('!I',output.read(4))
+                size = read_length(output, cap)
                 if not 0 < size <= cap:
                     raise ValueError('Bad trial export size')
                 with (Path(folder)/filename).open('wb') as dest:
@@ -307,7 +307,7 @@ def shared_trial(first, second, steps, image=None, save_as=None, resume=None, fe
             mounts += ['-v', str(target)+f':/seed/{index}.kev:ro']
         command = ['docker','run','--rm','--init','--read-only','--network','none',
                    '--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','12',
-                   '--memory','3g','--memory-swap','3g','--cpus','1',
+                   '--memory','12g','--memory-swap','12g','--cpus','1',
                    '-v',str(ROOT/'ops'/'shared_trial.py')+':/app/shared_trial.py:ro', *mounts]
         if resume:
             source = VAULT/label(resume)

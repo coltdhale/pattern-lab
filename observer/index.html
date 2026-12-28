@@ -29,6 +29,11 @@
     <div><label id="agentUsage">Blended</label><strong id="agentUsed">—</strong><small id="agentInfluence">Nonzero weight</small></div>
     <div><label>Network size</label><strong id="agentSize">—</strong><small id="agentEdges"></small></div>
   </section>
+  <section class="agentsOnly" id="council" hidden aria-label="How KEV chose">
+    <div><label>Central KEV</label><b id="firstChoice"></b><small id="secondChoice"></small></div>
+    <div><label>Observer</label><b id="advice"></b><small id="comparisons"></small></div>
+    <div><label>Challenger</label><b id="predicting"></b><small id="signals"></small></div>
+  </section>
   <div class="metrics">
     <section><label>Time awake</label><strong id="awake">—</strong><small id="born">Resident clock</small></section>
     <section><button id="sizeHelp" title="What counts toward network size?">Network size <span>?</span></button><strong id="size">—</strong><small id="net">Definitions since start</small></section>
@@ -99,7 +104,7 @@
         <select id="filter" aria-label="Focus on a type of definition"><option value="">All families</option></select>
         <button id="expand" aria-label="Expand graph" title="Expand graph"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button>
       </div>
-      <div class="agentsOnly" id="flowKey"><span>Supporting input</span><span>Consulted</span><span>Blended</span>
+      <div class="agentsOnly" id="flowKey"><span>Supporting input</span><span>Consulted</span><span>Blended</span><span>Future firing</span>
         <button id="trace" type="button" aria-pressed="false" title="Isolate the current specialists or a pinned node with its dependencies">Trace inputs</button>
         <button id="followLive" type="button">Follow KEV</button>
       </div>
@@ -124,7 +129,8 @@
       <div id="searchRow"><input id="agentSearch" type="search" aria-label="Search specialists" placeholder="Find an ID, action or input">
         <select id="agentFilter" aria-label="Show agents">
           <option value="all">All saved</option><option value="now">Consulted now</option>
-          <option value="used">Blended now</option><option value="new">Awaiting evidence</option>
+          <option value="used">Blended now</option><option value="signal">Future firings</option>
+          <option value="new">Awaiting evidence</option>
           <option value="earned">Past advantage</option><option value="nested">Nested</option>
           <option value="teacher">Imported</option><option value="off">Unplugged</option>
         </select>

@@ -4,11 +4,11 @@ from collections import Counter
 from hashlib import sha256
 import json
 import shutil
-import struct
 import sys
 from pathlib import Path
 
 from pattern_lab import resident
+from pattern_lab.isolation import send_length
 from pattern_lab.return_probe import ReturnProbes
 
 
@@ -324,7 +324,8 @@ if __name__ == '__main__':
         raise ValueError('Expected 1–10000 additional choices')
     args = {} if variant == 'reference' else {'variant': variant}
     resident.fork(sys.stdin.buffer, options.name, options.digest, **args)
-    initial = resident.restore()[0]
+    with (resident.HOME/'current.kev').open('rb') as checkpoint:
+        initial = resident.read_metadata(checkpoint)
     if initial.get('variant','reference') != variant:
         raise ValueError('Use the checkpoint variant or start from its parent')
     limit = initial.get('playground',{}).get('steps',0) + steps
@@ -354,7 +355,7 @@ if __name__ == '__main__':
     if options.export:
         for name in ('current.kev','actions.jsonl'):
             path = resident.HOME/name
-            sys.stdout.buffer.write(struct.pack('!I', path.stat().st_size))
+            send_length(sys.stdout.buffer, path.stat().st_size)
             with path.open('rb') as source:
                 shutil.copyfileobj(source, sys.stdout.buffer)
     print(json.dumps(summary, indent=2))

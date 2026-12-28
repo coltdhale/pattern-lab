@@ -4,22 +4,41 @@ import json
 import struct
 
 
-# An in-memory database is also copied during serialization and recovery.
-# The sandbox reserves headroom for those copies. Metadata stays small.
-MAX_MEMORY = 512 * 1024**2
+# Per resident. Large SQLite images travel in pages, separate from metadata.
+MAX_MEMORY = 5 * 1024**3
 MAX_REPORT = 2 * 1024**2
 MAX_GRAPH = 8 * 1024**2
-MAX_CHECKPOINT = MAX_REPORT + MAX_MEMORY + 8  # two 4-byte frame headers
+MAX_CHECKPOINT = MAX_REPORT + MAX_MEMORY + 16
 MAX_JOURNAL = 512 * 1024**2
 
 
-def receive(file, limit):
+def send_length(file, length):
+    # Preserve old checkpoints byte-for-byte below the reserved marker.
+    if length < 0xffffffff:
+        file.write(struct.pack('!I', length))
+    else:
+        file.write(struct.pack('!IQ', 0xffffffff, length))
+
+
+def read_length(file, limit):
     prefix = file.read(4)
     if len(prefix) != 4:
         raise EOFError('Worker connection closed')
     length, = struct.unpack('!I', prefix)
+    if length == 0xffffffff:
+        prefix = file.read(8)
+        if len(prefix) != 8:
+            raise EOFError('Missing extended frame size')
+        length, = struct.unpack('!Q', prefix)
+        if length < 0xffffffff:
+            raise ValueError('Noncanonical frame size')
     if length > limit:
         raise ValueError('Oversize message')
+    return length
+
+
+def receive(file, limit):
+    length = read_length(file, limit)
     body = file.read(length)
     if len(body) != length:
         raise EOFError('Truncated message')
@@ -27,7 +46,7 @@ def receive(file, limit):
 
 
 def send(file, body):
-    file.write(struct.pack('!I', len(body)))
+    send_length(file, len(body))
     file.write(body)
     file.flush()
 

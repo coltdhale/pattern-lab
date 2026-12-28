@@ -11,6 +11,8 @@ from .beliefs import Beliefs
 from .expert_sources import Sources
 from .expert_associations import Associations
 from .expert_returns import ReturnWindows
+from .decision_observer import DecisionObserver
+from .signal_questions import Challenger
 
 
 MODES = ('off', 'shadow', 'active')
@@ -33,6 +35,8 @@ class ExpertPool(Library):
         self.sources = Sources(db)
         self.associations = Associations(db)
         self.returns = ReturnWindows(db, self.effort)
+        self.observer = DecisionObserver(db)
+        self.challenger = Challenger(self)
 
     def begin(self, item, working, previous):
         # Expand local pathway IDs into canonical leaves. This also allows an
@@ -218,14 +222,17 @@ class ExpertPool(Library):
         if not self.can_expand:
             return None
         with self.db:
-            return self.consolidation.step()
+            question = self.challenger.propose()
+            return self.consolidation.step() or question
 
     def status(self):
         total, enabled, portable, depth, nested, borrowed = self.db.execute("""SELECT count(*),
             coalesce(sum(enabled),0),coalesce(sum(portable),0),coalesce(max(depth),0),
             count(*) FILTER (WHERE depth>1),count(*) FILTER (WHERE source!='discovery')
             FROM expert_keys""").fetchone()
+        questions = self.challenger.summary()
         measured = self.db.execute("""SELECT count(DISTINCT expert) FROM expert_confidence""").fetchone()[0]
+        measured += questions['rated']
         gains = self.db.execute("""SELECT count(*) FROM expert_revisions
             WHERE stage='breakthrough'""").fetchone()[0]
         waiting = self.db.execute('SELECT count(*) FROM expert_cases WHERE done=0').fetchone()[0]
@@ -240,11 +247,17 @@ class ExpertPool(Library):
         return dict(mode=self.mode, total=total, enabled=enabled, portable=portable, nested=nested,
                     depth=depth, imported=borrowed, evaluated=measured, breakthroughs=gains,
                     waiting=waiting, outcomes=totals, calibration=self.effort.reliability(),
+                    observer=self.observer.summary(), challenger=questions,
                     planning=self.returns.summary(),
                     situations=self.db.execute('SELECT count(*) FROM belief_states').fetchone()[0])
 
     def explain(self, ident):
         definition = self.describe(ident)
+        if definition['head'] == 'signal':
+            cue, target, lag, bits, recent, n = self.db.execute(
+                'SELECT cue,target,lag,bits,recent,n FROM signal_models WHERE expert=?', (ident,)).fetchone()
+            definition['question'] = dict(cue=cue,target=target,lag=lag,bits=bits,recent=recent,
+                                          eligible=definition['enabled'] and bits>math.log2(n+1) and recent>0)
         definition['sources'] = self.sources.explain(ident)
         definition['trust'] = [dict(scope=s, evidence=json.loads(e)) for s,e in
             self.db.execute('SELECT scope,evidence FROM expert_confidence WHERE expert=?', (ident,))]

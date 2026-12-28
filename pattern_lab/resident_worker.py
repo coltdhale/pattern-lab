@@ -15,6 +15,7 @@ from .self_direction import Direction, relations
 from .episodic import EpisodicMemory
 from .prerequisites import Prerequisites
 from .expert_library import PACKET_BYTES
+from .checkpoint_pages import load_database, send_database
 
 
 def retire_receipts(db, keep=8192):
@@ -280,6 +281,9 @@ class Student:
                 sample[head] = dict(base=forecast['baseline'], combined=forecast['combined'],
                                     votes=[[r['id'], r['influence']] for r in consulted])
             result['mixture'] = sample
+            result['routing_trial'] = d['routing_trial']
+            result['signal_forecasts'] = d['signal_forecasts'][:32]
+            fired.extend('expert/'+str(f[0]) for f in result['signal_forecasts'] if f[3])
             belief = d['belief']
             inquiry = d.get('investigation') or {}
             futures = d.get('futures', {})
@@ -368,7 +372,7 @@ class Student:
         return dict(pairs=recurring + pathways.dream(limit=2-recurring),
                     recurring=recurring, alternative=bool(alternative))
 
-    def snapshot(self):
+    def snapshot(self, sink=None):
         with self.db:
             if self.direction:
                 self.direction.save()
@@ -389,6 +393,10 @@ class Student:
             if self.engine.pathways.experts:
                 self.engine.pathways.experts.returns.retire()
         self.compact()
+        if sink is not None:
+            self.database_bytes = stats(self.engine)['bytes']
+            send_database(self.db, sink)
+            return
         image = self.db.serialize()
         self.database_bytes = len(image)
         return image
@@ -428,15 +436,10 @@ async def run():
         from .promotion import index_memory
     confine()
     send(sink, b'ready')
-    image = receive(source, MAX_MEMORY)
     if '--blank' in sys.argv[2:]:
-        if image:
-            raise ValueError('A blank start cannot import a database')
+        receive(source, 0)
     else:
-        if not image.startswith(b'SQLite format 3\0'):
-            raise ValueError('Missing or malformed resident database')
-        db.deserialize(image)
-    del image
+        load_database(db, source)
     configure_database(db)
     if sys.argv[1:] == ['index']:
         return index_memory(db, source, sink)
@@ -488,12 +491,12 @@ async def run():
                 with db:
                     result = experts.enable(msg['ident'], msg['enabled'])
             case 'graph':
-                payload = encoded(graph(engine))
+                payload = encoded(graph(engine, compact=msg.get('compact', False)))
                 student.graph_bytes = len(payload)
                 send(sink, payload)
                 continue
             case 'save':
-                send(sink, student.snapshot())
+                student.snapshot(sink)
                 continue
             case 'exit':
                 return

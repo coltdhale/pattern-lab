@@ -41,6 +41,11 @@ class Development(unittest.IsolatedAsyncioTestCase):
                 session.wait(2.)
             self.assertEqual(sum(waits), .5)
             self.assertEqual(session.active(), 29.)
+            session.pace_anchor = clock.return_value
+            clock.return_value += .25
+            with patch.object(time, 'sleep', sleep):
+                session.wait(2.)
+            self.assertEqual(sum(waits), .75)
         for speed in (float('nan'), float('inf'), -1., 0.):
             with self.assertRaises(ValueError):
                 resident.Residence({'active': 0}, worker, speed)
@@ -150,7 +155,7 @@ class Containment(unittest.TestCase):
         resident.checkpoint(state, b'old')
         resident.checkpoint(state, b'latest')
         self.assertTrue((self.root/'previous.kev').read_bytes().endswith(b'old'))
-        def timeout(*args):
+        def timeout(*args, **kwargs):
             with resident.deadline(.02):
                 time.sleep(1)
         with patch.object(resident, 'Worker') as worker:
@@ -182,6 +187,23 @@ class Containment(unittest.TestCase):
 
 
 class StorageLimits(unittest.TestCase):
+    def test_streamed_sqlite_round_trip(self):
+        from pattern_lab.checkpoint_pages import send_database, load_database
+        source, restored = sqlite3.connect(':memory:'), sqlite3.connect(':memory:')
+        self.addCleanup(source.close)
+        self.addCleanup(restored.close)
+        if not source.execute("SELECT sqlite_compileoption_used('ENABLE_DBPAGE_VTAB')").fetchone()[0]:
+            self.skipTest('Requires the SQLite build in the resident container')
+        source.executescript('CREATE TABLE entries(data BLOB); INSERT INTO entries VALUES(randomblob(1500000));')
+        with patch('pattern_lab.checkpoint_pages.SMALL_IMAGE', 1):
+            frame = io.BytesIO()
+            send_database(source,frame)
+            frame.seek(0)
+            load_database(restored,frame)
+        self.assertFalse(frame.read())
+        self.assertEqual(source.execute('SELECT * FROM entries').fetchone(),
+                         restored.execute('SELECT * FROM entries').fetchone())
+
     def test_sqlite_uses_restored_page_size_to_enforce_frame_limit(self):
         from pattern_lab.resident_worker import configure_database
         from pattern_lab.isolation import MAX_MEMORY
@@ -196,13 +218,14 @@ class StorageLimits(unittest.TestCase):
 
     def test_archive_accepts_larger_images_and_rejects_overflow(self):
         from ops.lineage import inspect
-        from pattern_lab.isolation import MAX_MEMORY, send
+        from pattern_lab.isolation import MAX_MEMORY, send, send_length
+        self.assertEqual(MAX_MEMORY, 5 * 1024**3)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'sparse.kev'
-            for size in (129 * 1024**2, MAX_MEMORY, MAX_MEMORY + 1):
+            for size in (129 * 1024**2, 0xfffffffe, 0xffffffff, 2**32, MAX_MEMORY, MAX_MEMORY + 1):
                 with path.open('wb') as out:
                     send(out, b'{"version":1}')
-                    out.write(struct.pack('!I', size))
+                    send_length(out, size)
                     start = out.tell()
                     out.write(b'SQLite format 3\0')
                     out.truncate(start + size)

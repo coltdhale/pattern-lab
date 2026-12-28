@@ -12,6 +12,17 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 #agentSummary strong,#agentSummary small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #agentAction,#agentUsed,#agentState{color:var(--mint)}
 #agentMatched{color:var(--blue)}
+.agents #council:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 20px}
+#council>div{min-width:0}
+#council b,#council small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#council b{font-size:15px;line-height:1.8;font-weight:550}
+#council div:nth-child(1) label{color:var(--mint)}
+#council div:nth-child(2) label{color:var(--blue)}
+#council div:nth-child(3) label{color:#cca4ff}
+@media(max-width:760px){
+  .agents #council:not([hidden]){grid-template-columns:1fr;gap:9px;padding:12px 16px}
+  #council label{float:left;width:102px;line-height:25px}
+}
 .agents .primary{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
 .agents #map{order:-1}
 .agents #field{min-height:376px}
@@ -28,6 +39,7 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 #flowKey span:before{content:"";display:inline-block;height:7px;width:7px;background:#8298ae;margin-right:7px}
 #flowKey span:nth-child(2):before{background:var(--blue);border-radius:50%}
 #flowKey span:nth-child(3):before{background:var(--mint);border-radius:50%;box-shadow:0 0 8px #60ffdca6}
+#flowKey span:nth-child(4):before{background:#cca4ff;border-radius:50%}
 #trace{margin-left:auto}
 #flowKey button{font-size:12px;min-height:25px;padding:4px 9px}
 #flowKey button[aria-pressed=true]{color:var(--mint);border-color:#34665c;background:#132d2c}
