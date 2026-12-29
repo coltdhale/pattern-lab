@@ -120,7 +120,8 @@ class DecisionObserver:
                 delta[head] = view['value'] - view['base']
             delta['recall'] = weights['recall'] * (score['recalled'] - score['recall_base'])
             delta['simulation'] = weights['simulation'] * (score['imagined_return'] - score['simple_return'])
-            value = score['value'] + delta['immediate'] + delta['recall'] + delta['simulation']
+            delta['answer'] = score.get('answer_adjustment',0.)
+            value = score['value'] + delta['immediate'] + delta['recall'] + delta['simulation'] + delta['answer']
             finish = score['completion'] + delta['completion']/(1 + score['completion_samples'])
             adjusted = utility(value, finish, score['compares_completion'])
             alternatives[action] = (score['score'] + adjusted - score['utility'], delta)
@@ -151,7 +152,7 @@ class DecisionObserver:
                             entry['completion'] + completion/(1 + entry['completion_samples']),
                             entry['compares_completion'])
                     omitted = r['without'] - view['value']
-                    without = adjust(delta['immediate'] + delta['recall'] + delta['simulation']
+                    without = adjust(delta['immediate'] + delta['recall'] + delta['simulation'] + delta['answer']
                                      + (omitted if head == 'immediate' else 0.),
                                      delta['completion'] + (omitted if head == 'completion' else 0.))
                     crosses = (without - alternatives[other][0]) * (joint - alternatives[other][0]) < 0

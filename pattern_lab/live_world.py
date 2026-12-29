@@ -337,6 +337,11 @@ class LiveWorld:
                     trust = inquiry[action]['resolution_support']
                     resolution = max(0., inquiry[action]['resolution'])
                     investigation_weight += trust * (resolution-investigation_weight)
+                # Calibrate the value of answering over a matched elapsed
+                # horizon. Sparse contexts borrow the immediate estimate.
+                trust = inquiry[action].get('return_trust')
+                if trust:
+                    investigation_weight += trust['support']*(trust['weight']-investigation_weight)
                 imagined_return = blind_return + investigation_weight * (informed_return - blind_return)
                 if use_inquiry:
                     value += regulation['weights']['simulation'] * (imagined_return - value)
@@ -409,7 +414,7 @@ class LiveWorld:
                                   outcomes=move.get('outcomes', {}))
             if inquiry:
                 scores[action].update(recall_base=recall_base, recalled=recalled, blind_return=blind_return,
-                                      simple_return=simple_return, imagined_return=imagined_return)
+                                      simple_return=simple_return, informed_return=informed_return, imagined_return=imagined_return)
         if alternative:
             # A newer local feature or return can overturn a plausible graph
             # proposal even when the simulated comparison still favors it.

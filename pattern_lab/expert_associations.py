@@ -63,14 +63,13 @@ class Associations:
         # Preserve literal co-occurrences separately from inferred associations.
         # The latter are never fed back into these counts.
         groups = defaultdict(list)
-        for firing in working['selected']:
+        for firing in working.get('observed', working['selected']):
             if len(firing.name) <= 220:
                 groups[firing.channel].append(firing.name)
         if previous and len(previous['action']) <= 200:
             groups['previous-action'].append('act/' + previous['action'])
         if prior:
-            prior_cues, _, _ = prior
-            groups['previous-observation'].extend('past/' + k for k in prior_cues[:limit]
+            groups['previous-observation'].extend('past/' + k for k in prior[:limit]
                                                    if len(k) <= 210 and not k.startswith(
                                                        ('past/', 'associate/', 'expert/', 'observer/', 'prior/')))
         cues = {}

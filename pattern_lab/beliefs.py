@@ -93,7 +93,7 @@ class Beliefs:
         width = max(2, effort['budget']['recall'])
         # Current sensory features alone form the emission. Missing-channel
         # memory distinguishes hidden contexts with identical observations.
-        terms = sorted({f.name for f in working['selected'] if len(f.name) <= 256})
+        terms = sorted({f.name for f in working.get('observed', working['selected']) if len(f.name) <= 256})
         observation = identity(terms)
         signature = identity([observation, working['memory']['keys'], sorted(menu)])
         known = self.db.execute('SELECT id FROM belief_states WHERE scope=? AND signature=?',
@@ -169,6 +169,9 @@ class Beliefs:
                 ON CONFLICT(state,action,target) DO UPDATE SET n=n+1,seconds=seconds+excluded.seconds,
                 timed=timed+excluded.timed""", (old['state'],previous['action'],state,gap or 0.,int(gap is not None)))
             # Validate the previously committed forecast, before any planning.
+            pending = old.get('pending_inquiry') or {}
+            if pending.get('question') and pending.get('positive') is not None:
+                self.effort.calibrate('question',pending['positive'],pending['question'] in observed)
             forecast = old.get('observation_probabilities', {})
             if forecast:
                 for outcome, probability in forecast.items():

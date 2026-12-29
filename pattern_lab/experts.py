@@ -12,6 +12,7 @@ from .expert_sources import Sources
 from .expert_associations import Associations
 from .expert_returns import ReturnWindows
 from .decision_observer import DecisionObserver
+from .inquiry_policy import InquiryPolicy
 from .signal_questions import Challenger
 from . import expert_composition as composition
 from .expert_storage import unpack
@@ -38,6 +39,7 @@ class ExpertPool(Library):
         self.associations = Associations(db)
         self.returns = ReturnWindows(db, self.effort)
         self.observer = DecisionObserver(db)
+        self.inquiries = InquiryPolicy(db)
         self.challenger = Challenger(self)
         self.latest = 0
         self.replay_budget = 1
@@ -65,7 +67,7 @@ class ExpertPool(Library):
             recent = [key for key in recent if key in enabled]
             numeric = {key:r for key,r in numeric.items() if key in enabled}
         old_state = (previous or {}).get('belief', {}).get('state')
-        prior = self.beliefs.features(str(old_state)) if old_state else None
+        prior = sorted(self.beliefs.signals(old_state)) if old_state else None
         limit = max(2, math.isqrt(working['resources']['memory']))
         cross_modal = self.associations.experience(working, previous, prior, limit)
         features = list(dict.fromkeys(['prior/' + key for key in recent] +
@@ -325,6 +327,7 @@ class ExpertPool(Library):
                     waiting=waiting, outcomes=totals, calibration=self.effort.reliability(),
                     observer=self.observer.summary(), challenger=questions,
                     beliefs=self.beliefs.summary(), replay=self.consolidation.summary(),
+                    answers=self.inquiries.summary(),
                     dormant=self.db.execute('SELECT count(*) FROM expert_cold').fetchone()[0],
                     planning=self.returns.summary(),
                     situations=self.db.execute('SELECT count(*) FROM belief_states').fetchone()[0])

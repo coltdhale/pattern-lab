@@ -135,6 +135,14 @@ class LiveDecisions:
                 correct = pending['guess'] == item['text']
                 experts.settle(pending['trace'], previous['scope'], 'continuation',
                                pending['source'], 1. if correct else -1.)
+            # Internal reminders can qualify specialist advice, but cannot
+            # supply their own answer to a question about a later observation.
+            inferred = getattr(self.exploration.get(item['stream']), 'inferred', ())
+            working['observed'] = [
+                f for f in working['selected'] if f.channel!='sequence' and
+                not (f.channel=='symbols' and
+                     (f.name.removeprefix('symbol/') in inferred or
+                      any(value in inferred for value in f.inputs)))]
             frame = experts.begin(item, working, previous)
             signal_history, cues = experts.challenger.observe(working, previous, scope)
             # A useful sensory forecast can become a new trigger for another
@@ -203,6 +211,8 @@ class LiveDecisions:
                         if predicted['parent']:
                             forecast_frame['terms'].append('prediction/lagged-effect')
                     inquiry_result = inquiry[option]
+                    if inquiry_result.get('question'):
+                        forecast_frame['terms'].append('prediction/question/'+identity(inquiry_result['question']))
                     if inquiry_result['changed'] > 0:
                         forecast_frame['terms'].append('observer/possible-revision')
                     if inquiry_result['previous_gain'] > 0:
@@ -213,7 +223,7 @@ class LiveDecisions:
                     finish = experts.advise(forecast_frame, scope, 'completion', option, completion['value'],
                                             completion['local']['predictions'])
                     forecasts[option] = experts.choose(forecast_frame, dict(immediate=step, completion=finish))
-                    if inquiry_result['blind']:
+                    if inquiry_result['blind'] and inquiry_result['information']>0:
                         # An answer can improve a forecast or make it worse.
                         # This target is never added to the environment reward.
                         gain = inquiry_result['previous_gain'] / 4.
@@ -236,6 +246,7 @@ class LiveDecisions:
                                            inquiry=inquiry, regulation=allocation if experts else None,
                                            intention=intention)
             if experts:
+                answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)
                 action, routing, pending_trial = experts.observer.rank(
                     frame, scope, action, plan, forecasts, allocation, self.world.utility,
                     experts.mode == 'active', previous.get('trial') if parent else None,
@@ -250,7 +261,8 @@ class LiveDecisions:
             selected = estimates[action]
             if experts:
                 selected['mixture'] = forecasts[action]
-                selected['investigation'] = snapshot(situation, action, inquiry[action], plan[action], allocation)
+                selected['investigation'] = snapshot(situation, action, inquiry[action], plan[action], allocation,
+                                                      decision=item['id'], answer=answers.get(action))
                 experts.returns.issue(item['id'], parent, scope, selected['investigation'],
                                       item.get('timing') or {}, self.world.discount)
                 if 'inquiry' in forecasts[action]:
@@ -497,6 +509,8 @@ class LiveDecisions:
                 investigation = trace.get('investigation')
                 if investigation:
                     experts.returns.observe(ident, reward, terminal)
+                    if terminal is not None:
+                        experts.effort.calibrate('terminal',investigation['terminal'],terminal)
                     experts.effort.learn(scope, 'recall', investigation['recall_base'],
                                          investigation['recalled'], reward,
                                          len(investigation['posterior']))

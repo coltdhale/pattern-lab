@@ -232,6 +232,7 @@ class Student:
         original = inputs
         recalled = []
         trace = None
+        self.explorer.inferred = set()
         self.explorer.completion_proposal = None
         self.explorer.opportunity = None
         if self.episodic and inputs.get('symbols'):
@@ -271,6 +272,7 @@ class Student:
             room = 256 - len(inputs['symbols'])
             cues = additions[:min(48, room)]
             cues.extend(route_features[:room-len(cues)])
+            self.explorer.inferred = set(cues).difference(inputs['symbols'])
             inputs = dict(inputs, symbols=list(inputs['symbols']) + cues)
         self.engine.sensory.can_expand = self.database_bytes < MAX_MEMORY * .75
         experts = self.engine.pathways.experts
@@ -321,6 +323,16 @@ class Student:
             # Use menu indices instead of relaying another set of strings.
             # Preserve the worker's menu order for the supervisor.
             options = list(votes)
+            answer = inquiry.get('answer')
+            if inquiry.get('question') or answer:
+                result['inquiry'] = dict(
+                    cue=inquiry.get('question'), probability=inquiry.get('positive'),
+                    blind=inquiry['blind_return'], informed=inquiry['informed_return'],
+                    answer=None if not answer else dict(
+                        origin=answer.get('origin'), observed=answer['observed'],
+                        before=options.index(answer['before']), after=options.index(answer['after']),
+                        baseline=answer['baseline'], estimate=answer['informed'],
+                        share=answer['share'], adjustment=answer['adjustment']))
             best = sorted(options, key=lambda a: (a == d['action'],votes[a]), reverse=True)[:5]
             branches = [[options.index(a), round(futures[a]['return_estimate'],6),
                          round(futures[a]['voi'],6),round(futures[a]['change'],6),

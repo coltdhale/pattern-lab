@@ -85,7 +85,7 @@ def check_specialist_activity(result, menu):
     fields = {'central','proposed','expert','source','probability','advantage','evidence','status','changed'}
     if (not isinstance(trial, dict) or set(trial) != fields
             or trial['status'] not in ('agree','pending','shadow','trial','withheld','trusted')
-            or trial['source'] not in ('','reply','immediate','completion','recall','simulation')
+            or trial['source'] not in ('','reply','immediate','completion','recall','simulation','answer')
             or type(trial['changed']) is not bool
             or trial['changed'] != (trial['status'] in ('trial','trusted'))
             or trial['expert'] is not None and not valid_id(trial['expert'])
@@ -105,14 +105,48 @@ def check_specialist_activity(result, menu):
         raise ValueError('Invalid firing predictions')
 
 
+def check_inquiry(result, menu):
+    record = result['inquiry']
+    def number(x):
+        return type(x) in (int,float) and math.isfinite(x)
+    if (not menu or 'reasoning' not in result or not isinstance(record,dict)
+            or set(record)!={'cue','probability','blind','informed','answer'}
+            or not all(number(record[k]) for k in ('blind','informed'))):
+        raise ValueError('Invalid inquiry forecast')
+    cue, probability = record['cue'], record['probability']
+    if cue is None:
+        if probability is not None or record['answer'] is None:
+            raise ValueError('Missing inquiry')
+    elif (not isinstance(cue,str) or not 1<=len(cue)<=256
+          or not number(probability) or not 0<=probability<=1):
+        raise ValueError('Invalid inquiry cue')
+    answer = record['answer']
+    if answer is None:
+        return
+    if (not isinstance(answer,dict) or
+            set(answer)!={'origin','observed','before','after','baseline','estimate','share','adjustment'}
+            or answer['origin'] is not None and
+                (type(answer['origin']) is not int or not 0<answer['origin']<result['id'])
+            or not isinstance(answer['observed'],str)
+            or not re.fullmatch('yes|no|[0-9a-f]{64}',answer['observed'])
+            or any(type(answer[k]) is not int or not 0<=answer[k]<len(menu) for k in ('before','after'))
+            or any(not number(answer[k]) for k in ('baseline','estimate','share','adjustment'))
+            or not 0<=answer['share']<=1
+            or not math.isclose(answer['adjustment'],answer['share']*(answer['estimate']-answer['baseline']),
+                                abs_tol=1e-9)):
+        raise ValueError('Invalid inquiry answer')
+
+
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    optional = {'anticipation','opportunity','intention','mixture','reasoning','routing_trial','signal_forecasts'}
+    optional = {'anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
     if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'routing_trial' in result or 'signal_forecasts' in result:
         check_specialist_activity(result,menu)
+    if 'inquiry' in result:
+        check_inquiry(result,menu)
     if 'intention' in result:
         plan = result['intention']
         counts = ('remaining','age','alternatives','depth')
@@ -494,6 +528,10 @@ class Residence:
         if 'reasoning' in result:
             # JSON consumers can reorder numeric-looking action keys.
             actions = list(result['votes'])
+            answer = result.get('inquiry',{}).get('answer')
+            if answer:
+                for key in ('before','after'):
+                    answer[key] = actions[answer[key]]
             rows = result['reasoning']['alternatives']
             result['reasoning']['alternatives'] = [[actions[i],*forecast] for i,*forecast in rows]
         self.count = result.pop('count')

@@ -21,6 +21,7 @@ class Imagination:
         self.estimates = {}
         self.forecasts = {}
         self.transitions = {}
+        self.queries = {}
         self.work = 0
         self.root = dict(situation['posterior'])
         # An unfamiliar state has no literal outgoing edges yet. Let it
@@ -87,7 +88,7 @@ class Imagination:
                 discounts[label] = sum(durations[label][state] for state in retained)
         return kept, discounts, unknown
 
-    def _question(self, groups, tables, blind, probabilities):
+    def _question(self, action, groups, tables, blind, probabilities):
         """Find an observable distinction that could reverse a recommendation.
 
         A new observation rarely repeats every detail of a previous scene.
@@ -125,9 +126,20 @@ class Imagination:
                     change += mass
                     gain += mass * advantage
                 answers[name] = row
-            if gain > 0. and (best is None or gain > best['gain']):
-                best = dict(cue=cue, gain=gain, change=change, answers=answers,
-                            positive=positive_mass, context=identity(['question',cue,sorted(blind)]))
+            if gain > 0.:
+                context = identity(['question',cue,sorted(blind)])
+                key = (context,action)
+                if key not in self.queries:
+                    self.queries[key] = self.pool.inquiries.evidence(self.scope,context,action)
+                n, share, benefit = self.queries[key]
+                # Discount a cue that repeatedly failed to improve the
+                # ordinary forecast. Keep an opportunity for new evidence.
+                usefulness = (1+share)/(1+max(0.,-benefit))
+                priority = gain*(usefulness + 1/math.sqrt(1+n))
+                if best is None or priority > best['priority']:
+                    best = dict(cue=cue, gain=gain, change=change, answers=answers,
+                                positive=positive_mass, labels=positive, priority=priority,
+                                context=context)
             if len(partitions) >= self.allocation['budget']['investigation']:
                 break
         return best
@@ -138,6 +150,8 @@ class Imagination:
                           information=0., changed=0., future=0., uncertainty=0., terminal=0.)
         if not groups:
             diagnostic['terminal'] = max(0., 1.-unknown)
+            diagnostic['uncertainty'] = uncertainty(
+                dict(unknown=unknown, terminal=diagnostic['terminal']))
             return diagnostic
         blind_values = {}
         for label, successors in sorted(groups.items(), key=lambda p: -sum(p[1].values())):
@@ -152,7 +166,9 @@ class Imagination:
                 continue
             candidates = {a:sum(weight * self.values(z).get(a, 0.) for z,weight in posterior.items())
                           for a in sorted(common)}
-            values = {}
+            # Preserve all common choices for a matched comparison. Only
+            # the most promising receive the more expensive refinements.
+            values = dict(candidates)
             for option in sorted(common, key=lambda a: (-candidates[a], a))[:self.width]:
                 estimate = candidates[option]
                 if self.work > 0:
@@ -171,11 +187,12 @@ class Imagination:
         probabilities = diagnostic['probabilities']
         diagnostic['terminal'] = max(0., 1. - sum(probabilities.values()))
         diagnostic['uncertainty'] += uncertainty(dict(probabilities, terminal=diagnostic['terminal']))
+        question = None
         tables = diagnostic['conditional']
         if tables:
             actions = set.intersection(*(set(v) for v in tables.values()))
             covered = sum(probabilities[k] for k in tables)
-            if actions and covered:
+            if len(actions)>=2 and len(tables)>=2 and covered:
                 blind = {a:sum(probabilities[k] * row[a] for k,row in tables.items())/covered
                          for a in sorted(actions)}
                 diagnostic['blind'] = blind
@@ -187,17 +204,29 @@ class Imagination:
                     if best_after > row[best]:
                         diagnostic['changed'] += p
                 if ask:
-                    question = self._question(groups, tables, blind, probabilities)
+                    question = self._question(action, groups, tables, blind, probabilities)
                     if question:
                         diagnostic.update(question=question['cue'], context=question['context'],
                                           conditional=question['answers'], information=question['gain'],
-                                          changed=question['change'], positive=question['positive'])
+                                          changed=question['change'], positive=question['positive'],
+                                          covered=covered)
         # A constrained rollout that has to decide before the answer is
         # known. Evaluate the same available choices and durations.
         shared = set.intersection(*(set(t) for t in blind_values.values())) if blind_values else set()
-        diagnostic['unconditional'] = (max(
-            sum(discounts[k] * table[option] for k,table in blind_values.items()) for option in shared)
-            if shared else diagnostic['future'])
+        if shared:
+            def best_return(labels):
+                return max(sum(discounts[k]*blind_values[k][option] for k in sorted(labels))
+                           for option in shared)
+            diagnostic['unconditional'] = best_return(blind_values)
+            if question:
+                # A binary answer only reveals its partition. Letting it
+                # select a different option per hidden state overstates value.
+                yes = question['labels']
+                diagnostic['future'] = best_return(yes)+best_return(blind_values.keys()-yes)
+            elif ask:
+                diagnostic['future'] = sum(best_return([label]) for label in blind_values)
+        else:
+            diagnostic['unconditional'] = diagnostic['future']
         return diagnostic
 
     def evaluate(self, options, base):
@@ -222,7 +251,8 @@ class Imagination:
                 (self.scope, context, action)).fetchone()
             trials, gain, change = control or (0,0.,0.)
             mass = (1 - .98**trials) / .02
-            predictions[action] = dict(future, recall=recall, support=support, disputed=disputed,
+            trust = self.pool.returns.trust(self.scope,context,action)
+            predictions[action] = dict(future, return_trust=trust, recall=recall, support=support, disputed=disputed,
                                        work=1+allowance-self.work, previous_gain=gain/(1+mass),
                                        observed_changes=change, attempts=trials)
         return predictions
@@ -248,17 +278,21 @@ class Imagination:
             # Extra search changes only the predicted future. It never
             # increases a world's reward for asking a question.
             allowance = min(spare, max(1, self.allocation['horizon']))
-            self.work = allowance
+            # Refine the existing search instead of replacing it with a
+            # shallower one. The first pass's specialist calls are cached.
+            self.work = allowance + values['work']-1
             branch = self._branch(self.root, action, self.allocation['horizon']-1, ask=True)
             consumed = max(1, allowance-self.work)
             spare -= consumed
             values.update(branch, work=values['work']+consumed)
 
 
-def snapshot(situation, action, forecast, plan, allocation):
+def snapshot(situation, action, forecast, plan, allocation, *, decision=None, answer=None):
     # Retain only the chosen plan. Hypothetical branches are never inserted
     # into sensory, transition, episode or specialist training histories.
     issued = dict(state=situation['state'], scope_context=situation['context'],
+                  context=forecast.get('context',situation['context']), probe=action,
+                  informed_return=plan['informed_return'],
                   horizon=allocation['horizon'], disputed=forecast['disputed'],
                   disagreement=forecast['disagreement'],
                   unknown=situation['unknown'], entropy=situation['entropy'],
@@ -270,24 +304,20 @@ def snapshot(situation, action, forecast, plan, allocation):
                   simple=plan['simple_return'], simulated=plan['imagined_return'],
                   blind_return=plan['blind_return'], question=forecast.get('question'),
                   positive=forecast.get('positive'))
-    old = situation.get('previous')
-    if old and action in old['blind']:
-        label = situation['observation']
-        if old.get('question'):
-            label = 'yes' if old['question'] in situation['signals'] else 'no'
-        observed = old['conditional'].get(label, {})
-        if action in observed:
-            before = max(old['blind'], key=old['blind'].get)
-            after = max(old['blind'], key=observed.get)
-            issued['answer'] = dict(context=old['context'], question=old['action'],
-                                    trace=old.get('trace'),
-                                    blind=old['blind'][action], informed=observed[action],
-                                    cue=old.get('question'), observed=label,
-                                    changed=observed[after] > observed[before]+1e-12)
+    issued['decision'] = decision
+    if forecast.get('question'):
+        covered = forecast['covered']
+        continuing = max(covered,sum(forecast['probabilities'].values()))
+        # The unresolved fraction supplies no evidence for either answer.
+        issued['positive'] = min(1.,(forecast['positive']+.5*(continuing-covered))/continuing)
+    if answer is not None:
+        issued['answer'] = answer
     # Avoid storing a recursive chain of entire prior decision trees.
     situation.pop('previous', None)
-    situation['observation_probabilities'] = forecast['probabilities']
-    situation['pending_inquiry'] = dict(context=forecast.get('context', situation['context']),
+    # A next observation is only scored if the trajectory continues.
+    situation['observation_probabilities'] = normalize(forecast['probabilities'])
+    situation['pending_inquiry'] = dict(decision=decision, context=forecast.get('context', situation['context']),
+                                       positive=issued['positive'],
                                        question=forecast.get('question'), action=action,
                                        conditional=forecast['conditional'], blind=forecast['blind'])
     return issued
@@ -297,6 +327,8 @@ def learn_answer(pool, scope, forecast, reward):
     answer = forecast.get('answer')
     if not answer:
         return
+    if 'baseline' in answer and forecast.get('decision') is not None:
+        pool.inquiries.learn(scope,forecast['decision'],answer,reward)
     predicted = answer['informed']
     ordinary = answer['blind']
     gain = (ordinary-reward)**2 - (predicted-reward)**2

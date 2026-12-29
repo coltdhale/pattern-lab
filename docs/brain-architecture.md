@@ -12,6 +12,18 @@ Use Main as the continuing learner. It already has experience completing request
 6. DREAM allocates quiet work across surprising cases, older evidence, simpler models and new signal questions. Later real forecasts determine the value of each job. Dormant payloads compress inside the learner database and remain retrievable by indexed headers. The display rotates recent specialists and respects its own byte limit independently of the learner.
 7. Checkpoints retain the playground frame, open task, issued forecasts, intention and eligibility history. A pre-upgrade save cannot reconstruct a missing in-memory frame. A task already underway at migration can therefore have incomplete credit and is excluded from the distance breakdown.
 
+## When an answer can influence a choice
+
+KEV can ask whether a particular detector will fire after an available action. It searches predicted observations for distinctions that could change its next choice. Reminders and proposed sequence outputs can inform forecasts, but new observations exclude those generated cues when resolving questions. Earlier checkpoints retain the observations recorded by their original version.
+
+The planner compares two forecasts with the same first action, elapsed-time discounts and available follow-up controls. The blind plan chooses one follow-up across the modeled answers. A binary inquiry can choose one follow-up for yes and another for no. It cannot distinguish hidden states that give the same answer. The projected information value adds no reward.
+
+When the next observation arrives, KEV checks the saved forecasts before it picks a control. The competing recommendations must still be legal. The answer can adjust the advisory ranking once at least two graded examples show positive recent and accumulated benefit relative to both the blind estimate and the ordinary forecast. The existing observer controls whether advice changes the action. Shadow mode keeps the central choice.
+
+After feedback, only the chosen control receives an outcome. KEV updates the reliability of that question in context. It separately compares the blind and informed return forecasts over the same observed trajectory, ending at the planned horizon or an earlier terminal outcome. Resets leave incomplete comparisons ungraded.
+
+The journal's optional `inquiry` record distinguishes a new question from an answer to a previous one. The answer's `origin` is the earlier learner decision ID. Its `before` and `after` fields are recommendations. Read `action` and `routing_trial` for what actually happened. A positive `specialists.answers.gain_per_adjustment` means lower squared forecast error on adjusted predictions. The separate `specialists.planning.inquiry_gain` measures return prediction over time. Neither measurement determines the reward an unchosen action would have produced.
+
 ## How evidence is counted
 
 A long failed request produces many forecasts of the same terminal outcome. KEV keeps the raw forecast counts and losses for inspection. The completion learner shares at most one unit of terminal evidence across the steps, with greater weight on later decisions. That weight also applies to the specialist regressions, numeric combinations, reliance on teacher predictions and computation budgets. The observer reports `evidence_mass` and `weighted_gain` beside the raw statistics. Earlier aggregate statistics retain their historical weights. DREAM retains one example per episode within each completion discovery batch and skips legacy completion examples whose endpoint cannot be recovered.

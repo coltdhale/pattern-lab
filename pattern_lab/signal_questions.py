@@ -104,7 +104,7 @@ class Challenger:
     def observe(self, working, previous, scope):
         # Only observed firings are targets. Inferences can be cues, never
         # observations. The engine clears previous on reset or stream change.
-        observed = dict.fromkeys([f.name for f in working['selected']
+        observed = dict.fromkeys([f.name for f in working.get('observed', working['selected'])
                                   if len(f.name)<=180 and not f.name.startswith('expert/')] +
                                  [k for k in working['nodes'] if k.startswith('delta/')], 1.)
         # The complete observed effect is available here even when only
