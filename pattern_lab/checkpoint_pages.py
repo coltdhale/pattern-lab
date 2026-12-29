@@ -51,14 +51,27 @@ def _load_pages(scratch, source, header, size, count):
     # isolated image first. Never overwrite pages of a live learner.
     scratch.executescript(f"""PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;
         PRAGMA page_size={size}; PRAGMA journal_mode=OFF; CREATE TABLE pad(x);""")
+    # Each overflow page stores page_size minus its four-byte next link.
+    # Leave a small margin for B-tree splits. Use a separate empty leaf for
+    # the final allocation so it cannot split or create free-list pages.
+    scratch.execute('CREATE TABLE tail(x)')
+    reserved = 1 + 0x40000000 // size
     while (pages := scratch.execute('PRAGMA page_count').fetchone()[0]) < count:
-        scratch.execute('INSERT INTO pad VALUES(zeroblob(?))', (min(8*1024**2, (count-pages)*size),))
+        remaining = count - pages
+        if remaining <= 32:
+            if pages < reserved <= count:
+                remaining -= 1
+            scratch.execute('INSERT INTO tail VALUES(zeroblob(?))', (remaining*(size-4),))
+            break
+        n = min(8*1024**2//size, remaining-16)
+        scratch.execute('INSERT INTO pad VALUES(zeroblob(?))', (n*(size-4),))
+    if scratch.execute('PRAGMA page_count').fetchone()[0] != count:
+        raise ValueError('Could not allocate exact restore page count')
     scratch.commit()
     first = header + exact(source, size-len(header))
 
     def pages_in_order():
         # The SQLite lock-byte page is reserved in every file format.
-        reserved = 1 + 0x40000000 // size
         for pgno in range(2, count+1):
             page = exact(source, size)
             if pgno != reserved:
@@ -67,8 +80,6 @@ def _load_pages(scratch, source, header, size, count):
 
     with scratch:
         scratch.executemany('UPDATE sqlite_dbpage SET data=?2 WHERE pgno=?1', pages_in_order())
-    if scratch.execute('PRAGMA page_count').fetchone()[0] != count:
-        raise ValueError('Incorrect page count after restore')
 
 
 def load_database(db, source):
@@ -90,6 +101,11 @@ def load_database(db, source):
             _load_pages(scratch, source, header, size, length//size)
         # Use SQLite's ordinary paged in-memory database for ongoing growth.
         # A resizable deserialize buffer has a separate single-allocation limit.
+        # Page one now describes the source schema. Querying the scratch
+        # connection with its old schema cache can report false corruption.
+        # Inspect the fresh destination only after the physical copy.
         scratch.backup(db)
+    if db.execute('PRAGMA page_count').fetchone()[0] != length//size:
+        raise ValueError('Incorrect page count after restore')
     if length > SMALL_IMAGE and db.execute('PRAGMA quick_check').fetchone() != ('ok',):
         raise ValueError('SQLite integrity check failed')

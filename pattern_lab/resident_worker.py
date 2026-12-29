@@ -563,4 +563,16 @@ async def run():
 
 
 if __name__ == '__main__':
-    asyncio.run(run())
+    try:
+        asyncio.run(run())
+    except Exception as error:
+        # Report code locations without asking the confined worker to open
+        # source files for traceback formatting or disclosing learner data.
+        trace = error.__traceback__
+        frames = []
+        while trace:
+            code = trace.tb_frame.f_code
+            frames.append([code.co_filename.rsplit('/', 1)[-1], trace.tb_lineno])
+            trace = trace.tb_next
+        send(sys.stdout.buffer, encoded(dict(worker_error=type(error).__name__, frames=frames[-8:])))
+        sys.exit(1)

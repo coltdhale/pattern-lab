@@ -205,6 +205,13 @@ def check_decision(result, menu):
     return action
 
 
+def worker_reply(payload):
+    result = json.loads(payload)
+    if isinstance(result, dict) and 'worker_error' in result:
+        raise RuntimeError('Confined worker failed: ' + ascii(result)[:512])
+    return result
+
+
 class Worker:
     def __init__(self, snapshot, variant="reference", *, discover=False, mixture='off'):
         flags = ['--discover'] if discover else []
@@ -226,7 +233,7 @@ class Worker:
                     transfer_image(snapshot, self.child.stdin)
                 else:
                     send(self.child.stdin, b'' if snapshot is None else snapshot)
-                self.initial = json.loads(receive(self.child.stdout, 4096))
+                self.initial = worker_reply(receive(self.child.stdout, 4096))
         except BaseException:
             self.close()
             raise
@@ -245,7 +252,7 @@ class Worker:
                     raise ValueError('Invalid snapshot')
                 return data
             limit = MAX_GRAPH if op == 'graph' else PACKET_BYTES if op in ('teach','explain') else 32768
-            result = json.loads(receive(self.child.stdout, limit))
+            result = worker_reply(receive(self.child.stdout, limit))
             if op == 'rate' and result is not True:
                 raise ValueError('Unexpected feedback response')
             return result
