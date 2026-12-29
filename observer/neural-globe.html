@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEV · Neural globe</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050301;color:#f9deaf;display:flex;height:100dvh;font:14px/1.5 system-ui,sans-serif;color-scheme:dark}
+main{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none;letter-spacing:.14em;font:11px monospace;color:#fcad43}
+header{top:32px}footer{bottom:32px}
+header b{font-size:15px;letter-spacing:.2em;color:#ffe5ad}
+aside{width:330px;overflow:auto;padding:19px;background:linear-gradient(150deg,#1b1006,#0c0804 45%);border-left:1px solid #513313}
+h1,h2{font-size:16px;margin:0 0 10px}h2{font-size:14px}
+textarea,input,button{font:inherit;color:inherit;background:#0b0703;border:1px solid #68451f;border-radius:5px;padding:6px 9px;min-width:0;accent-color:#ffb23e}
+textarea,code{display:block;width:100%;font:12px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button,summary{cursor:pointer}button:hover{border-color:#ffb23e}
+#run{color:#211100;background:#ffb23e;font-weight:bold;padding-inline:18px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0;align-items:center}
+#msg,summary,a{color:#ffc065}#msg{min-height:22px}
+section,details{border-top:1px solid #503115;margin:15px 0;padding-top:12px}
+summary{margin-bottom:8px}#sel,small{color:#c9a77a}
+#col{height:35px;padding:3px}#size,#gname{flex:1}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;height:40%;border-left:0;border-top:1px solid #513313;padding:12px}header,footer{font-size:9px}header b{font-size:11px}}
+</style>
+<script defer src="/neural.js"></script><script defer src="/studio.js"></script>
+</head><body>
+<main><canvas id="view" aria-label="Editable neural globe"></canvas>
+<header><b>KEV / NEURAL</b><span id="mode">DEMO</span></header>
+<footer><span id="stats"></span><span id="stream">CONNECTING</span></footer></main>
+<aside>
+<h1>Pathway studio</h1>
+<textarea aria-label="Commands" id="cmd" rows="3">A->(B->(H,C), F->(G,K))</textarea>
+<div class="row"><button id="run">Run</button><label><input type="checkbox" id="spin" checked> Rotate</label><label><input type="checkbox" id="auto" checked> Demo firing</label></div>
+<div id="msg" role="status"></div>
+<section><h2>Selection</h2><div id="sel"></div>
+<div class="row"><input type="color" id="col" value="#ffcc66" aria-label="Node color"><input type="range" id="size" min=".4" max="3" step=".1" value="1" aria-label="Node size"></div>
+<div class="row"><input id="gname" placeholder="Group name" aria-label="Group name" size="10"><button id="grp">Group selected</button></div>
+</section>
+<details open><summary>Commands</summary><code>A->B->C
+B->A,H
+A->(B->(H,C), F)
+(A,H)->K
+wave = A->B
+$wave; B->F
+prev; F->G,K
+core->cortex
+layer1->[3,20,-40]
+A->[3,1,0,1]
+node Z [2,10,30]
+set A color=#ff0000 size=2
+group g1 = A,B,C
+move g1 by 10,25
+move g1 by 1,0,0
+move A to [3,0,90]
+cluster vis [2,0,0] size=20 count=200
+layer 4 r=4.4 speed=0.05
+remove Z</code></details>
+<details><summary>All data (JSON)</summary><textarea id="json" rows="10" aria-label="Scene data"></textarea><div class="row"><button id="show">Show current</button><button id="apply">Apply</button></div></details>
+<small>Sandbox only. Commands update open studios. Drag empty space to orbit. Scroll or pinch to zoom.</small>
+<p><a href="/">Return to live observer</a></p>
+</aside></body></html>

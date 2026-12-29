@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KEV · Live observatory</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/agents.css">
-<script defer src="/play.js"></script><script defer src="/agents.js"></script><script defer src="/globe.js"></script><script defer src="/app.js"></script>
+<script defer src="/play.js"></script><script defer src="/agents.js"></script><script defer src="/neural.js"></script><script defer src="/globe.js"></script><script defer src="/app.js"></script>
 </head>
 <body>
 <header><div class="shell bar">
@@ -99,7 +99,7 @@
       <div id="exchange" hidden></div>
     </section>
     <section id="map">
-      <div class="line sectionhead"><h2>Network globe</h2><div class="spacer"></div>
+      <div class="line sectionhead"><h2>Neural globe</h2><a href="/neural-globe.html" id="studio">Studio ↗</a><div class="spacer"></div>
         <button id="spin" type="button" aria-label="Rotate globe" aria-pressed="false">Rotate</button>
         <select id="filter" aria-label="Focus on a type of definition"><option value="">All families</option></select>
         <button id="expand" aria-label="Expand graph" title="Expand graph"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button>
@@ -240,7 +240,7 @@
 <dialog id="about"><div class="line"><h2>How this view works</h2><button id="close">Close</button></div>
 <p>KEV lives in a network-disabled container. A supervisor passes it observations and checks each proposed action. The separate viewer can only read telemetry. Holding the view leaves KEV running.</p>
 <p>Time awake accumulates while the resident is up. KEV can associate elapsed intervals with later outcomes. The pulse exercise gives it two identical signals separated by different delays. The prior estimate is a running average of earlier gaps.</p>
-<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. Nearby definitions blend into a field colored by family. Individual firings appear in white and fade over a few seconds. In Trace inputs, links show recorded dependencies and gray squares represent supporting inputs outside that count. The inner shells hold inputs and simpler definitions. Each following level builds on earlier ones. Angular position is illustrative. Turn the globe by dragging, pan with Shift-drag and select a point in the field to inspect its parents.</p>
+<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. Gold sheets group nearby definitions into four rotating shells. Rays from the core illustrate recent activity. Individual firings appear in white and fade over a few seconds. In Trace inputs, links show recorded dependencies and gray squares represent supporting inputs outside that count. The inner shells hold inputs and simpler definitions. Each following level builds on earlier ones. Angular position is illustrative. Turn the globe by dragging, pan with Shift-drag and select a point on a shell to inspect its parents.</p>
 <p>All families shows every counted definition. Select a family to inspect just that group and its inputs. In Agents, select a specialist layer to show its definitions and their parents. The second number counts distinct specialists with a positive share in the most recent 36 displayed events. This records a forecast contribution, which may leave the action unchanged. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
 <p>Each room and pulse pair counts once. A lesson counts when KEV answers a question, including when it stays silent. Only exact matches score. Lesson tracking began after the first session. Recent rates use up to 100 scored trials.</p>
 </dialog>

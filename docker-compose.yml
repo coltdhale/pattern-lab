@@ -24,13 +24,16 @@ services:
   observer:
     profiles: [resident]
     build: ./observer
+    environment:
+      OBSERVER_DOCKER: "1"
+      API_KEY: ${API_KEY:-}
     ports: ["127.0.0.1:8014:8000"]
     networks: [view]
     volumes: [telemetry:/feed:ro]
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
-    pids_limit: 8
+    pids_limit: 32
     mem_limit: 96m
     cpus: 0.25
     restart: unless-stopped

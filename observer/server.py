@@ -1,10 +1,18 @@
-"""Fixed GET endpoints only. No path traversal, form handling or learner RPC."""
+"""Read-only resident feeds and an independent, ephemeral visual command stream."""
 import gzip
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import hmac
+import json
+import os
+import queue
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-FILES = {'/': ('index.html', 'text/html; charset=utf-8'),
+FILES = {'/neural-globe.html': ('neural-globe.html','text/html; charset=utf-8'),
+         '/neural.js': ('neural.js','text/javascript; charset=utf-8'),
+         '/studio.js': ('studio.js','text/javascript; charset=utf-8'),
+         '/': ('index.html', 'text/html; charset=utf-8'),
          '/returns/': ('returns.html','text/html; charset=utf-8'),
          '/returns.js': ('returns.js','text/javascript; charset=utf-8'),
          '/returns.json': ('returns.json','application/json'),
@@ -17,6 +25,9 @@ FILES = {'/': ('index.html', 'text/html; charset=utf-8'),
          '/live.json': ('/feed/live.json','application/json'),
          '/network.json': ('/feed/network.json','application/json')}
 
+
+if not Path('/feed').is_dir():
+    FILES['/'] = FILES['/neural-globe.html']
 
 if Path('/farm').is_dir():
     FILES.update({'/farm/':FILES['/'],
@@ -36,8 +47,80 @@ if Path('/shared').is_dir():
                   '/shared/live.json':('/shared/live.json','application/json')})
 
 
+clients = set()
+lock = threading.Lock()
+api_key = os.environ.get('API_KEY', '').encode()
+operations = {'fire', 'node', 'set', 'group', 'move', 'cluster', 'layer', 'remove', 'load'}
+
+
 class Viewer(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if urlsplit(self.path).path != '/api/commands':
+            return self.send_error(404)
+        host = self.headers.get('Host', '')
+        origin = self.headers.get('Origin')
+        if (host.split(':')[0] not in ('localhost', '127.0.0.1')
+                or (origin and origin != 'http://' + host)
+                or any(k.lower() in ('forwarded', 'via') or k.lower().startswith('x-forwarded-')
+                       for k in self.headers)):
+            return self.send_error(403)
+        token = self.headers.get('X-API-Key') or self.headers.get('Authorization', '').removeprefix('Bearer ')
+        if api_key and not hmac.compare_digest(token.encode(), api_key):
+            return self.send_error(401)
+        if self.headers.get_content_type() != 'application/json':
+            return self.send_error(415)
+        try:
+            size = int(self.headers.get('Content-Length', 0))
+            if not 0 < size <= 2097152:
+                return self.send_error(413)
+            msg = json.loads(self.rfile.read(size))
+            ops = msg.get('ops') if isinstance(msg, dict) else None
+            if not isinstance(ops, list) or not 0 < len(ops) <= 256 or not all(
+                    isinstance(op, dict) and op.get('op') in operations for op in ops):
+                return self.send_error(400)
+            event = b'data: ' + json.dumps(msg, allow_nan=False, separators=(',', ':')).encode() + b'\n\n'
+        except (ValueError, TypeError, RecursionError):
+            return self.send_error(400)
+        with lock:
+            if any(channel.full() for channel in clients):
+                return self.send_error(503)
+            for channel in clients:
+                channel.put_nowait(event)
+            body = json.dumps({'viewers': len(clients)}).encode()
+        self.send_response(202)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def events(self):
+        channel = queue.Queue(maxsize=8)
+        with lock:
+            if len(clients) >= 12:
+                return self.send_error(503)
+            clients.add(channel)
+        try:
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/event-stream')
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Accel-Buffering', 'no')
+            self.end_headers()
+            self.wfile.write(b': ready\n\n')
+            while True:
+                try:
+                    event = channel.get(timeout=10)
+                except queue.Empty:
+                    event = b': heartbeat\n\n'
+                self.wfile.write(event)
+        except (OSError, TimeoutError):
+            pass
+        finally:
+            with lock:
+                clients.discard(channel)
+
     def do_GET(self):
+        if urlsplit(self.path).path == '/api/events':
+            return self.events()
         target = FILES.get(urlsplit(self.path).path)
         if not target:
             self.send_error(404)
@@ -75,7 +158,7 @@ class Viewer(BaseHTTPRequestHandler):
         pass
 
 
-class Server(HTTPServer):
+class Server(ThreadingHTTPServer):
     request_queue_size = 64
 
     def get_request(self):
@@ -85,4 +168,7 @@ class Server(HTTPServer):
 
 
 if __name__ == '__main__':
-    Server(('0.0.0.0',8000),Viewer).serve_forever()
+    os.chdir(Path(__file__).resolve().parent)
+    # Docker publishes this private bridge port only on host loopback.
+    bind = '0.0.0.0' if os.getenv('OBSERVER_DOCKER') == '1' else '127.0.0.1'
+    Server((bind,int(os.getenv('PORT', '8000'))),Viewer).serve_forever()

@@ -157,76 +157,41 @@ const globe=(()=>{
     }
     if(!list.length)box.append(make('small','No specialists yet'));
   }
-  // Bin in model space so the same neighbors stay together as the globe turns.
-  // Only inspection and activity need the original individual coordinates.
-  let groups=[],camera=null,fieldYaw,fieldPitch;
+  // Compress dependency depths into four visual shells. Spatial cells limit
+  // idle geometry while retaining every address for inspection and firing.
+  const shells=Neural.defaults();
+  let groups=[],camera=null,scenes=[],turns=0;
   function groupNodes(){
+    camera=null;groups=[];scenes=[];
+    if(tracing)return;
     const bins=new Map();
-    camera=null;fieldYaw=null;
-    if(!tracing)for(const p of byId.values()){
-      const key=225*Math.round(p.x*7)+15*Math.round(p.y*7)+Math.round(p.z*7);
-      let g=bins.get(key);
-      if(!g){
-        g={x:0,y:0,z:0,red:0,green:0,blue:0,mass:0,members:[]};
-        bins.set(key,g);
-      }
-      g.x+=p.x;g.y+=p.y;g.z+=p.z;g.members.push(p);
-      const rgb=parseInt(colors[p.kind].slice(1),16),weight=p.kind==='Input'?.35:1;
-      g.red+=weight*(rgb>>16);g.green+=weight*((rgb>>8)&255);g.blue+=weight*(rgb&255);
-      g.mass+=weight;
+    for(const p of byId.values()){
+      const L=p.band=p.shell===0?0:p.shell<=2?1:p.shell<=5?2:3;
+      // Contract each angular neighborhood around its anchor to leave gaps.
+      const step=tau/5,lon=p.lon+.25*L;
+      const anchor=Math.round(lon/step)*step;
+      const lat=.52*p.lat+Math.sign(p.lat)*(.24+.1*Math.sin(3*anchor+L));
+      p.v=Neural.vector(lat*180/Math.PI,(anchor+.53*(lon-anchor)+.12*Math.sin(8*lat+anchor))*180/Math.PI);
+      const [x,y,z]=p.v;
+      const k=L*100000+Math.round(x*9)*400+Math.round(y*9)*20+Math.round(z*9);
+      if(!bins.has(k))bins.set(k,{band:L,v:p.v,size:.85,members:[],extent:0});
+      const g=bins.get(k);
+      g.members.push(p);
+      g.extent=Math.max(g.extent,(x-g.v[0])**2+(y-g.v[1])**2+(z-g.v[2])**2);
     }
     groups=[...bins.values()];
-    for(const g of groups){
-      const n=g.members.length;
-      g.x/=n;g.y/=n;g.z/=n;
-      g.red/=g.mass;g.green/=g.mass;g.blue/=g.mass;
-      g.mass=Math.min(6,Math.log2(1+g.mass));
-      let extent=0;
-      for(const p of g.members)extent=Math.max(extent,(p.x-g.x)**2+(p.y-g.y)**2+(p.z-g.z)**2);
-      g.extent=Math.sqrt(extent);
-    }
+    scenes=shells.map(l=>Neural.build(l,groups.filter(g=>g.band===l.id)));
   }
-
-  // A small density texture keeps the blending cost independent of display DPI.
-  const field=document.createElement('canvas'),mid=32,unit=26;
-  field.width=field.height=2*mid;
-  const painter=field.getContext('2d'),pixels=painter.createImageData(field.width,field.height);
-  const sums=new Float32Array(pixels.data.length);
   function project(p){
     const {ct,st,cp,sp,r}=camera;
+    if(!tracing){
+      [p.screenX,p.screenY,p.front]=camera.cams.get(p.band).project(p.v,shells[p.band].r);
+      return;
+    }
     const forward=p.z*ct-p.x*st;
     p.side=p.x*ct+p.z*st;p.up=p.y*cp-forward*sp;
     p.front=p.y*sp+forward*cp;
     p.screenX=origin[0]+p.side*r;p.screenY=origin[1]-p.up*r;
-  }
-  function paintField(c,r){
-    if(fieldYaw!==yaw||fieldPitch!==pitch){
-      fieldYaw=yaw;fieldPitch=pitch;sums.fill(0);
-      for(const g of groups){
-        project(g);
-        const x=mid+unit*g.side,y=mid-unit*g.up;
-        const strength=g.mass*(.68+.32*g.front);
-        for(let j=Math.floor(y-5);j<=y+5;j++)for(let i=Math.floor(x-5);i<=x+5;i++){
-          const f=1-((i+.5-x)**2+(j+.5-y)**2)/25;
-          if(f<=0)continue;
-          const k=4*(j*field.width+i),weight=f*f*f*strength;
-          sums[k]+=weight*g.red;sums[k+1]+=weight*g.green;sums[k+2]+=weight*g.blue;
-          sums[k+3]+=weight;
-        }
-      }
-      const rgba=pixels.data;
-      for(let k=0;k<sums.length;k+=4){
-        const density=sums[k+3];
-        if(!density){rgba[k+3]=0;continue}
-        const light=density/(density+3);
-        for(let i=k;i<k+3;i++)rgba[i]=(sums[i]/density-150)*1.35+110+40*light;
-        rgba[k+3]=205*light;
-      }
-      painter.putImageData(pixels,0,0);
-    }
-    const half=mid*r/unit;
-    c.imageSmoothingEnabled=true;
-    c.drawImage(field,origin[0]-half,origin[1]-half,2*half,2*half);
   }
 
   const flashes=new Map(),whiteTime=420,fadeTime=2400;
@@ -249,6 +214,7 @@ const globe=(()=>{
     invalidate();
   }
   function activity(c,t){
+    let paths=0;
     for(const [id,time] of flashes){
       const age=t-time;
       if(age>=whiteTime+fadeTime){flashes.delete(id);continue}
@@ -257,7 +223,10 @@ const globe=(()=>{
       if(!tracing)project(p);
       const u=Math.max(0,(age-whiteTime)/fadeTime);
       const intensity=1-u*u*(3-2*u),size=1.6+2*intensity;
-      c.fillStyle=colors[p.kind];c.globalAlpha=.24*intensity;
+      if(!tracing&&p.band&&paths<12&&!reduced.matches){
+        Neural.signal(c,origin,[p.screenX,p.screenY],age/1000,paths++,'#ffb32e');
+      }
+      c.fillStyle=tracing?colors[p.kind]:shells[p.band].color;c.globalAlpha=.24*intensity;
       dot(c,p.screenX,p.screenY,size*2.6);
       c.globalAlpha=intensity;dot(c,p.screenX,p.screenY,size);
       c.fillStyle='#fff';c.globalAlpha=intensity**3;dot(c,p.screenX,p.screenY,size);
@@ -377,7 +346,10 @@ const globe=(()=>{
     const rotating=spin&&live&&!drag&&!hovered&&!picked;
     const phase=tracing&&live&&!reduced.matches?Math.max(0,(t-agentView.arrival)/1250):1;
     if(!dirty&&(t-last<42||(!rotating&&phase>=1&&(held||!flashes.size))))return;
-    if(rotating)yaw+=.00010*Math.min(80,t-last);
+    if(rotating){
+      if(tracing)yaw+=.00010*Math.min(80,t-last);
+      else turns+=Math.min(100,t-last)/1000;
+    }
     if(!held)displayTime=t;
     last=t;dirty=false;
     const [c,w,height]=ctx(canvas),h=height-$('key').offsetHeight;
@@ -388,12 +360,18 @@ const globe=(()=>{
     const cursor=hovered||picked,trace=tracing&&agentView.visible?agentView.highlights:empty;
     const paths=tracing&&agentView.visible?agentView.connections:empty;
     c.save();c.beginPath();c.rect(0,0,w,h);c.clip();
-    shellGuides(c,r,w);
+    if(tracing)shellGuides(c,r,w);
+    else{
+      camera.cams=new Map(shells.map(l=>[l.id,Neural.camera(l,turns,yaw,pitch,r/3.5,...origin)]));
+      Neural.render(c,scenes,camera.cams,...origin,r/3.5);
+      Neural.frame(c,w,h);
+    }
     const high=tracing?[...byId.values()]:[byId.get(cursor)].filter(Boolean);
     for(const p of high)project(p);
-    if(tracing)connections(c,cursor,trace);
-    else paintField(c,r);
-    routes(c,paths,hub,phase);
+    if(tracing){
+      connections(c,cursor,trace);
+      routes(c,paths,hub,phase);
+    }
     landmarks(c,high,cursor,trace,paths,2,w,h,hub);
     activity(c,displayTime);
     c.restore();
@@ -413,8 +391,9 @@ const globe=(()=>{
     if(tracing)for(const p of byId.values())consider(p);
     else for(const g of groups){
       // Orthographic projection cannot increase a group's bounding radius.
-      const dx=origin[0]+camera.r*g.side-x,dy=origin[1]-camera.r*g.up-y;
-      if(dx*dx+dy*dy>(12+camera.r*g.extent)**2)continue;
+      project(g);
+      const dx=g.screenX-x,dy=g.screenY-y;
+      if(dx*dx+dy*dy>(12+camera.r*Math.sqrt(g.extent))**2)continue;
       for(const p of g.members)consider(p);
     }
     return best;

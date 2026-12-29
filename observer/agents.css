@@ -157,3 +157,9 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
  #layerButtons button{font-size:11px}
 }
 @media(max-height:570px){#map.wide{overflow-y:auto}#map.wide #field{min-height:265px}}
+#map #field{background:#050301}
+#map #scope{background:#130b03cc;color:#e8b772;top:26px;left:22px}
+#map #key{background:#100a04e6}
+#studio{font:12px var(--mono);color:#ffc268;text-decoration:none;white-space:nowrap}
+#studio:hover{text-decoration:underline}
+@media(max-width:620px){#map .sectionhead{flex-wrap:wrap}}

@@ -71,7 +71,7 @@ function score(name){
 function explainSize(){
   const n=data?.network;
   if(!n)return;
-  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Nearby definitions blend by family. White points show recent activity. Gray squares in Trace inputs are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
+  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Nearby definitions share angular sheets. White points show recent activity. Gray squares in Trace inputs are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
   if(n.capacity)set('reserve','Current space for active definitions · '+Object.entries(n.capacity).map(([k,v])=>labels[k]+' '+num(n.counts[k]||0)+' / '+num(v)).join(' · ')+'. Reuse earns more space when memory permits.');
   const box=$('breakdown');box.replaceChildren();
   for(const [kind,meaning] of Object.entries(meanings)){
@@ -441,7 +441,7 @@ function inspect(){
   $('parents').replaceChildren();
   if(!p){
     set('nodeTitle','Select a node');
-    set('nodeInfo','Color blends nearby definitions. White points fade after use. Drag to turn, Shift-drag to pan, or select anywhere in the color to inspect a node.');
+    set('nodeInfo','Each gold shell groups nearby nodes. White points fade after use. Drag to turn, Shift-drag to pan, or select a point on a sheet to inspect a node.');
   }else{
     set('nodeTitle',p.kind+' · '+p.label);
     set('nodeInfo',globe.caption(p)+' · '+p.detail+' · '+num(p.children.length)+' visible dependents');
