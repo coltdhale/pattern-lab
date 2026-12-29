@@ -224,18 +224,6 @@ class SelfStudy:
                     (action, *keys)):
                 trust[key] = max(.1, 1 + total/(1+mass))
         predictions = forecast(rows, self.scene, self.history, trust)
-        # Hold the chosen control and other cues fixed. Sample across the
-        # span, including the oldest distinct encounter in the window.
-        self.omitted = {}
-        widths = [int(name) for name in predictions if name.isdigit()]
-        if widths:
-            width = max(widths)
-            cues = list(dict.fromkeys(key for age,key in self.history if age <= width))
-            for i in sorted({round(j*(len(cues)-1)/3) for j in range(4)}):
-                cue = cues[i]
-                reduced = [(age,key) for age,key in self.history if key != cue]
-                partial = forecast(rows, self.scene, reduced, trust, only=width)
-                self.omitted[cue] = (predictions[str(width)], partial.get(str(width), partial['visible']))
         ratings = {name: (count, gain, recent, paired) for name,count,gain,recent,paired in self.db.execute(
             'SELECT method,trials,gain,recent,paired FROM study_methods WHERE action=?', (action,))}
         method, best = 'action', 0.
@@ -244,6 +232,17 @@ class SelfStudy:
             merit = min(gain/(n+2), recent)
             if n >= 3 and paired > 0 and merit > best:
                 method, best = name, merit
+        # Hold the chosen control and other cues fixed. Sample across the
+        # span, including the oldest distinct encounter in the window.
+        self.omitted = {}
+        if method.isdigit():
+            width = int(method)
+            cues = list(dict.fromkeys(key for age,key in self.history if age <= width))
+            for i in sorted({round(j*(len(cues)-1)/3) for j in range(4)}):
+                cue = cues[i]
+                reduced = [(age,key) for age,key in self.history if key != cue]
+                partial = forecast(rows, self.scene, reduced, trust, only=width)
+                self.omitted[cue] = (predictions[str(width)], partial.get(str(width), partial['visible']))
         distribution_now = predictions.get(method, {})
         numbers = {}
         for token, probability in distribution_now.items():
