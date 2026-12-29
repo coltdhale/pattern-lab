@@ -62,7 +62,7 @@ const Neural=(()=>{
       mesh.push({tri,mid,rough:.78+.44*noise(mesh.length)});
     }
   }
-  function build(l,dots){
+  function build(l,dots,{studio=true}={}){
     const batches=new Map(),indices=new Map(),vertices=[];
     function idx(v){
       if(!indices.has(v)){indices.set(v,vertices.length);vertices.push(scale(v,l.r))}
@@ -75,7 +75,7 @@ const Neural=(()=>{
     }
     const surfaces=new Map();
     const best=new Float32Array(mesh.length).fill(Infinity),owners=[];
-    // Thin decorative traces by occupied cell when a live feed is very dense.
+    // Decorative geometry belongs only to the editable demo.
     const occupied=new Set();
     for(const d of dots){
       const p=d.v,k=cell(p),color=d.color||l.color;
@@ -89,6 +89,7 @@ const Neural=(()=>{
           if(dist<best[i]&&dist*rough*rough<reach*reach){best[i]=dist;owners[i]=color}
         }
       }
+      if(!studio)continue;
       const bin=cell(scale(p,2));
       if(occupied.has(bin))continue;
       occupied.add(bin);
@@ -127,17 +128,17 @@ const Neural=(()=>{
         prev=next;
       }
     }
-    if(dots.length)for(let i=0;i<7;i++){
+    if(studio&&dots.length)for(let i=0;i<7;i++){
       const p=dots[Math.floor(noise(i+9)*dots.length)].v;
       arc(p,noise(i)*tau,1.1+3*noise(i+2),.93+.025*i,i%3?.8:1.45,.65,l.color);
     }
     const inner=[];
-    if(l.id===0)for(let i=0;i<54;i++){
+    if(studio&&l.id===0)for(let i=0;i<54;i++){
       inner.push({start:vertices.length,rate:(i%2?-1:1)*(.6+(i%13)*.13)});
       const axis=vector(80*Math.sin(i*2.3),i*137);
       arc(axis,i*.6,tau,.16+.067*(i%13),i%4?.8:1.45,.65,i%3?'#ff9817':'#fff3ac',.065);
     }
-    return {l,vertices,inner,surfaces,batches:[...batches.values()].sort((a,b)=>a.width-b.width)};
+    return {l,vertices,inner,surfaces,studio,batches:[...batches.values()].sort((a,b)=>a.width-b.width)};
   }
   function glow(c,x,y,r,color,alpha){
     const g=c.createRadialGradient(x,y,0,x,y,r);
@@ -179,7 +180,7 @@ const Neural=(()=>{
   }
   function render(c,scenes,cams,x,y,scale){
     c.save();c.globalCompositeOperation='lighter';
-    for(const {l,vertices,batches,surfaces,inner} of scenes){
+    for(const {l,vertices,batches,surfaces,inner,studio} of scenes){
       const cam=cams.get(l.id),screen=new Array(vertices.length);
       const fixed=inner[0]?.start??vertices.length;
       for(let i=0;i<fixed;i++)screen[i]=cam.project(vertices[i]);
@@ -192,7 +193,7 @@ const Neural=(()=>{
           screen[i]=cam.project([u*cs-v*sn,u*sn+v*cs,w]);
         }
       }
-      if(!l.id){
+      if(studio&&!l.id){
         glow(c,x,y,scale*l.r*1.85,'#ff7208',.85);
         glow(c,x,y,scale*l.r*.86,'#fff295',.9);
       }

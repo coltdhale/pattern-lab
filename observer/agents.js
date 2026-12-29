@@ -1,11 +1,11 @@
 'use strict';
 // The two tabs share the graph, the animated playground and the same feed
-// revision. The central KEV marker is an annotation, never a learned node.
+// revision.
 const agentView=(()=>{
-  const heads={immediate:'Immediate outcome',completion:'Completion',continuation:'Next text',inquiry:'Usefulness of an answer',signal:'Future firing'};
+  const heads={immediate:'Immediate outcome',completion:'Completion',continuation:'Next text',inquiry:'Usefulness of an answer',signal:'Signal forecast'};
   const mint='#63e7c2', blue='#89bcff', peach='#ffae7d';
   const perPage=7;
-  let visible=false, page=0, agents=[], paths=new Map(), connections=new Map(), highlights=new Set(), lastId, arrival=0;
+  let visible=false, page=0, agents=[], paths=new Map(), connections=new Map(), highlights=new Set();
   const key=id=>'expert/'+id;
   const idOf=name=>Number(name.split('/')[1]);
   const percent=n=>n>0&&n<.0001?'<0.01%':(100*n).toFixed(n<.01?2:1)+'%';
@@ -92,7 +92,6 @@ const agentView=(()=>{
     const e=data.recent.at(-1), s=data.specialists;
     $('branch').hash=visible?'agents':'overview';
     $('previousRun').hash=visible?'agents':'overview';
-    if(lastId!==e?.number){lastId=e?.number;arrival=performance.now()}
     paths=new Map(votes(e).map(v=>[key(v.id),v]));
     connections=new Map(routes(e).map(v=>[key(v.id),v]));
     council(e,s);
@@ -178,7 +177,7 @@ const agentView=(()=>{
       set('nodeTitle',paths.size?'KEV consulted '+num(paths.size)+(paths.size===1?' specialist':' specialists')+
         (inView<paths.size?' · '+inView+' in view':''):'Central KEV');
       const labels=[...paths.values()].map(v=>'S'+v.id+' · '+heads[v.head]+' · '+percent(v.weight));
-      for(const v of connections.values())if(v.head==='signal')labels.push('S'+v.id+' · Future firing · '+percent(v.combined));
+      for(const v of connections.values())if(v.head==='signal')labels.push('S'+v.id+' · Signal forecast · '+percent(v.combined));
       set('nodeInfo',labels.length?labels.join('   /   '):'Following live decisions. Select a dot to trace its inputs and pin it here.');
     }
     for(const row of $('agentList').children){
@@ -260,5 +259,5 @@ const agentView=(()=>{
   }
   return {mount,refresh,details,votes,routes,expand,get connections(){return connections},
           get visible(){return visible},get highlights(){return highlights},
-          get paths(){return paths},get arrival(){return arrival},mint,blue,peach};
+          get paths(){return paths},mint,blue,peach};
 })();

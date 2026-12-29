@@ -104,12 +104,13 @@
         <select id="filter" aria-label="Focus on a type of definition"><option value="">All families</option></select>
         <button id="expand" aria-label="Expand graph" title="Expand graph"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button>
       </div>
-      <div class="agentsOnly" id="flowKey"><span>Supporting input</span><span>Consulted</span><span>Blended</span><span>Future firing</span>
+      <div class="agentsOnly" id="flowKey"><span>Supporting input</span><span>Consulted</span><span>Blended</span><span>Signal forecast</span>
         <button id="trace" type="button" aria-pressed="false" title="Isolate the current specialists or a pinned node with its dependencies">Trace inputs</button>
         <button id="followLive" type="button">Follow KEV</button>
       </div>
+      <div class="graphSummary"><span id="reportCoverage"></span><span id="linkKey"></span></div>
       <div id="field">
-        <canvas id="graph" tabindex="0" aria-label="Rotatable network grouped by location and colored by family. Recent activity flashes white. Arrow keys rotate. Plus and minus zoom."></canvas>
+        <canvas id="graph" tabindex="0" aria-label="Rotating dependency graph. White dots mark reported activity. Bright links join dependencies reported together. Arrow keys rotate. Plus and minus zoom."></canvas>
         <span id="scope">Loading definitions</span>
         <div id="tools"><button id="plus" title="Zoom in">+</button><button id="minus" title="Zoom out">−</button><button id="fit" title="Fit graph"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 1V7 M10 13V19 M1 10H7 M13 10H19"/></svg></button></div>
         <span id="hover" hidden></span>
@@ -129,7 +130,7 @@
       <div id="searchRow"><input id="agentSearch" type="search" aria-label="Search specialists" placeholder="Find an ID, action or input">
         <select id="agentFilter" aria-label="Show agents">
           <option value="all">All saved</option><option value="now">Consulted now</option>
-          <option value="used">Blended now</option><option value="signal">Future firings</option>
+          <option value="used">Blended now</option><option value="signal">Signal forecasts</option>
           <option value="new">Awaiting evidence</option>
           <option value="earned">Past advantage</option><option value="nested">Nested</option>
           <option value="teacher">Imported</option><option value="off">Unplugged</option>
@@ -240,7 +241,7 @@
 <dialog id="about"><div class="line"><h2>How this view works</h2><button id="close">Close</button></div>
 <p>KEV lives in a network-disabled container. A supervisor passes it observations and checks each proposed action. The separate viewer can only read telemetry. Holding the view leaves KEV running.</p>
 <p>Time awake accumulates while the resident is up. KEV can associate elapsed intervals with later outcomes. The pulse exercise gives it two identical signals separated by different delays. The prior estimate is a running average of earlier gaps.</p>
-<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. Gold sheets group nearby definitions into four rotating shells. Rays from the core illustrate recent activity. Individual firings appear in white and fade over a few seconds. In Trace inputs, links show recorded dependencies and gray squares represent supporting inputs outside that count. The inner shells hold inputs and simpler definitions. Each following level builds on earlier ones. Angular position is illustrative. Turn the globe by dragging, pan with Shift-drag and select a point on a shell to inspect its parents.</p>
+<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. The gold sheets group nearby graph nodes. The core holds supporting inputs. Outer bands show depths 1–2, 3–5 and 6 or more. Specialist filters use specialist depth. Lines bundle recorded dependencies. White rings identify the latest sample. White dots mark IDs reported active, including consulted specialists with zero weight. Bright links join dependencies reported together in one decision. The 2.82-second fade shows recency. Kev may truncate the activity sample and graph. The feed does not measure propagation order or delays. In Trace inputs, links show recorded dependencies and gray squares represent supporting inputs outside that count. Angles and rotation are display coordinates. Turn the globe by dragging, pan with Shift-drag and select a point on a shell to inspect its parents.</p>
 <p>All families shows every counted definition. Select a family to inspect just that group and its inputs. In Agents, select a specialist layer to show its definitions and their parents. The second number counts distinct specialists with a positive share in the most recent 36 displayed events. This records a forecast contribution, which may leave the action unchanged. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
 <p>Each room and pulse pair counts once. A lesson counts when KEV answers a question, including when it stays silent. Only exact matches score. Lesson tracking began after the first session. Recent rates use up to 100 scored trials.</p>
 </dialog>

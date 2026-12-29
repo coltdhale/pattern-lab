@@ -71,7 +71,7 @@ function score(name){
 function explainSize(){
   const n=data?.network;
   if(!n)return;
-  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Nearby definitions share angular sheets. White points show recent activity. Gray squares in Trace inputs are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
+  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Nearby definitions share angular sheets. White points show sampled activity, including consultations. Gray squares in Trace inputs are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
   if(n.capacity)set('reserve','Current space for active definitions · '+Object.entries(n.capacity).map(([k,v])=>labels[k]+' '+num(n.counts[k]||0)+' / '+num(v)).join(' · ')+'. Reuse earns more space when memory permits.');
   const box=$('breakdown');box.replaceChildren();
   for(const [kind,meaning] of Object.entries(meanings)){
@@ -418,7 +418,8 @@ function chart(){
 function arrange(){
   if(!graph)return;
   globe.arrange();
-  $('key').replaceChildren(make('span','● Recent activity'));
+  $('key').replaceChildren(make('span','○ Latest sample'),make('span','● Recent activity'),make('span','━ Linked in same decision'));
+  $('key').lastChild.className='coactive';
   for(const [k,label] of Object.entries(labels)){
     if(!graph.counts[k])continue;
     const b=make('button',label+' '+num(graph.counts[k]));b.style.setProperty('--dot',colors[k]);
@@ -441,7 +442,7 @@ function inspect(){
   $('parents').replaceChildren();
   if(!p){
     set('nodeTitle','Select a node');
-    set('nodeInfo','Each gold shell groups nearby nodes. White points fade after use. Drag to turn, Shift-drag to pan, or select a point on a sheet to inspect a node.');
+    set('nodeInfo','Gold lines bundle dependencies. White points show recent reports, including consultations. Drag to turn, Shift-drag to pan, or select a point on a sheet to inspect a node.');
   }else{
     set('nodeTitle',p.kind+' · '+p.label);
     set('nodeInfo',globe.caption(p)+' · '+p.detail+' · '+num(p.children.length)+' visible dependents');
@@ -497,14 +498,16 @@ async function read(path){
     else if(farmView)document.querySelector('h1').textContent='Farm experiment';
   }
   if(!resp.ok)throw Error('Feed not available');
-  return [await resp.json(),Date.parse(resp.headers.get('Date'))];
+  const received=performance.now();
+  const stamp=Number(resp.headers.get('X-Observer-Millis'))||Date.parse(resp.headers.get('Date'));
+  return [await resp.json(),stamp,received];
 }
 let lastUpdate=null,busy=false;
 async function poll(){
   if(held||busy||document.hidden)return;
   busy=true;
   try{
-    const [d,stamp]=await read('/live.json');
+    const [d,stamp,received]=await read('/live.json');
     if(held)return;
     if(d.status==='locked'){
       data=d;status('Locked');notice('Safety stop. The supervisor halted the learner. Review the private action log.');return;
@@ -515,7 +518,7 @@ async function poll(){
     offline=false;
     if(lastUpdate!==d.updated){
       data=d;lastUpdate=d.updated;
-      updated=performance.now()-Math.max(0,(stamp||Date.now())-1000*d.updated);
+      updated=received-Math.max(0,(stamp||Date.now())-1000*d.updated);
       if(next){graph=agentView.expand(next);revision=d.revision}
       if(next||globe.tracing)arrange();
       update();

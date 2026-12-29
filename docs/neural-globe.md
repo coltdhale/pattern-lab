@@ -1,6 +1,8 @@
 # Neural globe
 
-The observer at `/` and `/farm/` groups the current feed by depth and angular position. White points identify recent activations. The rays from the core illustrate activity. Use **Trace inputs** to see recorded dependencies.
+The observer at `/` and `/farm/` groups the current feed by depth and angular position. The core groups supporting inputs. The other three shells hold depths 1–2, 3–5 and 6 or more. Gold lines bundle actual parent links. The displayed minimum bundle size keeps the background to at most 1,800 lines. Select a node to see its own parents or use **Trace inputs** to inspect the dependency graph.
+
+White rings identify the latest decision sample. White points identify IDs in the reported activity sample, including consulted specialists with zero influence. A bright gold segment requires a recorded dependency and both endpoints in the same decision sample. The viewer cannot infer transmission, causal influence, firing order or timing within a decision. Fading uses the decision timestamp and lasts 2.82 seconds. The coverage bar counts unique IDs in the latest reported decision, separating IDs outside the published graph from those hidden by filters. Kev can truncate the activity sample before publication. Angles, rotation, opacity and grouping are layout choices.
 
 Open **Studio** beside the globe or go to `/neural-globe.html` for the editable scene. This scene starts with mock data. Changes stay in each open studio and never reach the resident. Save a snapshot with **All data (JSON) → Show current** and copy the result. Paste it back and select **Apply** to restore it.
 

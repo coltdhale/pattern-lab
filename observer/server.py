@@ -5,6 +5,7 @@ import json
 import os
 import queue
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -133,6 +134,8 @@ class Viewer(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header('Content-Type', kind)
+        if path.endswith('/live.json'):
+            self.send_header('X-Observer-Millis', str(time.time_ns() // 1_000_000))
         if kind == 'application/json' and len(data) >= 16384:
             self.send_header('Vary', 'Accept-Encoding')
             if 'gzip' in self.headers.get('Accept-Encoding','').replace(' ', '').split(','):

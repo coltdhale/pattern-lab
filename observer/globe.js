@@ -1,7 +1,5 @@
 'use strict';
-// Read-only adaptation of the supplied neural globe. Camera angles, shell
-// guides and the KEV marker belong to the viewer. Every node, edge and
-// consultation comes from the same revision of the resident's two feeds.
+// Live projection. Never infer propagation or timing from a dependency.
 const globe=(()=>{
   const tau=2*Math.PI;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -107,11 +105,13 @@ const globe=(()=>{
       p.z=p.radius*Math.cos(p.lat)*Math.cos(p.lon);
     }
     groupNodes();
+    coverage();
     hovered=null;$('hover').hidden=true;
     set('scope',tracing&&!count&&!byId.size?'No specialists consulted on this choice':
         num(count)+' of '+num(graph.total)+' definitions · '+
         (tracing?num(byId.size-count)+' inputs':num(groups.length)+' groups')+
         ' · '+(specialistsOnly?'Specialist':'Network')+' depth '+(count?maximum:0));
+    set('linkKey',tracing?'Recorded inputs':minimum===1?'All intergroup links':'Bundles of '+num(minimum)+'+ links');
     $('flowKey').classList.toggle('tracing',tracing);
     $('trace').setAttribute('aria-pressed',String(tracing));
     invalidate();
@@ -160,27 +160,87 @@ const globe=(()=>{
   // Compress dependency depths into four visual shells. Spatial cells limit
   // idle geometry while retaining every address for inspection and firing.
   const shells=Neural.defaults();
-  let groups=[],camera=null,scenes=[],turns=0;
+  let groups=[],camera=null,scenes=[],turns=0,bundles=[],minimum=1;
+  const shellFor=d=>d===0?0:d<=2?1:d<=5?2:3;
   function groupNodes(){
-    camera=null;groups=[];scenes=[];
+    camera=null;groups=[];scenes=[];bundles=[];
     if(tracing)return;
     const bins=new Map();
     for(const p of byId.values()){
-      const L=p.band=p.shell===0?0:p.shell<=2?1:p.shell<=5?2:3;
+      const L=p.band=shellFor(p.shell);
       // Contract each angular neighborhood around its anchor to leave gaps.
       const step=tau/5,lon=p.lon+.25*L;
       const anchor=Math.round(lon/step)*step;
       const lat=.52*p.lat+Math.sign(p.lat)*(.24+.1*Math.sin(3*anchor+L));
       p.v=Neural.vector(lat*180/Math.PI,(anchor+.53*(lon-anchor)+.12*Math.sin(8*lat+anchor))*180/Math.PI);
       const [x,y,z]=p.v;
-      const k=L*100000+Math.round(x*9)*400+Math.round(y*9)*20+Math.round(z*9);
-      if(!bins.has(k))bins.set(k,{band:L,v:p.v,size:.85,members:[],extent:0});
-      const g=bins.get(k);
+      const k=L*100000+Math.round(x*7)*400+Math.round(y*7)*20+Math.round(z*7);
+      if(!bins.has(k))bins.set(k,{band:L,index:bins.size,v:[0,0,0],members:[],extent:0});
+      const g=p.group=bins.get(k);
       g.members.push(p);
-      g.extent=Math.max(g.extent,(x-g.v[0])**2+(y-g.v[1])**2+(z-g.v[2])**2);
+      g.v[0]+=x;g.v[1]+=y;g.v[2]+=z;
     }
     groups=[...bins.values()];
-    scenes=shells.map(l=>Neural.build(l,groups.filter(g=>g.band===l.id)));
+    for(const g of groups){
+      const norm=Math.hypot(...g.v);
+      g.v=g.v.map(x=>x/norm);
+      g.size=Math.min(2,.45+.2*Math.log2(g.members.length));
+      for(const {v} of g.members){
+        g.extent=Math.max(g.extent,(v[0]-g.v[0])**2+(v[1]-g.v[1])**2+(v[2]-g.v[2])**2);
+      }
+    }
+    // Combine parallel dependencies. A link inside one group is represented
+    // by its sheet until the user selects a member or opens Trace inputs.
+    const pairs=new Map();
+    for(const p of byId.values())for(const id of p.parents){
+      const a=byId.get(id).group,b=p.group;
+      if(a===b)continue;
+      const key=a.index*groups.length+b.index;
+      if(!pairs.has(key))pairs.set(key,{a,b,count:0});
+      pairs.get(key).count++;
+    }
+    // Keep all ties at the cutoff. Individual links remain available on
+    // inspection and in the per-decision overlay, regardless of density.
+    minimum=1;
+    if(pairs.size>1800){
+      const counts=Array.from(pairs.values(),pair=>pair.count).sort((a,b)=>b-a);
+      minimum=counts[1800]+1;
+    }
+    for(const pair of pairs.values()){
+      if(pair.count<minimum)continue;
+      const weight=Math.min(7,Math.floor(Math.log2(pair.count)));
+      (bundles[weight]??=[]).push(pair);
+    }
+    scenes=shells.map(l=>Neural.build(l,groups.filter(g=>g.band===l.id),{studio:false}));
+  }
+  function structure(c,cursor){
+    c.save();c.globalCompositeOperation='lighter';
+    for(const g of groups)project(g);
+    // Faint, stationary links show structure. Brightness encodes multiplicity.
+    bundles.forEach((pairs,weight)=>{
+      c.beginPath();
+      for(const {a,b} of pairs)segment(c,a,b);
+      c.strokeStyle='#ffa322';c.lineWidth=.55+.12*weight;
+      c.globalAlpha=(cursor?.24:1)*(.11+.04*weight);
+      c.stroke();
+    });
+    for(const g of groups){
+      const n=Math.log2(1+g.members.length);
+      c.fillStyle=shells[g.band].color;
+      c.globalAlpha=(cursor?.26:1)*(g.front>0?.9:.5);
+      dot(c,g.screenX,g.screenY,.55+.22*n);
+      if(!g.band)Neural.glow(c,g.screenX,g.screenY,4+2*n,'#ffb52e',.1+.075*n);
+    }
+    const p=byId.get(cursor);
+    if(p){
+      project(p);
+      c.beginPath();
+      for(const id of p.parents){
+        const a=byId.get(id);project(a);segment(c,a,p);
+      }
+      c.strokeStyle='#ffda80';c.lineWidth=1.6;c.globalAlpha=.9;c.stroke();
+    }
+    c.restore();
   }
   function project(p){
     const {ct,st,cp,sp,r}=camera;
@@ -194,43 +254,80 @@ const globe=(()=>{
     p.screenX=origin[0]+p.side*r;p.screenY=origin[1]-p.up*r;
   }
 
-  const flashes=new Map(),whiteTime=420,fadeTime=2400;
-  let born,lastNumber=-1;
-  function observe(d){
-    if(born!==d.born||d.events<lastNumber){
-      born=d.born;lastNumber=-1;flashes.clear();
+  const flashes=new Map(),decisions=[],whiteTime=420,fadeTime=2400;
+  let latest=null;
+  function coverage(){
+    if(!latest){set('reportCoverage','No reported decision');return}
+    let visible=0,missing=0;
+    for(const id of latest.ids){
+      if(byId.has(id))visible++;
+      else if(!Object.hasOwn(graph.nodes,id))missing++;
     }
-    // The feed is a sliding window. A heartbeat must never relight old events.
+    const hidden=latest.ids.size-visible-missing;
+    set('reportCoverage','Decision '+num(latest.number)+' · '+num(visible)+'/'+num(latest.ids.size)+' reported IDs in view'+
+        (hidden?' · '+num(hidden)+' filtered':'')+(missing?' · '+num(missing)+' outside graph':''));
+  }
+  function observe(d){
+    // Reconstruct the short display window from the feed's actual wall times.
+    // Polling, reloading, changing filters and resuming cannot replay old events.
+    flashes.clear();decisions.length=0;latest=null;
     const now=performance.now();
     for(const e of d.recent){
-      if(e.number==null||e.number<=lastNumber)continue;
-      lastNumber=e.number;
-      const time=e===d.recent.at(-1)&&now-updated<16000?now:updated-1000*Math.max(0,d.updated-e.at);
+      if(e.number==null||!Number.isFinite(e.at))continue;
+      const ids=new Set(e.active||[]);
+      const time=updated-1000*Math.max(0,d.updated-e.at);
+      latest={number:e.number,ids,time};
       if(now-time>=whiteTime+fadeTime)continue;
-      for(const id of e.active||[])flashes.set(id,time);
-      if(e.skill)flashes.set('skill/'+e.skill,time);
-      if(e.rule)flashes.set('roles/sequence/'+e.rule,time);
+      decisions.push(latest);
+      for(const id of ids)flashes.set(id,latest);
     }
-    invalidate();
+    coverage();invalidate();
+  }
+  function intensity(age){
+    const u=Math.max(0,Math.min(1,(age-whiteTime)/fadeTime));
+    return 1-u*u*(3-2*u);
   }
   function activity(c,t){
-    let paths=0;
-    for(const [id,time] of flashes){
+    // Never join two reports across decisions, even when their fades overlap.
+    // Consultations (including zero-weight votes) are part of the active sample.
+    c.save();
+    c.strokeStyle='#ffe384';c.lineWidth=1.6;
+    for(const {ids,time} of decisions){
+      if(t-time>=whiteTime+fadeTime)continue;
+      c.beginPath();
+      for(const id of ids){
+        const p=byId.get(id);
+        if(!p)continue;
+        for(const parent of p.parents){
+          if(!ids.has(parent))continue;
+          const a=byId.get(parent);
+          project(a);project(p);segment(c,a,p);
+        }
+      }
+      c.globalAlpha=.9*intensity(t-time);c.stroke();
+    }
+    // Keep the last published sample inspectable even on a paused history.
+    c.strokeStyle='#fff';c.lineWidth=1.15;c.globalAlpha=.95;c.beginPath();
+    for(const id of latest?.ids||[]){
+      const p=byId.get(id);
+      if(!p)continue;
+      project(p);
+      c.moveTo(p.screenX+4,p.screenY);c.arc(p.screenX,p.screenY,4,0,tau);
+    }
+    c.stroke();
+    for(const [id,{time}] of flashes){
       const age=t-time;
       if(age>=whiteTime+fadeTime){flashes.delete(id);continue}
       const p=byId.get(id);
       if(!p)continue;
-      if(!tracing)project(p);
-      const u=Math.max(0,(age-whiteTime)/fadeTime);
-      const intensity=1-u*u*(3-2*u),size=1.6+2*intensity;
-      if(!tracing&&p.band&&paths<12&&!reduced.matches){
-        Neural.signal(c,origin,[p.screenX,p.screenY],age/1000,paths++,'#ffb32e');
-      }
-      c.fillStyle=tracing?colors[p.kind]:shells[p.band].color;c.globalAlpha=.24*intensity;
+      project(p);
+      const light=intensity(age),size=1.6+2*light;
+      c.fillStyle=tracing?colors[p.kind]:shells[p.band].color;c.globalAlpha=.24*light;
       dot(c,p.screenX,p.screenY,size*2.6);
-      c.globalAlpha=intensity;dot(c,p.screenX,p.screenY,size);
-      c.fillStyle='#fff';c.globalAlpha=intensity**3;dot(c,p.screenX,p.screenY,size);
+      c.globalAlpha=light;dot(c,p.screenX,p.screenY,size);
+      c.fillStyle='#fff';c.globalAlpha=light**3;dot(c,p.screenX,p.screenY,size);
     }
+    c.restore();
   }
   function dot(c,x,y,r){
     c.beginPath();c.arc(x,y,r,0,tau);c.fill();
@@ -281,29 +378,8 @@ const globe=(()=>{
       c.stroke();
     }
   }
-  function routes(c,paths,size,phase){
-    const [x,y]=origin;
-    for(const [id,v] of paths){
-      const p=byId.get(id);if(!p)continue;
-      const use=v.weight>0&&data.mixture_mode==='active';
-      c.strokeStyle=c.fillStyle=v.head==='signal'?'#cca4ff':use?agentView.mint:agentView.blue;
-      c.globalAlpha=.97;c.lineWidth=use?2.65:1.6;
-      if(!use)c.setLineDash([5,4]);
-      c.beginPath();c.moveTo(p.screenX,p.screenY);c.lineTo(x,y);c.stroke();c.setLineDash([]);
-      if(phase<1){
-        const u=phase*(1-size/Math.max(size,Math.hypot(x-p.screenX,y-p.screenY)));
-        c.shadowColor=c.fillStyle;c.shadowBlur=9;
-        dot(c,p.screenX+(x-p.screenX)*u,p.screenY+(y-p.screenY)*u,3.6);c.shadowBlur=0;
-      }
-    }
-    c.fillStyle='#0a272b';c.strokeStyle=agentView.mint;c.lineWidth=1.6;c.globalAlpha=.97;
-    dot(c,x,y,size);c.stroke();
-    c.beginPath();c.arc(x,y,size+4,0,tau);c.globalAlpha=.3;c.stroke();
-    c.globalAlpha=1;c.fillStyle='#9ffce1';c.font='bold 12px system-ui';
-    c.textAlign='center';c.textBaseline='middle';c.fillText('KEV',x,y);
-  }
-  function landmarks(c,high,cursor,trace,paths,r,w,h,hub){
-    const labels=[],slots=[[origin[0]-hub,origin[1]-hub,origin[0]+hub,origin[1]+hub]];
+  function landmarks(c,high,cursor,trace,paths,r,w,h){
+    const labels=[],slots=[];
     c.textAlign='left';c.textBaseline='middle';c.font='bold 11px monospace';
     for(const p of high){
       const x=p.screenX,y=p.screenY,vote=paths.get(p.id),pickedHere=p.id===cursor;
@@ -344,8 +420,7 @@ const globe=(()=>{
     if(!onScreen||document.hidden||!graph||!data||data.status==='locked')return;
     const live=data.status==='running'&&!held&&!offline&&t-updated<16000;
     const rotating=spin&&live&&!drag&&!hovered&&!picked;
-    const phase=tracing&&live&&!reduced.matches?Math.max(0,(t-agentView.arrival)/1250):1;
-    if(!dirty&&(t-last<42||(!rotating&&phase>=1&&(held||!flashes.size))))return;
+    if(!dirty&&(t-last<42||(!rotating&&(held||!flashes.size))))return;
     if(rotating){
       if(tracing)yaw+=.00010*Math.min(80,t-last);
       else turns+=Math.min(100,t-last)/1000;
@@ -355,7 +430,7 @@ const globe=(()=>{
     const [c,w,height]=ctx(canvas),h=height-$('key').offsetHeight;
     if(h<=0||w<=0)return;
     origin=[w*.5+pan[0],h*.5+pan[1]+9];
-    const r=Math.max(20,Math.min(w*.45,(h-45)*.5))*zoom,hub=w>440?22:18;
+    const r=Math.max(20,Math.min(w*.45,(h-45)*.5))*zoom;
     camera={r,ct:Math.cos(yaw),st:Math.sin(yaw),cp:Math.cos(pitch),sp:Math.sin(pitch)};
     const cursor=hovered||picked,trace=tracing&&agentView.visible?agentView.highlights:empty;
     const paths=tracing&&agentView.visible?agentView.connections:empty;
@@ -364,15 +439,13 @@ const globe=(()=>{
     else{
       camera.cams=new Map(shells.map(l=>[l.id,Neural.camera(l,turns,yaw,pitch,r/3.5,...origin)]));
       Neural.render(c,scenes,camera.cams,...origin,r/3.5);
+      structure(c,cursor);
       Neural.frame(c,w,h);
     }
     const high=tracing?[...byId.values()]:[byId.get(cursor)].filter(Boolean);
     for(const p of high)project(p);
-    if(tracing){
-      connections(c,cursor,trace);
-      routes(c,paths,hub,phase);
-    }
-    landmarks(c,high,cursor,trace,paths,2,w,h,hub);
+    if(tracing)connections(c,cursor,trace);
+    landmarks(c,high,cursor,trace,paths,2,w,h);
     activity(c,displayTime);
     c.restore();
   }
@@ -386,6 +459,7 @@ const globe=(()=>{
       const d=(p.screenX-x)**2+(p.screenY-y)**2;
       if(d<distance){best=p.id;distance=d}
     }
+    for(const id of latest?.ids||[])consider(byId.get(id));
     for(const id of flashes.keys())consider(byId.get(id));
     if(best)return best;
     if(tracing)for(const p of byId.values())consider(p);
@@ -456,7 +530,7 @@ const globe=(()=>{
       hovered=id;
       const p=byId.get(id),tip=$('hover');tip.hidden=!p;
       if(!p)return;
-      set('hover',p.label+' · '+caption(p));
+      set('hover',p.label+' · '+caption(p)+(p.group?' · '+num(p.group.members.length)+' grouped':'')+(latest?.ids.has(id)?' · Decision '+num(latest.number):flashes.has(id)?' · Decision '+num(flashes.get(id).number):''));
       tip.style.left=Math.max(1,Math.min(x+12,canvas.clientWidth-tip.offsetWidth-2))+'px';
       tip.style.top=Math.max(2,y-tip.offsetHeight-10)+'px';
     };
