@@ -9,6 +9,7 @@ from .live_features import identity
 from .live_intentions import anchor
 from .opportunity_age import OpportunityAge
 from .study_review import StudyReview
+from .prospective import Prospective
 
 WINDOWS = (1, 4, 16, 64)
 
@@ -168,6 +169,7 @@ class SelfStudy:
         """)
         self.windows = OpportunityAge(db)
         self.review = StudyReview(db)
+        self.future = Prospective(db)
         saved = db.execute('SELECT body FROM study_focus WHERE id=1').fetchone()
         self.focus = json.loads(saved[0]) if saved else None
         self.pending = None
@@ -177,12 +179,13 @@ class SelfStudy:
     def reset(self):
         self.windows.reset()
         self.review.reset()
+        self.future.reset()
         self.focus = self.pending = self.report = None
         self.boundary = True
         self.db.execute('DELETE FROM study_focus')
         self.db.execute('INSERT OR IGNORE INTO study_break VALUES(1)')
 
-    def prepare(self, item, inferred, budget):
+    def prepare(self, item, inferred, budget, active=False):
         self.site = anchor(item)
         self.stamp = item['timing']['active']
         self.exposure = self.windows.observe(self.site, item['actions'], self.stamp, item['tick'])
@@ -219,6 +222,11 @@ class SelfStudy:
             later = site
             broken = boundary
             recent = recent and not boundary
+        # Freeze every legal alternative before central selection.
+        self.forecasts = {action:self._predict(action) for action in item['actions']}
+        self.future.prepare(self.scope, self.site,
+            {a:(predictions.get(method, {}), numeric)
+             for a, (_, _, predictions, method, _, numeric) in self.forecasts.items()}, active)
         # Use the planner's usual unresolved-error criterion. Only revisit
         # questions with evidence of learning progress on later observations.
         priorities = {}
@@ -308,14 +316,7 @@ class SelfStudy:
         self.focus['left'] -= 1
         return {a: (score, site, action) for a, (score, _) in self.routes.items()}
 
-    def commit(self, item, action):
-        if self.focus and not self.assigned:
-            if self.focus['key'] == [self.site, action]:
-                self.status = 'attempted'
-            elif action not in self.routes:
-                self.status = 'deferred'
-            elif self.status != 'proposed':
-                self.status = 'continued'
+    def _predict(self, action):
         rows = [json.loads(data) for data, in self.db.execute(
             'SELECT body FROM study_log WHERE action=? ORDER BY decision DESC LIMIT 128', (action,))]
         # Omitting a group must not make older observations more recent.
@@ -338,6 +339,20 @@ class SelfStudy:
             merit = min(gain/(n+2), recent)
             if n >= 3 and paired > 0 and merit > best:
                 method, best = name, merit
+        numeric = field_forecasts(rows, self.scene, predictions.get(method, {}))
+        return rows, trust, predictions, method, best, numeric
+
+    def commit(self, item, action):
+        if self.focus and not self.assigned:
+            if self.focus['key'] == [self.site, action]:
+                self.status = 'attempted'
+            elif action not in self.routes:
+                self.status = 'deferred'
+            elif self.status != 'proposed':
+                self.status = 'continued'
+        rows, trust, predictions, method, best, numeric = self.forecasts[action]
+        prospective = self.future.commit(item['id'], action)
+        self.forecasts = {}
         # Hold the chosen control and other cues fixed. Sample across the
         # span, including the oldest distinct encounter in the window.
         self.omitted = {}
@@ -349,7 +364,6 @@ class SelfStudy:
                 reduced = [(age,key) for age,key in self.history if key != cue]
                 partial = forecast(rows, self.scene, reduced, trust, only=width)
                 self.omitted[cue] = (predictions[str(width)], partial.get(str(width), partial['visible']))
-        distribution_now = predictions.get(method, {})
         self.source = ('assigned' if self.assigned else
                        'pursuit' if action in self.routes else 'explore')
         if rows:
@@ -359,7 +373,6 @@ class SelfStudy:
                 width = int(method) if method.isdigit() else 0
                 return forecast(sample, self.scene, self.history, trust, only=width)[method]
             self.review.compare(rows, self.ordinal, self.scope, predict)
-        numeric = field_forecasts(rows, self.scene, distribution_now)
         activity = ('occupied' if self.assigned else
                     'investigating' if self.status == 'attempted' else
                     'planning' if self.routes else 'exploring')
@@ -369,7 +382,7 @@ class SelfStudy:
                            preference=self.preference, evidence=self.evidence,
                            variants=self.variants, steps=len(self.routes.get(action, (0.,()))[1]),
                            method=method if predictions else 'none', advantage=best,
-                           numeric=numeric)
+                           numeric=numeric, prospective=prospective)
         self.pending = (item['id'], action, method, predictions)
 
     def settle(self, decision, effect):

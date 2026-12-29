@@ -14,8 +14,8 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     pids_limit: 12
-    mem_limit: 12g
-    memswap_limit: 12g
+    mem_limit: ${KEV_RESIDENT_MEMORY:-14g}
+    memswap_limit: ${KEV_RESIDENT_MEMORY:-14g}
     cpus: 1.0
     stop_grace_period: 140s
     restart: "no"

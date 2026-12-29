@@ -410,6 +410,7 @@ class Student:
             if self.explorer.delayed.mode != 'off':
                 self.explorer.delayed.study.settle(self.last[1], effect)
             frame['decision']['effects'] = self.engine.decisions.intentions.effect(self.last[1], effect)
+        decision = self.last[1]
         encounters = 0
         if effect is not None:
             with self.db:
@@ -428,6 +429,8 @@ class Student:
         self.last = None
         reply = dict(reward=reward, encounters=encounters, forecast=forecast)
         if self.explorer.delayed.mode != 'off':
+            with self.db:
+                self.explorer.delayed.study.future.observe(decision, effect, reward, task and success is not None)
             reply['delayed'] = self.explorer.delayed.summary()
         if self.direction:
             reply['forecast'] = self.direction.feedback(action, effect, forecast, reward, task, success,

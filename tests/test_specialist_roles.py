@@ -26,7 +26,15 @@ class Roles(unittest.TestCase):
         observer.settle(continued, 1.)
         observer.settle(continued, -1.)
         self.assertEqual(observer.summary()['settled'], 1)
-        self.assertEqual(observer.evidence('s','expert/42')[2], 1)
+        # A joint proposal identifies its largest contributor for display.
+        # Only a separate isolated trial can establish that expert's effect.
+        self.assertEqual(observer.evidence('s','completion')[2], 1)
+        self.assertEqual(observer.evidence('s','isolated/42')[2], 0)
+        _, _, isolated = observer.decide(dict(decision=4), 's', 'a','b','completion',42,True,
+                                         isolated=True)
+        observer.settle(isolated, -1.)
+        self.assertEqual(observer.evidence('s','isolated/42')[2], 1)
+        self.assertEqual(observer.evidence('s','completion')[2], 1)
         self.assertEqual(observer.evidence('another','completion')[2], 0)
         action, _, ident = observer.decide(dict(decision=3), 's', 'b','b','',None,True)
         self.assertEqual((action,ident),('b',None))

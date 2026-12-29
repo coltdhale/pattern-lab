@@ -150,7 +150,7 @@ def check_decision(result, menu):
         if (not menu or not isinstance(study, dict)
                 or set(study) != {'status','origin','variants','steps','method','advantage','numeric',
                                   'activity','source','eligible','reachable','revised','reopened',
-                                  'preference','evidence'}
+                                  'preference','evidence','prospective'}
                 or study['status'] not in ('occupied','exploring','suspended','expired','proposed','continued',
                                            'attempted','reconsidered','deferred')
                 or study['activity'] not in ('occupied','planning','investigating','exploring')
@@ -169,6 +169,16 @@ def check_decision(result, menu):
                 or type(study['advantage']) not in (int,float) or not 0 <= study['advantage'] <= 1
                 or not isinstance(study['numeric'],list) or len(study['numeric']) > 8):
             raise ValueError('Invalid self-study forecast')
+        future = study['prospective']
+        if (not isinstance(future, dict)
+                or set(future) != {'options','support','trust','future','gap','opened','lost','paths'}
+                or type(future['options']) is not int or future['options'] != len(menu)
+                or type(future['support']) is not int or not 0 <= future['support'] <= 512
+                or not isinstance(future['paths'], dict) or set(future['paths']) - {'stay','away','return'}
+                or any(type(v) not in (int,float) or not math.isfinite(v) or abs(v)>65
+                       for v in [future[k] for k in ('trust','future','gap','opened','lost')] +
+                                list(future['paths'].values()))):
+            raise ValueError('Invalid continuation forecast')
         for key, values in study['evidence'].items():
             if (not re.fullmatch(r'(assigned|explore|pursuit)/(recent|distant|transfer)', key)
                     or not isinstance(values, list) or len(values) != 3

@@ -117,7 +117,10 @@ class Specialists(unittest.TestCase):
         self.assertAlmostEqual(imagined['future'],.9*18/19)
         self.assertAlmostEqual(sum(imagined['probabilities'].values()) + imagined['terminal'], 1.)
         self.assertEqual(db.total_changes, count, 'imagination cannot write to real memory')
-        db.execute("UPDATE belief_outcomes SET total=CASE action WHEN 'go' THEN 1 ELSE -1 END")
+        # Use real observations to update the belief and invalidate its lookup cache.
+        for i in (4, 5):
+            p.beliefs.rate(dict(state=3), i, 'go', 1., False, 's')
+            p.beliefs.rate(dict(state=3), i, 'wait', -1., False, 's')
         same = Imagination(p, state, 's', allocation, .9).evaluate(['inspect'],{'inspect':0.})['inspect']
         self.assertEqual(same['information'], 0.)
 

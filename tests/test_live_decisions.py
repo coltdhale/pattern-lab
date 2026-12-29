@@ -125,6 +125,20 @@ class LiveDecisionTests(IsolatedAsyncioTestCase):
         self.assertEqual(self.db.execute('SELECT visits,rated FROM live_moves').fetchall(), [(1, 1)])
         self.assertIsNone(self.engine.decisions.world.dream())
 
+    async def test_an_inquiry_cannot_replace_the_dreams_numeric_trust(self):
+        options = ['one', 'two']
+        first = await self.choose(['a'], options)
+        await self.engine.feedback('lab', first['decision_id'], -1)
+        world = self.engine.decisions.world
+        proposal = world.dream()
+        scope, state = self.db.execute('SELECT scope,state FROM live_alternatives').fetchone()
+        inquiry = {a: dict(recall=0., future=0., return_trust=dict(support=.5, weight=.4))
+                   for a in options}
+        _, scores = world.plan(scope, state, options, dict.fromkeys(options, 0.), random.Random(3),
+                               None, inquiry=inquiry,
+                               regulation=dict(weights=dict(investigation=.2)))
+        self.assertGreater(scores[proposal['hypothetical_action']]['dream']['bonus'], 0)
+
     async def test_role_transfer_changes_position_and_menu_order_with_new_labels(self):
         # Every choice has a genuine alternative. Neither the first symbol nor
         # the first menu entry is consistently correct.

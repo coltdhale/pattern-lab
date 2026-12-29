@@ -264,7 +264,7 @@ class LiveWorld:
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
              intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
-             recall_objectives=False, study_objectives=None):
+             recall_objectives=False, study_objectives=None, prospective=None):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
@@ -278,7 +278,7 @@ class LiveWorld:
         if alternative:
             gain, count = self.db.execute('SELECT gain,samples FROM live_dream_quality WHERE scope=?',
                                           (scope,)).fetchone() or (0., 0.)
-            trust = (1 + gain / (1 + count)) / 2
+            reflection_trust = (1 + gain / (1 + count)) / 2
         skills = {}
         sources = {state: 1.}
         sources.update({t['state']: t['strength'] for t in transfers.values()})
@@ -389,7 +389,7 @@ class LiveWorld:
                 revised = reflected[action]
                 advantage = min(alternative[2], revised) - current
                 if advantage > 0:
-                    incentive = trust * min(1., advantage) / math.sqrt(1 + seen)
+                    incentive = reflection_trust * min(1., advantage) / math.sqrt(1 + seen)
                     bonus += incentive
                     dream = dict(origin=alternative[1], advantage=advantage, bonus=incentive)
             priority, goal, choice = move.get('objective', (0., None, None))
@@ -456,6 +456,8 @@ class LiveWorld:
                 candidate['intention_bonus'] = bonus
         if adviser:
             adviser.advise(context, scores, graph, state, budget, active, repeats_by_effect or {})
+        if prospective:
+            prospective.adjust(scores)
         highest = max(entry['score'] for entry in scores.values())
         chosen = rng.choice([action for action in actions if scores[action]['score'] == highest])
         chosen = self._probe(chosen, scores, behavior, rng)
