@@ -99,18 +99,18 @@ const agentView=(()=>{
       .map(([id,n])=>({id,...n,meta:n.agent||{id:idOf(id),head:n.label.split(' · ')[1],depth:globe.agentDepth(id)}}));
     const blended=[...paths.values()].filter(v=>v.weight>0);
     const current=s?.mode==='active';
-    set('agentDecision',e?e.topic+' · Decision '+num(e.number):'Current choice');
+    set('agentDecision',e?e.topic+(e.number==null?'':' · Decision '+num(e.number)):'Current choice');
     stamp('agentAction',e?.action?output(e):'Waiting for KEV');
     stamp('agentEffect',e?.detail||e?.input||'Waiting for an observation');
-    set('agentCount',num(agents.length)+(graph.visible==null?'':' / '+num(graph.counts.Specialist||0)));
+    set('agentCount',num(graph.counts.Specialist||0));
     globe.layers(agents);
-    set('agentEarned',s?num(s.evaluated)+' evaluated · '+num(s.nested)+' nested':'No specialist data');
+    set('agentEarned',num(agents.length)+' in graph'+(s?' · '+num(s.evaluated)+' evaluated':''));
     set('agentMatched',num(paths.size));
     set('agentUsage',current?'Blended':'Shadow votes');
     set('agentUsed',num(blended.length));
     set('agentInfluence',current?'Nonzero weight':'No effect on choice');
     set('agentSize',num(graph.total));
-    set('agentEdges',num(graph.edges)+' links');
+    set('agentEdges',num(graph.edges)+' visible links');
     if(!visible)return;
     directory();details();branches(e);
   }

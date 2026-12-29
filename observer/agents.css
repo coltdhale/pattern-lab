@@ -1,13 +1,13 @@
-#views{display:flex;margin-left:16px;padding:3px;border-radius:10px;border:1px solid var(--border);gap:3px;background:#0b121c}
-#views a{padding:6px 16px;font-size:14px;font-weight:580;text-decoration:none;color:#adc0d6;border-radius:7px}
-#views a[aria-current]{background:#1b3b3d;color:#88f6d9;box-shadow:inset 0 0 0 1px #305657}
+#views{display:flex;margin-left:16px;padding:3px;border-radius:10px;border:1px solid var(--border);gap:3px;background:#0c0804}
+#views a{padding:6px 16px;font-size:14px;font-weight:580;text-decoration:none;color:#d4bd99;border-radius:7px}
+#views a[aria-current]{background:#392407;color:#ffdb86;box-shadow:inset 0 0 0 1px #976222}
 #views a:focus-visible,#agentSearch:focus-visible{outline:2px solid var(--mint)}
 body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #planner,.agents #study,.agents #direction,.agents main>.secondary{display:none}
 .agents main{display:flex;flex-direction:column}
 .agents main>*{min-width:0}
-.agents #agentSummary{display:grid;grid-template-columns:minmax(245px,2fr) repeat(4,1fr);background:linear-gradient(110deg,#162a33,#111c29 36%,#101823);padding:16px 0}
+.agents #agentSummary{display:grid;grid-template-columns:minmax(245px,2fr) repeat(4,1fr);background:linear-gradient(110deg,#1d140a,#130e08 36%,#130e08);padding:16px 0}
 #agentSummary>div{padding:0 21px;min-width:0}
-#agentSummary>div+div{border-left:1px solid #2b3a4a}
+#agentSummary>div+div{border-left:1px solid #493319}
 #agentSummary strong{font-size:clamp(23px,2.3vw,32px);font-weight:600;letter-spacing:-.03em}
 #agentSummary strong,#agentSummary small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #agentAction,#agentUsed,#agentState{color:var(--mint)}
@@ -34,28 +34,28 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 .agents #map:not(.wide) #key{padding:8px 12px;gap:1px 11px}
 .agents #inspect{min-height:72px;max-height:144px;padding:10px 16px}
 .agents #inspect button{min-height:24px}
-.agents #scope{background:#0a1320c9;border-radius:5px;padding:4px 7px;top:7px;left:7px}
-.agents #flowKey{display:flex;align-items:center;gap:17px;flex-wrap:wrap;border-bottom:1px solid var(--border);font-size:12px;padding:8px 16px;color:#aec1d2}
+.agents #scope{background:#1d140ac9;border-radius:5px;padding:4px 7px;top:7px;left:7px}
+.agents #flowKey{display:flex;align-items:center;gap:17px;flex-wrap:wrap;border-bottom:1px solid var(--border);font-size:12px;padding:8px 16px;color:#d4bd99}
 #flowKey:not(.tracing) span{display:none}
-#flowKey span:before{content:"";display:inline-block;height:7px;width:7px;background:#8298ae;margin-right:7px}
+#flowKey span:before{content:"";display:inline-block;height:7px;width:7px;background:#bfa587;margin-right:7px}
 #flowKey span:nth-child(2):before{background:var(--blue);border-radius:50%}
 #flowKey span:nth-child(3):before{background:var(--mint);border-radius:50%;box-shadow:0 0 8px #60ffdca6}
 #flowKey span:nth-child(4):before{background:#cca4ff;border-radius:50%}
 #trace{margin-left:auto}
 #flowKey button{font-size:12px;min-height:25px;padding:4px 9px}
-#flowKey button[aria-pressed=true]{color:var(--mint);border-color:#34665c;background:#132d2c}
+#flowKey button[aria-pressed=true]{color:var(--mint);border-color:#976222;background:#392407}
 .agents #agentWorkspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #agentRange,#agentPage,#agentHorizon,#agentState{font:12px/1.5 var(--mono);color:var(--muted)}
 #searchRow,.agentPages{display:flex;gap:8px;padding:12px 16px}
-#agentSearch{flex:1;min-width:0;padding:7px 10px;background:#0c1421;color:#e8f0fe;border-radius:7px;border:1px solid #314155}
+#agentSearch{flex:1;min-width:0;padding:7px 10px;background:#0c0804;color:#fff1d6;border-radius:7px;border:1px solid #61431e}
 #agentFilter{max-width:48%}
 #agentSearch::placeholder{color:var(--muted)}
 .agentPages{border-top:1px solid var(--border);padding:9px 16px}
 .agentPages button{min-height:27px;font-size:12px}
 .agentPages button:disabled{opacity:.45;cursor:default}
 #agentList{padding:0 10px 9px;min-height:130px}
-#agentList button{display:grid;width:100%;background:transparent;grid-template-columns:67px minmax(0,1fr) minmax(90px,auto);align-items:center;gap:8px;text-align:left;border:1px solid transparent;border-radius:7px;min-height:44px;color:#dde9f6}
-#agentList button:hover,#agentList button[aria-pressed=true]{background:#192a3a;border-color:#37526b}
+#agentList button{display:grid;width:100%;background:transparent;grid-template-columns:67px minmax(0,1fr) minmax(90px,auto);align-items:center;gap:8px;text-align:left;border:1px solid transparent;border-radius:7px;min-height:44px;color:#efd8b3}
+#agentList button:hover,#agentList button[aria-pressed=true]{background:#2c1c0b;border-color:#976222}
 #agentList button b,#agentBody button,#agentHistory button{color:#ffc39e;font:500 12px var(--mono)}
 #agentList button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
 #agentList small{font-size:12px;text-align:right}
@@ -63,21 +63,21 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 #agentList .watching{color:var(--blue)}
 #agentBody,#agentHistory{padding:15px 20px;font-size:14px;overflow-wrap:anywhere}
 #agentBody h3{margin:0 0 5px;color:#f3c09b;font-weight:550;font-size:19px}
-#agentBody p{margin:6px 0;color:#adc1d6}
+#agentBody p{margin:6px 0;color:#d4bd99}
 #agentBody label{margin-top:14px}
 #agentBody button,#agentHistory button{margin:6px 6px 0 0;min-height:26px;max-width:100%;overflow-wrap:anywhere}
-#agentBody button{color:#bcd4e9}
+#agentBody button{color:#d4bd99}
 #agentHistory{padding-top:0}
 #agentHistory small{display:block;line-height:1.8}
 #agentHistory button{color:var(--blue)}
-#agentHistory button.voting{color:var(--mint);border-color:#37655c}
+#agentHistory button.voting{color:var(--mint);border-color:#976222}
 .agentFacts{display:flex;gap:6px 20px;flex-wrap:wrap;margin:10px 0 12px}
 .agentFacts b{display:block;color:var(--blue);font:17px var(--mono)}
 #routes{margin-top:16px}
 #routes p,.agentHint{font-size:13px;color:var(--muted);padding:12px 16px}
-#branchRows div{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:9px 20px;border-bottom:1px solid #202f3f;font:13px var(--mono);overflow-wrap:anywhere}
+#branchRows div{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:9px 20px;border-bottom:1px solid #2c1c0b;font:13px var(--mono);overflow-wrap:anywhere}
 #branchRows div:first-child{font:12px system-ui;color:var(--muted)}
-#branchRows .selected{background:#152b30;color:var(--mint)}
+#branchRows .selected{background:#392407;color:var(--mint)}
 #branchRows span:not(:first-child){text-align:right}
 .agents #specialists{order:2}
 .agents main>.right,.agents #bodyPanel,.agents #farm{order:3;margin-top:16px}
@@ -127,15 +127,15 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 }
 
 /* The globe and the activity list share a single observer revision. */
-#field{background:radial-gradient(ellipse at 50% 45%,#28201b,#101927 51%,#080f19 82%);min-height:440px}
+#field{background:radial-gradient(ellipse at 50% 45%,#2c1c0b,#130e08 51%,#050301 82%);min-height:440px}
 .agents #field{min-height:clamp(440px,38vw,574px)}
 #graph:focus-visible{outline:1px solid var(--mint);outline-offset:-2px}
-#spin{min-height:30px;font-size:12px;background:#10202b}
-#spin[aria-pressed=true]{color:var(--mint);border-color:#356b62}
+#spin{min-height:30px;font-size:12px;background:#130e08}
+#spin[aria-pressed=true]{color:var(--mint);border-color:#976222}
 #map .sectionhead{flex-wrap:wrap}
 #layerBar{border-top:1px solid var(--border);padding:10px 16px 12px}
 #layerBar b{font-size:13px;font-weight:600}
-#layerBar small{font-size:12px;color:#a4b6cc}
+#layerBar small{font-size:12px;color:#d4bd99}
 #layerButtons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #layerButtons button{font:12px var(--mono);display:flex;align-items:center;gap:6px;min-height:29px;padding:5px 9px}
 #layerButtons strong{color:#ffc481;font:600 13px var(--mono);margin:0}
@@ -166,3 +166,21 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 
 .graphSummary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font:11px/1.45 var(--mono);color:#ffd598;padding:6px 16px;background:#150f07}
 #key .coactive{color:#ffe384}
+
+.agents #agentSummary{background:var(--glass);border-top-color:#95631e}
+#agentSummary strong{font-family:var(--mono);font-weight:500}
+#agentSummary #agentAction{font-family:inherit}
+#agentSummary #agentMatched,#agentSummary #agentUsed{color:var(--sun)}
+#views{border-radius:6px}
+#views a{border-radius:4px}
+#views a[aria-current]{color:#201203;background:linear-gradient(110deg,#ffcd69,#ffa62f);box-shadow:0 0 12px #ffbf4021}
+#flowKey span:nth-child(2):before{background:#89bcff}
+#flowKey span:nth-child(3):before{background:#63e7c2}
+#agentList .watching{color:#89bcff}
+#agentList .voting,#agentBody .voting,#agentHistory button.voting{color:#63e7c2}
+#council div:nth-child(2) label{color:#ffd999}
+#council div:nth-child(3) label{color:#ff9764}
+#map .sectionhead,#habitat .sectionhead{min-height:52px}
+
+#agentSummary #agentEarned,#council b,#council small{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){#agentSummary #agentCount{font-size:clamp(14px,4.6vw,20px)}}

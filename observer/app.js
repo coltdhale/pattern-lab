@@ -119,6 +119,10 @@ function showFarm(world){
     const phase=!plot.planted?'Empty':plot.lost?'Wilted':['Seed','Sprout','Shoot','Flower','Ripe'][plot.growth];
     card.classList.toggle('here',Number(site)===world.tile);
     card.append(make('label','Tile '+(Number(site)+1)),make('strong',phase),make('span','Moisture '+plot.moisture+' / 6'));
+    const meter=make('meter');
+    meter.max=6;meter.value=plot.moisture;
+    meter.setAttribute('aria-label','Tile '+(Number(site)+1)+' moisture');
+    card.append(meter);
     beds.append(card);
   }
   const last=farm.last;
@@ -181,6 +185,7 @@ function showSpecialists(summary, event){
     row.append(make('label',names[head]||head),
       make('b',record.baseline.toFixed(4)+' → '+record.combined.toFixed(4)),
       make('small',num(record.rated)+' forecasts · '+num(record.worse)+' worsened'));
+    if(record.weighted_gain!=null)row.append(make('small',' · Weighted error reduction '+record.weighted_gain.toFixed(4)));
     box.append(row);
   }
   const notes=[];
@@ -233,14 +238,41 @@ function showSpecialists(summary, event){
   }
   if(!table.children.length)table.append(make('small','Waiting for outcomes.'));
 }
+function learningWindow(d){
+  const m=d.learning,origin=d.lineage?.at(-1);
+  $('runWindow').hidden=!m;
+  if(!m)return;
+  const teachers=(origin?.teachers||[]).reduce((n,t)=>n+t.received,0);
+  const unified=origin?.observed_farm;
+  set('runSummary',(unified?'Unified KEV':'Learning window')+' · '+num(m.decisions)+
+      ' new decisions since #'+num(m.start)+(teachers?' · '+num(teachers)+' teaching records received':''));
+  const rows=$('runRows');rows.replaceChildren();
+  const card=(title,value,note)=>{
+    const row=make('div');row.append(make('label',title),make('b',value),make('small',note));rows.append(row);
+  };
+  const names={'delivery/underfoot':'Delivery · at item','delivery/near':'Delivery · same room',
+               'delivery/distant':'Delivery · cross-room',harvest:'Harvest'};
+  for(const [key,f] of Object.entries(m.families)){
+    const wins=f.recent.reduce((n,v)=>n+v,0);
+    card(names[key]||key,num(f.wins)+' / '+num(f.trials)+' successful',
+      'Last '+f.recent.length+' · '+wins+' won'+(f.criterion?' · 40/50 reached in '+num(f.criterion.moves)+' moves':''));
+  }
+  if(unified)card('Garden yield',num(m.produce)+' produce collected',
+    num(m.ripe_harvests)+' harvest actions in '+num(m.ripe_choices)+' choices with ripe crops');
+  card('Decision time',m.decisions?(m.observe_ms/m.decisions).toFixed(0)+' ms per observation':'Waiting for a decision',
+    num(m.replay_calls)+' replay calls · '+(m.replay_ms/1000).toFixed(1)+' s total');
+  set('runNote','Only outcomes since this window began appear here. Lifetime scores include earlier experience.'+
+    (m.unclassified?' '+num(m.unclassified)+' deliveries had no recorded starting distance.':''));
+}
 function update(){
   const d=data,n=d.network,c=d.count;
+  learningWindow(d);
   showSpecialists(d.specialists,d.recent.at(-1));
   const p=d.promotion||d.discovery;
   $('planner').hidden=!p;
   $('milestones').hidden=!d.discovery;
   if(d.discovery){
-    set('plannerMode',farmView?'Fresh start · Farm':'Fresh start · Main');
+    set('plannerMode',d.lineage?.at(-1)?.observed_farm?'Unified · Main + garden':farmView?'Fresh start · Farm':'Fresh start · Main');
     set('plannerHistory','Started with '+num(p.initial_definitions)+' learned definitions and '+num(p.initial_decisions)+' decisions. Milestones show playground steps.');
     set('plannerUse',num(p.explored)+' of '+num(p.opportunities)+' exploration suggestions matched KEV’s choice · '+
       num(p.agreements)+' of '+num(p.forecasts)+' completion forecasts matched.');
@@ -400,19 +432,19 @@ function chart(){
   let lo=Math.min(...values),hi=Math.max(...values);
   const delta=hi-lo||2;
   lo=Math.max(0,Math.floor(lo-.12*delta));hi=Math.ceil(hi+.12*delta);
-  c.font='11px monospace';c.textBaseline='middle';c.fillStyle='#8da0b8';
+  c.font='11px monospace';c.textBaseline='middle';c.fillStyle='#bfa587';
   const y=v=>14+(hi-v)/(hi-lo)*(h-30);
   for(let i=0;i<=3;i++){
     const v=Math.round(lo+(hi-lo)*i/3);
-    c.fillText(num(v),0,y(v));c.strokeStyle='#243243';c.beginPath();c.moveTo(53,y(v));c.lineTo(w,y(v));c.stroke();
+    c.fillText(num(v),0,y(v));c.strokeStyle='#2c1c0b';c.beginPath();c.moveTo(53,y(v));c.lineTo(w,y(v));c.stroke();
   }
   const t0=rows[0][0],t1=rows.at(-1)[0],x=r=>55+(w-61)*(r[0]-t0)/Math.max(1,t1-t0);
   c.beginPath();rows.forEach(r=>c.lineTo(x(r),y(r[metric])));
-  c.lineWidth=2;c.strokeStyle='#5ee6c2';c.stroke();c.lineWidth=1;
+  c.lineWidth=2;c.strokeStyle='#ffb534';c.stroke();c.lineWidth=1;
   c.lineTo(x(rows.at(-1)),h);c.lineTo(55,h);
   const wash=c.createLinearGradient(0,10,0,h);
-  wash.addColorStop(0,'#50dab13b');wash.addColorStop(1,'#50dab101');c.fillStyle=wash;c.fill();
-  c.fillStyle='#68eac4';c.beginPath();c.arc(x(rows.at(-1)),y(values.at(-1)),3.5,0,Math.PI*2);c.fill();
+  wash.addColorStop(0,'#ffb5343b');wash.addColorStop(1,'#ffb53401');c.fillStyle=wash;c.fill();
+  c.fillStyle='#ffb534';c.beginPath();c.arc(x(rows.at(-1)),y(values.at(-1)),3.5,0,Math.PI*2);c.fill();
   set('range',date(t0)===date(t1)?time(t0)+' – '+time(t1)+' UTC':date(t0)+' – '+date(t1));set('change',signed(values.at(-1)-values[0])+' total');
 }
 function arrange(){

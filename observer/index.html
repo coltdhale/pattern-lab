@@ -22,6 +22,11 @@
 <main class="shell">
   <div id="alert" hidden></div>
   <div class="line intro"><h1>Development <em>live</em></h1><a href="/returns/" class="resultsLink">Delivery tests →</a><a id="branch" hidden></a><a id="previousRun" class="resultsLink" hidden></a><a id="sharedLink" href="/shared/" hidden>Two learners →</a><span id="clock">—</span></div>
+  <details id="runWindow" hidden>
+    <summary id="runSummary"></summary>
+    <div id="runRows"></div>
+    <p id="runNote"></p>
+  </details>
   <section class="agentsOnly" id="agentSummary" aria-label="Current agent use">
     <div><label id="agentDecision">Current choice</label><strong id="agentAction">Waiting for KEV</strong><small id="agentEffect"></small></div>
     <div><label>Specialists</label><strong id="agentCount">—</strong><small id="agentEarned"></small></div>
@@ -37,7 +42,7 @@
   <div class="metrics">
     <section><label>Time awake</label><strong id="awake">—</strong><small id="born">Resident clock</small></section>
     <section><button id="sizeHelp" title="What counts toward network size?">Network size <span>?</span></button><strong id="size">—</strong><small id="net">Definitions since start</small></section>
-    <section><label>Dependencies</label><strong id="edges">—</strong><small id="depth">Recorded links</small></section>
+    <section><label>Visible links</label><strong id="edges">—</strong><small id="depth">Recorded links</small></section>
     <section><label>Decisions</label><strong id="decisions">—</strong><small id="since">Including classroom</small></section>
     <section><label>Learner database</label><strong id="storage">—</strong><small id="saved">Checkpoint pending</small></section>
   </div>
@@ -230,8 +235,8 @@
 <p>The same pattern can fire thousands of times and still count once. Definitions can disappear when they retire or lose support. Raw observations, unconfirmed suggestions, weights and repeated decisions are excluded. A larger network alone says little about how well KEV performs.</p>
 </dialog>
 <dialog id="guide"><div class="line"><h2>Inside the playground</h2><button id="closeGuide">Close</button></div>
-<p>You can see all 48 tiles. KEV gets its own position, light, local shapes, room name, nearby company, objects at its feet, inventory and available controls. Tap a tile to inspect it. The mint trail follows KEV’s recent moves.</p>
-<p>Gold doors are closed. Mint passages are open. KEV can move objects, trade and talk to two simulated residents. The residents follow simple routines. Day and night alternate every 90 seconds of awake time. At night KEV sees one tile away instead of two.</p>
+<p>You can see all 48 tiles. KEV gets its own position, light, local shapes, room name, nearby company, objects at its feet, inventory and available controls. Tap a tile to inspect it. The amber trail follows KEV’s recent moves.</p>
+<p>Gold doors are closed. Green passages are open. KEV can move objects, trade and talk to two simulated residents. The residents follow simple routines. Day and night alternate every 90 seconds of awake time. At night KEV sees one tile away instead of two.</p>
 <p>The book, target and wave tiles offer optional English, movement and timing practice. KEV can also wait or review past experience anywhere.</p>
 <p>When empty-handed near a resident, KEV can ask for a delivery request. He has 48 choices to trade the right object with that person. Other choices remain available. A wrong delivery or an expired request counts as a miss.</p>
 <p>In the Library KEV can also open downloaded books, turn pages, reread or look up a carried item. The reading count includes revisits. The English drill on the book tile is separate.</p>
@@ -242,7 +247,7 @@
 <p>KEV lives in a network-disabled container. A supervisor passes it observations and checks each proposed action. The separate viewer can only read telemetry. Holding the view leaves KEV running.</p>
 <p>Time awake accumulates while the resident is up. KEV can associate elapsed intervals with later outcomes. The pulse exercise gives it two identical signals separated by different delays. The prior estimate is a running average of earlier gaps.</p>
 <p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. The gold sheets group nearby graph nodes. The core holds supporting inputs. Outer bands show depths 1–2, 3–5 and 6 or more. Specialist filters use specialist depth. Lines bundle recorded dependencies. White rings identify the latest sample. White dots mark IDs reported active, including consulted specialists with zero weight. Bright links join dependencies reported together in one decision. The 2.82-second fade shows recency. Kev may truncate the activity sample and graph. The feed does not measure propagation order or delays. In Trace inputs, links show recorded dependencies and gray squares represent supporting inputs outside that count. Angles and rotation are display coordinates. Turn the globe by dragging, pan with Shift-drag and select a point on a shell to inspect its parents.</p>
-<p>All families shows every counted definition. Select a family to inspect just that group and its inputs. In Agents, select a specialist layer to show its definitions and their parents. The second number counts distinct specialists with a positive share in the most recent 36 displayed events. This records a forecast contribution, which may leave the action unchanged. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
+<p>All families shows the published graph. The supervisor can limit which specialists it sends. The totals include retained definitions beyond that view. Select a family to inspect just that group and its inputs. In Agents, select a specialist layer to show its definitions and their parents. The second number counts distinct specialists with a positive share in the most recent 36 displayed events. This records a forecast contribution, which may leave the action unchanged. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
 <p>Each room and pulse pair counts once. A lesson counts when KEV answers a question, including when it stays silent. Only exact matches score. Lesson tracking began after the first session. Recent rates use up to 100 scored trials.</p>
 </dialog>
 </body></html>

@@ -4,12 +4,12 @@
 const playView=(()=>{
   const el=id=>document.getElementById(id);
   const board=el('land'), g=board.getContext('2d');
-  const mint='#66f5d3', gold='#ffbd68', dark='#0a1624';
+  const mint='#ffb534', gold='#ffbd68', dark='#0c0804';
   const themes=[
-    ['#95e5b2','#183930','#1e443b','#326258'],
-    ['#ccb1fa','#2d2847','#3a3158','#584b77'],
-    ['#ffbc89','#3e2b31','#4e3435','#70524c'],
-    ['#90cbff','#1b324a','#223e59','#35587b']
+    ['#c5d99b','#1d1c0e','#292813','#54562d'],
+    ['#edbfa4','#201313','#341d17','#653927'],
+    ['#ffb65d','#281607','#412307','#804514'],
+    ['#ffe393','#221a09','#36290e','#785821']
   ];
   const names={read:'English book',practice:'Movement challenge',listen:'Pulse exercise'};
   let s,selected=null,frame,previousStep;
@@ -30,9 +30,9 @@ const playView=(()=>{
   function token(k,x,y,small){
     g.save();g.translate(x,y);if(small)g.scale(.68,.68);
     const white='#fff3d3';
-    g.shadowColor='#080d19';g.shadowBlur=5;g.shadowOffsetY=3;
+    g.shadowColor='#050301';g.shadowBlur=5;g.shadowOffsetY=3;
     if(names[k]){
-      box(-23,-22,46,44,10,'#0d1b2d','#8cb1da');g.shadowBlur=g.shadowOffsetY=0;
+      box(-23,-22,46,44,10,'#0c0804','#ffdb86');g.shadowBlur=g.shadowOffsetY=0;
       if(k==='read'){
         box(-15,-10,14,21,3,'#eadbff');box(1,-10,14,21,3,'#bda0ff');
         for(let i=-5;i<=5;i+=5)path([[-12,i],[-5,i]],'#7555a7',2)
@@ -66,14 +66,14 @@ const playView=(()=>{
     const kev=name==='KEV';
     g.save();g.translate(x,y);g.scale(scale,scale);
     g.shadowBlur=kev?18:8;g.shadowColor=accent;
-    box(-22,-17,44,28,10,kev?'#e9f4ff':accent);g.shadowBlur=0;
+    box(-22,-17,44,28,10,kev?'#fff1d6':accent);g.shadowBlur=0;
     box(-18,-13,36,19,7,dark);
     for(const i of [-1,1]){
       box(9*i-2,-9,5,10,2.5,accent);
-      box(8*i-4,14,8,8,3,'#a2b1ca')
+      box(8*i-4,14,8,8,3,'#d4bd99')
     }
-    path([[0,-17],[0,-24]],'#c0d9e4',3);dot(0,-25,4,accent);
-    box(-13,8,26,10,4,kev?'#b7d1ec':accent);box(-5,10,10,4,2,'#096477');
+    path([[0,-17],[0,-24]],'#efd8b3',3);dot(0,-25,4,accent);
+    box(-13,8,26,10,4,kev?'#d4bd99':accent);box(-5,10,10,4,2,'#096477');
     box(-23,21,46,18,6,dark);label(name,0,35,accent,15);
     g.restore()
   }
@@ -84,7 +84,7 @@ const playView=(()=>{
       box(x,y,385,252,15,shade,edge);
       label(name,x+14,y+23,ink,18,'left');
       const n=s.visited.filter(id=>zone(id)===i).length;
-      label(n+' / 12',x+370,y+22,'#c4cfde',15,'right');
+      label(n+' / 12',x+370,y+22,'#efd8b3',15,'right');
       for(let j=0;j<12;j++){
         const id=(i%2)*4+Math.floor(i/2)*24+j%4+Math.floor(j/4)*8;
         const [a,b]=center(id);
@@ -130,7 +130,7 @@ const playView=(()=>{
       }
       g.restore();
     }
-    if(!s.light)box(0,0,820,554,0,'#060a2a5e');
+    if(!s.light)box(0,0,820,554,0,'#0a07035e');
     for(let i=1;i<s.trail.length;i++){
       g.globalAlpha=.45*i/s.trail.length;
       path([center(s.trail[i-1]),center(s.trail[i])],mint,5)
@@ -146,7 +146,7 @@ const playView=(()=>{
       bot(a+(together?20:0),b-3,name,name==='Ada'?'#ffc275':'#d0a9ff',together?.66:.82)
     }
     const company=Object.values(s.inhabitants).some(a=>a.tile===s.tile);
-    box(x-44,y-33,88,66,9,'#4df2cb2b',mint);
+    box(x-44,y-33,88,66,9,'#ffb5342b',mint);
     bot(x-(company?17:0),y-6,'KEV',mint,company?.84:1)
   }
   function describe(){
