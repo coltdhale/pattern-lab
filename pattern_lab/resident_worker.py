@@ -8,9 +8,10 @@ import sqlite3
 import sys
 
 from .associations import Associations
-from .isolation import confine, encoded, receive, send, MAX_MEMORY, MAX_GRAPH
+from .isolation import confine, encoded, receive, send, MAX_MEMORY
 from .live import LiveEngine
-from .network_view import graph, stats
+from .live_arithmetic import freeze
+from .network_view import projection, stats
 from .self_direction import Direction, relations
 from .episodic import EpisodicMemory
 from .prerequisites import Prerequisites
@@ -18,7 +19,7 @@ from .expert_library import PACKET_BYTES
 from .checkpoint_pages import load_database, send_database
 
 
-def retire_receipts(db, keep=8192):
+def retire_receipts(db, keep=8192, *, open_task=None):
     """The resident has no late external ratings. Bound recall for continuous streams.
 
     Preserve the learned graph, utilities, skill counts and latest tick. The
@@ -47,6 +48,8 @@ def retire_receipts(db, keep=8192):
             WHERE id<=? AND parent IS NULL ORDER BY id DESC LIMIT 1""", first).fetchone()
         if boundary is None or first[0]-boundary[0] > 1024:
             boundary = first
+        if open_task is not None:
+            boundary = (min(boundary[0], open_task),)
         db.execute('UPDATE live_decisions SET parent=NULL WHERE id>=? AND parent<?',
                    (boundary[0], boundary[0]))
         for table, key in [('live_skill_votes','endpoint'), ('live_skill_votes','start'),
@@ -168,7 +171,7 @@ class Student:
                                  background_credit=False, clock=lambda: self.stamp, mixture=mixture)
         self.engine.defer_sensory_checkpoint = True
         self.db = db
-        self.graph_bytes = 0
+        self.active = []
         self.database_bytes = stats(self.engine)['bytes']
         self.engine.sensory.elastic = True
         controller = 'delayed' if variant == 'delayed-relational' else variant
@@ -196,6 +199,33 @@ class Student:
         self.last = None
         self.open_task = None
         self.start = db.execute('SELECT coalesce(max(id),0) FROM live_decisions').fetchone()[0]
+        # A playground episode may span several checkpoints and unrelated
+        # streams. Keep the last issued forecasts and parent pointer together.
+        db.execute('CREATE TABLE IF NOT EXISTS resident_focus (id INTEGER PRIMARY KEY, body TEXT)')
+        saved = db.execute('SELECT body FROM resident_focus WHERE id=1').fetchone()
+        if saved:
+            focus = json.loads(saved[0])
+            if focus['episode'] and self.episodic:
+                self.episode_previous['playground'] = focus['episode']
+            prior = focus['frame']
+            if prior:
+                prior['transforms'] = [(channel, op, freeze(left), freeze(right), value, gain)
+                                       for channel, op, left, right, value, gain in prior['transforms']]
+                prior['sensors'] = tuple(prior['sensors'])
+                self.engine.pathways.recent['playground'] = prior
+                self.open_task = focus['task']
+                if self.open_task is not None:
+                    self.start = min(self.start, self.open_task - 1)
+
+    def save_focus(self):
+        prior = self.engine.pathways.recent.get('playground')
+        # Exclude transient Firing objects, text proposals and routing scratch.
+        fields = ('nodes', 'guesses', 'baseline', 'resources', 'memory', 'forecast', 'score',
+                  'sensors', 'domain', 'action', 'expected_effect', 'strategy', 'goal', 'decision',
+                  'transforms', 'routes', 'bound_actions')
+        frame = {k: prior[k] for k in fields if k in prior} if prior else None
+        focus = dict(frame=frame, task=self.open_task, episode=self.episode_previous.get('playground'))
+        self.db.execute('INSERT OR REPLACE INTO resident_focus VALUES (1,?)', (json.dumps(focus),))
 
     async def decide(self, inputs, stamp):
         self.stamp = stamp
@@ -242,8 +272,7 @@ class Student:
             cues = additions[:min(48, room)]
             cues.extend(route_features[:room-len(cues)])
             inputs = dict(inputs, symbols=list(inputs['symbols']) + cues)
-        self.engine.sensory.can_expand = (self.graph_bytes < MAX_GRAPH * .75 and
-                                          self.database_bytes < MAX_MEMORY * .75)
+        self.engine.sensory.can_expand = self.database_bytes < MAX_MEMORY * .75
         experts = self.engine.pathways.experts
         if experts:
             experts.can_expand = self.engine.sensory.can_expand
@@ -272,6 +301,8 @@ class Student:
                     rule=evidence.get('rule') if isinstance(evidence, dict) else None,
                     active=active[:100], resources=d['resources'], memory=len(d['memory']['ages']),
                     skill=d['skill'], count=stats(self.engine))
+        if d.get('intention'):
+            result['intention'] = d['intention']
         if experts:
             sample = {}
             fired = []
@@ -322,7 +353,16 @@ class Student:
                     trace.update(self.explorer.completion_proposal)
                 trace['masked'] = self.mask_route
                 trace['followed'] = trace['first'] == d['action']
+                # Full bindings and forecast sequences stay in the private
+                # plan. Keep the public route receipt bounded.
+                for key in ('effects','condition','relations','bindings','final_action','prerequisite'):
+                    trace.pop(key, None)
                 result['route'] = trace
+        # Trim only optional display samples, never decisions or training data.
+        for key in ('active','recall','signal_forecasts'):
+            while result.get(key) and len(encoded(result)) > 32768:
+                result[key] = result[key][:len(result[key])//2]
+        self.active = result['active']
         return result
 
     async def rate(self, reward, done, success):
@@ -342,6 +382,8 @@ class Student:
         nodes.extend([n for n in frame['nodes'] if n.startswith('pair/')][:8])
         forecast = self.explorer.observe(effect, nodes)
         action = frame['decision']['action']
+        with self.db:
+            self.engine.decisions.intentions.effect(self.last[1], effect)
         encounters = 0
         if effect is not None:
             with self.db:
@@ -378,6 +420,7 @@ class Student:
                 self.direction.save()
             self.engine.sensory.checkpoint()
             self.engine.text_stream.save(self.db)
+            self.save_focus()
             self.db.execute('INSERT OR REPLACE INTO resident_state VALUES (1,?,?)',
                             (json.dumps(self.engine.decisions.rng.getstate()), self.engine.pathways.cursor))
             # Only completed trajectories are compacted. The supervisor keeps
@@ -389,7 +432,7 @@ class Student:
                 WHERE id>? AND id<=?''', (self.start, end))
             self.start = end
             self.db.execute('DELETE FROM live_events WHERE id < (SELECT max(id)-256 FROM live_events)')
-            retire_receipts(self.db)
+            retire_receipts(self.db, open_task=self.open_task)
             if self.engine.pathways.experts:
                 self.engine.pathways.experts.returns.retire()
         self.compact()
@@ -476,6 +519,7 @@ async def run():
                 result = dict(created=created)
                 if msg.get('summary'):
                     result['summary'] = experts.status()
+                    result['summary']['intentions'] = engine.decisions.intentions.summary()
             case 'specialists' if experts:
                 result = dict(summary=experts.status(), latest=experts.events(),
                               records=experts.catalogue(msg.get('after', 0), limit=16))
@@ -491,8 +535,7 @@ async def run():
                 with db:
                     result = experts.enable(msg['ident'], msg['enabled'])
             case 'graph':
-                payload = encoded(graph(engine, compact=msg.get('compact', False)))
-                student.graph_bytes = len(payload)
+                payload = projection(engine, msg.get('compact', False), student.active)
                 send(sink, payload)
                 continue
             case 'save':

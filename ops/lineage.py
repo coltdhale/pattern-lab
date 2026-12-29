@@ -114,14 +114,44 @@ def verify(name):
     return manifest
 
 
-def fork(name, branch, variant=None):
+def stage_teachers(stack, command, teacher):
+    teachers = []
+    for i, entry in enumerate(teacher):
+        source_name, _, choice = entry.partition(':')
+        label(source_name)
+        if choice and (not choice.isdecimal() or not 0 < int(choice) < 2**63):
+            raise ValueError('Use a checkpoint name and optional numeric specialist ID')
+        manifest_source = verify(source_name)
+        directory = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=VAULT)))
+        staged = directory/'teacher.kev'
+        shutil.copyfile(VAULT/source_name/'current.kev', staged)
+        staged.chmod(0o444)
+        command += ['-v',str(staged)+f':/teachers/{i}.kev:ro']
+        teachers.append(json.dumps(dict(name=source_name, ident=int(choice) if choice else None,
+                                       digest=manifest_source['sha256']['current.kev'])))
+    return teachers
+
+
+def fork(name, branch, variant=None, farm_world=False, teacher=(), teaching='both', skills=16):
     manifest = verify(name)
+    if len(teacher)>16 or not 1<=skills<=128:
+        raise ValueError('Use up to 16 teachers and 1 to 128 roots per teacher')
     project = 'kev-' + label(branch)
     compose('build','resident',project=project)
-    with (VAULT/name/'current.kev').open('rb') as f:
-        compose('run','--rm','-T','--no-deps','resident','fork','--parent',name,
-                '--digest',manifest['sha256']['current.kev'],*(['--variant',variant] if variant else []),
-                project=project,stdin=f)
+    with ExitStack() as stack:
+        source = stack.enter_context((VAULT/name/'current.kev').open('rb'))
+        command = ['run','--rm','-T','--no-deps']
+        teachers = stage_teachers(stack, command, teacher)
+        command += ['resident','fork','--parent',name,'--digest',manifest['sha256']['current.kev']]
+        if variant:
+            command += ['--variant',variant]
+        if farm_world:
+            command.append('--farm-world')
+        if teachers:
+            command += ['--teaching',teaching,'--skills',str(skills)]
+            for record in teachers:
+                command += ['--teacher',record]
+        compose(*command, project=project, stdin=source)
     print('Created', project, 'without starting it.')
 
 
@@ -197,20 +227,7 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
         command = offline_container() + ['-v',str(ROOT/'ops'/'trial.py')+':/app/trial.py:ro']
         # Only immutable copies of the selected snapshots enter a disposable
         # container. Each source is opened by a separate confined worker.
-        teachers = []
-        for i, entry in enumerate(teacher):
-            source_name, _, choice = entry.partition(':')
-            label(source_name)
-            if choice and (not choice.isdecimal() or not 0 < int(choice) < 2**63):
-                raise ValueError('Use a checkpoint name and optional numeric specialist ID')
-            manifest_source = verify(source_name)
-            directory = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=VAULT)))
-            staged = directory/'teacher.kev'
-            shutil.copyfile(VAULT/source_name/'current.kev', staged)
-            staged.chmod(0o444)
-            command += ['-v',str(staged)+f':/teachers/{i}.kev:ro']
-            teachers.append(json.dumps(dict(name=source_name, ident=int(choice) if choice else None,
-                                           digest=manifest_source['sha256']['current.kev'])))
+        teachers = stage_teachers(stack, command, teacher)
         if mixture:
             command += ['-e', 'KEV_MIXTURE=' + mixture]
         if omit:
@@ -393,6 +410,9 @@ def main():
     save.add_argument('name',type=label)
     save.add_argument('--project',type=label)
     commands.add_parser('verify').add_argument('name',type=label)
+    comparison = commands.add_parser('compare')
+    comparison.add_argument('reference',type=label)
+    comparison.add_argument('candidate',type=label)
     catalogue = commands.add_parser('specialists')
     catalogue.add_argument('name',type=label)
     catalogue.add_argument('--id', type=int, dest='ident')
@@ -402,6 +422,10 @@ def main():
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
     branch.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
+    branch.add_argument('--farm-world', action='store_true', help='Add observed farm physics to a main learner')
+    branch.add_argument('--teacher', action='append', default=[], metavar='CHECKPOINT[:ID]')
+    branch.add_argument('--teaching', choices=['skill','lesson','both'], default='both')
+    branch.add_argument('--skills', type=int, default=16)
     run = commands.add_parser('trial')
     run.add_argument('name',type=label)
     run.add_argument('--mixture', choices=['off','shadow','active'])
@@ -439,14 +463,24 @@ def main():
     shared.add_argument('--pace', type=float, default=0, help='Seconds between shared world steps')
     shared.add_argument('--messages', choices=['intact','silent'], default='intact')
     args = parser.parse_args()
-    if args.op == 'specialists':
+    if args.op == 'compare':
+        from pattern_lab.development_metrics import compare
+        rows = []
+        for name in (args.reference,args.candidate):
+            verify(name)
+            row = inspect(VAULT/name/'current.kev').get('learning')
+            if not row:
+                raise ValueError('No prospective metrics for '+name)
+            rows.append(row)
+        print(json.dumps(compare(*rows),indent=2))
+    elif args.op == 'specialists':
         specialists(args.name, args.image, args.ident, args.after)
     elif args.op == 'shared-trial':
         shared_trial(args.first, args.second, args.steps, args.image, args.save_as, args.resume, args.feed, args.pace, args.messages)
     elif args.op == 'trial':
         trial(**{key:value for key, value in vars(args).items() if key != 'op'})
     elif args.op == 'fork':
-        fork(args.name, args.branch, args.variant)
+        fork(args.name, args.branch, args.variant, args.farm_world, args.teacher, args.teaching, args.skills)
     else:
         print(json.dumps(capture(args.name,args.project) if args.op=='capture'
                          else verify(args.name),indent=2))

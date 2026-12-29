@@ -424,7 +424,7 @@ class LiveWorld:
             candidate = scores[intention['action']]
             best_utility = max(row['utility'] for row in scores.values())
             if candidate['utility'] >= best_utility - .5:
-                confidence = max(0., min(1., intention['estimate']))
+                confidence = max(0., min(1., intention['confidence']))
                 support = max(0, intention['support'])
                 bonus = .25 * confidence * support / (1 + support)
                 if intention['continued']:

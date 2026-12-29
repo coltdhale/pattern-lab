@@ -8,6 +8,7 @@ from collections import Counter
 import json
 import math
 
+from .belief_transfer import Sharing
 from .expert_library import dump
 from .live_features import identity
 
@@ -45,14 +46,6 @@ class Beliefs:
             CREATE TABLE IF NOT EXISTS belief_outcomes (
                 state INTEGER, action TEXT, n INTEGER, total REAL, stopped INTEGER,
                 squared REAL, PRIMARY KEY(state,action));
-            CREATE TABLE IF NOT EXISTS belief_shared_outcomes (
-                scope TEXT, observation TEXT, action TEXT, n INTEGER, total REAL,
-                PRIMARY KEY(scope,observation,action));
-            CREATE TABLE IF NOT EXISTS belief_cue_outcomes (
-                scope TEXT, cue TEXT, action TEXT, n INTEGER, total REAL,
-                PRIMARY KEY(scope,cue,action));
-            CREATE TABLE IF NOT EXISTS belief_sharing (
-                scope TEXT PRIMARY KEY, comparisons INTEGER, gain REAL);
             CREATE TABLE IF NOT EXISTS belief_accounts (
                 state INTEGER, action TEXT, result REAL, source TEXT, n INTEGER,
                 first INTEGER, last INTEGER, PRIMARY KEY(state,action,result,source));
@@ -63,21 +56,15 @@ class Beliefs:
                 PRIMARY KEY(scope,context,action));
         """)
 
+        self.sharing = Sharing(db)
+
     def transition(self, state, action, width):
-        """Return next state, probability and duration. Unseen mass stays open."""
         if state == UNKNOWN:
             return [], 1.
-        rows = self.db.execute("""SELECT target,n,seconds,timed FROM belief_edges
-            WHERE state=? AND action=? ORDER BY n DESC,target LIMIT ?""", (state, action, width)).fetchall()
-        observed, = self.db.execute('SELECT coalesce(sum(n),0) FROM belief_edges WHERE state=? AND action=?',
-                                    (state, action)).fetchone()
-        end = self.db.execute('SELECT stopped FROM belief_outcomes WHERE state=? AND action=?',
-                              (state, action)).fetchone()
-        count = observed + 1 + (end[0] if end else 0)
-        records = [(str(z), n/count, seconds/timed if timed else None) for z,n,seconds,timed in rows]
-        # Terminal mass has zero continuation value. Omitted successors join
-        # the unknown branch, keeping the bounded search conservative.
-        return records, (1 + observed - sum(r[1] for r in rows)) / count
+        return self.sharing.transition(state, action, width)
+
+    def signals(self, state):
+        return self.sharing.signals(int(state))
 
     def features(self, state):
         if state == UNKNOWN:
@@ -102,6 +89,7 @@ class Beliefs:
         return list(dict.fromkeys(found))[:width]
 
     def observe(self, frame, scope, previous, working, item, menu, effort):
+        self.sharing.clear()
         width = max(2, effort['budget']['recall'])
         # Current sensory features alone form the emission. Missing-channel
         # memory distinguishes hidden contexts with identical observations.
@@ -111,6 +99,8 @@ class Beliefs:
         known = self.db.execute('SELECT id FROM belief_states WHERE scope=? AND signature=?',
                                 (scope,signature)).fetchone()
         old = (previous or {}).get('belief') if (previous or {}).get('scope') == scope else None
+        if item.get('reset_context'):
+            old = None
         proposals = Counter()
         if old:
             for key, probability in old['posterior'].items():
@@ -138,6 +128,9 @@ class Beliefs:
             if key == UNKNOWN:
                 continue
             saved, _, emitted = self.features(key)
+            # Compare the actual selected signals. The full trace contains
+            # inferred associates and cannot establish a sensory match.
+            saved = self.signals(key) or saved
             shared = len(observed.intersection(saved))
             # Smoothed empirical emission with an overlap kernel for partial
             # observations. All the correlated terms enter one likelihood.
@@ -168,6 +161,10 @@ class Beliefs:
         timing = item.get('timing') or {}
         gap = timing.get('gap')
         if old:
+            checks = old.get('transition_checks', ())
+            if checks:
+                self.sharing.learn(scope, previous['action'], 'transition',
+                    ((base, options, float(cue in observed)) for cue, base, options in checks))
             self.db.execute("""INSERT INTO belief_edges VALUES (?,?,?,1,?,?)
                 ON CONFLICT(state,action,target) DO UPDATE SET n=n+1,seconds=seconds+excluded.seconds,
                 timed=timed+excluded.timed""", (old['state'],previous['action'],state,gap or 0.,int(gap is not None)))
@@ -177,7 +174,10 @@ class Beliefs:
                 for outcome, probability in forecast.items():
                     hit = observation == outcome if outcome != UNKNOWN else observation not in forecast
                     self.effort.calibrate('observation', probability, hit)
-        return dict(state=state, prior=prior, posterior=posterior, entropy=uncertainty(posterior),
+        # The new edge becomes available for this decision after scoring
+        # the preceding forecast. Rollouts use a fresh read-only cache.
+        self.sharing.clear()
+        return dict(state=state, signals=terms, prior=prior, posterior=posterior, entropy=uncertainty(posterior),
                     unknown=posterior.get(UNKNOWN, 0.), observation=observation,
                     surprised=rejected, context=identity([scope,sorted(k for k in posterior if k != UNKNOWN)]),
                     duration=timing.get('expected'), previous=old and old.get('pending_inquiry'))
@@ -185,67 +185,30 @@ class Beliefs:
     def values(self, key):
         if key == UNKNOWN:
             return {}
-        state = self.db.execute('SELECT scope,observation FROM belief_states WHERE id=?',
-                                (key,)).fetchone()
-        if not state:
-            return {}
-        scope, observation = state
-        shared = self.shared(scope, observation, self.features(str(key))[0])
-        local = {a: (n,total) for a,n,total in self.db.execute(
-            'SELECT action,n,total FROM belief_outcomes WHERE state=?', (key,))}
-        learning = self.db.execute('SELECT comparisons,gain FROM belief_sharing WHERE scope=?',
-                                   (scope,)).fetchone()
-        strength = max(0., min(4., 2. + 4 * learning[1])) if learning and learning[0] >= 4 else 2.
-        result = {}
-        for action in local.keys() | shared.keys():
-            n, total = local.get(action, (0, 0.))
-            shared_n, shared_total = shared.get(action, (0, 0.))
-            # The shared estimate is a prior. A frequently visited exact
-            # state can override it, and unrelated observations never mix.
-            weight = strength * shared_n / (1 + shared_n)
-            prior = shared_total / shared_n if shared_n else 0.
-            result[action] = (total + weight * prior) / (n + weight) if n + weight else 0.
-        return result
+        estimates = self.sharing.rewards(key)
+        return {action: forecast[1] for action, forecast in estimates.items()}
 
-    def shared(self, scope, observation, cues):
-        exact = {a: (n, total) for a,n,total in self.db.execute(
-            'SELECT action,n,total FROM belief_shared_outcomes WHERE scope=? AND observation=?',
-            (scope, observation))}
-        nominated = {}
-        for cue in cues[:16]:
-            for action, n, total in self.db.execute(
-                    'SELECT action,n,total FROM belief_cue_outcomes WHERE scope=? AND cue=?',
-                    (scope, cue)):
-                # One correlated cue contributes at most one prior.
-                if action not in exact and n >= 3 and n > nominated.get(action, (0, 0.))[0]:
-                    nominated[action] = (n, total)
-        exact.update(nominated)
-        return exact
+    def issue(self, situation, action):
+        """Attach transition checks to the stream and reward checks to the decision."""
+        guesses = self.sharing.issue(situation['state'], action)
+        situation['transition_checks'] = guesses['transition']
+        return guesses['reward']
+
+    def summary(self):
+        result = self.sharing.summary()
+        trials, changes = self.db.execute("""SELECT coalesce(sum(samples),0),coalesce(sum(change),0)
+            FROM belief_inquiries""").fetchone()
+        result['inquiry'] = dict(graded=trials, changed=changes)
+        return result
 
     def rate(self, situation, decision, action, reward, terminal, source):
         z = situation['state']
-        context = self.db.execute('SELECT scope,observation FROM belief_states WHERE id=?',
-                                  (z,)).fetchone()
-        if context:
-            scope, observation = context
-            cues = self.features(str(z))[0]
-            local = self.db.execute('SELECT n,total FROM belief_outcomes WHERE state=? AND action=?',
-                                    (z, action)).fetchone()
-            shared = self.shared(scope, observation, cues).get(action)
-            if local and shared:
-                ordinary = local[1] / local[0]
-                borrowed = (local[1] + 2 * shared[1] / shared[0]) / (local[0] + 2)
-                gain = (ordinary - reward)**2 - (borrowed - reward)**2
-                self.db.execute("""INSERT INTO belief_sharing VALUES (?,1,?)
-                    ON CONFLICT(scope) DO UPDATE SET comparisons=comparisons+1,
-                    gain=.9*gain+.1*excluded.gain""", (scope, .1 * gain))
-            self.db.execute("""INSERT INTO belief_shared_outcomes VALUES (?,?,?,1,?)
-                ON CONFLICT(scope,observation,action) DO UPDATE SET
-                n=n+1,total=total+excluded.total""", (*context, action, reward))
-            self.db.executemany("""INSERT INTO belief_cue_outcomes VALUES (?,?,?,1,?)
-                ON CONFLICT(scope,cue,action) DO UPDATE SET
-                n=n+1,total=total+excluded.total""",
-                ((context[0], cue, action, reward) for cue in dict.fromkeys(cues[:16])))
+        frozen = situation.get('sharing')
+        if frozen:
+            scope, = self.db.execute('SELECT scope FROM belief_states WHERE id=?', (z,)).fetchone()
+            base, _, options = frozen
+            self.sharing.learn(scope, action, 'reward', [(base, options, reward)])
+        self.sharing.clear()
         self.db.execute("""INSERT INTO belief_outcomes VALUES (?,?,1,?,?,?)
             ON CONFLICT(state,action) DO UPDATE SET n=n+1,total=total+excluded.total,
             stopped=stopped+excluded.stopped,squared=squared+excluded.squared""",

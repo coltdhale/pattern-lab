@@ -1,6 +1,6 @@
 """Offline developmental session. No HTTP, tools or command interpretation here."""
 import argparse
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import fcntl
 import json
 import math
@@ -20,7 +20,7 @@ from .isolation import (encoded, send, receive, read_length, send_length, MAX_ME
 from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
-from . import farm
+from . import farm, development_metrics
 from .expert_library import HEADS, PACKET_BYTES
 
 HOME = Path('/data')
@@ -108,11 +108,24 @@ def check_specialist_activity(result, menu):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    optional = {'anticipation','opportunity','mixture','reasoning','routing_trial','signal_forecasts'}
+    optional = {'anticipation','opportunity','intention','mixture','reasoning','routing_trial','signal_forecasts'}
     if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'routing_trial' in result or 'signal_forecasts' in result:
         check_specialist_activity(result,menu)
+    if 'intention' in result:
+        plan = result['intention']
+        counts = ('remaining','age','alternatives','depth')
+        if (not isinstance(plan,dict) or not menu
+                or set(plan) != {'action','followed','status','option','confidence','progress','bonus',*counts}
+                or plan['action'] not in menu or type(plan['followed']) is not bool
+                or plan['followed'] != (plan['action']==result['action'])
+                or plan['status'] not in ('started','continued','replanned','resumed','interrupted')
+                or plan['option'] is not None and (type(plan['option']) is not int or plan['option']<1)
+                or plan['progress'] is not None and type(plan['progress']) is not bool
+                or any(type(plan[k]) is not int or plan[k]<0 for k in counts)
+                or any(type(plan[k]) not in (int,float) or not 0<=plan[k]<=1 for k in ('confidence','bonus'))):
+            raise ValueError('Invalid intention')
     if 'reasoning' in result:
         reasoning = result['reasoning']
         fields = {'state','entropy','unknown','surprised','accounts','leaders','horizon','budget',
@@ -310,12 +323,38 @@ class ParentImage:
 
     def save_to(self, sink):
         size = transfer_image(self, sink)
-        if self.stream.read(1) or self.hash.hexdigest() != self.expected:
-            raise ValueError('Invalid parent digest')
+        self.finish()
         return size
 
+    def finish(self):
+        if self.stream.read(1) or self.hash.hexdigest() != self.expected:
+            raise ValueError('Invalid parent digest')
 
-def fork(source, parent, digest, variant=None):
+
+def collect_teachers(teachers, method, skills):
+    if len(teachers)>16 or not 1<=skills<=128:
+        raise ValueError('Invalid teaching budget')
+    packets = []
+    for index, teacher in enumerate(teachers):
+        if (set(teacher) != {'name','digest','ident'} or
+                not re.fullmatch('[a-z0-9][a-z0-9-]{0,39}',teacher['name']) or
+                not re.fullmatch('[a-f0-9]{64}',teacher['digest']) or
+                teacher['ident'] is not None and not 0 < teacher['ident'] < 2**63):
+            raise ValueError('Invalid teacher')
+        with Path(f'/teachers/{index}.kev').open('rb') as source:
+            image = ParentImage(source, teacher['digest'])
+            state = read_metadata(image)
+            with closing(Worker(image, state.get('variant','reference'),
+                                discover='discovery' in state, mixture='shadow')) as donor:
+                image.finish()
+                packet = donor.call('teach', ident=teacher['ident'], method=method, limit=skills)
+                if not packet.get('records'):
+                    raise ValueError('No portable skills from ' + teacher['name'])
+                packets.append((teacher,packet))
+    return packets
+
+
+def fork(source, parent, digest, variant=None, farm_world=False, teachers=(), teaching='both', skills=16):
     if any(p.name != 'owner' for p in HOME.iterdir()):
         raise FileExistsError('A fork needs an empty lifetime volume')
     if not parent or not re.fullmatch('[a-z0-9][a-z0-9-]{0,39}', parent):
@@ -328,9 +367,34 @@ def fork(source, parent, digest, variant=None):
         if variant not in ('context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld') or state.get('variant',variant) != variant:
             raise ValueError('Start each experiment from the same unmodified parent')
         state['variant'] = variant
+    if farm_world:
+        if state.get('variant') != 'relational' or state.get('with_farm'):
+            raise ValueError('An observed farm requires a main relational parent')
+        world = state['playground']
+        farm.install(world, state['active'] - world['epoch'])
+        world['farm']['observed_only'] = True
+        state['with_farm'] = True
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
     state.setdefault('lineage', []).append(entry)
-    checkpoint(state, image)
+    # A fork begins its own prospective measurement window. Historical
+    # scores and the parent's archived window remain available separately.
+    state.pop('learning', None)
+    if farm_world or teachers:
+        state.setdefault('mixture_mode','active')
+        state.pop('specialists', None)
+        entry['observed_farm'] = farm_world
+    if teachers:
+        packets = collect_teachers(teachers, teaching, skills)
+        entry['teachers'] = []
+        with closing(Worker(image, state.get('variant','reference'),
+                            discover='discovery' in state, mixture='shadow')) as recipient:
+            image.finish()
+            for teacher, packet in packets:
+                result = recipient.call('learn', packet=packet, origin=teacher['digest'])
+                entry['teachers'].append(dict(teacher, method=teaching, **result))
+            checkpoint(state, recipient)
+    else:
+        checkpoint(state, image)
     journal(dict(topic='Fork', **entry))
 
 
@@ -375,11 +439,16 @@ class Residence:
     def refresh_graph(self):
         graph = self.worker.call('graph', compact=True)
         keys = {k for k, n in graph['nodes'].items() if n['kind'] != 'Input'}
-        if len(keys) != graph['total']:
+        if len(keys) != graph.get('visible', graph['total']):
             raise ValueError('Network projection does not match its count')
         if self.known is not None:
-            self.state['created'] += len(keys - self.known)
-            self.state['removed'] += len(self.known - keys)
+            if 'visible' in graph or 'visible' in self.network:
+                delta = graph['total'] - self.network['total']
+                self.state['created'] += max(0, delta)
+                self.state['removed'] += max(0, -delta)
+            else:
+                self.state['created'] += len(keys - self.known)
+                self.state['removed'] += len(self.known - keys)
         self.known = keys
         self.network = {k:v for k,v in graph.items() if k != 'nodes'}
         if self.state['baseline'] is None:
@@ -405,7 +474,9 @@ class Residence:
         if delay > 0 and not self.stopping and self.state.get('mixture_mode') in ('active','shadow'):
             # One extra unit of quiet work within an existing wait. Never act
             # through this channel or advance the simulated world for a dream.
+            started = time.monotonic()
             self.worker.call('consolidate')
+            development_metrics.replay_cost(self.state, time.monotonic()-started)
         while not self.stopping and time.monotonic() < until:
             if self.worker.child.poll() is not None:
                 raise RuntimeError('Learner exited during rest')
@@ -415,7 +486,10 @@ class Residence:
         if self.speed > 1:
             self.pace_anchor = time.monotonic()
         stamp = [self.active(), time.time()]
+        development_metrics.meter(self.state)
+        started = time.monotonic()
         result = self.worker.call('observe', input=inputs, stamp=stamp)
+        latency = time.monotonic()-started
         action = check_decision(result, inputs.get('actions'))
         if 'reasoning' in result:
             # JSON consumers can reorder numeric-looking action keys.
@@ -460,10 +534,13 @@ class Residence:
                     if happened:
                         counters['first'].setdefault(key, self.state['playground']['steps'])
         if self.state.get('mixture_mode') in ('active','shadow'):
+            started = time.monotonic()
             idle = self.worker.call('consolidate', summary=True)
+            development_metrics.replay_cost(self.state, time.monotonic()-started)
             self.state['specialists'] = idle['summary']
             if idle['created']:
                 event['discovered_specialist'] = idle['created']
+        development_metrics.record(self.state, event, inputs, latency)
         self.report(event, inputs)
         return event
 
@@ -733,11 +810,15 @@ def main():
     parser.add_argument('--parent')
     parser.add_argument('--digest')
     parser.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
+    parser.add_argument('--farm-world', action='store_true')
+    parser.add_argument('--teacher', action='append', type=json.loads, default=[])
+    parser.add_argument('--teaching', choices=['skill','lesson','both'], default='both')
+    parser.add_argument('--skills', type=int, default=16)
     args = parser.parse_args()
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.command == 'fork':
-            fork(sys.stdin.buffer, args.parent, args.digest, args.variant)
+            fork(sys.stdin.buffer, args.parent, args.digest, args.variant, args.farm_world, args.teacher, args.teaching, args.skills)
         elif args.command == 'blank':
             blank(args.variant)
         elif args.command == 'seed':

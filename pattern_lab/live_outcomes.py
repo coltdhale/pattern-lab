@@ -61,7 +61,7 @@ class OutcomeCredit:
         return dict(local=local, shared=shared, role=role, prior=prior,
                     value=local['value'], support=local['weight'] + abs(prior))
 
-    def learn(self, scope, action, saved, outcome, tick):
+    def learn(self, scope, action, saved, outcome, tick, weight=1.):
         if not saved:
             return 0.
         for key, option, model in ((scope, action, saved['local']),
@@ -72,13 +72,13 @@ class OutcomeCredit:
             for feature, prediction in {'': model['base'], **model['predictions']}.items():
                 gain = base_loss - (prediction - outcome)**2
                 credit(self.db, 'live_outcome_credit', dict(scope=key, action=option, feature=feature),
-                       dict(total=outcome, weight=1, gain=gain), tick, decay=.995)
+                       dict(total=weight*outcome, weight=weight, gain=weight*gain), tick, decay=.995)
                 if feature and key == scope:
                     credit(self.db, 'live_attention_outcomes', dict(node=feature),
-                           dict(gain=gain, weight=1), tick, decay=.995)
+                           dict(gain=weight*gain, weight=weight), tick, decay=.995)
                     if feature.startswith('pair/'):
                         pair = int(feature.split('/')[1])
                         credit(self.db, 'pathway_outcomes', dict(id=pair),
-                               dict(gain=gain, weight=1), tick, decay=.995)
+                               dict(gain=weight*gain, weight=weight), tick, decay=.995)
                         self.memory.review(pair)
-        return (saved['local']['base'] - outcome)**2 - (saved['value'] - outcome)**2
+        return weight*((saved['local']['base'] - outcome)**2 - (saved['value'] - outcome)**2)

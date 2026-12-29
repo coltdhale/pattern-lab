@@ -329,6 +329,9 @@ class Episodes:
         improvement = 0.
         memory_gain, extended_gain = [], []
         self._clear_reflection(endpoint)
+        length, = self.db.execute("""SELECT coalesce(json_extract(evidence,'$.depth'),1)
+            FROM live_decisions WHERE id=?""",(endpoint,)).fetchone()
+        length = max(1,length)
         for index in range(limit):
             decision = cursor
             row = self.db.execute("""SELECT d.parent,d.scope,d.state,d.action,d.reward,d.evidence,
@@ -367,7 +370,18 @@ class Episodes:
                 previous = local if boundary is None else None
                 if previous is not None and previous < 0:
                     self.skills.undo_provisional(decision)
-                improvement += self._teach(scope, option, step, outcome, previous, clock)
+                # A long request is one terminal observation. Allocate its
+                # mass over actual parents, independent of page boundaries.
+                weight = 1.
+                if outcome:
+                    progress = self.db.execute('SELECT observed FROM intent_progress WHERE decision=?',
+                                               (decision,)).fetchone()
+                    # Do not punish a confirmed local transition as heavily
+                    # as an actual prediction failure on an unsuccessful path.
+                    factor = .5 if progress and progress[0] and outcome < 0 else 1.
+                    distance = max(0,length-(step.get('depth') or 1))
+                    weight = factor * (1-self.discount) * self.discount**distance / (1-self.discount**length)
+                improvement += self._teach(scope, option, step, outcome, previous, clock, weight)
                 if self.pathways.experts:
                     self.pathways.experts.observer.settle(decision, outcome)
             elif prior != value:
@@ -411,7 +425,7 @@ class Episodes:
             self.db.execute('DELETE FROM live_reflection WHERE decision_id=?', (previous[0],))
             self.db.execute('DELETE FROM live_alternatives WHERE origin=?', (previous[0],))
 
-    def _teach(self, scope, option, step, outcome, previous, clock):
+    def _teach(self, scope, option, step, outcome, previous, clock, weight=1.):
         """Teach completion exactly once, even when efficiency is revised later."""
         saved = step.get('memory')
         benefit = self.pathways.working_memory.learn(saved, option, outcome or 0, previous, clock)
@@ -427,7 +441,7 @@ class Episodes:
         if self.pathways.experts:
             self.pathways.experts.settle(step.get('mixture'), scope, 'completion', option, outcome)
         completion = step.get('completion')
-        improvement = self.pathways.outcomes.learn(scope, option, completion, outcome, clock)
+        improvement = self.pathways.outcomes.learn(scope, option, completion, outcome, clock, weight)
         if completion and completion['value'] * outcome <= 0:
             # An early move may have a predictable cost but a surprising outcome.
             features = list(completion['local']['predictions'])

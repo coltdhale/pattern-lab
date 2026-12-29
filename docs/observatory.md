@@ -2,7 +2,11 @@
 
 Open [the observatory on the host](http://127.0.0.1:8014/). It follows one learner over time. The viewer works without a login on the local port, so keep access private. Closing the page, selecting a graph node or pressing **Hold view** leaves KEV running. **Save view** downloads the visible session data and graph. The private learning database stays on the host.
 
-## Current residents
+## Single resident
+
+After [migration](brain-architecture.md), the main feed covers the whole lifetime including the garden. The total counts stored definitions. A smaller visible count means the graph shows a subset and its edges. The learning section of the live data tracks the prospective window from the fork.
+
+## Earlier paired installation
 
 Open [Main Agents](http://127.0.0.1:8014/#agents) or [Farm Agents](http://127.0.0.1:8014/farm/#agents). Both began at zero decisions with active routing. The new pair uses independent lifetime and telemetry volumes. **Previous run** shows the [earlier pair](fresh-start.md) after the specialist upgrade. The [evaluation](specialist-review.md) separates lifetime scores from gains since that upgrade.
 

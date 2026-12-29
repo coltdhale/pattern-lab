@@ -112,7 +112,7 @@ const globe=(()=>{
     points.sort((a,b)=>a.shell-b.shell);
     hovered=null;$('hover').hidden=true;
     set('scope',tracing&&!count&&!points.length?'No specialists consulted on this choice':
-        ((family||tracing?num(count)+' of ':'')+num(graph.total)+' dots · '+num(points.length-count)+
+        ((family||tracing||graph.visible!=null?num(count)+' of ':'')+num(graph.total)+' dots · '+num(points.length-count)+
         (points.length-count===1?' input':' inputs')+
         ' · '+(specialistsOnly?'Specialist':'Network')+' depth '+(count?maximum:0)));
     $('trace').setAttribute('aria-pressed',String(tracing));

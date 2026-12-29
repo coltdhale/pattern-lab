@@ -149,14 +149,14 @@ class Prerequisites:
                     return ident, fixed, changed
         return None
 
-    def path(self, stream, origin, target, menu, budget):
+    def path(self, stream, origin, target, menu, budget, *, predictions=False):
         """Use only observed directed transitions, rechecking each first action."""
-        queue = deque([(origin, [], 1.)])
+        queue = deque([(origin, [], 1., [])])
         visited = {origin}
         while queue and len(visited) <= budget:
-            point, actions, confidence = queue.popleft()
+            point, actions, confidence, expected = queue.popleft()
             if point == target:
-                return actions, confidence
+                return (actions, confidence, expected) if predictions else (actions, confidence)
             if len(actions) >= budget:
                 continue
             for action, outcomes in sorted(self.edges.get((stream, point), {}).items()):
@@ -174,7 +174,9 @@ class Prerequisites:
                     support *= probability
                     first.append(op)
                 visited.add(dest)
-                queue.append((dest, actions + first + [action], support))
+                changes = [['available', action]] if first else []
+                queue.append((dest, actions + first + [action], support,
+                              expected + changes + [['position', *dest]]))
         return None
 
     def sighting(self, stream, role, value, origin, reset=False):
@@ -235,11 +237,9 @@ class Prerequisites:
             value = (len(examples) - misses) / support
             if value <= 0:
                 continue
-            missing = []
+            missing, bindings = [], {}
             start = len(proposals)
             for a, b in common:
-                if a in frame and frame[a] == frame.get(b):
-                    continue
                 # Infer direction from persistence, not raw frequency. A
                 # transient sensory field may occur less often than its cue.
                 def volatility(role):
@@ -252,13 +252,17 @@ class Prerequisites:
                     source, dest = dest, source
                 if source not in frame:
                     break
+                bindings[source] = frame[source]
+                if frame[source] == frame.get(dest):
+                    continue
                 drift = volatility(dest)
                 missing.append((drift, dest, frame[source]))
             else:
                 evidence = examples[-1][0]
                 if not missing and terminal in menu:
                     proposals.append(dict(actions=[terminal], evidence=evidence, destination=origin,
-                                          terminal=evidence, value=value, support=support, stage='bound'))
+                                          terminal=evidence, value=value, support=support, stage='bound',
+                                          effects=[['terminal']], condition=['terminal']))
                 for drift, dest, required in sorted(missing):
                     transfers = [(n/self.totals[s,a], a, src) for (s,a,src,d),n in self.copies.items()
                                  if s == stream and d == dest and len(self.examples[s,a,src,d]) >= 2
@@ -271,20 +275,28 @@ class Prerequisites:
                             continue
                         proposals.append(dict(actions=[op], evidence=evidence, destination=origin,
                                               terminal=evidence, value=value*probability,
-                                              support=support, stage='transfer'))
+                                              support=support, stage='transfer',
+                                              effects=[['field', dest, required]],
+                                              condition=['field', dest, required]))
                         break
                     found = self.sighting(stream, role, required, origin, item.get('reset_context'))
                     if not found:
                         continue
                     ident, pos, at = found
-                    path = self.path(stream, origin, pos, menu, budget)
+                    path = self.path(stream, origin, pos, menu, budget, predictions=True)
                     if path:
-                        actions, reliability = path
+                        actions, reliability, effects = path
                         proposals.append(dict(actions=actions, evidence=ident, destination=pos,
                                               age=round(stamp-at, 4), terminal=evidence,
                                               value=value*probability*reliability,
+                                              effects=effects, condition=['position', *pos],
+                                              prerequisite=['field', role, required],
                                               support=support, stage='recall'))
                         break
+            for proposal in proposals[start:]:
+                # Describe the discovered role bindings, including ones which
+                # already hold. No task or object names enter the planner.
+                proposal.update(bindings=bindings, relations=common, final_action=terminal)
             if contrasts:
                 for proposal in proposals[start:]:
                     proposal['contrast'] = [i for i, _, _ in contrasts.values()]

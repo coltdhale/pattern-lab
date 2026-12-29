@@ -103,7 +103,7 @@ const agentView=(()=>{
     set('agentDecision',e?e.topic+' · Decision '+num(e.number):'Current choice');
     stamp('agentAction',e?.action?output(e):'Waiting for KEV');
     stamp('agentEffect',e?.detail||e?.input||'Waiting for an observation');
-    set('agentCount',num(agents.length));
+    set('agentCount',num(agents.length)+(graph.visible==null?'':' / '+num(graph.counts.Specialist||0)));
     globe.layers(agents);
     set('agentEarned',s?num(s.evaluated)+' evaluated · '+num(s.nested)+' nested':'No specialist data');
     set('agentMatched',num(paths.size));

@@ -2,6 +2,8 @@
 from collections import Counter
 import json
 
+from .isolation import encoded, MAX_GRAPH
+
 
 def graph(engine, *, compact=False):
     nodes = {}
@@ -68,19 +70,29 @@ def graph(engine, *, compact=False):
                f'{hits} successful outcomes · {misses} failures')
     if getattr(engine.pathways, 'experts', None):
         names = {}
-        questions = {i: (target, lag, round(bits, 5)) for i,target,lag,bits in
-                     engine.db.execute('SELECT expert,target,lag,bits FROM signal_models')}
+        restrict = ''
+        if compact:
+            restrict = """ WHERE k.id IN (SELECT id FROM expert_keys ORDER BY last DESC,id DESC LIMIT 2048)
+                        OR k.id IN (SELECT id FROM expert_keys ORDER BY id DESC LIMIT 256) """
         for i, key, head, action, terms, parents, visits, source, on, earned, depth_i, portable, \
-                last, priority, samples, started, learned, teachers in engine.db.execute("""
+                last, priority, samples, started, learned, teachers, target, lag, bits in engine.db.execute("""
                 SELECT k.id,k.signature,k.head,k.action,k.terms,k.parents,k.visits,k.source,k.enabled,
                        r.decision,k.depth,k.portable,k.last,k.priority,json_extract(m.body,'$.count'),
-                       k.started,t.decision,(SELECT count(*) FROM specialist_sources s WHERE s.expert=k.id)
+                       k.started,t.decision,(SELECT count(*) FROM specialist_sources s WHERE s.expert=k.id),q.target,q.lag,q.bits
                 FROM expert_keys k JOIN expert_models m ON m.id=k.id
+                LEFT JOIN signal_models q ON q.expert=k.id
                 LEFT JOIN expert_revisions t ON t.expert=k.id AND t.stage='teachable'
                 LEFT JOIN expert_revisions r
-                       ON r.expert=k.id AND r.stage='breakthrough' ORDER BY k.id"""):
+                       ON r.expert=k.id AND r.stage='breakthrough' """ + restrict + ' ORDER BY k.id'):
             names[key] = f'expert/{i}'
-            parts = [names[p] for p in json.loads(parents)]
+            parts = []
+            for parent in json.loads(parents):
+                if parent not in names:
+                    ident = engine.pathways.experts.lookup(parent)[0]
+                    names[parent] = f'expert/{ident}'
+                    nodes[names[parent]] = dict(kind='Input', label=names[parent], parents=[],
+                                                detail='Stored outside this projection')
+                parts.append(names[parent])
             parts.extend(t.removeprefix('sense/') for t in json.loads(terms)
                          if not t.startswith(('prior/', 'question/')))
             state = 'available' if on else 'unplugged'
@@ -96,19 +108,57 @@ def graph(engine, *, compact=False):
                 # observer/agents.js expands this tuple for the live view.
                 node['agent'] = [i,head,action[:48],on,depth_i,source,portable,visits,
                                  samples,last,earned,learned,teachers,started,round(priority,7),
-                                 node['depth'], *questions.get(i,())]
+                                 node['depth'], *([target,lag,round(bits,5)] if target is not None else [])]
                 del node['label'],node['detail'],node['depth']
                 continue
             node['agent'] = dict(id=i, head=head, enabled=bool(on), depth=depth_i,
                 origin=source, portable=bool(portable), visits=visits, trials=samples, priority=round(priority,7),
                 started=started, last=last, earned=earned, teachable=learned, teachers=teachers)
-            if i in questions:
-                target, lag, bits = questions[i]
+            if target is not None:
                 node['agent'].update(target=target,lag=lag,bits=bits)
-    # Count exactly the definitions that can be drawn, once per identifier.
     counts = Counter(n['kind'] for n in nodes.values() if n['kind'] != 'Input')
-    return dict(nodes=nodes, counts=counts, evaluated=evaluated, total=sum(counts.values()), capacity=engine.sensory.limits(),
-                edges=sum(len(v['parents']) for v in nodes.values()), depth=max(depth.values(), default=0))
+    visible = sum(counts.values())
+    if compact and getattr(engine.pathways, 'experts', None):
+        total, = engine.db.execute('SELECT count(*) FROM expert_keys').fetchone()
+        if total:
+            counts['Specialist'] = total
+    result = dict(nodes=nodes, counts=counts, evaluated=evaluated, total=sum(counts.values()),
+                  capacity=engine.sensory.limits(), edges=sum(len(v['parents']) for v in nodes.values()),
+                  depth=max(depth.values(), default=0))
+    if visible != result['total']:
+        result['visible'] = visible
+    return result
+
+
+def projection(engine, compact, active):
+    """A telemetry ceiling must never decide whether KEV can learn."""
+    result = graph(engine, compact=compact)
+    raw = encoded(result)
+    if len(raw) <= MAX_GRAPH-256:
+        return raw
+    nodes = result['nodes']
+    selected = {}
+    remaining = MAX_GRAPH-8192
+    # Keep references closed, including when a dependency chain is too big.
+    for key in (*active, *reversed(nodes)):
+        if key in selected or key not in nodes or nodes[key]['kind']=='Input':
+            continue
+        group, work, size = {}, [key], 0
+        while work and size<=remaining:
+            name = work.pop()
+            if name in group or name in selected:
+                continue
+            group[name] = nodes[name]
+            size += len(encoded({name:nodes[name]}))+1
+            work.extend(nodes[name]['parents'])
+        if size<=remaining:
+            selected.update(group)
+            remaining -= size
+        if remaining<512:
+            break
+    result.update(nodes=selected, visible=sum(v['kind']!='Input' for v in selected.values()),
+                  edges=sum(len(v['parents']) for v in selected.values()))
+    return encoded(result)
 
 
 def stats(engine):

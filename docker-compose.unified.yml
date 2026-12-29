@@ -1,0 +1,8 @@
+services:
+  observer:
+    volumes:
+      - unified_feed:/feed:ro
+volumes:
+  unified_feed:
+    external: true
+    name: kev-unified_telemetry

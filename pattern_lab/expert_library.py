@@ -3,6 +3,7 @@ import json
 import math
 
 from .expert_learning import new_model, predict
+from .expert_storage import Archive, unpack
 from .live_features import identity
 
 FORMAT = 'kev-specialists/1'
@@ -42,6 +43,7 @@ class Library:
                 terms TEXT, parents TEXT, anchor TEXT, depth INTEGER, enabled INTEGER DEFAULT 1,
                 priority REAL DEFAULT 0, last INTEGER DEFAULT 0, visits INTEGER DEFAULT 0,
                 source TEXT, portable INTEGER, started INTEGER);
+            CREATE INDEX IF NOT EXISTS expert_recent ON expert_keys(last,id);
             CREATE INDEX IF NOT EXISTS expert_match
                 ON expert_keys(head,action,anchor,enabled,priority DESC);
             CREATE INDEX IF NOT EXISTS expert_rotation
@@ -68,6 +70,7 @@ class Library:
             CREATE TABLE IF NOT EXISTS expert_activity (
                 id INTEGER PRIMARY KEY, decision INTEGER, expert INTEGER, event TEXT, detail TEXT);
         """)
+        self.archive = Archive(db)
 
     @staticmethod
     def signature(head, action, terms):
@@ -88,7 +91,8 @@ class Library:
                         (ident, stage, decision, score, dump(model)))
 
     def model(self, ident):
-        return json.loads(self.db.execute('SELECT body FROM expert_models WHERE id=?', (ident,)).fetchone()[0])
+        return unpack(self.db.execute("""SELECT coalesce(c.model,m.body) FROM expert_models m
+            LEFT JOIN expert_cold c ON c.expert=m.id WHERE m.id=?""", (ident,)).fetchone()[0])
 
     def create(self, head, action, terms, parents, anchor, *, examples=(), start=0,
                source='discovery', seed=None):
@@ -100,6 +104,8 @@ class Library:
             return existing[0]
         depth = 1
         portable = all(stable(t) and token(t) for t in terms) and token(action, 512)
+        if head=='signal':
+            portable = token(action,512) and all(token(t) and (stable(t) or t.startswith('question/')) for t in terms)
         for parent in parents:
             record = self.lookup(parent)
             if not record:
@@ -113,6 +119,7 @@ class Library:
              source, portable, start)).lastrowid
         model = new_model(seed)
         self.db.execute('INSERT INTO expert_models VALUES (?,?)', (ident, dump(model)))
+        self.archive.touch(ident, start)
         self.save_stage(ident, 'start', start, 0., model)
         for i, sample in enumerate(examples):
             self.db.execute('INSERT INTO expert_examples VALUES (?,?,?)', (ident, f'case/{i}', dump(sample)))
@@ -133,7 +140,7 @@ class Library:
         if row is None:
             raise KeyError('Unknown specialist')
         key, head, action, terms, parents, depth, enabled, priority, last, visits, source, portable, start = row
-        stages = {stage: dict(decision=d, score=s, model=json.loads(body)) for stage, d, s, body in
+        stages = {stage: dict(decision=d, score=s, model=unpack(body)) for stage, d, s, body in
                   self.db.execute('SELECT stage,decision,score,body FROM expert_revisions WHERE expert=?', (ident,))}
         examples = [json.loads(e) for e, in self.db.execute(
             'SELECT example FROM expert_examples WHERE expert=? ORDER BY role', (ident,))]
@@ -162,6 +169,15 @@ class Library:
                     continue
                 if not candidate['portable'] or not candidate['enabled']:
                     break
+                if candidate['head'] == 'signal':
+                    record = self.challenger.export(candidate, method)
+                    if not record:
+                        break
+                    group[key] = (candidate['id'], record)
+                    if len(group) + len(included) > 128:
+                        break
+                    stack.extend(self.lookup(parent)[0] for parent in candidate['parents'])
+                    continue
                 teachable = candidate['stages'].get('teachable', {}).get('model', candidate['current'])
                 model = candidate['stages'].get('best', {}).get('model', teachable)
                 if model['mean'] is None and not candidate['examples']:
@@ -205,6 +221,11 @@ class Library:
             expected.add('examples')
         ids, seen = [], {}
         for record in packet['records']:
+            if isinstance(record, dict) and record.get('head') == 'signal':
+                ident = self.challenger.import_question(record, method, expected, seen, origin)
+                seen[record['key']] = set(record['terms'])
+                ids.append(ident)
+                continue
             if not isinstance(record, dict) or set(record) != expected:
                 raise ValueError('Invalid specialist fields')
             terms, parents = record['terms'], record['parents']
@@ -253,6 +274,7 @@ class Library:
                 # working local model, and never import another learner's trust.
                 model = self.model(ident)
                 if not model['count']:
+                    self.archive.touch(ident, 0)
                     prior = self.db.execute('SELECT avg(seed) FROM expert_teachers WHERE expert=?',
                                             (ident,)).fetchone()[0]
                     self.db.execute('UPDATE expert_models SET body=? WHERE id=?', (dump(new_model(prior)), ident))

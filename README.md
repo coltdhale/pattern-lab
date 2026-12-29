@@ -1,6 +1,6 @@
 # Pattern Lab
 
-The [specialist learning directive](docs/motivated-learning-directive.md) takes priority. Open [Main Agents](http://127.0.0.1:8014/#agents) or [Farm Agents](http://127.0.0.1:8014/farm/#agents) on the host. Both learners started with active specialist routing and no inherited memories. **Previous run** shows the saved pair. The [specialist review](docs/specialist-review.md) compares forecasts and actual decisions on matched tasks.
+The [single-resident architecture](docs/brain-architecture.md) continues Main KEV with an observation-only garden. It implements the [specialist learning directive](docs/motivated-learning-directive.md). The [specialist review](docs/specialist-review.md) describes the earlier paired runs. The new code leaves those lifetimes in place until an operator explicitly migrates them.
 
 The [earlier body and recall directive](docs/body-and-recall-directive.md), [first fresh start](docs/fresh-start.md) and [matched delivery study](experiments/return-study/README.md) document previous experiments. In the [observatory](http://127.0.0.1:8014/returns/), choose **Delivery tests** to compare those recorded runs.
 
@@ -355,7 +355,7 @@ To update both existing residents from the local checkout, run the following fro
 bash ops/update-residents.sh active
 ```
 
-When the `kev-agents_lifetime` volume exists the helper updates `kev-agents` and `kev-agents-farm`. Older installations default to the `kev-zero` pair. Set `KEV_PAIR=agents` or `KEV_PAIR=zero` to select explicitly. Updating a paused pair starts it and points the viewer at it.
+After migration the helper defaults to `kev-unified`. For an older installation where the `kev-agents_lifetime` volume exists the helper updates `kev-agents` and `kev-agents-farm`. Older installations default to the `kev-zero` pair. Set `KEV_PAIR=agents` or `KEV_PAIR=zero` to select explicitly. Updating a paused pair starts it and points the viewer at it.
 
 The helper stops both workers, captures each checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds both images, recreates the workers on their original volumes and refreshes the read-only observatory. A failed capture or build stops the script. Use `shadow` to record forecasts while withholding their direct control of choices or `off` to disable specialist computation. Both preserve learned data. To pause the current pair without updating, run the following commands.
 

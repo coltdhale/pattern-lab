@@ -13,30 +13,7 @@ from pattern_lab.return_probe import ReturnProbes
 
 
 def collect_lessons(options):
-    """One sandbox at a time. Nothing from the donor's world is handed to KEV."""
-    deliveries = []
-    for i, teacher in enumerate(options.teacher):
-        path = Path('/teachers') / f'{i}.kev'
-        with path.open('rb') as file:
-            digest = sha256()
-            while block := file.read(1024*1024):
-                digest.update(block)
-            if digest.hexdigest() != teacher['digest']:
-                raise ValueError('Teacher checkpoint changed while staging')
-            file.seek(0)
-            state, image = resident.read_checkpoint(file)
-        donor = resident.Worker(image, state.get('variant','reference'),
-                                discover='discovery' in state, mixture='shadow')
-        del image
-        try:
-            packet = donor.call('teach', ident=teacher['ident'], method=options.teaching,
-                                limit=options.skills)
-            if not packet.get('records'):
-                raise ValueError('No compatible portable specialists in ' + teacher['name'])
-            deliveries.append((teacher, packet))
-        finally:
-            donor.close()
-    return deliveries
+    return resident.collect_teachers(options.teacher, options.teaching, options.skills)
 
 
 class TrialWorker(resident.Worker):
@@ -279,7 +256,7 @@ def summarize():
     provenance = dict(image=options.image_id, supervisor=sha256(Path(__file__).read_bytes()).hexdigest(),
                       parent=options.digest, history=options.history, sampled=sampled)
     return dict(provenance=provenance, observed_farm=bool(farm and farm.get('observed_only')),
-                specialists=state.get('specialists'), teachers=transfers,
+                specialists=state.get('specialists'), teachers=transfers, learning=state.get('learning'),
                 unplugged=options.unplug, plugged=options.plug,
                 farm=production, farm_delta=change, body=state['playground'].get('body'),
                 body_outcomes=body_counts, source=options.name, variant=variant,

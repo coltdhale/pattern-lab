@@ -71,7 +71,7 @@ function score(name){
 function explainSize(){
   const n=data?.network;
   if(!n)return;
-  set('countSummary',num(n.total)+' definitions, one colored dot each in All families. Gray squares are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
+  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Gray squares are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
   if(n.capacity)set('reserve','Current space for active definitions · '+Object.entries(n.capacity).map(([k,v])=>labels[k]+' '+num(n.counts[k]||0)+' / '+num(v)).join(' · ')+'. Reuse earns more space when memory permits.');
   const box=$('breakdown');box.replaceChildren();
   for(const [kind,meaning] of Object.entries(meanings)){

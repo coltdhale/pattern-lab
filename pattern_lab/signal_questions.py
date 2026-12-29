@@ -6,15 +6,19 @@ transitions during quiet time. Discovery examples never count as forecasts.
 import json
 import math
 
-from .expert_library import dump
+from .expert_library import dump, stable, token, number
 from .live_features import identity
 
 
 class Challenger:
     def __init__(self, pool):
         self.pool = pool
+        self.work = 1
         self.db = pool.db
         self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS signal_priors (
+                expert INTEGER, fingerprint TEXT, low REAL, high REAL,
+                PRIMARY KEY(expert,fingerprint));
             CREATE TABLE IF NOT EXISTS signal_cases (
                 id INTEGER PRIMARY KEY, action TEXT, lag INTEGER, cues TEXT,
                 targets TEXT, decision INTEGER, reviewed INTEGER DEFAULT 0);
@@ -26,6 +30,72 @@ class Challenger:
                 UNIQUE(action,cue,target,lag));
             CREATE INDEX IF NOT EXISTS signal_work ON signal_models(action,last);
         """)
+
+    def export(self, candidate, method):
+        row = self.db.execute("""SELECT cue,target,lag,n,x,y,xx,xy,bits,recent
+            FROM signal_models WHERE expert=?""", (candidate['id'],)).fetchone()
+        if not row:
+            return
+        cue,target,lag,n,x,y,xx,xy,bits,recent = row
+        if not n or bits<=math.log2(1+n) or recent<=0 or not stable(target):
+            return
+        record = {k:candidate[k] for k in ('key','head','action','terms','parents')}
+        record.update(target=target,lag=lag)
+        slope = (xy-x*y/n)/(1+max(0.,xx-x*x/n))
+        if method!='lesson':
+            record['forecast'] = [max(0.,min(1.,(y+.5)/(1+n)+slope*(v-x/n))) for v in (0,1)]
+        if method!='skill':
+            record['examples'] = [[json.loads(c).get(cue,0.),int(target in json.loads(t))]
+                for c,t in self.db.execute("""SELECT cues,targets FROM signal_cases
+                    WHERE action=? AND lag=? ORDER BY id DESC LIMIT 12""",(candidate['action'],lag))
+                if not cue.startswith('expert/') or cue in json.loads(c)]
+            if not record['examples'] and method=='lesson':
+                return
+        return record
+
+    def import_question(self, record, method, expected, seen, origin):
+        if set(record)!=expected|{'target','lag'}:
+            raise ValueError('Invalid question fields')
+        target,lag,key,terms,parents,action = (record[k] for k in
+            ('target','lag','key','terms','parents','action'))
+        if (not token(target,180) or not stable(target) or type(lag)!=int or not 1<=lag<=65536
+                or not token(action,512) or not isinstance(terms,list) or len(terms)!=2
+                or not all(token(t) for t in terms) or not isinstance(parents,list)
+                or key in seen or key!=self.pool.signature('signal',action,terms)):
+            raise ValueError('Invalid question')
+        cue = next((t for t in terms if stable(t)),None)
+        if not cue or terms!=sorted([cue,'question/'+identity([target,lag])]):
+            raise ValueError('Invalid signal cue')
+        if cue.startswith('prior/'):
+            parent = cue[6:]
+            if parents!=[parent] or parent not in seen:
+                raise ValueError('Missing signal dependency')
+            cue = 'expert/'+str(self.pool.lookup(parent)[0])
+        elif parents:
+            raise ValueError('Unexpected signal dependency')
+        examples = record.get('examples',[])
+        if (not isinstance(examples,list) or len(examples)>12 or any(
+                not isinstance(e,list) or len(e)!=2 or not number(e[0]) or e[0]<0
+                or type(e[1])!=int or e[1] not in (0,1) for e in examples)):
+            raise ValueError('Invalid signal examples')
+        predictions = record.get('forecast')
+        if method=='lesson' and examples:
+            predictions = [(.5+sum(y*(1-abs(x-v)) for x,y in examples)) /
+                           (1+sum(1-abs(x-v) for x,y in examples)) for v in (0,1)]
+        if (not isinstance(predictions,list) or len(predictions)!=2 or
+                any(not number(v) or v<0 for v in predictions)):
+            raise ValueError('Invalid signal prior')
+        ident = self.pool.create('signal',action,terms,parents,cue,source=method)
+        if not ident:
+            raise ValueError('Insufficient specialist capacity')
+        self.db.execute("""INSERT OR IGNORE INTO signal_models(expert,action,cue,target,lag)
+            VALUES (?,?,?,?,?)""",(ident,action,cue,target,lag))
+        fingerprint = identity(record)
+        self.db.execute('INSERT OR IGNORE INTO signal_priors VALUES (?,?,?,?)',
+                        (ident,fingerprint,*predictions))
+        self.db.execute('INSERT OR IGNORE INTO specialist_sources VALUES (?,?,?)',
+                        (ident,fingerprint,origin))
+        return ident
 
     def observe(self, working, previous, scope):
         # Only observed firings are targets. Inferences can be cues, never
@@ -74,6 +144,10 @@ class Challenger:
         if row is None:
             return
         n, total, recent = row
+        self.pool.archive.touch(ident,self.pool.latest)
+        self.pool.consolidation.grade(ident,bits)
+        if total>math.log2(n+1) and recent>0:
+            self.pool.save_stage(ident,'teachable',self.pool.latest,total,dict(bits=total))
         self.db.execute("""UPDATE expert_models SET body=json_set(body,'$.count',?) WHERE id=?""",
                         (n,ident))
         self.db.execute('UPDATE expert_keys SET priority=? WHERE id=?',
@@ -100,11 +174,18 @@ class Challenger:
             # A tiny linear predictor on a binary or continuous parent.
             # One unit of regularization also covers a constant input.
             slope = (xy-x*y/max(1,n)) / (1+max(0.,xx-x*x/max(1,n)))
-            low = .5/(n+1)
-            p = min(1-low, max(low, base + slope*(signal-x/max(1,n))))
+            estimate = base + slope*(signal-x/max(1,n))
+            lo,hi = self.db.execute('SELECT avg(low),avg(high) FROM signal_priors WHERE expert=?',
+                                    (ident,)).fetchone()
+            if lo is not None:
+                estimate += (lo+(hi-lo)*signal-estimate)/(1+n)
+            low = .5/(n+2)
+            p = min(1-low, max(low,estimate))
+            self.pool.archive.touch(ident,frame['decision'])
+            self.pool.archive.charge(ident,1,int(cue.startswith('expert/')),False)
             used = bits > math.log2(1+n) and recent > 0
             forecasts.append(dict(id=ident, key=key, target=target, lag=lag, p=p, base=base,
-                                  x=signal, used=used,
+                                  x=signal, used=used, uncertainty=1/math.sqrt(1+n),
                                   parent=int(cue[7:]) if cue.startswith('expert/') else None))
             self.db.execute('UPDATE signal_models SET last=? WHERE expert=?',(frame['decision'],ident))
             self.db.execute('UPDATE expert_keys SET last=?,visits=visits+1 WHERE id=?',
@@ -113,6 +194,7 @@ class Challenger:
         return history[-budget:],forecasts
 
     def propose(self):
+        self.work = 1
         row = self.db.execute("""SELECT id,action,lag,decision,cues,targets FROM signal_cases
             WHERE reviewed=0 ORDER BY id LIMIT 1""").fetchone()
         if not row:
@@ -127,6 +209,7 @@ class Challenger:
         # The same residual search works for any source channel. A learned
         # parent's fractional output is preserved all the way into the child.
         latest,targets = json.loads(raw_cues),json.loads(raw_targets)
+        self.work += len(examples)*len(latest)*len(targets)/1024
         candidates = []
         for cue in latest:
             parent = cue.startswith('expert/')
@@ -164,9 +247,11 @@ class Challenger:
                 parents.append(parent[0])
             # Keep target identifiers local. They are a question, not a
             # requirement that the target has already appeared in the input.
-            terms = [cue,'question/'+identity([target,lag])]
+            terms = ['prior/'+parents[0] if parents else cue,'question/'+identity([target,lag])]
             i = self.pool.create('signal',action,terms,parents,cue,start=decision)
             if i is not None:
+                if not stable(target) or not token(target,180):
+                    self.db.execute('UPDATE expert_keys SET portable=0 WHERE id=?',(i,))
                 self.db.execute("""INSERT INTO signal_models(expert,action,cue,target,lag)
                     VALUES(?,?,?,?,?)""",(i,action,cue,target,lag))
                 return dict(id=i, head='signal', parents=len(parents), inputs=1, lag=lag)

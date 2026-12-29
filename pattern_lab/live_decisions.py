@@ -4,6 +4,7 @@ import random
 
 from .live_credit import add_clock, credit
 from .live_context import Episodes
+from .live_intentions import Intentions, anchor
 from .live_features import identity
 from .live_world import LiveWorld
 from .prerequisites import apply_forecast
@@ -17,6 +18,7 @@ class LiveDecisions:
         self.pathways = pathways
         self.sequences = sequences
         self.world = LiveWorld(db)
+        self.intentions = Intentions(db, self.world.discount)
         self.exploration = {}
         self.rng = random.Random(0)
         db.executescript("""
@@ -182,22 +184,12 @@ class LiveDecisions:
             proposal = getattr(explorer, 'completion_proposal', None)
             if proposal:
                 apply_forecast(proposal, completions)
-            intention = None
-            if proposal and item.get('goal') and proposal['actions'][0] in options:
-                target = sorted(s for s in item.get('symbols', ())
-                                if s.startswith(('wanted/', 'recipient/')))
-                destination = proposal.get('destination')
-                key = [item['goal'], target, list(destination) if destination else None]
-                old = (previous or {}).get('intention') or {}
-                if not old:
-                    saved = self.db.execute("""SELECT target,followed FROM live_intentions
-                        WHERE stream=? AND scope=?""", (item['stream'], scope)).fetchone()
-                    if saved:
-                        old = dict(key=json.loads(saved[0]), followed=bool(saved[1]))
-                intention = dict(key=key, action=proposal['actions'][0],
-                                 estimate=proposal.get('estimate', 0.),
-                                 support=proposal.get('support', 0),
-                                 continued=old.get('key') == key and old.get('followed', False))
+            if item.get('reset_context'):
+                self.intentions.reset(item['stream'])
+            intention = self.intentions.prepare(item, scope, proposal, budget)
+            if explorer:
+                location = anchor(item)
+                effects = self.intentions.effects.forecast(item, location)
             if experts:
                 imagination = Imagination(experts, situation, scope, allocation, self.world.discount)
                 inquiry = imagination.evaluate(options, local_credit)
@@ -224,6 +216,11 @@ class LiveDecisions:
                         inquiry_result['resolution_support'] = sum(r['share'] for r in question['offers'])
                 imagination.arbitrate(inquiry, forecasts)
             curiosity = explorer.bonuses(item, options) if explorer else None
+            if curiosity and not item.get('goal'):
+                for option, effect in effects.items():
+                    # Prefer informative uncertainty, diminishing with exposure.
+                    p = effect['probability']
+                    curiosity[option] += p * (1-p) / (1+effect['support'])**.5
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
@@ -242,6 +239,7 @@ class LiveDecisions:
                     plan[action]['dream'] = None
             if explorer:
                 explorer.record(item, action)
+                self.intentions.effects.issue(item, location, action, effects[action])
             selected = estimates[action]
             if experts:
                 selected['mixture'] = forecasts[action]
@@ -354,6 +352,10 @@ class LiveDecisions:
                 action = 'say/' + winner['text']
                 strategy = winner['source']
 
+        if options and intention:
+            intention_report = self.intentions.issue(item, scope, intention, action, selected, plan)
+        if experts:
+            selected['sharing'] = experts.beliefs.issue(situation, action)
         selected['memory'] = self.pathways.working_memory.forecast(memory, visible, action)
         selected['resources'] = resources
         ident = item['id']
@@ -367,15 +369,6 @@ class LiveDecisions:
         decision_state = dict(id=ident, scope=scope, action=action, state=state, skill=skill,
                               depth=depth, history=[*history, (state, action)],
                               transfer=selected.get('transfer'), tick=tick)
-        if options and intention:
-            decision_state['intention'] = dict(key=intention['key'],
-                                               followed=action == intention['action'])
-            self.db.execute("""INSERT INTO live_intentions VALUES (?,?,?,?,?,?)
-                ON CONFLICT(stream,scope) DO UPDATE SET target=excluded.target,
-                action=excluded.action,followed=excluded.followed,
-                decision=excluded.decision""",
-                (item['stream'], scope, json.dumps(intention['key']),
-                 intention['action'], int(action == intention['action']), ident))
         receipt = dict(decision_id=ident, observation_id=ident, stream=item['stream'],
                        action=action, decision=reason,
                        strategy=strategy, expected_reward=selected.get('world', selected)['value'],
@@ -389,8 +382,7 @@ class LiveDecisions:
                                    extended=memory['extended'],
                                    keys=memory['keys'], effect=memory['effect']))
         if options and intention:
-            receipt['intention'] = dict(intention, followed=action == intention['action'],
-                                        bonus=plan[intention['action']].get('intention_bonus', 0.))
+            receipt['intention'] = intention_report
         if selected.get('proposal'):
             receipt['proposal'] = selected['proposal']
         if experts:
@@ -413,9 +405,11 @@ class LiveDecisions:
                                             return_estimate=plan[a]['imagined_return'],
                                             terminal=f['terminal'], uncertainty=f['uncertainty'])
                                       for a,f in inquiry.items()}
+            decision_state['numeric_outputs'] = experts.outputs(mixture)
             decision_state['specialists'] = experts.fired(mixture)
             if next_expert:
                 decision_state['next_expert'] = next_expert
+                decision_state['numeric_outputs'].update(experts.outputs(next_expert['trace']))
                 decision_state['specialists'].extend(experts.fired(next_expert['trace']))
                 receipt['mixture']['forecasts'].update(experts.public(next_expert['trace'])['forecasts'])
             if experts.mode == 'active' and (not routing or routing['changed']):
@@ -482,8 +476,7 @@ class LiveDecisions:
                     'SELECT 1 FROM live_decisions WHERE parent=? LIMIT 1', (ident,)).fetchone():
                 raise ValueError('terminal must end a trajectory; reset before starting another')
             if terminal:
-                self.db.execute('DELETE FROM live_intentions WHERE stream=? AND scope=?',
-                                (stream, scope))
+                self.intentions.finish(stream, scope, ident, reward if success is None else (1 if success else -1))
             trace = json.loads(evidence)
             if self.pathways.experts:
                 experts = self.pathways.experts
@@ -492,7 +485,7 @@ class LiveDecisions:
                 if terminal is None or not json.loads(options):
                     experts.observer.settle(ident, reward)
                 if mixture and 'situation' in mixture:
-                    experts.beliefs.rate(dict(state=mixture['situation']), ident, action,
+                    experts.beliefs.rate(dict(state=mixture['situation'], sharing=trace.get('sharing')), ident, action,
                                          reward, terminal, stream)
                 investigation = trace.get('investigation')
                 if investigation:
