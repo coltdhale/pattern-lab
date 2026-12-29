@@ -1,5 +1,6 @@
 """Optional recall of unfinished predictions. No task labels or reward inputs."""
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
+from heapq import heappop, heappush
 import json
 import math
 
@@ -23,6 +24,56 @@ def distribution(rows, weights):
 def loss(prediction, observed):
     # Half the multiclass Brier loss. A previously unseen result is a miss.
     return .5 * (1 + sum(v*v for v in prediction.values()) - 2*prediction.get(observed, 0.))
+
+
+def field_forecasts(rows, scene, distribution_now):
+    """Predict each numeric result from past observations of this control.
+
+    A useful cue for one result field can be unrelated to the other fields.
+    Compare conditional means with an unconditional mean, leaving each
+    historical outcome out of its own prediction. Keep the joint model
+    when neither group has enough support or the split adds no information.
+    """
+    numbers = {}
+    for token, probability in distribution_now.items():
+        effect = json.loads(token)
+        if isinstance(effect, list):
+            for i, value in enumerate(effect[:8]):
+                if type(value) in (int, float):
+                    total, weight = numbers.get(i, (0., 0.))
+                    numbers[i] = total+probability*value, weight+probability
+    if not numbers:
+        return []
+    history = [(set(row['scene']), json.loads(row['effect'])) for row in rows]
+    result = []
+    for i, (total, weight) in numbers.items():
+        mean = total/weight
+        samples = [(keys, effect[i]) for keys, effect in history
+                   if isinstance(effect, list) and len(effect)>i and type(effect[i]) in (int, float)]
+        n = len(samples)
+        if n >= 4:
+            average = sum(y for _, y in samples)/n
+            baseline = sum((y-average)**2 for _, y in samples)*(n/(n-1))**2
+            best, values = 0., []
+            for cue in sorted(set().union(*(keys for keys, _ in samples))):
+                groups = ([], [])
+                for keys, value in samples:
+                    groups[cue in keys].append(value)
+                if min(map(len, groups)) < 2:
+                    continue
+                means = [sum(g)/len(g) for g in groups]
+                error = sum(sum((y-m)**2 for y in g)*(len(g)/(len(g)-1))**2
+                            for g, m in zip(groups, means))
+                if error >= baseline:
+                    continue
+                if baseline-error > best:
+                    best, values = baseline-error, []
+                if baseline-error == best:
+                    values.append(means[cue in scene])
+            if values:
+                mean += (best/baseline) * (sum(values)/len(values)-mean)
+        result.append([i, mean, weight])
+    return result
 
 
 def forecast(rows, scene, history, trust, only=None):
@@ -49,6 +100,24 @@ def forecast(rows, scene, history, trust, only=None):
             adjusted.append(weight * (1+3*overlap))
         predictions[str(width)] = distribution(rows, adjusted)
     return predictions
+
+
+def supported_paths(graph, start, budget):
+    """Rank questions by the same transition evidence used to score their routes."""
+    frontier = [(-1., (), start)]
+    paths, support = {}, {}
+    while frontier and len(paths) < 2*budget:
+        cost, path, site = heappop(frontier)
+        if site in paths:
+            continue
+        paths[site], support[site] = path, -cost
+        if len(path) >= min(15, budget):
+            continue
+        for action, move in graph.get(site, {}).items():
+            for dest, probability in move['outcomes'].items():
+                if dest not in paths and probability > 0:
+                    heappush(frontier, (cost*.9*probability, path+(action,), dest))
+    return paths, support
 
 
 def evaluate(graph, start, path):
@@ -169,18 +238,8 @@ class SelfStudy:
             graph[site][action] = dict(terminal=0., outcomes={k: v/total for k,v in counts.most_common(4)})
         # Find supported prefixes. A goal identifies a past question, never
         # a privileged destination. Rebuild the route after each observation.
-        paths = {self.site: ()}
-        queue = deque([self.site])
-        while queue and len(paths) < 2*budget:
-            site = queue.popleft()
-            if len(paths[site]) >= min(15, budget):
-                continue
-            for action, move in graph[site].items():
-                for dest in move['outcomes']:
-                    if dest not in paths:
-                        paths[dest] = paths[site] + (action,)
-                        queue.append(dest)
-        candidates = {key: p * .9**len(paths[key[0]]) for key,p in priorities.items()
+        paths, support = supported_paths(graph, self.site, budget)
+        candidates = {key: p * support[key[0]] for key,p in priorities.items()
                       if key[0] in paths and key[1] in graph[key[0]]}
         self.eligible, self.reachable = len(priorities), len(candidates)
         if self.assigned and self.focus:
@@ -300,14 +359,7 @@ class SelfStudy:
                 width = int(method) if method.isdigit() else 0
                 return forecast(sample, self.scene, self.history, trust, only=width)[method]
             self.review.compare(rows, self.ordinal, self.scope, predict)
-        numbers = {}
-        for token, probability in distribution_now.items():
-            effect = json.loads(token)
-            if isinstance(effect, list):
-                for i, value in enumerate(effect[:8]):
-                    if type(value) in (int, float):
-                        total, weight = numbers.get(i, (0.,0.))
-                        numbers[i] = total+probability*value, weight+probability
+        numeric = field_forecasts(rows, self.scene, distribution_now)
         activity = ('occupied' if self.assigned else
                     'investigating' if self.status == 'attempted' else
                     'planning' if self.routes else 'exploring')
@@ -317,7 +369,7 @@ class SelfStudy:
                            preference=self.preference, evidence=self.evidence,
                            variants=self.variants, steps=len(self.routes.get(action, (0.,()))[1]),
                            method=method if predictions else 'none', advantage=best,
-                           numeric=[[i, total/weight, weight] for i,(total,weight) in numbers.items()])
+                           numeric=numeric)
         self.pending = (item['id'], action, method, predictions)
 
     def settle(self, decision, effect):
