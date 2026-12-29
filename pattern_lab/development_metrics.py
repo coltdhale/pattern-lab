@@ -71,6 +71,14 @@ def record(state, event, inputs, elapsed):
         return
     world = state['playground']
     effect = event.get('effect')
+    study = event.get('study')
+    if study:
+        audit = metrics.setdefault('self_study', dict(methods={}, objectives={}, variants=0))
+        status = study['status']
+        audit['objectives'][status] = audit['objectives'].get(status, 0)+1
+        audit['variants'] += study['variants']
+        methods = audit['methods']
+        methods[study['method']] = methods.get(study['method'], 0)+1
     if 'physical' in event:
         # Private measurements of attempts and later outcomes. No outcome
         # here becomes a learner input, prediction target or reward.
@@ -130,6 +138,22 @@ def record(state, event, inputs, elapsed):
         metrics['ripe_harvests'] += int(event['action']=='harvest')
     if event['action']=='harvest':
         harvest = world['farm']['last']
+        if study:
+            # Only this evaluator knows which effect field describes yield.
+            # The forecast already crossed the worker boundary before act().
+            prediction = next((mean for slot, mean, _ in study['numeric'] if slot == 3), None)
+            timing = 'immediate' if harvest['age'] <= 1 else 'away' if harvest['away'] else 'local'
+            totals = audit.setdefault('yield', {}).setdefault(timing, dict(
+                attempts=0, predicted=0, squared_error=0., produce=0, empty=0))
+            totals['attempts'] += 1
+            totals['produce'] += harvest['produce']
+            totals['empty'] += int(harvest['produce'] == 0)
+            if prediction is not None:
+                totals['predicted'] += 1
+                totals['squared_error'] += (prediction - harvest['produce'])**2
+            event['yield_forecast'] = dict(predicted=prediction, actual=harvest['produce'],
+                                           method=study['method'], timing=timing)
+            world['yield_forecast'] = event['yield_forecast']
         metrics['produce'] += harvest['produce']
         grade(metrics,'harvest',harvest['produce']>0,[harvest['site'],harvest['stage']],1)
 

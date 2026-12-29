@@ -264,7 +264,7 @@ class LiveWorld:
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
              intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
-             recall_objectives=False):
+             recall_objectives=False, study_objectives=None):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
@@ -401,6 +401,11 @@ class LiveWorld:
                 borrowed = error * transfer['strength'] / (1 + seen)
                 if borrowed > priority:
                     priority, goal, choice = borrowed, target, control
+            # The same exploration budget serves local and recalled questions.
+            # A weaker or duplicate proposal never adds a second bonus.
+            study = (study_objectives or {}).get(action)
+            if study and study[0] > priority:
+                priority, goal, choice = study
             objective = dict(state=goal, action=choice, priority=priority) if priority > 0 else None
             score = utility + exploration + progress + bonus + opportunity * priority
             repeats = revisits[action]

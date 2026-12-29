@@ -149,6 +149,21 @@ function study(world,network){
     set('delayedMode',delayed.mode);
     set('priorChanges',delayed.available+' earlier choices · '+delayed.confirmed+' confirmed associations · '+
       delayed.recalled+' available for recall · Exploration objective '+delayed.objective);
+    const inquiry=world.study;
+    $('studyPanel').hidden=!inquiry;
+    if(inquiry){
+      set('studyState',inquiry.status);
+      const source=inquiry.origin?'Question from decision '+num(inquiry.origin):'No open question';
+      set('studyRoute',[source,num(inquiry.variants)+' simulated routes',
+        inquiry.steps?inquiry.steps+' steps proposed for this choice':'No route selected'].join(' · '));
+      const model={none:'No earlier examples',action:'Action alone',visible:'Current observations'}[inquiry.method]
+        || 'Up to '+inquiry.method+' earlier steps';
+      set('studyModel',model+' · Prior error reduction '+inquiry.advantage.toFixed(5));
+      const yieldReport=world.yield_forecast;
+      set('studyYield',yieldReport?'Last harvest · '+
+        (yieldReport.predicted===null?'No yield forecast':yieldReport.predicted.toFixed(2)+' predicted')+
+        ' · '+yieldReport.actual+' collected':'');
+    }
     const display=$('delayScores');
     display.replaceChildren();
     for(const row of delayed.horizons){

@@ -243,6 +243,14 @@ class LiveDecisions:
             context = adviser.prepare(item, scope, previous, inferred) if adviser else None
             repetitions = (self.intentions.effects.repetition(item['stream'], location)
                            if adviser and explorer and not item.get('goal') else None)
+            delayed = getattr(explorer, 'delayed', None)
+            study = None
+            objectives = {}
+            if delayed and delayed.mode != 'off' and item.get('sensors') and item.get('timing'):
+                study = delayed.study
+                proposals = study.prepare(item, getattr(explorer, 'inferred', ()), budget)
+                if delayed.mode == 'active':
+                    objectives = proposals
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
@@ -251,7 +259,7 @@ class LiveDecisions:
                                            inquiry=inquiry, regulation=allocation if experts else None,
                                            intention=intention, adviser=adviser, context=context,
                                            active=bool(experts and experts.mode == 'active'),
-                                           repeats_by_effect=repetitions,
+                                           repeats_by_effect=repetitions, study_objectives=objectives,
                                            recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
                 answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)
@@ -264,7 +272,8 @@ class LiveDecisions:
                     # deciding a choice made by the routing experiment.
                     plan[action]['dream'] = None
             if explorer:
-                delayed = getattr(explorer, 'delayed', None)
+                if study:
+                    study.commit(item, action)
                 if delayed and delayed.mode != 'off' and item.get('sensors'):
                     delayed.track(item, action, plan[action], state, matches, budget)
                 explorer.record(item, action)

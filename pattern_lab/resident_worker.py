@@ -309,6 +309,8 @@ class Student:
                     rule=evidence.get('rule') if isinstance(evidence, dict) else None,
                     active=active[:100], resources=d['resources'], memory=len(d['memory']['ages']),
                     skill=d['skill'], count=stats(self.engine))
+        if item['stream'] == 'playground' and self.explorer.delayed.mode != 'off':
+            result['study'] = self.explorer.delayed.study.report
         if d.get('deliberation'):
             result['deliberation'] = d['deliberation']
         if d.get('intention'):
@@ -405,6 +407,8 @@ class Student:
         with self.db:
             # Make only the realized result available to the following
             # observation on this stream. No reward or evaluator metadata.
+            if self.explorer.delayed.mode != 'off':
+                self.explorer.delayed.study.settle(self.last[1], effect)
             frame['decision']['effects'] = self.engine.decisions.intentions.effect(self.last[1], effect)
         encounters = 0
         if effect is not None:

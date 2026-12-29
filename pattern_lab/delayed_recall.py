@@ -2,6 +2,7 @@
 import json
 
 from .live_features import Firing, identity
+from .self_study import SelfStudy
 
 
 HORIZONS = (1, 4, 16, 64)
@@ -17,6 +18,7 @@ class DelayedRecall:
 
     def __init__(self, db):
         self.db = db
+        self.study = SelfStudy(db)
         db.executescript("""
             CREATE TABLE IF NOT EXISTS delayed_change (
                 cue TEXT, action TEXT, lag INTEGER, count INTEGER, total REAL,
@@ -37,6 +39,7 @@ class DelayedRecall:
             self.pursuit[stream] = json.loads(raw)
 
     def reset(self, stream):
+        self.study.reset()
         self.history.pop(stream, None)
         self.pursuit.pop(stream, None)
         self.db.execute('DELETE FROM delayed_pursuit WHERE stream=?', (stream,))
@@ -65,6 +68,7 @@ class DelayedRecall:
             self.history[stream] = json.loads(row[0]) if row else []
         history = self.history[stream]
         if history and len(history[-1]['start']) != len(values):
+            self.study.reset()
             history.clear()
             self.pursuit.pop(stream, None)
         learned = []

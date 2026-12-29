@@ -140,11 +140,31 @@ def check_inquiry(result, menu):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    optional = {'deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
+    optional = {'study','deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
     if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'routing_trial' in result or 'signal_forecasts' in result:
         check_specialist_activity(result,menu)
+    if 'study' in result:
+        study = result['study']
+        if (not menu or not isinstance(study, dict)
+                or set(study) != {'status','origin','variants','steps','method','advantage','numeric'}
+                or study['status'] not in ('idle','suspended','expired','proposed','continued',
+                                           'attempted','reconsidered','deferred')
+                or study['origin'] is not None and (type(study['origin']) is not int
+                                                    or not 0 < study['origin'] < result['id'])
+                or type(study['steps']) is not int or not 0 <= study['steps'] <= 16
+                or type(study['variants']) is not int or not 0 <= study['variants'] <= 256
+                or study['method'] not in ('none','action','visible','1','4','16','64')
+                or type(study['advantage']) not in (int,float) or not 0 <= study['advantage'] <= 1
+                or not isinstance(study['numeric'],list) or len(study['numeric']) > 8):
+            raise ValueError('Invalid self-study forecast')
+        for field in study['numeric']:
+            if (not isinstance(field, list) or len(field) != 3
+                    or type(field[0]) is not int or not 0 <= field[0] < 8
+                    or any(type(x) not in (int,float) or not math.isfinite(x) for x in field[1:])
+                    or not 0 < field[2] <= 1.000001):
+                raise ValueError('Invalid effect forecast')
     if 'deliberation' in result:
         info = result['deliberation']
         if (not menu or not isinstance(info, dict)
@@ -454,6 +474,8 @@ def fork(source, parent, digest, variant=None, farm_world=False, teachers=(), te
             raise ValueError('Invalid recall mode')
         entry['recall_mode'] = state['recall_mode'] = recall_mode
         state['playground'].pop('delayed', None)
+        state['playground'].pop('study', None)
+        state['playground'].pop('yield_forecast', None)
     state.setdefault('lineage', []).append(entry)
     # A fork begins its own prospective measurement window. Historical
     # scores and the parent's archived window remain available separately.
@@ -590,6 +612,7 @@ class Residence:
                 physical = self.state['playground'].get('body')
                 if self.state.get('recall_mode', 'off') != 'off':
                     event['delayed'] = self.state['playground']['delayed']
+                    self.state['playground']['study'] = result['study']
                 if physical and physical.get('mode') == 'garden':
                     event['physical'] = {key: physical[key] for key in
                         ('energy','digestive','servings','attempts','delayed','completed')}
