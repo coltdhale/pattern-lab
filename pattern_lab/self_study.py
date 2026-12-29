@@ -6,6 +6,7 @@ import math
 from .advisory import evolve
 from .live_features import identity
 from .live_intentions import anchor
+from .study_review import StudyReview
 
 WINDOWS = (1, 4, 16, 64)
 
@@ -27,7 +28,7 @@ def forecast(rows, scene, history, trust, only=None):
     """Each longer model can see only earlier encounters inside its window."""
     if not rows:
         return {}
-    weights = [1/(1+i/16) for i in range(len(rows))]
+    weights = [1/(1+row.get('rank', i)/16) for i,row in enumerate(rows)]
     predictions = {'action': distribution(rows, weights)}
     current = set(scene)
     weights = [weight * (1+len(current.intersection(row['scene'])))**2
@@ -95,6 +96,7 @@ class SelfStudy:
             CREATE TABLE IF NOT EXISTS study_break (id INTEGER PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS study_focus (id INTEGER PRIMARY KEY, body TEXT);
         """)
+        self.review = StudyReview(db)
         saved = db.execute('SELECT body FROM study_focus WHERE id=1').fetchone()
         self.focus = json.loads(saved[0]) if saved else None
         self.pending = None
@@ -102,6 +104,7 @@ class SelfStudy:
         self.boundary = bool(db.execute('SELECT 1 FROM study_break').fetchone())
 
     def reset(self):
+        self.review.reset()
         self.focus = self.pending = self.report = None
         self.boundary = True
         self.db.execute('DELETE FROM study_focus')
@@ -115,29 +118,34 @@ class SelfStudy:
         self.history = []
         self.routes = {}
         self.variants = 0
-        self.status = 'idle'
         self.assigned = bool(item.get('goal'))
-        paused = self.assigned or self.boundary
-        rows = self.db.execute('SELECT decision,site,action,stamp,assigned,boundary,error,token FROM study_log ORDER BY decision DESC LIMIT 1024')
+        self.scope = identity(item.get('goal'))
+        self.status = 'occupied' if self.assigned else 'exploring'
+        self.evidence = self.review.evidence()
+        self.preference = self.review.preference()
+        self.reopened = False
+        self.eligible = self.reachable = self.reviewed = 0
+        last = self.db.execute('SELECT body FROM study_log ORDER BY decision DESC LIMIT 1').fetchone()
+        self.ordinal = 1 + (json.loads(last[0]).get('ordinal', 0) if last else 0)
+        # Only a physical discontinuity breaks an observed transition.
+        # Assignments change the purpose of a trip, not the path taken.
+        broken = self.boundary
+        rows = self.db.execute('SELECT decision,site,action,stamp,boundary,error,token FROM study_log ORDER BY decision DESC LIMIT 1024')
         edges = defaultdict(Counter)
         errors = defaultdict(list)
         later = self.site
         recent = not self.boundary
-        for age, (decision, site, action, stamp, assigned, boundary, error, token) in enumerate(rows, 1):
+        for age, (decision, site, action, stamp, boundary, error, token) in enumerate(rows, 1):
             if recent and age <= 64 and site == self.site:
                 delay = int(max(0., self.stamp-stamp)).bit_length()
                 self.history.append((age, identity([action, token, delay])[:20]))
-            if not paused and not assigned:
+            if not broken:
                 edges[site, action][later] += 1
-            if not assigned and error is not None:
+            if error is not None:
                 errors[site, action].append((error, decision))
             later = site
-            paused = boundary or assigned
+            broken = boundary
             recent = recent and not boundary
-        if self.assigned:
-            if self.focus:
-                self.status = 'suspended'
-            return {}
         # Use the planner's usual unresolved-error criterion. Only revisit
         # questions with evidence of learning progress on later observations.
         priorities = {}
@@ -170,17 +178,43 @@ class SelfStudy:
                         queue.append(dest)
         candidates = {key: p * .9**len(paths[key[0]]) for key,p in priorities.items()
                       if key[0] in paths and key[1] in graph[key[0]]}
+        self.eligible, self.reachable = len(priorities), len(candidates)
+        if self.assigned and self.focus:
+            # Work can resolve a question incidentally. Preserve the
+            # suspended plan until the outcome has actually arrived.
+            self.status = 'suspended'
+            return {}
+        revised = self.review.reconsider(graph, candidates, self.site, evaluate, alternatives)
+        self.reviewed = len(revised)
         if self.focus:
             previous = tuple(self.focus['key'])
-            if self.focus['left'] <= 0 or previous not in candidates:
+            # Reconsider a commitment if newer evidence strongly favors
+            # another question. Small fluctuations should not reset a plan.
+            rival = max(candidates.values(), default=0.)
+            switch = rival > candidates.get(previous, 0.) * (1.25 + .25*self.preference)
+            if self.focus['left'] <= 0 or previous not in candidates or switch:
                 self.status = 'expired' if self.focus['left'] <= 0 else 'reconsidered'
+                self.focus['blocked'] = previous not in candidates
+                self.review.remember(self.focus, item['id'])
                 candidates.pop(previous, None)
                 self.focus = None
         if not self.focus and candidates:
             target = max(candidates, key=candidates.get)
-            self.focus = dict(key=list(target), left=2*len(paths[target[0]])+4,
-                              origin=errors[target][0][1])
+            self.reopened = target in revised
+            origin = revised[target][0]['origin'] if self.reopened else errors[target][0][1]
+            self.review.forget(target)
+            lifetime = round((2*len(paths[target[0]])+4)*(1+.5*self.preference))
+            self.focus = dict(key=list(target), left=lifetime, origin=origin,
+                              path=paths[target[0]] + (target[1],), start=self.site)
+            if self.assigned:
+                model = dict(graph)
+                model[target[0]] = dict(graph[target[0]])
+                model[target[0]][target[1]] = dict(terminal=1., outcomes={})
+                self.focus['probability'] = evaluate(model, self.site, self.focus['path'])
             self.status = 'proposed'
+        if self.assigned:
+            self.status = 'suspended' if self.focus else 'occupied'
+            return {}
         if not self.focus:
             return {}
         target = tuple(self.focus['key'])
@@ -188,6 +222,8 @@ class SelfStudy:
         graph[site][action] = dict(terminal=1., outcomes={})
         direct = paths[site] + (action,)
         seeds = [direct]
+        if target in revised and revised[target][1]:
+            seeds.append(revised[target][1])
         for _, path in evolve(graph, self.site, budget, item['tick']).values():
             if action in path:
                 seeds.append(path)
@@ -200,8 +236,12 @@ class SelfStudy:
                 self.variants += 1
                 probability = evaluate(graph, self.site, path)
                 score = probability * priorities[target] * .9**(len(path)-1)
+                score *= 1 + .5*self.preference
                 if score > self.routes.get(path[0], (0.,))[0]:
                     self.routes[path[0]] = (score, path)
+        if self.routes:
+            _, path = max(self.routes.values())
+            self.focus.update(start=self.site, path=path, probability=evaluate(graph, self.site, path))
         self.focus['left'] -= 1
         return {a: (score, site, action) for a, (score, _) in self.routes.items()}
 
@@ -215,6 +255,9 @@ class SelfStudy:
                 self.status = 'continued'
         rows = [json.loads(data) for data, in self.db.execute(
             'SELECT body FROM study_log WHERE action=? ORDER BY decision DESC LIMIT 128', (action,))]
+        # Omitting a group must not make older observations more recent.
+        for rank, row in enumerate(rows):
+            row['rank'] = rank
         keys = sorted({key for _, key in self.history})
         trust = {}
         if keys:
@@ -244,6 +287,15 @@ class SelfStudy:
                 partial = forecast(rows, self.scene, reduced, trust, only=width)
                 self.omitted[cue] = (predictions[str(width)], partial.get(str(width), partial['visible']))
         distribution_now = predictions.get(method, {})
+        self.source = ('assigned' if self.assigned else
+                       'pursuit' if action in self.routes else 'explore')
+        if rows:
+            def predict(sample):
+                if method == 'action':
+                    return distribution(sample, [1/(1+row['rank']/16) for row in sample])
+                width = int(method) if method.isdigit() else 0
+                return forecast(sample, self.scene, self.history, trust, only=width)[method]
+            self.review.compare(rows, self.ordinal, self.scope, predict)
         numbers = {}
         for token, probability in distribution_now.items():
             effect = json.loads(token)
@@ -252,7 +304,13 @@ class SelfStudy:
                     if type(value) in (int, float):
                         total, weight = numbers.get(i, (0.,0.))
                         numbers[i] = total+probability*value, weight+probability
+        activity = ('occupied' if self.assigned else
+                    'investigating' if self.status == 'attempted' else
+                    'planning' if self.routes else 'exploring')
         self.report = dict(status=self.status, origin=self.focus['origin'] if self.focus else None,
+                           activity=activity, source=self.source, eligible=self.eligible,
+                           reachable=self.reachable, revised=self.reviewed, reopened=self.reopened,
+                           preference=self.preference, evidence=self.evidence,
                            variants=self.variants, steps=len(self.routes.get(action, (0.,()))[1]),
                            method=method if predictions else 'none', advantage=best,
                            numeric=[[i, total/weight, weight] for i,(total,weight) in numbers.items()])
@@ -263,6 +321,7 @@ class SelfStudy:
             return
         _, action, method, predictions = self.pending
         token = json.dumps(effect, separators=(',', ':'))
+        self.review.settle(token, loss)
         losses = {name: loss(p, token) for name, p in predictions.items()}
         # Compare each committed forecast to both action-only and the
         # previous, simpler model on this same observed result.
@@ -281,12 +340,14 @@ class SelfStudy:
                 ON CONFLICT(action,cue) DO UPDATE SET mass=.98*mass+excluded.mass,
                 gain=.98*gain+excluded.gain,decision=excluded.decision""",
                 (action, key, share, share*gain, decision))
-        row = dict(scene=self.scene, history=self.history, effect=token)
+        row = dict(scene=self.scene, history=self.history, effect=token,
+                   ordinal=self.ordinal, source=self.source, scope=self.scope)
         self.db.execute('INSERT INTO study_log VALUES(?,?,?,?,?,?,?,?,?)',
                         (decision, self.site, action, self.stamp, self.assigned, self.boundary,
                          losses.get(method), token, json.dumps(row)))
         self.db.execute('DELETE FROM study_break')
-        if self.status == 'attempted':
+        if self.status == 'attempted' or (self.assigned and self.focus
+                                         and self.focus['key'] == [self.site, action]):
             self.focus = None
         self.db.execute('INSERT OR REPLACE INTO study_focus VALUES(1,?)', (json.dumps(self.focus),))
         self.db.execute('DELETE FROM study_log WHERE decision <= (SELECT decision FROM study_log ORDER BY decision DESC LIMIT 1 OFFSET 1024)')

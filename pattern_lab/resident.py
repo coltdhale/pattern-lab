@@ -148,9 +148,19 @@ def check_decision(result, menu):
     if 'study' in result:
         study = result['study']
         if (not menu or not isinstance(study, dict)
-                or set(study) != {'status','origin','variants','steps','method','advantage','numeric'}
-                or study['status'] not in ('idle','suspended','expired','proposed','continued',
+                or set(study) != {'status','origin','variants','steps','method','advantage','numeric',
+                                  'activity','source','eligible','reachable','revised','reopened',
+                                  'preference','evidence'}
+                or study['status'] not in ('occupied','exploring','suspended','expired','proposed','continued',
                                            'attempted','reconsidered','deferred')
+                or study['activity'] not in ('occupied','planning','investigating','exploring')
+                or study['source'] not in ('assigned','pursuit','explore')
+                or (study['source']=='assigned') != (study['activity']=='occupied')
+                or type(study['reopened']) is not bool
+                or any(type(study[k]) is not int for k in ('eligible','reachable','revised'))
+                or not 0 <= study['revised'] <= study['reachable'] <= study['eligible'] <= 1024
+                or type(study['preference']) not in (int,float) or not -1 <= study['preference'] <= 1
+                or not isinstance(study['evidence'], dict) or len(study['evidence']) > 9
                 or study['origin'] is not None and (type(study['origin']) is not int
                                                     or not 0 < study['origin'] < result['id'])
                 or type(study['steps']) is not int or not 0 <= study['steps'] <= 16
@@ -159,6 +169,12 @@ def check_decision(result, menu):
                 or type(study['advantage']) not in (int,float) or not 0 <= study['advantage'] <= 1
                 or not isinstance(study['numeric'],list) or len(study['numeric']) > 8):
             raise ValueError('Invalid self-study forecast')
+        for key, values in study['evidence'].items():
+            if (not re.fullmatch(r'(assigned|explore|pursuit)/(recent|distant|transfer)', key)
+                    or not isinstance(values, list) or len(values) != 3
+                    or any(type(v) not in (int,float) or not math.isfinite(v) for v in values)
+                    or values[0] <= 0 or any(abs(v)>1.000001 for v in values[1:])):
+                raise ValueError('Invalid study comparison')
         for field in study['numeric']:
             if (not isinstance(field, list) or len(field) != 3
                     or type(field[0]) is not int or not 0 <= field[0] < 8

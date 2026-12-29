@@ -152,7 +152,28 @@ function study(world,network){
     const inquiry=world.study;
     $('studyPanel').hidden=!inquiry;
     if(inquiry){
-      set('studyState',inquiry.status);
+      const activity=world.activity||inquiry.activity;
+      set('studyState',activity && activity!==inquiry.status?activity+' · '+inquiry.status:inquiry.status);
+      $('studyReview').hidden=!inquiry.evidence;
+      set('studyQuestions',inquiry.evidence?[
+        num(inquiry.eligible)+' questions',num(inquiry.reachable)+' reachable',
+        num(inquiry.revised)+' reconsidered',inquiry.reopened?'Reopened an earlier question':''
+      ].filter(Boolean).join(' · '):'');
+      if(inquiry.evidence){
+        const preference=inquiry.preference;
+        set('studyPreference',preference===0?'No learned preference yet':
+          'Current preference for '+(preference>0?'continuing a plan':'exploration')+
+          ' · '+Math.abs(preference).toFixed(4));
+        const evidence=$('studyEvidence');
+        evidence.replaceChildren();
+        const sources={assigned:'Assigned tasks',pursuit:'Following a route',explore:'Exploration'};
+        for(const [key,[weight,gain]] of Object.entries(inquiry.evidence).sort()){
+          const [source,period]=key.split('/');
+          evidence.append(make('p',sources[source]+' · '+period+' · gain '+gain.toFixed(5)+
+            ' · weight '+weight.toFixed(2)));
+        }
+        if(!evidence.childElementCount)evidence.textContent='Waiting for comparable observations';
+      }
       const source=inquiry.origin?'Question from decision '+num(inquiry.origin):'No open question';
       set('studyRoute',[source,num(inquiry.variants)+' simulated routes',
         inquiry.steps?inquiry.steps+' steps proposed for this choice':'No route selected'].join(' · '));
@@ -322,6 +343,15 @@ function learningWindow(d){
   }
   if(unified)card('Garden yield',num(m.produce)+' produce collected',
     num(m.ripe_harvests)+' harvest actions in '+num(m.ripe_choices)+' choices with ripe crops');
+  const study=m.self_study;
+  if(study?.opportunities){
+    const o=study.opportunities, a=study.activity;
+    card('Playground activity',num(o.free)+' free · '+num(a.occupied||0)+' assigned',
+      ['exploring','planning','investigating','idle'].map(k=>num(a[k]||0)+' '+k).join(' · '));
+    card('Self-directed routes',num(o.followed)+' followed in '+num(o.offered)+' offers',
+      num(o.eligible)+' free choices with questions · '+num(o.reachable)+' with a route · '+
+      num(o.reopened)+' reopened');
+  }
   card('Decision time',m.decisions?(m.observe_ms/m.decisions).toFixed(0)+' ms per observation':'Waiting for a decision',
     num(m.replay_calls)+' replay calls · '+(m.replay_ms/1000).toFixed(1)+' s total');
   set('runNote','Only outcomes since this window began appear here. Lifetime scores include earlier experience.'+

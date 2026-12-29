@@ -74,6 +74,25 @@ def record(state, event, inputs, elapsed):
     study = event.get('study')
     if study:
         audit = metrics.setdefault('self_study', dict(methods={}, objectives={}, variants=0))
+        # Waiting is a real choice if alternatives exist. Reserve idle for
+        # periods without any available work or a question under study.
+        if study.get('activity'):
+            category = study['activity']
+            if category == 'exploring' and inputs['actions'] == ['wait'] and not study['eligible']:
+                category = 'idle'
+            activity = audit.setdefault('activity', {})
+            activity[category] = activity.get(category, 0) + 1
+            opportunities = audit.setdefault('opportunities', dict(
+                free=0, eligible=0, reachable=0, offered=0, followed=0, reopened=0))
+            if category not in ('occupied', 'idle'):
+                opportunities['free'] += 1
+                opportunities['eligible'] += int(study['eligible'] > 0)
+                opportunities['reachable'] += int(study['reachable'] > 0)
+                opportunities['offered'] += int(category in ('planning', 'investigating'))
+                opportunities['followed'] += int(study['source'] == 'pursuit')
+                opportunities['reopened'] += int(study['reopened'])
+            event['activity'] = category
+            world['activity'] = category
         status = study['status']
         audit['objectives'][status] = audit['objectives'].get(status, 0)+1
         audit['variants'] += study['variants']
