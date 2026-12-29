@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json
 
-from .playground import room
+from .playground import DIRECTIONS, room
 
 
 def meter(state):
@@ -71,6 +71,37 @@ def record(state, event, inputs, elapsed):
         return
     world = state['playground']
     effect = event.get('effect')
+    if 'physical' in event:
+        # Private measurements of attempts and later outcomes. No outcome
+        # here becomes a learner input, prediction target or reward.
+        physical = metrics.setdefault('physical', dict(
+            opportunities=0, attempts=0, portions=0, first_intake=None,
+            lifts=0, lifted=0, loaded_moves=0, moved=0,
+            stalled={}, resumed=0, resumed_after_intake=0))
+        if 'consume' in inputs['actions']:
+            physical['opportunities'] += 1
+        if event['action'] == 'consume':
+            physical['attempts'] += 1
+            if effect:
+                physical['portions'] += 1
+                if physical['first_intake'] is None:
+                    physical['first_intake'] = event['number']
+        if event['action'] == 'take':
+            physical['lifts'] += 1
+            if effect:
+                physical['lifted'] += 1
+                before = physical['stalled'].pop(world['hand'], None)
+                if before is not None:
+                    physical['resumed'] += 1
+                    physical['resumed_after_intake'] += int(physical['portions'] > before)
+            else:
+                material = next((name for name, tile in world['items'].items()
+                                 if tile == world['tile']), None)
+                if material is not None:
+                    physical['stalled'].setdefault(material, physical['portions'])
+        if world['hand'] and event['action'] in DIRECTIONS:
+            physical['loaded_moves'] += 1
+            physical['moved'] += int(bool(effect))
     if inputs.get('reset_context'):
         metrics.pop('request',None)
     if effect and effect[0]=='requested':

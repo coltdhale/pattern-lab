@@ -128,3 +128,35 @@ def work(state, action, item, carrying=False):
         state['effort'] = dict(action=action, item=item, progress=0.,
                                rate=max(.125, (force-load+.25)))
     return False
+
+
+def garden(world, elapsed, condition, seed):
+    """Install only on a new fork. Both conditions share loads and metabolism."""
+    if condition not in ('control', 'restricted') or 'body' in world:
+        raise ValueError('Choose a fresh parent and a matched physical condition')
+    if not world.get('farm', {}).get('observed_only'):
+        raise ValueError('Garden physiology requires the observed farm')
+    materials = set(world['items'])
+    materials.update(person['item'] for person in world['inhabitants'].values())
+    if world['hand']:
+        materials.add(world['hand'])
+    # Assign masses independently of position. A fork with the same seed
+    # receives the same assignment, including items currently held by others.
+    loads = [.15 + .5*i/max(1, len(materials)-1) for i in range(len(materials))]
+    random.Random(seed).shuffle(loads)
+    world['body'] = dict(mode='garden', restricted=condition == 'restricted',
+                         energy=1., digestive=0., at=elapsed, start=elapsed,
+                         load_seed=seed, loads=dict(zip(sorted(materials), loads)),
+                         effort=None, portions={}, nutrition={}, servings=0,
+                         attempts=0, delayed=0, completed=0)
+
+
+def ingest(world):
+    """Transfer one stored portion into digestion. Absorption happens on advance."""
+    state, store = world['body'], world['farm']
+    if store['food'] < 1 or state['digestive'] + .25 > 1.:
+        return False
+    store['food'] -= 1
+    state['digestive'] += .25
+    state['servings'] += 1
+    return True

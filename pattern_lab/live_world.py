@@ -219,6 +219,7 @@ class LiveWorld:
                     transfers[action] = dict(
                         state=donor, strength=strength, cues=cues,
                         differences=differences, completion=completion,
+                        objective=prior.get('objective'),
                         successor=max(outcomes, key=outcomes.get, default=None),
                         prediction=prior['value'] if prior['rated'] else None, future=prior['future'])
             return transfers
@@ -262,7 +263,8 @@ class LiveWorld:
     def plan(self, scope, state, actions, credit, rng, continuation, matches=None,
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
-             intention=None, adviser=None, context=None, active=False, repeats_by_effect=None):
+             intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
+             recall_objectives=False):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
@@ -391,6 +393,14 @@ class LiveWorld:
                     bonus += incentive
                     dream = dict(origin=alternative[1], advantage=advantage, bonus=incentive)
             priority, goal, choice = move.get('objective', (0., None, None))
+            # A recalled route can nominate the same unresolved prediction
+            # the local graph would have pursued. Never stack the two scores.
+            if (recall_objectives and transfer and transfer.get('objective')
+                    and any(cue.startswith('prospect/') for cue in transfer['cues'])):
+                error, target, control = transfer['objective']
+                borrowed = error * transfer['strength'] / (1 + seen)
+                if borrowed > priority:
+                    priority, goal, choice = borrowed, target, control
             objective = dict(state=goal, action=choice, priority=priority) if priority > 0 else None
             score = utility + exploration + progress + bonus + opportunity * priority
             repeats = revisits[action]

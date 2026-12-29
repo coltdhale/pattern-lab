@@ -38,7 +38,8 @@ class StateRecall:
         groups = ((f.name for f in working['selected'] if f.channel != 'goal'),
                   ('context/' + key for key in memory.get('focus', ())),
                   (n for n in working['nodes'] if n.startswith('relation/')),
-                  (n for n in working['nodes'] if n.startswith('pair/')))
+                  (n for n in working['nodes'] if n.startswith('pair/')),
+                  iter(working.get('prospects', ())))
         for row in zip_longest(*groups):
             cues.extend(cue for cue in row if cue is not None)
         cues = list(dict.fromkeys(cues))[:budget or self.budget]

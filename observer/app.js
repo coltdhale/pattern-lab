@@ -133,11 +133,28 @@ function study(world,network){
   const physical=world.body;
   $('bodyPanel').hidden=!physical;
   if(physical){
-    set('bodyMode','Evaluator · '+(physical.mode||(physical.restricted?'restricted':'control')));
+    const condition=physical.restricted?'restricted':'control';
+    set('bodyMode','Evaluator · '+(physical.mode==='garden'?'garden · '+condition:physical.mode||condition));
+    set('workTotals',physical.mode==='garden'?
+      num(physical.servings)+' portions consumed · '+num(physical.completed)+' completed lifts or loaded moves · '+
+      num(physical.delayed)+' attempts without completion':'');
     set('bodyEnergy',(100*physical.energy).toFixed(1)+'% energy');
     set('bodyDigestion','Material being absorbed · '+physical.digestive.toFixed(2));
     const work=physical.effort;
     set('bodyAction',work?work.action+' · '+work.item+' · '+Math.round(100*work.progress)+'% complete':world.detail||'Waiting for an action');
+  }
+  const delayed=world.delayed;
+  $('delayedPanel').hidden=!delayed;
+  if(delayed){
+    set('delayedMode',delayed.mode);
+    set('priorChanges',delayed.available+' earlier choices · '+delayed.confirmed+' confirmed associations · '+
+      delayed.recalled+' available for recall · Exploration objective '+delayed.objective);
+    const display=$('delayScores');
+    display.replaceChildren();
+    for(const row of delayed.horizons){
+      display.append(make('p',row.steps+' step'+(row.steps===1?'':'s')+' · '+num(row.comparisons)+
+        ' comparisons · '+row.gain.toFixed(5)+' vs action omitted · '+row.persistence.toFixed(5)+' vs unchanged'));
+    }
   }
   showFarm(world);
   direction(world);

@@ -93,7 +93,13 @@
   </section>
   <section id="bodyPanel" hidden>
     <div class="line sectionhead"><h2>Physical state</h2><span class="tag" id="bodyMode"></span></div>
-    <div class="pad"><strong id="bodyEnergy"></strong><p id="bodyDigestion"></p><p id="bodyAction"></p></div>
+    <div class="pad"><strong id="bodyEnergy"></strong><p id="bodyDigestion"></p><p id="bodyAction"></p><small id="workTotals"></small></div>
+  </section>
+  <section id="delayedPanel" hidden>
+    <div class="line sectionhead"><h2>Delayed changes</h2><span class="tag" id="delayedMode"></span></div>
+    <div class="pad"><p id="priorChanges"></p><div id="delayScores"></div>
+      <small>Positive gains mean the action helped predict a later reading. They do not establish causation.</small>
+    </div>
   </section>
   <section id="farm" hidden>
     <div class="line sectionhead"><h2>Garden farm</h2><span class="tag" id="weather"></span><span id="supplies"></span></div>

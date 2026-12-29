@@ -251,7 +251,8 @@ class LiveDecisions:
                                            inquiry=inquiry, regulation=allocation if experts else None,
                                            intention=intention, adviser=adviser, context=context,
                                            active=bool(experts and experts.mode == 'active'),
-                                           repeats_by_effect=repetitions)
+                                           repeats_by_effect=repetitions,
+                                           recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
                 answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)
                 action, routing, pending_trial = experts.observer.rank(
@@ -263,6 +264,9 @@ class LiveDecisions:
                     # deciding a choice made by the routing experiment.
                     plan[action]['dream'] = None
             if explorer:
+                delayed = getattr(explorer, 'delayed', None)
+                if delayed and delayed.mode != 'off' and item.get('sensors'):
+                    delayed.track(item, action, plan[action], state, matches, budget)
                 explorer.record(item, action)
                 self.intentions.effects.issue(item, location, action, effects[action])
             selected = estimates[action]

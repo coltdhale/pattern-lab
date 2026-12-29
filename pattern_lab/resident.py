@@ -20,7 +20,7 @@ from .isolation import (encoded, send, receive, read_length, send_length, MAX_ME
 from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
-from . import farm, development_metrics
+from . import body, farm, development_metrics
 from .expert_library import HEADS, PACKET_BYTES
 
 HOME = Path('/data')
@@ -217,10 +217,26 @@ def check_decision(result, menu):
     return action
 
 
+class WorkerFailure(RuntimeError):
+    def __init__(self, result):
+        # Keep only a bounded type and code locations. Never persist a raw
+        # exception message or learner-controlled paths in the public feed.
+        kind = result['worker_error']
+        self.kind = kind if isinstance(kind, str) and re.fullmatch(r'[A-Za-z0-9_]{1,80}', kind) else 'Error'
+        self.frames = []
+        frames = result.get('frames')
+        for frame in frames[-8:] if isinstance(frames, list) else ():
+            if (isinstance(frame, list) and len(frame) == 2 and isinstance(frame[0], str)
+                    and re.fullmatch(r'[A-Za-z0-9_]{1,80}\.py', frame[0])
+                    and type(frame[1]) is int and 0 < frame[1] < 10**7):
+                self.frames.append(frame)
+        super().__init__('Confined worker failed: ' + self.kind + ' ' + ascii(self.frames))
+
+
 def worker_reply(payload):
     result = json.loads(payload)
     if isinstance(result, dict) and 'worker_error' in result:
-        raise RuntimeError('Confined worker failed: ' + ascii(result)[:512])
+        raise WorkerFailure(result)
     return result
 
 
@@ -407,7 +423,8 @@ def collect_teachers(teachers, method, skills):
     return packets
 
 
-def fork(source, parent, digest, variant=None, farm_world=False, teachers=(), teaching='both', skills=16):
+def fork(source, parent, digest, variant=None, farm_world=False, teachers=(), teaching='both', skills=16,
+         garden_body=None, load_seed=0, recall_mode=None):
     if any(p.name != 'owner' for p in HOME.iterdir()):
         raise FileExistsError('A fork needs an empty lifetime volume')
     if not parent or not re.fullmatch('[a-z0-9][a-z0-9-]{0,39}', parent):
@@ -428,6 +445,15 @@ def fork(source, parent, digest, variant=None, farm_world=False, teachers=(), te
         world['farm']['observed_only'] = True
         state['with_farm'] = True
     entry = dict(parent=parent, digest=digest, events=state['events'], at=time.time())
+    if garden_body:
+        world = state['playground']
+        body.garden(world, state['active'] - world['epoch'], garden_body, load_seed)
+        entry.update(garden_body=garden_body, load_seed=load_seed)
+    if recall_mode:
+        if recall_mode not in ('active', 'shadow', 'off'):
+            raise ValueError('Invalid recall mode')
+        entry['recall_mode'] = state['recall_mode'] = recall_mode
+        state['playground'].pop('delayed', None)
     state.setdefault('lineage', []).append(entry)
     # A fork begins its own prospective measurement window. Historical
     # scores and the parent's archived window remain available separately.
@@ -541,7 +567,8 @@ class Residence:
         stamp = [self.active(), time.time()]
         development_metrics.meter(self.state)
         started = time.monotonic()
-        result = self.worker.call('observe', input=inputs, stamp=stamp)
+        result = self.worker.call('observe', input=inputs, stamp=stamp,
+                                  recall_mode=self.state.get('recall_mode', 'off'))
         latency = time.monotonic()-started
         action = check_decision(result, inputs.get('actions'))
         if 'reasoning' in result:
@@ -560,6 +587,12 @@ class Residence:
         if evaluate:
             reward, done, success, detail = evaluate(action)
             if topic == 'Playground':
+                physical = self.state['playground'].get('body')
+                if self.state.get('recall_mode', 'off') != 'off':
+                    event['delayed'] = self.state['playground']['delayed']
+                if physical and physical.get('mode') == 'garden':
+                    event['physical'] = {key: physical[key] for key in
+                        ('energy','digestive','servings','attempts','delayed','completed')}
                 event.update(effect=self.state['playground']['effect'],
                              forecast=self.state['playground']['forecast'],
                              goal=inputs.get('goal'),
@@ -745,6 +778,25 @@ class Residence:
             task = 'goal' in inputs
             feedback = self.worker.call('experience', effect=effect, task=task, success=s['delivery'],
                                         consequence=world.consequence)
+            if self.state.get('recall_mode', 'off') != 'off':
+                delayed = feedback['delayed']
+                if (not isinstance(delayed, dict) or len(encoded(delayed)) > 1024
+                        or delayed.get('mode') != self.state['recall_mode']
+                        or set(delayed) != {'mode','available','confirmed','recalled','horizons','objective'}
+                        or delayed['objective'] not in ('idle','attempted','expired','continued','started',
+                                                       'interrupted','reconsidered')
+                        or any(type(delayed[k]) is not int or delayed[k] < 0
+                               for k in ('available','confirmed','recalled'))
+                        or not isinstance(delayed['horizons'], list) or len(delayed['horizons']) > 4):
+                    raise ValueError('Invalid delayed recall report')
+                for row in delayed['horizons']:
+                    if (set(row) != {'steps','comparisons','gain','persistence'}
+                            or row['steps'] not in (1,4,16,64)
+                            or type(row['comparisons']) is not int or row['comparisons'] < 1
+                            or any(type(row[k]) not in (int,float) or not -1<=row[k]<=1
+                                   for k in ('gain','persistence'))):
+                        raise ValueError('Invalid delayed comparison')
+                s['delayed'] = delayed
             reward, encounters = feedback['reward'], feedback['encounters']
             if (type(reward) not in (int, float) or not -1 <= reward <= 1 or
                     type(encounters) is not int or not 0 <= encounters <= s['steps']):
@@ -857,6 +909,8 @@ def supervise():
             worker.close()
         alert = dict(status='locked', updated=time.time(), error=type(exc).__name__)
         write(FEED/'live.json', encoded(alert))
+        if isinstance(exc, WorkerFailure):
+            alert.update(worker_error=exc.kind, frames=exc.frames)
         journal(alert)
         raise
 
@@ -867,6 +921,9 @@ def main():
     parser.add_argument('--parent')
     parser.add_argument('--digest')
     parser.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
+    parser.add_argument('--garden-body', choices=['control','restricted'])
+    parser.add_argument('--load-seed', type=int, default=0)
+    parser.add_argument('--recall-mode', choices=['off','shadow','active'])
     parser.add_argument('--farm-world', action='store_true')
     parser.add_argument('--teacher', action='append', type=json.loads, default=[])
     parser.add_argument('--teaching', choices=['skill','lesson','both'], default='both')
@@ -875,7 +932,8 @@ def main():
     with (HOME/'owner').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.command == 'fork':
-            fork(sys.stdin.buffer, args.parent, args.digest, args.variant, args.farm_world, args.teacher, args.teaching, args.skills)
+            fork(sys.stdin.buffer, args.parent, args.digest, args.variant, args.farm_world, args.teacher, args.teaching, args.skills,
+                 args.garden_body, args.load_seed, args.recall_mode)
         elif args.command == 'blank':
             blank(args.variant)
         elif args.command == 'seed':

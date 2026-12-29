@@ -97,7 +97,12 @@ class Playground:
             actions.extend(reading_actions(self.s))
         if 'farm' in self.s:
             actions.extend(farm.actions(self.s['farm'],str(self.s['tile'])))
-        if 'body' in self.s and (self.s['hand'] is not None or
+        if self.s.get('body', {}).get('mode') == 'garden':
+            # Access to the shared store is local. An empty store or a full
+            # digestive tract does not remove the opportunity to attempt it.
+            if str(self.s['tile']) in self.s['farm']['beds']:
+                actions.append('consume')
+        elif 'body' in self.s and (self.s['hand'] is not None or
                                  'load_seed' in self.s['body'] and self.at_hand() is not None):
             actions.append('consume')
         return actions + ['review', 'wait']
@@ -182,6 +187,10 @@ class Playground:
             door['open'] = verb == 'open'
             effect = ['door', door['a'], door['b'], door['open']]
             detail = f"Door to {room(dst)} " + ('opened' if door['open'] else 'closed')
+        elif action == 'consume' and physical and physical.get('mode') == 'garden':
+            consumed = body.ingest(s)
+            effect = ['consume', 'portion'] if consumed else None
+            detail = 'Consumed one portion' if consumed else 'No portion transferred'
         elif action == 'consume' and 'body' in s:
             material = s['hand'] or self.at_hand()
             consumed = body.consume(s['body'], material)
@@ -223,6 +232,10 @@ class Playground:
         else:
             effect = ['activity',action]
             detail = 'Chose ' + action
+        if physical and physical.get('mode') == 'garden' and (
+                action == 'take' or action in DIRECTIONS and s['hand']):
+            physical['attempts'] += 1
+            physical['completed' if effect else 'delayed'] += 1
         counts = Counter(s['counts'])
         counts[action] += 1
         if request:

@@ -10,6 +10,7 @@ import sys
 from .associations import Associations
 from .isolation import confine, encoded, receive, send, MAX_MEMORY
 from .live import LiveEngine
+from .delayed_recall import DelayedRecall
 from .live_arithmetic import freeze
 from .network_view import projection, stats
 from .self_direction import Direction, relations
@@ -188,6 +189,7 @@ class Student:
         self.prerequisites = Prerequisites(db, discover=discover) if variant in ('relational','withheld') else None
         self.episode_previous = {}
         self.explorer = Exploration(db,self.direction)
+        self.explorer.delayed = DelayedRecall(db)
         self.engine.decisions.exploration['playground'] = self.explorer
         db.execute('CREATE TABLE IF NOT EXISTS play_effects (effect TEXT PRIMARY KEY, encounters INTEGER NOT NULL)')
         db.execute('CREATE TABLE IF NOT EXISTS resident_state (id INTEGER PRIMARY KEY, rng TEXT, cursor INTEGER)')
@@ -421,6 +423,8 @@ class Student:
             await self.engine.feedback(*self.last, reward, intrinsic=True)
         self.last = None
         reply = dict(reward=reward, encounters=encounters, forecast=forecast)
+        if self.explorer.delayed.mode != 'off':
+            reply['delayed'] = self.explorer.delayed.summary()
         if self.direction:
             reply['forecast'] = self.direction.feedback(action, effect, forecast, reward, task, success,
                                                           self.engine.decisions.episodes.discount,consequence)
@@ -440,6 +444,7 @@ class Student:
                 self.direction.save()
             self.engine.sensory.checkpoint()
             self.engine.text_stream.save(self.db)
+            self.explorer.delayed.save()
             self.save_focus()
             self.db.execute('INSERT OR REPLACE INTO resident_state VALUES (1,?,?)',
                             (json.dumps(self.engine.decisions.rng.getstate()), self.engine.pathways.cursor))
@@ -517,6 +522,14 @@ async def run():
         msg = json.loads(receive(source, PACKET_BYTES + 1024 if experts else 8192))
         match msg['op']:
             case 'observe':
+                memory = student.explorer.delayed
+                mode = msg.get('recall_mode', 'off')
+                if mode not in ('off', 'shadow', 'active'):
+                    raise ValueError('Invalid recall mode')
+                memory.mode = mode
+                if mode == 'off' and msg['input'].get('stream') == 'playground':
+                    # Do not join two nonconsecutive periods of experience.
+                    memory.reset('playground')
                 result = await student.decide(msg['input'], msg['stamp'])
             case 'experience':
                 result = await student.experience(msg['effect'], msg.get('task',False), msg.get('success'),

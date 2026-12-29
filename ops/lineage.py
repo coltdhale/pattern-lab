@@ -132,7 +132,8 @@ def stage_teachers(stack, command, teacher):
     return teachers
 
 
-def fork(name, branch, variant=None, farm_world=False, teacher=(), teaching='both', skills=16):
+def fork(name, branch, variant=None, farm_world=False, teacher=(), teaching='both', skills=16,
+         garden_body=None, load_seed=0, recall_mode=None):
     manifest = verify(name)
     if len(teacher)>16 or not 1<=skills<=128:
         raise ValueError('Use up to 16 teachers and 1 to 128 roots per teacher')
@@ -147,6 +148,10 @@ def fork(name, branch, variant=None, farm_world=False, teacher=(), teaching='bot
             command += ['--variant',variant]
         if farm_world:
             command.append('--farm-world')
+        if garden_body:
+            command += ['--garden-body', garden_body, '--load-seed', str(load_seed)]
+        if recall_mode:
+            command += ['--recall-mode', recall_mode]
         if teachers:
             command += ['--teaching',teaching,'--skills',str(skills)]
             for record in teachers:
@@ -422,6 +427,9 @@ def main():
     branch.add_argument('name',type=label)
     branch.add_argument('branch',type=label)
     branch.add_argument('--variant',choices=['context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'])
+    branch.add_argument('--garden-body', choices=['control','restricted'])
+    branch.add_argument('--load-seed', type=int, default=0)
+    branch.add_argument('--recall-mode', choices=['off','shadow','active'])
     branch.add_argument('--farm-world', action='store_true', help='Add observed farm physics to a main learner')
     branch.add_argument('--teacher', action='append', default=[], metavar='CHECKPOINT[:ID]')
     branch.add_argument('--teaching', choices=['skill','lesson','both'], default='both')
@@ -480,7 +488,8 @@ def main():
     elif args.op == 'trial':
         trial(**{key:value for key, value in vars(args).items() if key != 'op'})
     elif args.op == 'fork':
-        fork(args.name, args.branch, args.variant, args.farm_world, args.teacher, args.teaching, args.skills)
+        fork(args.name, args.branch, args.variant, args.farm_world, args.teacher, args.teaching, args.skills,
+                 args.garden_body, args.load_seed, args.recall_mode)
     else:
         print(json.dumps(capture(args.name,args.project) if args.op=='capture'
                          else verify(args.name),indent=2))

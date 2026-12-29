@@ -239,6 +239,17 @@ class LiveEngine:
                              if p.value is not None), firings)
         previous_proposals = self.pathways.recent.get(stream, {}).get('sequence_proposals', ())
         item = dict(item, tick=self.decisions.next_tick())
+        delayed = getattr(explorer, 'delayed', None)
+        prospects = []
+        if delayed and delayed.mode != 'off':
+            if item.get('sensors') and item.get('actions'):
+                changes, recalled = delayed.observe(item)
+                if delayed.mode == 'active':
+                    firings = chain(firings, changes)
+                    prospects = recalled
+            else:
+                delayed.reset(stream)
+                delayed = None
         pathway = self.pathways.observe(stream, firings, item.get('sensors') or (), text, context, item=item)
         forecast = pathway['forecast']
         if not item.get('actions') and forecast and pathway['margin'] >= self.margin:
@@ -254,6 +265,9 @@ class LiveEngine:
             candidates.extend(dict(text=p.value, score=p.score, source='sequence_rule',
                                    evidence=[p.evidence()]) for p in confirmed if p.value is not None)
         working = self.pathways.recent[item['stream']]
+        # A prospective association can retrieve evidence but cannot stand
+        # in for a sensory observation or answer an outstanding question.
+        working['prospects'] = prospects
         working['sequence_proposals'] = proposals
         working['bound_actions'] = tuple(item.get('actions') or ())
         working['goal'] = item.get('goal')
@@ -266,6 +280,8 @@ class LiveEngine:
             receipt, winner, decision_state = self.decisions.choose(
                 item, working, candidates, self.threshold, self.margin, self.last_sent,
                 self.cooldown, now)
+            if delayed and delayed.mode != 'off':
+                delayed.issue(item, receipt['action'])
             if self.elapsed:
                 receipt['timing'] = item['timing']
             if paired:
