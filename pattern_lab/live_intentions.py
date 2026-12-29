@@ -62,7 +62,7 @@ class Intentions:
         self.db.execute('DELETE FROM effect_history WHERE stream=?', (stream,))
 
     def effect(self, decision, effect):
-        self.effects.effect(decision, effect)
+        return self.effects.effect(decision, effect)
 
     def _observe(self, stream, old, item):
         """Settle the last forecast once, even after an interruption."""

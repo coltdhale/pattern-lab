@@ -172,7 +172,10 @@ class ExpertPool(Library):
         value = combine(base, offers)
         competing = [base] + [r['forecast'] for r in offers]
         disagreement = max([max(competing)-min(competing)] + [r['disagreement'] for r in offers])
-        return dict(base=base, value=value, offers=offers, allocation=plan, disagreement=disagreement)
+        prediction = dict(base=base, value=value, offers=offers, allocation=plan, disagreement=disagreement)
+        if not imagined:
+            prediction['replay'] = self.consolidation.comparison(base,offers)
+        return prediction
 
     def choose(self, frame, predictions):
         return dict(decision=frame['decision'], terms=frame['terms'], mode=self.mode,
@@ -193,7 +196,7 @@ class ExpertPool(Library):
     def outputs(trace):
         return {r['key']:composition.output(r, trace['decision'], delay=1)
                 for head in HEADS for r in trace.get(head, {}).get('offers', ())
-                if r['trials'] >= 2}
+                if r.get('mass',r['trials']) >= 2}
 
     @staticmethod
     def fired(trace):
@@ -201,8 +204,8 @@ class ExpertPool(Library):
         return list(dict.fromkeys(r['key'] for head in HEADS
                                   for r in trace.get(head, {}).get('offers', ())))
 
-    def settle(self, trace, scope, head, action, actual):
-        if not trace or head not in trace:
+    def settle(self, trace, scope, head, action, actual, *, mass=1., outcome_id=None):
+        if not trace or head not in trace or mass<=0:
             return
         issued = trace[head]
         base, mixed = issued['base'], issued['value']
@@ -222,24 +225,24 @@ class ExpertPool(Library):
             old = evidence['gain']
             model = self.model(ident)
             if r.get('sources'):
-                self.sources.learn(r, scope, actual)
-            gain, marginal = score(evidence, r, base, mixed, actual)
-            self.consolidation.grade(ident, marginal if r['share'] else gain)
-            composition.learn(evidence, r, actual)
-            update(model, r, actual)
+                self.sources.learn(r, scope, actual, mass)
+            gain, marginal = score(evidence, r, base, mixed, actual, mass)
+            self.consolidation.grade(ident, marginal if r['share'] else gain, mass)
+            composition.learn(evidence, r, actual, mass)
+            update(model, r, actual, mass)
             changes.append(dict(id=ident, change=model['change'], gain=gain, marginal=marginal))
             self.db.execute('UPDATE expert_models SET body=? WHERE id=?', (dump(model), ident))
             self.save_stage(ident, 'latest', decision, model['count'], model)
             # A demonstrable capability can be useful to a novice even
             # when central KEV already makes an equally accurate prediction.
-            if evidence['trials'] >= 2 and evidence['teaching'] > 0:
+            if evidence['mass'] >= 2 and evidence['teaching'] > 0:
                 self.save_stage(ident, 'teachable', decision, evidence['teaching'], model)
             self.db.execute('INSERT OR REPLACE INTO expert_confidence VALUES (?,?,?)',
                             (ident, scope, dump(evidence)))
             features = json.loads(item[0])
             merit = priority(evidence, len(features) + item[1])
             self.db.execute('UPDATE expert_keys SET priority=? WHERE id=?', (merit, ident))
-            if merit > 0 and evidence['trials'] >= 2:
+            if merit > 0 and evidence['mass'] >= 2:
                 if not self.db.execute("""SELECT 1 FROM expert_revisions
                         WHERE expert=? AND stage='breakthrough'""", (ident,)).fetchone():
                     self.save_stage(ident, 'breakthrough', decision, merit, model)
@@ -257,25 +260,31 @@ class ExpertPool(Library):
             self.effort.calibrate(head, max(0.,min(1.,(1+mixed)/2)), actual>0)
         offers = issued['offers']
         if offers:
-            self.effort.learn(scope, 'replay', base, mixed, actual, 1+len(offers))
+            comparison = issued.get('replay')
+            if comparison:
+                self.effort.learn(scope, 'replay', comparison['cheap'], mixed, actual,
+                                  comparison['work']*mass, mass=mass)
+                gain = (actual-comparison['cheap'])**2 - (actual-mixed)**2
+                state['replay_gain'] = state.get('replay_gain',0.) + mass*gain
+                state['replay_mass'] = state.get('replay_mass',0.) + mass
             if len(offers) > 1:
                 first = offers[0]
                 cheap = (base + first['confidence']*first['proposal']) / (1+first['confidence'])
-                self.effort.learn(scope, 'experts', cheap, mixed, actual, len(offers)-1)
+                self.effort.learn(scope, 'experts', cheap, mixed, actual, len(offers)-1, mass=mass)
         movement = sum(c['change'] for c in changes) / max(1, len(changes))
-        regulate(state, actual, issued, movement)
+        regulate(state, actual, issued, movement, mass)
         self.db.execute('INSERT OR REPLACE INTO expert_observer VALUES (?,?,?)',
                         (scope, head, dump(state)))
         priority_scale = (trace.get('effort') or {}).get('budget', {}).get('replay', 1)
         self.replay_budget = max(1, math.isqrt(priority_scale))
         importance = (abs(actual - base) + abs(actual - mixed) + movement +
-                      issued['allocation']['surprise']) * math.sqrt(priority_scale)
+                      issued['allocation']['surprise']) * mass * math.sqrt(priority_scale)
         self.consolidation.remember(scope,head,action,decision,trace['terms'],
-                                    actual,base,mixed,importance)
+                                    actual,base,mixed,importance,outcome_id)
         self.db.execute("""INSERT INTO expert_cases
-            (decision,scope,head,action,terms,fired,actual,base,mixed,changes,importance)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?)""", (decision, scope, head, action, dump(trace['terms']),
-            dump(self.fired(trace)), actual, base, mixed, dump(changes), importance))
+            (decision,scope,head,action,terms,fired,actual,base,mixed,changes,importance,outcome_id)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""", (decision, scope, head, action, dump(trace['terms']),
+            dump(self.fired(trace)), actual, base, mixed, dump(changes), importance, outcome_id))
         self.db.execute('DELETE FROM expert_cases WHERE n<=last_insert_rowid()-2048')
 
     def dream(self):
@@ -297,13 +306,20 @@ class ExpertPool(Library):
             WHERE stage='breakthrough'""").fetchone()[0]
         waiting = self.db.execute('SELECT count(*) FROM expert_cases WHERE done=0').fetchone()[0]
         totals = {}
-        for head, count, base, blend, calls, worse in self.db.execute("""
+        for head, count, base, blend, calls, worse, mass, weighted_base, weighted_mix, replay_gain, replay_mass in self.db.execute("""
                 SELECT head,sum(json_extract(evidence,'$.samples')),
                 sum(json_extract(evidence,'$.base_loss')),sum(json_extract(evidence,'$.mixture_loss')),
-                sum(json_extract(evidence,'$.load')),sum(json_extract(evidence,'$.mistakes'))
+                sum(json_extract(evidence,'$.load')),sum(json_extract(evidence,'$.mistakes')),
+                sum(coalesce(json_extract(evidence,'$.mass'),json_extract(evidence,'$.samples'))),
+                sum(coalesce(json_extract(evidence,'$.weighted_base'),json_extract(evidence,'$.base_loss'))),
+                sum(coalesce(json_extract(evidence,'$.weighted_mix'),json_extract(evidence,'$.mixture_loss'))),
+                sum(coalesce(json_extract(evidence,'$.replay_gain'),0)),
+                sum(coalesce(json_extract(evidence,'$.replay_mass'),0))
                 FROM expert_observer GROUP BY head"""):
             totals[head] = dict(rated=count, baseline=base/count, combined=blend/count,
-                                gain=(base-blend)/count, calls=calls, worse=worse)
+                                gain=(base-blend)/count, calls=calls, worse=worse,
+                                evidence_mass=mass, weighted_gain=(weighted_base-weighted_mix)/mass,
+                                replay_mass=replay_mass, replay_gain=replay_gain/replay_mass if replay_mass else None)
         return dict(mode=self.mode, total=total, enabled=enabled, portable=portable, nested=nested,
                     depth=depth, imported=borrowed, evaluated=measured, breakthroughs=gains,
                     waiting=waiting, outcomes=totals, calibration=self.effort.reliability(),
@@ -320,7 +336,7 @@ class ExpertPool(Library):
                 'SELECT cue,target,lag,bits,recent,n FROM signal_models WHERE expert=?', (ident,)).fetchone()
             definition['question'] = dict(cue=cue,target=target,lag=lag,bits=bits,recent=recent,
                                           eligible=definition['enabled'] and bits>math.log2(n+1) and recent>0)
-        definition['sources'] = self.sources.explain(ident)
+        definition['sources'] = self.sources.explain(ident,signal=definition['head']=='signal')
         definition['work'] = self.archive.explain(ident)
         definition['decisions'] = self.observer.explain(ident)
         definition['trust'] = [dict(scope=s, evidence=unpack(e)) for s,e in

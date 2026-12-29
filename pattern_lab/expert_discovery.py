@@ -131,28 +131,57 @@ class Consolidation:
                 expert INTEGER PRIMARY KEY, job TEXT, graded INTEGER DEFAULT 0);
             CREATE INDEX IF NOT EXISTS replay_oldest ON expert_cases(done,n);
         """)
+        if 'cost' not in {r[1] for r in self.db.execute('PRAGMA table_info(replay_origins)')}:
+            self.db.execute('ALTER TABLE replay_origins ADD COLUMN cost REAL DEFAULT 1')
+        # Store the endpoint independently of the short-lived decision log.
+        for table in ('expert_cases','replay_landmarks'):
+            if 'outcome_id' not in {r[1] for r in self.db.execute(f'PRAGMA table_info({table})')}:
+                self.db.execute(f'ALTER TABLE {table} ADD COLUMN outcome_id INTEGER')
+                if self.db.execute("SELECT 1 FROM sqlite_master WHERE name='live_returns'").fetchone():
+                    self.db.execute(f'''UPDATE {table} SET outcome_id=(
+                        SELECT endpoint FROM live_returns WHERE decision={table}.decision)
+                        WHERE head='completion' ''')
         for job in ('signal','surprise','simplify','distant'):
             self.db.execute('INSERT OR IGNORE INTO replay_work(job) VALUES (?)', (job,))
 
-    def remember(self, scope, head, action, decision, terms, actual, base, mixed, importance):
+    def remember(self, scope, head, action, decision, terms, actual, base, mixed, importance, outcome_id=None):
         # Keep separated examples of overestimation and underestimation
         # after their full traces rotate out. Never duplicate an event in
         # a discovery batch and never grade a proposal from this archive.
         slot = 2*((decision//256) % 8) + int(actual >= base)
-        self.db.execute("""INSERT INTO replay_landmarks VALUES (?,?,?,?,?,?,?,?,?,?)
+        self.db.execute("""INSERT INTO replay_landmarks VALUES (?,?,?,?,?,?,?,?,?,?,?)
             ON CONFLICT(scope,head,action,slot) DO UPDATE SET decision=excluded.decision,
             terms=excluded.terms,actual=excluded.actual,base=excluded.base,
-            mixed=excluded.mixed,importance=excluded.importance
+            mixed=excluded.mixed,importance=excluded.importance,outcome_id=excluded.outcome_id
             WHERE excluded.importance>importance OR excluded.decision-decision>=8192""",
-            (scope,head,action,slot,decision,json.dumps(terms),actual,base,mixed,importance))
+            (scope,head,action,slot,decision,json.dumps(terms),actual,base,mixed,importance,outcome_id))
 
-    def grade(self, ident, gain):
+    def comparison(self, base, offers):
+        """Freeze the ensemble with recently discovered direct votes omitted.
+
+        Hold all other issued votes and their confidence fixed. Include
+        untrusted discoveries in work even when they cannot yet improve a
+        prediction. This is a forecast comparison, not a policy experiment.
+        """
+        if not offers:
+            return None
+        slots = ','.join('?' for _ in offers)
+        origins = dict(self.db.execute(f"""SELECT expert,cost FROM replay_origins
+            WHERE graded<32 AND expert IN ({slots})""", tuple(r['id'] for r in offers)))
+        if not origins:
+            return None
+        keep = [r for r in offers if r['id'] not in origins]
+        total = base + sum(r['confidence']*r['proposal'] for r in keep)
+        cheap = total/(1+sum(r['confidence'] for r in keep))
+        return dict(cheap=cheap, work=sum(origins.values())/32, omitted=sorted(origins))
+
+    def grade(self, ident, gain, mass=1.):
         # A frequently used model must not monopolize the discovery budget.
-        row = self.db.execute("""UPDATE replay_origins SET graded=graded+1
-            WHERE expert=? AND graded<32 RETURNING job""", (ident,)).fetchone()
+        row = self.db.execute("""UPDATE replay_origins SET graded=graded+?
+            WHERE expert=? AND graded<32 RETURNING job""", (mass,ident)).fetchone()
         if row:
             self.db.execute("""UPDATE replay_work SET grades=grades+1,
-                benefit=benefit+? WHERE job=?""", (max(-1.,min(1.,gain)),row[0]))
+                benefit=benefit+? WHERE job=?""", (mass*max(-1.,min(1.,gain)),row[0]))
 
     def summary(self):
         return {j:dict(passes=p, work=c, proposals=n, outcomes=g, gain=v)
@@ -180,8 +209,11 @@ class Consolidation:
             self.db.execute("""UPDATE replay_work SET passes=passes+1,cost=cost+?,
                 proposed=proposed+? WHERE job=?""", (cost,int(bool(found)),job))
             if found:
-                self.db.execute('INSERT OR IGNORE INTO replay_origins(expert,job) VALUES (?,?)',
-                                (found['id'],job))
+                # Include search passes that yielded no candidate when
+                # estimating the average discovery cost per new specialist.
+                cost_per_proposal = (jobs[job]['work']+cost)/(jobs[job]['proposals']+1)
+                self.db.execute('INSERT OR IGNORE INTO replay_origins(expert,job,cost) VALUES (?,?,?)',
+                                (found['id'],job,cost_per_proposal))
                 return found
 
     def step(self, job='surprise'):
@@ -196,22 +228,36 @@ class Consolidation:
                 WHERE done=0 ORDER BY n LIMIT 1""").fetchone()
         n, scope, head, action = item
         self.db.execute('UPDATE expert_cases SET done=1 WHERE n=?', (n,))
-        records = self.db.execute("""SELECT n,decision,terms,fired,actual,base,mixed
+        records = self.db.execute("""SELECT n,decision,terms,fired,actual,base,mixed,outcome_id,importance
             FROM expert_cases WHERE scope=? AND head=? AND action=?
             ORDER BY n DESC LIMIT 128""", (scope, head, action))
         rows = [dict(n=i, decision=d, features=set(json.loads(features)), fired=json.loads(fired),
-                     actual=y, base=b, mixed=m, residual=y-b)
-                for i, d, features, fired, y, b, m in records]
+                     actual=y, base=b, mixed=m, residual=y-b, outcome_id=owner, importance=priority)
+                for i, d, features, fired, y, b, m, owner, priority in records]
         if job == 'distant':
             known = {r['decision'] for r in rows}
-            for d,terms,y,b,m in self.db.execute("""SELECT decision,terms,actual,base,mixed
+            for d,terms,y,b,m,owner,priority in self.db.execute("""SELECT decision,terms,actual,base,mixed,outcome_id,importance
                     FROM replay_landmarks WHERE scope=? AND head=? AND action=? ORDER BY decision DESC""",
                     (scope, head, action)):
                 if d not in known:
                     rows.append(dict(n=None,decision=d,features=set(json.loads(terms)),fired=[],
-                                     actual=y,base=b,mixed=m,residual=y-b))
+                                     actual=y,base=b,mixed=m,residual=y-b,outcome_id=owner,importance=priority))
                     known.add(d)
         self.work = 1 + len(rows)/32
+        if head == 'completion':
+            # Keep the focal decision and one informative example from each
+            # other episode. Never discover a rule from repeated steps of a
+            # single request. Omit legacy rows with no recoverable endpoint.
+            episodes = {}
+            for case in rows:
+                owner = case['outcome_id']
+                if owner is None:
+                    continue
+                prior = episodes.get(owner)
+                if (not prior or case['n']==n or
+                        prior['n']!=n and case['importance']>prior['importance']):
+                    episodes[owner] = case
+            rows = sorted(episodes.values(), key=lambda r:-r['decision'])
         centre = next((r for r in rows if r['n'] == n), None)
         if len(rows) < 3 or not centre or not centre['features']:
             return None

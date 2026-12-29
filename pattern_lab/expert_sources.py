@@ -24,11 +24,15 @@ class Sources:
             WHERE expert=? AND fingerprint=? AND scope=?""", (ident,key,scope)).fetchone()
         return json.loads(row[0]) if row else dict(samples=0, gain=0., recent=0., loss=0., blend=gate())
 
-    def advise(self, ident, scope, local):
+    def advise(self, ident, scope, local, *, signal=None):
         # One prediction per distinct teaching record, even if several
         # parents passed the same record on. They share one specialist vote.
-        rows = self.db.execute("""SELECT fingerprint,seed FROM expert_teachers
-            WHERE expert=? AND seed IS NOT NULL ORDER BY fingerprint""", (ident,))
+        if signal is None:
+            rows = self.db.execute("""SELECT fingerprint,seed FROM expert_teachers
+                WHERE expert=? AND seed IS NOT NULL ORDER BY fingerprint""", (ident,))
+        else:
+            rows = self.db.execute("""SELECT fingerprint,low+(high-low)*? FROM signal_priors
+                WHERE expert=? ORDER BY fingerprint""", (signal,ident))
         proposals = []
         low = high = local
         numerator, denominator = local, 1.
@@ -42,18 +46,19 @@ class Sources:
             proposals.append(dict(key=key, forecast=value, share=share, trials=evidence['samples']))
         return numerator/denominator, proposals, high-low
 
-    def learn(self, receipt, scope, actual):
+    def learn(self, receipt, scope, actual, mass=1.):
         local = receipt['local']
         for source in receipt['sources']:
             forecast = source['forecast']
             ident, key = receipt['id'], source['key']
             record = self.account(ident, key, scope)
-            adjust(record['blend'], local, forecast, actual, .98)
+            adjust(record['blend'], local, forecast, actual, .98, mass)
             loss = (forecast - actual)**2
             gain = (local - actual)**2 - loss
-            record['gain'] = .98 * record['gain'] + gain
-            record['recent'] = .75 * record['recent'] + gain
-            record['loss'] += loss
+            record['gain'] = .98**mass * record['gain'] + mass*gain
+            record['recent'] = .75**mass * record['recent'] + mass*gain
+            record['mass'] = record.get('mass',record['samples']) + mass
+            record['loss'] += mass*loss
             record['samples'] += 1
             self.db.execute('INSERT OR REPLACE INTO specialist_reliability VALUES (?,?,?,?)',
                             (ident, key, scope, dump(record)))
@@ -76,7 +81,15 @@ class Sources:
             if not learn:
                 r['confidence'] /= 1 + shared
 
-    def explain(self, ident):
+    def explain(self, ident, *, signal=False):
+        if signal:
+            rows = self.db.execute("""SELECT t.fingerprint,s.origin,t.low,t.high,r.scope,r.evidence
+                FROM signal_priors t LEFT JOIN specialist_sources s USING(expert,fingerprint)
+                LEFT JOIN specialist_reliability r USING(expert,fingerprint)
+                WHERE t.expert=? ORDER BY t.fingerprint LIMIT 64""", (ident,))
+            return [dict(fingerprint=k,source=source,forecast=[low,high],scope=scope,
+                         evidence=json.loads(body) if body else None)
+                    for k,source,low,high,scope,body in rows]
         return [dict(fingerprint=key, source=origin, forecast=seed, scope=scope,
                      evidence=json.loads(evidence) if evidence else None)
                 for key,origin,seed,scope,evidence in self.db.execute("""

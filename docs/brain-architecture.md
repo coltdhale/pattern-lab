@@ -12,6 +12,14 @@ Use Main as the continuing learner. It already has experience completing request
 6. DREAM allocates quiet work across surprising cases, older evidence, simpler models and new signal questions. Later real forecasts determine the value of each job. Dormant payloads compress inside the learner database and remain retrievable by indexed headers. The display rotates recent specialists and respects its own byte limit independently of the learner.
 7. Checkpoints retain the playground frame, open task, issued forecasts, intention and eligibility history. A pre-upgrade save cannot reconstruct a missing in-memory frame. A task already underway at migration can therefore have incomplete credit and is excluded from the distance breakdown.
 
+## How evidence is counted
+
+A long failed request produces many forecasts of the same terminal outcome. KEV keeps the raw forecast counts and losses for inspection. The completion learner shares at most one unit of terminal evidence across the steps, with greater weight on later decisions. That weight also applies to the specialist regressions, numeric combinations, reliance on teacher predictions and computation budgets. The observer reports `evidence_mass` and `weighted_gain` beside the raw statistics. Earlier aggregate statistics retain their historical weights. DREAM retains one example per episode within each completion discovery batch and skips legacy completion examples whose endpoint cannot be recovered.
+
+For a newly discovered specialist, KEV saves the forecast with its direct vote omitted alongside the actual ensemble forecast. When several new specialists contribute, KEV omits their votes together and holds the remaining weights fixed. The difference in squared error on real outcomes gives `replay_gain`. This comparison covers the first 32 units of evidence per discovery and estimates direct prediction benefit. It cannot establish how a different action would have turned out.
+
+Visible physical effects can become detectors for subsequent actions. Predicted effects appear only in the advice for the action being considered. Imported predictions about future firings have separate reliability records by teaching packet and context. Each forecast is compared with the local estimate when the observation arrives. Duplicate copies of one packet share the same reliability record.
+
 ## Operator migration
 
 The branch itself changes no running container. The following commands are for a later operator cutover. Run **one** of the first two commands from the repository root. Both stop the agents pair, require clean exits, capture separate verified archives and create a fresh volume for the unified fork.

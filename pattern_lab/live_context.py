@@ -381,7 +381,7 @@ class Episodes:
                     factor = .5 if progress and progress[0] and outcome < 0 else 1.
                     distance = max(0,length-(step.get('depth') or 1))
                     weight = factor * (1-self.discount) * self.discount**distance / (1-self.discount**length)
-                improvement += self._teach(scope, option, step, outcome, previous, clock, weight)
+                improvement += self._teach(scope, option, step, outcome, previous, clock, weight, endpoint)
                 if self.pathways.experts:
                     self.pathways.experts.observer.settle(decision, outcome)
             elif prior != value:
@@ -425,7 +425,7 @@ class Episodes:
             self.db.execute('DELETE FROM live_reflection WHERE decision_id=?', (previous[0],))
             self.db.execute('DELETE FROM live_alternatives WHERE origin=?', (previous[0],))
 
-    def _teach(self, scope, option, step, outcome, previous, clock, weight=1.):
+    def _teach(self, scope, option, step, outcome, previous, clock, weight=1., endpoint=None):
         """Teach completion exactly once, even when efficiency is revised later."""
         saved = step.get('memory')
         benefit = self.pathways.working_memory.learn(saved, option, outcome or 0, previous, clock)
@@ -439,7 +439,8 @@ class Episodes:
         if not outcome:
             return 0.
         if self.pathways.experts:
-            self.pathways.experts.settle(step.get('mixture'), scope, 'completion', option, outcome)
+            self.pathways.experts.settle(step.get('mixture'), scope, 'completion', option, outcome,
+                                         mass=weight, outcome_id=endpoint)
         completion = step.get('completion')
         improvement = self.pathways.outcomes.learn(scope, option, completion, outcome, clock, weight)
         if completion and completion['value'] * outcome <= 0:

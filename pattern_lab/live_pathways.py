@@ -76,6 +76,8 @@ class LivePathways:
             for index, (old, new) in enumerate(zip(prior['sensors'], sensors)):
                 direction = (new > old) - (new < old)
                 signals.append(f'delta/{index}/{direction}')
+            firings.extend(Firing(cue,'physical') for cue in
+                           (prior_decision or {}).get('effects', ()))
             if prior.get('decision', {}).get('skill'):
                 signals.insert(0, 'skill/' + str(prior['decision']['skill'][0]))
             # Paid attention on the preceding decision becomes an ordinary

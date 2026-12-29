@@ -90,6 +90,10 @@ class Challenger:
             raise ValueError('Insufficient specialist capacity')
         self.db.execute("""INSERT OR IGNORE INTO signal_models(expert,action,cue,target,lag)
             VALUES (?,?,?,?,?)""",(ident,action,cue,target,lag))
+        row = self.db.execute('SELECT expert FROM signal_models WHERE action=? AND cue=? AND target=? AND lag=?',
+                              (action,cue,target,lag)).fetchone()
+        if not row or row[0] != ident:
+            raise ValueError('Conflicting signal dependency')
         fingerprint = identity(record)
         self.db.execute('INSERT OR IGNORE INTO signal_priors VALUES (?,?,?,?)',
                         (ident,fingerprint,*predictions))
@@ -103,6 +107,10 @@ class Challenger:
         observed = dict.fromkeys([f.name for f in working['selected']
                                   if len(f.name)<=180 and not f.name.startswith('expert/')] +
                                  [k for k in working['nodes'] if k.startswith('delta/')], 1.)
+        # The complete observed effect is available here even when only
+        # one of its slots wins a place in the limited attention sample.
+        if previous and previous.get('scope')==scope:
+            observed.update(dict.fromkeys(previous.get('effects', ()),1.))
         history = (previous or {}).get('signals', []) if (previous or {}).get('scope') == scope else []
         span = max(1, working['resources']['memory'])
         history = history[-span:]
@@ -140,20 +148,32 @@ class Challenger:
         ident = issued['id']
         row = self.db.execute("""UPDATE signal_models SET n=n+1,x=x+?,y=y+?,
             xx=xx+?,xy=xy+?,bits=bits+?,recent=recent+?-(recent/sqrt(n+1))
-            WHERE expert=? RETURNING n,bits,recent""", (x,y,x*x,x*y,bits,bits,ident)).fetchone()
+            WHERE expert=? RETURNING n,bits,recent,x,y,xx,xy""", (x,y,x*x,x*y,bits,bits,ident)).fetchone()
         if row is None:
             return
-        n, total, recent = row
+        n, total, recent, sx, sy, sxx, sxy = row
+        if issued.get('sources'):
+            self.pool.sources.learn(issued,issued['scope'],y)
+        self.pool.effort.calibrate('signal',p,y)
         self.pool.archive.touch(ident,self.pool.latest)
         self.pool.consolidation.grade(ident,bits)
+        model = dict(count=n,bits=total,recent=recent,x=sx,y=sy,xx=sxx,xy=sxy)
+        self.pool.save_stage(ident,'latest',self.pool.latest,n,model)
         if total>math.log2(n+1) and recent>0:
-            self.pool.save_stage(ident,'teachable',self.pool.latest,total,dict(bits=total))
+            if not self.db.execute("""SELECT 1 FROM expert_revisions
+                    WHERE expert=? AND stage='breakthrough'""",(ident,)).fetchone():
+                self.pool.save_stage(ident,'breakthrough',self.pool.latest,total,model)
+                self.pool.note(self.pool.latest,ident,'breakthrough',bits=total)
+            self.pool.save_stage(ident,'teachable',self.pool.latest,total,model)
+            self.pool.save_stage(ident,'best',self.pool.latest,total,model)
+        elif issued.get('used'):
+            self.pool.note(self.pool.latest,ident,'lost_advantage',bits=total)
         self.db.execute("""UPDATE expert_models SET body=json_set(body,'$.count',?) WHERE id=?""",
                         (n,ident))
         self.db.execute('UPDATE expert_keys SET priority=? WHERE id=?',
                         (max(0.,min(total,recent))/math.sqrt(n),ident))
 
-    def issue(self, frame, action, history, cues, budget):
+    def issue(self, frame, action, history, cues, budget, scope=None):
         # Only the selected action can issue a real forecast. Recent gain
         # and a rotating cold slot let offloaded definitions return.
         width = max(2, math.isqrt(budget))
@@ -175,17 +195,20 @@ class Challenger:
             # One unit of regularization also covers a constant input.
             slope = (xy-x*y/max(1,n)) / (1+max(0.,xx-x*x/max(1,n)))
             estimate = base + slope*(signal-x/max(1,n))
-            lo,hi = self.db.execute('SELECT avg(low),avg(high) FROM signal_priors WHERE expert=?',
-                                    (ident,)).fetchone()
-            if lo is not None:
-                estimate += (lo+(hi-lo)*signal-estimate)/(1+n)
             low = .5/(n+2)
-            p = min(1-low, max(low,estimate))
+            local = min(1-low, max(low,estimate))
+            # A teacher provides a conditional probability, never an outcome.
+            # Keep the exact predictions until their lagged answer arrives.
+            p, sources, disagreement = self.pool.sources.advise(
+                ident, scope or '', local, signal=signal)
+            p = min(1-low, max(low,p))
             self.pool.archive.touch(ident,frame['decision'])
-            self.pool.archive.charge(ident,1,int(cue.startswith('expert/')),False)
+            self.pool.archive.charge(ident,1+len(sources),int(cue.startswith('expert/')),False)
             used = bits > math.log2(1+n) and recent > 0
             forecasts.append(dict(id=ident, key=key, target=target, lag=lag, p=p, base=base,
-                                  x=signal, used=used, uncertainty=1/math.sqrt(1+n),
+                                  local=local, sources=sources, scope=scope or '',
+                                  disagreement=disagreement, x=signal, used=used,
+                                  uncertainty=min(1.,1/math.sqrt(1+n)+disagreement),
                                   parent=int(cue[7:]) if cue.startswith('expert/') else None))
             self.db.execute('UPDATE signal_models SET last=? WHERE expert=?',(frame['decision'],ident))
             self.db.execute('UPDATE expert_keys SET last=?,visits=visits+1 WHERE id=?',

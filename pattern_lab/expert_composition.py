@@ -8,7 +8,7 @@ from .expert_learning import bounded
 def output(receipt, decision, delay=0):
     """A previous prediction has a source and reliability even after feedback."""
     return dict(id=receipt['id'], decision=decision, delay=delay,
-                value=receipt['forecast'], uncertainty=1/math.sqrt(1+receipt['trials']))
+                value=receipt['forecast'], uncertainty=1/math.sqrt(1+receipt.get('mass',receipt['trials'])))
 
 
 def propose(receipt, evidence, parents):
@@ -45,7 +45,7 @@ def propose(receipt, evidence, parents):
     receipt['forecast'] = shallow + share*(winner['forecast']-shallow)
 
 
-def learn(evidence, receipt, actual):
+def learn(evidence, receipt, actual, mass=1.):
     record = receipt.get('composition')
     if not record:
         return
@@ -55,8 +55,10 @@ def learn(evidence, receipt, actual):
         key, x = choice['key'], choice['x']
         n, sx, sy, xx, xy, gain, recent = weights.get(key, [0.]*7)
         advantage = residual**2 - (actual-choice['forecast'])**2
-        weights[key] = [.98*n+1, .98*sx+x, .98*sy+residual, .98*xx+x*x,
-                        .98*xy+x*residual, .98*gain+advantage, .8*recent+advantage]
+        decay = .98**mass
+        weights[key] = [decay*n+mass, decay*sx+mass*x, decay*sy+mass*residual,
+                        decay*xx+mass*x*x, decay*xy+mass*x*residual,
+                        decay*gain+mass*advantage, .8**mass*recent+mass*advantage]
     # Preserve the latest contribution and omission comparison for inspection.
     evidence['last_composition'] = dict(record, decision=receipt['issued_at'],
                                          actual=actual, prediction=receipt['local'],

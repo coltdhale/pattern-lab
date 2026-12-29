@@ -10,6 +10,23 @@ import math
 from .live_features import identity
 
 
+def effect_cues(effect):
+    """Project a visible result into reusable event and argument detectors.
+
+    Slots share evidence across effects with the same shape. Opaque digests
+    prevent a string supplied by the world from injecting other cue types.
+    """
+    if effect is None:
+        return []
+    fields = effect if isinstance(effect,list) else [effect]
+    if not fields:
+        return []
+    family = identity([fields[0],len(fields)])[:24]
+    return ['effect/event/'+family, 'effect/result/'+identity(effect)] + [
+        f'effect/slot/{family}/{i}/'+identity(value)[:24]
+        for i,value in enumerate(fields[1:9],1)]
+
+
 class EffectTraces:
     def __init__(self, db):
         self.db = db
@@ -87,11 +104,11 @@ class EffectTraces:
     def effect(self, decision, effect):
         signal = identity(effect)
         row = self.db.execute("""UPDATE effect_history SET observed=?
-            WHERE decision=? AND observed IS NULL RETURNING stream,action,forecast""",
+            WHERE decision=? AND observed IS NULL RETURNING stream,action,forecast,tick""",
                               (signal, decision)).fetchone()
         if not row:
-            return
-        stream, action, raw = row
+            return []
+        stream, action, raw, tick = row
         forecast = json.loads(raw)
         base = forecast['rows'][0]
         for offer in forecast['rows']:
@@ -104,14 +121,15 @@ class EffectTraces:
             self.db.execute("""INSERT INTO effect_counts VALUES (?,?,?,?,?)
                 ON CONFLICT(action,cue,signal) DO UPDATE SET
                 mass=mass+excluded.mass,last=excluded.last""",
-                            (action, cue, signal, mass, decision))
+                            (action, cue, signal, mass, tick))
             self.db.execute("""INSERT INTO effect_quality VALUES (?,?,?,?,?)
                 ON CONFLICT(action,cue) DO UPDATE SET mass=mass+excluded.mass,
                 gain=.98*gain+excluded.gain,last=excluded.last""",
-                            (action, cue, mass, mass*gain, decision))
+                            (action, cue, mass, mass*gain, tick))
         if forecast['signal']:
             self.db.execute("""INSERT INTO effect_totals VALUES (?,1,?)
                 ON CONFLICT(stream) DO UPDATE SET forecasts=forecasts+1,
                 matches=matches+excluded.matches""", (stream, int(signal == forecast['signal'])))
         # The full forecast is needed only until its unique settlement.
         self.db.execute('UPDATE effect_history SET forecast=NULL WHERE decision=?', (decision,))
+        return effect_cues(effect)

@@ -29,19 +29,20 @@ class Effort:
             result[k] = json.loads(data)
         return result
 
-    def learn(self, scope, job, cheap, costly, target, cost, *, previous=None):
+    def learn(self, scope, job, cheap, costly, target, cost, *, previous=None, mass=1.):
         """The two predictions must refer to the same later observation."""
         if not cost:
             return
         stats = self.state(scope)[job]
         gain = (cheap-target)**2 - (costly-target)**2
         if previous is None:
-            adjust(stats['blend'], cheap, costly, target, .98)
-            stats['avoided'] = .98 * stats['avoided'] + gain
-            stats['cost'] = .98 * stats['cost'] + cost
+            adjust(stats['blend'], cheap, costly, target, .98, mass)
+            stats['avoided'] = .98**mass * stats['avoided'] + mass*gain
+            stats['cost'] = .98**mass * stats['cost'] + cost
+            stats['mass'] = stats.get('mass',stats['trials']) + mass
             stats['trials'] += 1
-            stats['recent'] = .75 * stats['recent'] + gain
-            stats['slower'] = .97 * stats['slower'] + gain
+            stats['recent'] = .75**mass * stats['recent'] + mass*gain
+            stats['slower'] = .97**mass * stats['slower'] + mass*gain
         else:
             # Late payoffs revise the estimate without buying a second trial.
             difference = gain - ((cheap-previous)**2 - (costly-previous)**2)
@@ -59,7 +60,7 @@ class Effort:
             # Diminishing exploration preserves a share for alternatives
             # which have received too few opportunities to show their value.
             priorities[job] = (max(0., v['avoided']) / (1 + v['cost']) +
-                               1 / math.sqrt(1 + v['trials']))
+                               1 / math.sqrt(1 + v.get('mass',v['trials'])))
         total = sum(priorities.values())
         units = max(1, resources['planning'] - len(priorities))
         work = {k: 1 + int(units*value/total) for k, value in priorities.items()}

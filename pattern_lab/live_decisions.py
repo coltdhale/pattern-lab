@@ -195,6 +195,13 @@ class LiveDecisions:
                 inquiry = imagination.evaluate(options, local_credit)
                 for option in options:
                     forecast_frame = dict(frame, terms=list(frame['terms']))
+                    if explorer and effects[option]['signal']:
+                        # Proposed consequences can qualify advice for this
+                        # option only. They never enter sensory history.
+                        predicted = effects[option]
+                        forecast_frame['terms'].append('prediction/effect/'+predicted['signal'])
+                        if predicted['parent']:
+                            forecast_frame['terms'].append('prediction/lagged-effect')
                     inquiry_result = inquiry[option]
                     if inquiry_result['changed'] > 0:
                         forecast_frame['terms'].append('observer/possible-revision')
@@ -388,7 +395,7 @@ class LiveDecisions:
         if experts:
             mixture = selected['mixture']
             signals, issued = experts.challenger.issue(frame, action, signal_history, cues,
-                                                       resources['memory'])
+                                                       resources['memory'], scope=scope)
             decision_state.update(signals=signals, trial=pending_trial)
             receipt['routing_trial'] = routing
             receipt['signal_forecasts'] = [[r['id'], r['p'], r['base'], r['used'],

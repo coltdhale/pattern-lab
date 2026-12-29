@@ -383,7 +383,9 @@ class Student:
         forecast = self.explorer.observe(effect, nodes)
         action = frame['decision']['action']
         with self.db:
-            self.engine.decisions.intentions.effect(self.last[1], effect)
+            # Make only the realized result available to the following
+            # observation on this stream. No reward or evaluator metadata.
+            frame['decision']['effects'] = self.engine.decisions.intentions.effect(self.last[1], effect)
         encounters = 0
         if effect is not None:
             with self.db:
