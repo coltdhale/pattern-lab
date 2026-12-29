@@ -85,7 +85,7 @@ const globe=(()=>{
       if(keep.has(id))continue;
       keep.add(id);pending.push(...all.get(id).parents);
     }
-    points=[];edges=[];byId=new Map();
+    byId=new Map();
     let maximum=1,count=0;
     for(const p of all.values()){
       if(!keep.has(p.id))continue;
@@ -93,28 +93,26 @@ const globe=(()=>{
       p.children=p.children.filter(q=>keep.has(q.id));
       p.shell=specialistsOnly?agentDepth(p.id):p.layer;
       maximum=Math.max(maximum,p.shell);
-      points.push(p);byId.set(p.id,p);
+      byId.set(p.id,p);
     }
     const radius=d=>.29+.71*d/(d+3)*(maximum+3)/maximum;
     rings=[];
     for(let d=1;d<=maximum;d++){
       if(d<=5||d===maximum||d===level)rings.push([d,radius(d)]);
     }
-    for(const p of points){
+    for(const p of byId.values()){
       p.radius=radius(p.shell);
       p.x=p.radius*Math.cos(p.lat)*Math.sin(p.lon);
       p.y=p.radius*Math.sin(p.lat);
       p.z=p.radius*Math.cos(p.lat)*Math.cos(p.lon);
-      for(const id of p.parents)edges.push([byId.get(id),p]);
     }
-    // Draw dependencies and small dots first, then overlays from the
-    // actual choice. The center is a marker, outside all model totals.
-    points.sort((a,b)=>a.shell-b.shell);
+    groupNodes();
     hovered=null;$('hover').hidden=true;
-    set('scope',tracing&&!count&&!points.length?'No specialists consulted on this choice':
-        ((family||tracing||graph.visible!=null?num(count)+' of ':'')+num(graph.total)+' dots · '+num(points.length-count)+
-        (points.length-count===1?' input':' inputs')+
-        ' · '+(specialistsOnly?'Specialist':'Network')+' depth '+(count?maximum:0)));
+    set('scope',tracing&&!count&&!byId.size?'No specialists consulted on this choice':
+        num(count)+' of '+num(graph.total)+' definitions · '+
+        (tracing?num(byId.size-count)+' inputs':num(groups.length)+' groups')+
+        ' · '+(specialistsOnly?'Specialist':'Network')+' depth '+(count?maximum:0));
+    $('flowKey').classList.toggle('tracing',tracing);
     $('trace').setAttribute('aria-pressed',String(tracing));
     invalidate();
   }
@@ -159,9 +157,111 @@ const globe=(()=>{
     }
     if(!list.length)box.append(make('small','No specialists yet'));
   }
-  function project(x,y,z,scale,ct,st,cp,sp){
-    const side=x*ct+z*st,forward=z*ct-x*st;
-    return [origin[0]+side*scale,origin[1]-(y*cp-forward*sp)*scale,y*sp+forward*cp];
+  // Bin in model space so the same neighbors stay together as the globe turns.
+  // Only inspection and activity need the original individual coordinates.
+  let groups=[],camera=null,fieldYaw,fieldPitch;
+  function groupNodes(){
+    const bins=new Map();
+    camera=null;fieldYaw=null;
+    if(!tracing)for(const p of byId.values()){
+      const key=225*Math.round(p.x*7)+15*Math.round(p.y*7)+Math.round(p.z*7);
+      let g=bins.get(key);
+      if(!g){
+        g={x:0,y:0,z:0,red:0,green:0,blue:0,mass:0,members:[]};
+        bins.set(key,g);
+      }
+      g.x+=p.x;g.y+=p.y;g.z+=p.z;g.members.push(p);
+      const rgb=parseInt(colors[p.kind].slice(1),16),weight=p.kind==='Input'?.35:1;
+      g.red+=weight*(rgb>>16);g.green+=weight*((rgb>>8)&255);g.blue+=weight*(rgb&255);
+      g.mass+=weight;
+    }
+    groups=[...bins.values()];
+    for(const g of groups){
+      const n=g.members.length;
+      g.x/=n;g.y/=n;g.z/=n;
+      g.red/=g.mass;g.green/=g.mass;g.blue/=g.mass;
+      g.mass=Math.min(6,Math.log2(1+g.mass));
+      let extent=0;
+      for(const p of g.members)extent=Math.max(extent,(p.x-g.x)**2+(p.y-g.y)**2+(p.z-g.z)**2);
+      g.extent=Math.sqrt(extent);
+    }
+  }
+
+  // A small density texture keeps the blending cost independent of display DPI.
+  const field=document.createElement('canvas'),mid=32,unit=26;
+  field.width=field.height=2*mid;
+  const painter=field.getContext('2d'),pixels=painter.createImageData(field.width,field.height);
+  const sums=new Float32Array(pixels.data.length);
+  function project(p){
+    const {ct,st,cp,sp,r}=camera;
+    const forward=p.z*ct-p.x*st;
+    p.side=p.x*ct+p.z*st;p.up=p.y*cp-forward*sp;
+    p.front=p.y*sp+forward*cp;
+    p.screenX=origin[0]+p.side*r;p.screenY=origin[1]-p.up*r;
+  }
+  function paintField(c,r){
+    if(fieldYaw!==yaw||fieldPitch!==pitch){
+      fieldYaw=yaw;fieldPitch=pitch;sums.fill(0);
+      for(const g of groups){
+        project(g);
+        const x=mid+unit*g.side,y=mid-unit*g.up;
+        const strength=g.mass*(.68+.32*g.front);
+        for(let j=Math.floor(y-5);j<=y+5;j++)for(let i=Math.floor(x-5);i<=x+5;i++){
+          const f=1-((i+.5-x)**2+(j+.5-y)**2)/25;
+          if(f<=0)continue;
+          const k=4*(j*field.width+i),weight=f*f*f*strength;
+          sums[k]+=weight*g.red;sums[k+1]+=weight*g.green;sums[k+2]+=weight*g.blue;
+          sums[k+3]+=weight;
+        }
+      }
+      const rgba=pixels.data;
+      for(let k=0;k<sums.length;k+=4){
+        const density=sums[k+3];
+        if(!density){rgba[k+3]=0;continue}
+        const light=density/(density+3);
+        for(let i=k;i<k+3;i++)rgba[i]=(sums[i]/density-150)*1.35+110+40*light;
+        rgba[k+3]=205*light;
+      }
+      painter.putImageData(pixels,0,0);
+    }
+    const half=mid*r/unit;
+    c.imageSmoothingEnabled=true;
+    c.drawImage(field,origin[0]-half,origin[1]-half,2*half,2*half);
+  }
+
+  const flashes=new Map(),whiteTime=420,fadeTime=2400;
+  let born,lastNumber=-1;
+  function observe(d){
+    if(born!==d.born||d.events<lastNumber){
+      born=d.born;lastNumber=-1;flashes.clear();
+    }
+    // The feed is a sliding window. A heartbeat must never relight old events.
+    const now=performance.now();
+    for(const e of d.recent){
+      if(e.number==null||e.number<=lastNumber)continue;
+      lastNumber=e.number;
+      const time=e===d.recent.at(-1)&&now-updated<16000?now:updated-1000*Math.max(0,d.updated-e.at);
+      if(now-time>=whiteTime+fadeTime)continue;
+      for(const id of e.active||[])flashes.set(id,time);
+      if(e.skill)flashes.set('skill/'+e.skill,time);
+      if(e.rule)flashes.set('roles/sequence/'+e.rule,time);
+    }
+    invalidate();
+  }
+  function activity(c,t){
+    for(const [id,time] of flashes){
+      const age=t-time;
+      if(age>=whiteTime+fadeTime){flashes.delete(id);continue}
+      const p=byId.get(id);
+      if(!p)continue;
+      if(!tracing)project(p);
+      const u=Math.max(0,(age-whiteTime)/fadeTime);
+      const intensity=1-u*u*(3-2*u),size=1.6+2*intensity;
+      c.fillStyle=colors[p.kind];c.globalAlpha=.24*intensity;
+      dot(c,p.screenX,p.screenY,size*2.6);
+      c.globalAlpha=intensity;dot(c,p.screenX,p.screenY,size);
+      c.fillStyle='#fff';c.globalAlpha=intensity**3;dot(c,p.screenX,p.screenY,size);
+    }
   }
   function dot(c,x,y,r){
     c.beginPath();c.arc(x,y,r,0,tau);c.fill();
@@ -198,31 +298,19 @@ const globe=(()=>{
   function connections(c,cursor,trace){
     const focus=[],links=[];
     c.beginPath();
-    for(const [a,b] of edges){
+    for(const b of byId.values())for(const id of b.parents){
+      const a=byId.get(id);
       if(cursor&&(cursor===a.id||cursor===b.id))focus.push([a,b]);
       else if(trace.has(a.id)&&trace.has(b.id))links.push([a,b]);
       else segment(c,a,b);
     }
-    c.strokeStyle='#9fbadc';c.lineWidth=tracing?1.35:.55;
-    c.globalAlpha=cursor?.04:Math.min(tracing?.65:.22,180/Math.max(1,edges.length));c.stroke();
+    c.strokeStyle='#9fbadc';c.lineWidth=1.35;
+    c.globalAlpha=cursor?.04:.65;c.stroke();
     for(const [pairs,color] of [[links,agentView.peach],[focus,'#edffff']]){
       c.globalAlpha=.82;c.lineWidth=1.6;c.strokeStyle=color;c.beginPath();
       for(const [a,b] of pairs)segment(c,a,b);
       c.stroke();
     }
-  }
-  function drawNodes(c,cursor,trace,paths,r){
-    const high=[];
-    for(const p of points){
-      if(p.off)continue;
-      const chosen=p.id===cursor;
-      const neighbor=cursor&&(p.parents.includes(cursor)||p.children.some(q=>q.id===cursor));
-      if(tracing||chosen||neighbor||p.on||trace.has(p.id)||paths.has(p.id)){high.push(p);continue}
-      c.fillStyle=colors[p.kind];c.globalAlpha=(p.front>0?.86:.41)*(cursor?.22:1);
-      if(p.kind==='Input')c.fillRect(p.screenX-r*.72,p.screenY-r*.72,r*1.44,r*1.44);
-      else dot(c,p.screenX,p.screenY,r*(1+.29*p.front));
-    }
-    return high;
   }
   function routes(c,paths,size,phase){
     const [x,y]=origin;
@@ -256,7 +344,7 @@ const globe=(()=>{
       c.fillStyle=color;c.globalAlpha=cursor&&!pickedHere&&!vote&&!trace.has(p.id)?.45:1;
       if(p.kind==='Input')c.fillRect(x-size,y-size,2*size,2*size);
       else dot(c,x,y,size);
-      if(pickedHere||vote||p.on){
+      if(pickedHere||vote){
         c.lineWidth=pickedHere?2:vote?1.4:.8;
         c.strokeStyle=pickedHere?'#fff':vote?color:'#e7ffffaa';
         c.beginPath();c.arc(x,y,size+(pickedHere||vote?2.8:1.5),0,tau);c.stroke();
@@ -281,55 +369,53 @@ const globe=(()=>{
     }
   }
 
+  let onScreen=true,displayTime=0;
   function draw(t){
     requestAnimationFrame(draw);
-    if(!graph||!data||data.status==='locked')return;
+    if(!onScreen||document.hidden||!graph||!data||data.status==='locked')return;
     const live=data.status==='running'&&!held&&!offline&&t-updated<16000;
     const rotating=spin&&live&&!drag&&!hovered&&!picked;
-    const phase=live&&!reduced.matches?Math.max(0,(t-agentView.arrival)/1250):1;
-    if(!dirty&&(!rotating&&phase>=1||t-last<42))return;
+    const phase=tracing&&live&&!reduced.matches?Math.max(0,(t-agentView.arrival)/1250):1;
+    if(!dirty&&(t-last<42||(!rotating&&phase>=1&&(held||!flashes.size))))return;
     if(rotating)yaw+=.00010*Math.min(80,t-last);
+    if(!held)displayTime=t;
     last=t;dirty=false;
-    const [c,w,height]=ctx(canvas), h=height-$('key').offsetHeight;
+    const [c,w,height]=ctx(canvas),h=height-$('key').offsetHeight;
     if(h<=0||w<=0)return;
     origin=[w*.5+pan[0],h*.5+pan[1]+9];
-    const baseRadius=Math.max(20,Math.min(w*.45,(h-45)*.5));
-    const r=baseRadius*zoom,hub=w>440?22:18;
-    const ct=Math.cos(yaw),st=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-    const cursor=hovered||picked,trace=agentView.visible?agentView.highlights:empty;
-    const paths=agentView.visible?agentView.connections:empty;
-    for(const p of points){
-      [p.screenX,p.screenY,p.front]=project(p.x,p.y,p.z,r,ct,st,cp,sp);
-      // A callout just behind KEV would disappear. Keep a narrow opening
-      // around the hub for traced points without altering dependency depth.
-      if(tracing||p.id===picked||paths.has(p.id)){
-        const dx=p.screenX-origin[0],dy=p.screenY-origin[1],distance=Math.hypot(dx,dy);
-        if(distance<hub+18){
-          const angle=Math.atan2(dy,dx);
-          p.screenX=origin[0]+Math.cos(angle)*(hub+18);
-          p.screenY=origin[1]+Math.sin(angle)*(hub+18);
-        }
-      }
-      p.on=active.has(p.id);
-      p.off=p.screenX<-10||p.screenX>w+10||p.screenY<-10||p.screenY>h+10;
-    }
-    const size=Math.max(.95,Math.min(2.15,w/235)*Math.min(1,Math.sqrt(1900/points.length)))*Math.sqrt(zoom);
+    const r=Math.max(20,Math.min(w*.45,(h-45)*.5))*zoom,hub=w>440?22:18;
+    camera={r,ct:Math.cos(yaw),st:Math.sin(yaw),cp:Math.cos(pitch),sp:Math.sin(pitch)};
+    const cursor=hovered||picked,trace=tracing&&agentView.visible?agentView.highlights:empty;
+    const paths=tracing&&agentView.visible?agentView.connections:empty;
     c.save();c.beginPath();c.rect(0,0,w,h);c.clip();
     shellGuides(c,r,w);
-    connections(c,cursor,trace);
-    const high=drawNodes(c,cursor,trace,paths,size);
-    landmarks(c,high,cursor,trace,paths,size,w,h,hub);
+    const high=tracing?[...byId.values()]:[byId.get(cursor)].filter(Boolean);
+    for(const p of high)project(p);
+    if(tracing)connections(c,cursor,trace);
+    else paintField(c,r);
     routes(c,paths,hub,phase);
+    landmarks(c,high,cursor,trace,paths,2,w,h,hub);
+    activity(c,displayTime);
     c.restore();
   }
 
   function nearest(x,y){
+    if(!camera)return null;
     let best=null,distance=12*12;
-    if(Math.hypot(x-origin[0],y-origin[1])<(canvas.clientWidth>440?22:18))return null;
-    for(const p of points){
-      if(p.off)continue;
+    function consider(p){
+      if(!p)return;
+      project(p);
       const d=(p.screenX-x)**2+(p.screenY-y)**2;
       if(d<distance){best=p.id;distance=d}
+    }
+    for(const id of flashes.keys())consider(byId.get(id));
+    if(best)return best;
+    if(tracing)for(const p of byId.values())consider(p);
+    else for(const g of groups){
+      // Orthographic projection cannot increase a group's bounding radius.
+      const dx=origin[0]+camera.r*g.side-x,dy=origin[1]-camera.r*g.up-y;
+      if(dx*dx+dy*dy>(12+camera.r*g.extent)**2)continue;
+      for(const p of g.members)consider(p);
     }
     return best;
   }
@@ -402,9 +488,13 @@ const globe=(()=>{
       drag=null;invalidate();
     };
     canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;invalidate()}};
+    new IntersectionObserver(([entry])=>{
+      onScreen=entry.isIntersecting;
+      if(onScreen)invalidate();
+    }).observe(canvas);
     const observer=new ResizeObserver(invalidate);
     observer.observe(canvas);observer.observe($('key'));
   }
-  return {arrange,caption,draw,fit,invalidate,layers,mount,resetLevel,agentDepth,
+  return {arrange,observe,caption,draw,fit,invalidate,layers,mount,resetLevel,agentDepth,
           get level(){return level},get tracing(){return tracing}};
 })();

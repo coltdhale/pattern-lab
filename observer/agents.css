@@ -36,6 +36,7 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 .agents #inspect button{min-height:24px}
 .agents #scope{background:#0a1320c9;border-radius:5px;padding:4px 7px;top:7px;left:7px}
 .agents #flowKey{display:flex;align-items:center;gap:17px;flex-wrap:wrap;border-bottom:1px solid var(--border);font-size:12px;padding:8px 16px;color:#aec1d2}
+#flowKey:not(.tracing) span{display:none}
 #flowKey span:before{content:"";display:inline-block;height:7px;width:7px;background:#8298ae;margin-right:7px}
 #flowKey span:nth-child(2):before{background:var(--blue);border-radius:50%}
 #flowKey span:nth-child(3):before{background:var(--mint);border-radius:50%;box-shadow:0 0 8px #60ffdca6}
@@ -116,7 +117,8 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
  #agentList button{grid-template-columns:50px minmax(0,1fr) auto;gap:5px}
  #agentList button span{font-size:13px}
  .agents #flowKey{font-size:10.5px;gap:6px 9px;padding:7px 10px}
- #flowKey span:before{margin-right:4px}
+ #flowKey:not(.tracing) span{display:none}
+#flowKey span:before{margin-right:4px}
  #flowKey button{padding:4px 6px;font-size:11px}
  #flowKey #trace{margin:0}
  .agents h2{font-size:15px}

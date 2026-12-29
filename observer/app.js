@@ -36,7 +36,7 @@ const colors = {'Prototype':'#6fe6cf','Pattern':'#40b6fe','Chunk':'#b5a0fd','Seq
 const labels = {'Prototype':'Prototypes','Pattern':'Patterns','Chunk':'Text chunks','Sequence':'Sequences',
   'Rule':'Rules','Byte model':'Byte models','Pathway':'Pathways','Skill':'Skills','Specialist':'Specialists','Input':'Inputs'};
 let data, graph, held=false, updated, revision, offline=false;
-let picked=null, hovered=null, active=new Set(), zoom=1, pan=[0,0], points=[], byId=new Map(), edges=[];
+let picked=null, hovered=null, zoom=1, pan=[0,0], byId=new Map();
 const canvas=$('graph');
 const filter=$('filter');
 for (const [key,label] of Object.entries(labels)) if (key!=='Input') filter.append(new Option(label,key));
@@ -71,7 +71,7 @@ function score(name){
 function explainSize(){
   const n=data?.network;
   if(!n)return;
-  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Gray squares are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
+  set('countSummary',num(n.visible??n.total)+' of '+num(n.total)+' definitions shown in All families. Nearby definitions blend by family. White points show recent activity. Gray squares in Trace inputs are additional inputs. The globe has '+num(n.edges)+' recorded dependencies. Outer shells represent longer chains of definitions.');
   if(n.capacity)set('reserve','Current space for active definitions · '+Object.entries(n.capacity).map(([k,v])=>labels[k]+' '+num(n.counts[k]||0)+' / '+num(v)).join(' · ')+'. Reuse earns more space when memory permits.');
   const box=$('breakdown');box.replaceChildren();
   for(const [kind,meaning] of Object.entries(meanings)){
@@ -283,12 +283,9 @@ function update(){
       $('stage'+topic).classList.toggle('current',topic===event.topic);
     }
     set('task',event.goal==='delivery'?'KEV chose a request. A correct delivery earns credit for the actions leading up to it.':activities[event.topic]);
-    active=new Set(event.active);
-    if(event.skill)active.add('skill/'+event.skill);
-    if(event.rule)active.add('roles/sequence/'+event.rule);
     explain(event);
   }
-  renderLog();chart();clock();agentView.refresh();globe.invalidate();
+  globe.observe(d);renderLog();chart();clock();agentView.refresh();
 }
 function room(state){
   set('episode','Episode '+num(state.round));
@@ -421,7 +418,7 @@ function chart(){
 function arrange(){
   if(!graph)return;
   globe.arrange();
-  $('key').replaceChildren();
+  $('key').replaceChildren(make('span','● Recent activity'));
   for(const [k,label] of Object.entries(labels)){
     if(!graph.counts[k])continue;
     const b=make('button',label+' '+num(graph.counts[k]));b.style.setProperty('--dot',colors[k]);
@@ -444,7 +441,7 @@ function inspect(){
   $('parents').replaceChildren();
   if(!p){
     set('nodeTitle','Select a node');
-    set('nodeInfo','Outer shells combine earlier definitions. Drag to turn, Shift-drag to pan, or select a dot to trace its inputs.');
+    set('nodeInfo','Color blends nearby definitions. White points fade after use. Drag to turn, Shift-drag to pan, or select anywhere in the color to inspect a node.');
   }else{
     set('nodeTitle',p.kind+' · '+p.label);
     set('nodeInfo',globe.caption(p)+' · '+p.detail+' · '+num(p.children.length)+' visible dependents');

@@ -109,7 +109,7 @@
         <button id="followLive" type="button">Follow KEV</button>
       </div>
       <div id="field">
-        <canvas id="graph" tabindex="0" aria-label="Rotatable network of learned definitions and their inputs. Arrow keys rotate. Plus and minus zoom."></canvas>
+        <canvas id="graph" tabindex="0" aria-label="Rotatable network grouped by location and colored by family. Recent activity flashes white. Arrow keys rotate. Plus and minus zoom."></canvas>
         <span id="scope">Loading definitions</span>
         <div id="tools"><button id="plus" title="Zoom in">+</button><button id="minus" title="Zoom out">−</button><button id="fit" title="Fit graph"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 1V7 M10 13V19 M1 10H7 M13 10H19"/></svg></button></div>
         <span id="hover" hidden></span>
@@ -120,7 +120,7 @@
         <div id="layerButtons" role="group" aria-label="Focus specialist depth"></div>
       </div>
       <div id="inspect"><div class="line"><i></i><b id="nodeTitle">Select a node</b><div class="spacer"></div><button id="clear" hidden>Clear</button></div>
-      <div id="nodeInfo">Inspect its inputs and see what it contributes. Bright nodes are active in the latest observation.</div><div id="parents"></div></div>
+      <div id="nodeInfo">Inspect its inputs and see what it contributes. White points fade into the surrounding color after use.</div><div id="parents"></div></div>
     </section>
   </div>
   <div id="agentWorkspace" class="agentsOnly">
@@ -240,7 +240,7 @@
 <dialog id="about"><div class="line"><h2>How this view works</h2><button id="close">Close</button></div>
 <p>KEV lives in a network-disabled container. A supervisor passes it observations and checks each proposed action. The separate viewer can only read telemetry. Holding the view leaves KEV running.</p>
 <p>Time awake accumulates while the resident is up. KEV can associate elapsed intervals with later outcomes. The pulse exercise gives it two identical signals separated by different delays. The prior estimate is a running average of earlier gaps.</p>
-<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. Links are recorded dependencies. Gray squares represent supporting inputs outside that count. The inner shells hold inputs and simpler definitions. Each following level builds on earlier ones. Angular position is illustrative. Turn the globe by dragging, pan with Shift-drag and select a dot to trace its parents.</p>
+<p>Network size counts retained sensory prototypes, learned patterns, chunks, temporal detectors, byte models, confirmed rules, unarchived pathways, successful skills and specialist definitions. Nearby definitions blend into a field colored by family. Individual firings appear in white and fade over a few seconds. In Trace inputs, links show recorded dependencies and gray squares represent supporting inputs outside that count. The inner shells hold inputs and simpler definitions. Each following level builds on earlier ones. Angular position is illustrative. Turn the globe by dragging, pan with Shift-drag and select a point in the field to inspect its parents.</p>
 <p>All families shows every counted definition. Select a family to inspect just that group and its inputs. In Agents, select a specialist layer to show its definitions and their parents. The second number counts distinct specialists with a positive share in the most recent 36 displayed events. This records a forecast contribution, which may leave the action unchanged. Decision scores are planner estimates. The replay step proposes new connections for testing against later experience.</p>
 <p>Each room and pulse pair counts once. A lesson counts when KEV answers a question, including when it stays silent. Only exact matches score. Lesson tracking began after the first session. Recent rates use up to 100 scored trials.</p>
 </dialog>
