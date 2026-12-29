@@ -251,6 +251,9 @@ class LiveDecisions:
                 proposals = study.prepare(item, getattr(explorer, 'inferred', ()), budget)
                 if delayed.mode == 'active':
                     objectives = proposals
+                    if curiosity:
+                        for control, exposure in study.exposure.items():
+                            curiosity[control] /= (1 + exposure)**.5
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,

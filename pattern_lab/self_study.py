@@ -6,6 +6,7 @@ import math
 from .advisory import evolve
 from .live_features import identity
 from .live_intentions import anchor
+from .opportunity_age import OpportunityAge
 from .study_review import StudyReview
 
 WINDOWS = (1, 4, 16, 64)
@@ -96,6 +97,7 @@ class SelfStudy:
             CREATE TABLE IF NOT EXISTS study_break (id INTEGER PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS study_focus (id INTEGER PRIMARY KEY, body TEXT);
         """)
+        self.windows = OpportunityAge(db)
         self.review = StudyReview(db)
         saved = db.execute('SELECT body FROM study_focus WHERE id=1').fetchone()
         self.focus = json.loads(saved[0]) if saved else None
@@ -104,6 +106,7 @@ class SelfStudy:
         self.boundary = bool(db.execute('SELECT 1 FROM study_break').fetchone())
 
     def reset(self):
+        self.windows.reset()
         self.review.reset()
         self.focus = self.pending = self.report = None
         self.boundary = True
@@ -113,6 +116,7 @@ class SelfStudy:
     def prepare(self, item, inferred, budget):
         self.site = anchor(item)
         self.stamp = item['timing']['active']
+        self.exposure = self.windows.observe(self.site, item['actions'], self.stamp, item['tick'])
         self.scene = [identity(s)[:16] for s in sorted(set(item.get('symbols') or ()) - set(inferred))[:24]]
         self.scene.append(self.site)
         self.history = []
@@ -321,6 +325,7 @@ class SelfStudy:
             return
         _, action, method, predictions = self.pending
         token = json.dumps(effect, separators=(',', ':'))
+        self.windows.record(action)
         self.review.settle(token, loss)
         losses = {name: loss(p, token) for name, p in predictions.items()}
         # Compare each committed forecast to both action-only and the
