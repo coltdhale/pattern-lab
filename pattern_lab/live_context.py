@@ -438,6 +438,8 @@ class Episodes:
                                            len(saved['predictions']) / 16, clock, prior=old_gain)
         if not outcome:
             return 0.
+        if (step.get('advice') or {}).get('goal'):
+            self.pathways.adviser.settle(step['advice'], option, outcome, clock, weight)
         if self.pathways.experts:
             self.pathways.experts.settle(step.get('mixture'), scope, 'completion', option, outcome,
                                          mass=weight, outcome_id=endpoint)

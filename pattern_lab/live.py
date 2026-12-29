@@ -33,6 +33,7 @@ class LiveEngine:
         self.sequences = SequenceRules(db, self.pathways.budget) if sequence_rules else None
         self.decisions = LiveDecisions(db, self.pathways, self.sequences)
         self.elapsed = ElapsedSense(db, clock) if clock else None
+        self.failed_observation = None
         self.processing = False
         self.background_credit = background_credit
         self.allow_external = allow_external
@@ -139,6 +140,10 @@ class LiveEngine:
             self.processing = True
             try: await self.process(item)
             except Exception as exc:
+                # A resident handles one observation at a time. Retain the
+                # exception in-process until the worker consumes this event.
+                if self.defer_sensory_checkpoint:
+                    self.failed_observation = (item['id'], exc)
                 await self.publish(self.record('processing_error',{'observation_id':item['id'],'detail':str(exc)}))
             finally:
                 self.processing = False

@@ -165,9 +165,40 @@ function study(world,network){
   set('evidence',network.evaluated==null?'':num(network.evaluated)+' of '+num(network.counts.Pathway||0)+
       ' retained pathways have been scored. Scores can be positive or negative.');
 }
+function showContext(summary, event){
+  const info=event?.deliberation;
+  $('contextPanel').hidden=!info;
+  if(!info)return;
+  const mode=summary.mode==='active'?'Active':'Shadow';
+  set('contextMode',mode+' · '+(info.span?info.span+' steps':'No extra history'));
+  set('contextNow',[
+    info.depth+' prior steps available',
+    info.routes+' controls with simulated routes',
+    info.length?'Chosen control has a '+info.length+'-step proposal':'No route for chosen control',
+    info.changed+' visible changes in '+info.seen+' earlier uses here',
+    'Score adjustment '+info.adjustment.toFixed(4)
+  ].join(' · '));
+  const container=$('contextScores');
+  container.replaceChildren();
+  const rows=(summary.windows||[]).filter(r=>r.task===info.task);
+  for(const row of rows.filter(r=>r.span>=-1).sort((a,b)=>a.span-b.span)){
+    const card=make('div');
+    const search=row.span===-1;
+    card.append(make('label',search?'Sequence search':row.span+' steps'),
+      make('b',row.gain.toFixed(5)+(search?' vs planner':' vs no history')));
+    if(row.span>2)card.append(make('div',row.paired.toFixed(5)+' vs shorter window'));
+    const first=rows.find(r=>r.span===-row.span);
+    if(first)card.append(make('div',first.gain.toFixed(5)+' from oldest cue'));
+    card.append(make('small','Weight '+row.mass.toFixed(2)));
+    container.append(card);
+  }
+  if(!container.childElementCount)container.textContent='Waiting for comparable outcomes';
+}
+
 function showSpecialists(summary, event){
   $('specialists').hidden=!summary;
   if(!summary)return;
+  showContext(summary,event);
   const active=summary.mode==='active';
   set('specialistMode',active?'Active · eligible to vote':'Shadow · forecasts only');
   set('specialistTotals',[

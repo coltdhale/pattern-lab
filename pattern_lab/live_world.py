@@ -114,7 +114,7 @@ class LiveWorld:
                 support = (support or 0.) + .95 ** age * sign
         return support / (1 + total) if support is not None else None
 
-    def simulate(self, scope, state, actions, budget=None, work=None):
+    def simulate(self, scope, state, actions, budget=None, work=None, *, capture=None):
         """Collect a local graph, then back up expected returns without recording visits."""
         budget = budget or self.budget
         frontier = deque([state])
@@ -190,6 +190,8 @@ class LiveWorld:
             if updated == returns and completed == completions and goals == objectives:
                 break
             returns, completions, objectives = updated, completed, goals
+        if capture is not None:
+            capture.update(graph)
         return graph[state]
 
     def _transfer(self, scope, state, actions, matches, moves, budget, work):
@@ -260,10 +262,11 @@ class LiveWorld:
     def plan(self, scope, state, actions, credit, rng, continuation, matches=None,
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
-             intention=None):
+             intention=None, adviser=None, context=None, active=False, repeats_by_effect=None):
         budget = budget or self.budget
         work = [0]
-        moves = self.simulate(scope, state, actions, budget, work)
+        graph = {} if adviser else None
+        moves = self.simulate(scope, state, actions, budget, work, capture=graph)
         transfers = self._transfer(scope, state, actions, matches or {}, moves, budget, work)
         alternative = self.db.execute("""SELECT a.action,a.origin,a.estimate,d.action FROM live_alternatives a
             JOIN live_decisions d ON d.id=a.origin
@@ -436,6 +439,8 @@ class LiveWorld:
                     bonus *= 1.5
                 candidate['score'] += bonus
                 candidate['intention_bonus'] = bonus
+        if adviser:
+            adviser.advise(context, scores, graph, state, budget, active, repeats_by_effect or {})
         highest = max(entry['score'] for entry in scores.values())
         chosen = rng.choice([action for action in actions if scores[action]['score'] == highest])
         chosen = self._probe(chosen, scores, behavior, rng)

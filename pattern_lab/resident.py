@@ -140,11 +140,23 @@ def check_inquiry(result, menu):
 def check_decision(result, menu):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    optional = {'anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
+    optional = {'deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
     if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'routing_trial' in result or 'signal_forecasts' in result:
         check_specialist_activity(result,menu)
+    if 'deliberation' in result:
+        info = result['deliberation']
+        if (not menu or not isinstance(info, dict)
+                or set(info) != {'task','span','depth','routes','length','adjustment','seen','changed','repeat'}
+                or not isinstance(info['task'],str) or not re.fullmatch('[a-f0-9]{12}',info['task'])
+                or any(type(info[k]) is not int or info[k]<0
+                       for k in ('span','depth','routes','length','seen','changed'))
+                or info['span'] not in (0,2,8,24,64) or info['depth']>64
+                or info['length']>8 or info['routes']>len(menu) or info['changed']>info['seen']
+                or any(type(info[k]) not in (int,float) for k in ('adjustment','repeat'))
+                or not -.51<=info['adjustment']<=.16 or not 0<=info['repeat']<=1):
+            raise ValueError('Invalid planning advice')
     if 'inquiry' in result:
         check_inquiry(result,menu)
     if 'intention' in result:

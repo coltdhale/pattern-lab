@@ -1,6 +1,7 @@
 """Online associations between active pathways and later observed text."""
 from collections import Counter, OrderedDict
 from .pathway_memory import PathwayMemory
+from .advisory import Adviser
 from .live_features import Attention, Firing
 from .live_context import WorkingMemory
 from .live_resources import Resources
@@ -41,6 +42,7 @@ class LivePathways:
         self.outcomes = OutcomeCredit(db, self.memory)
         self.attention = Attention(db, self.resources)
         self.working_memory = WorkingMemory(db, budget)
+        self.adviser = Adviser(db)
         # Existing definitions are chronological, so their parents precede them.
         with db:
             for ident, a, b in db.execute("""SELECT id,a,b FROM pathway_pairs

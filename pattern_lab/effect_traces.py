@@ -35,6 +35,7 @@ class EffectTraces:
                 decision INTEGER PRIMARY KEY, stream TEXT, anchor TEXT, action TEXT,
                 tick INTEGER, forecast TEXT, observed TEXT);
             CREATE INDEX IF NOT EXISTS effect_recent ON effect_history(stream,anchor,decision DESC);
+            CREATE INDEX IF NOT EXISTS effect_stream ON effect_history(stream,decision DESC);
             CREATE INDEX IF NOT EXISTS effect_old ON effect_history(tick);
             CREATE TABLE IF NOT EXISTS effect_counts (
                 action TEXT, cue TEXT, signal TEXT, mass REAL, last INTEGER,
@@ -85,6 +86,26 @@ class EffectTraces:
             result[action] = dict(rows=rows, signal=lead['signal'], support=lead['support'],
                                   probability=lead['probability'], parent=lead['parent'])
         return result
+
+    def repetition(self, stream, anchor):
+        """Return reversible pressure for repeated, identical local outcomes.
+
+        Count across interleaved actions, including short cycles. New results
+        break a streak. Age out stale evidence by stream rather than wall time.
+        """
+        recent = self.db.execute("""SELECT anchor,action,observed FROM effect_history
+            WHERE stream=? AND observed IS NOT NULL ORDER BY decision DESC LIMIT 24""",
+                                 (stream,))
+        last, counts, closed = {}, {}, set()
+        for age, (site, action, result) in enumerate(recent):
+            if site != anchor or action in closed:
+                continue
+            expected, _ = last.setdefault(action, (result, age))
+            if expected != result:
+                closed.add(action)
+                continue
+            counts[action] = counts.get(action, 0)+1
+        return {a: (1-2/n)/(1+last[a][1]/4) for a,n in counts.items() if n>2}
 
     def issue(self, item, anchor, action, forecast):
         tick = item['tick']

@@ -124,6 +124,7 @@ class LiveDecisions:
         nodes = working['nodes']
         previous = working.pop('previous_decision', None)
         experts = self.pathways.experts
+        adviser = None
         next_expert = None
         forecasts = {}
         inquiry = None
@@ -238,13 +239,19 @@ class LiveDecisions:
                     # Prefer informative uncertainty, diminishing with exposure.
                     p = effect['probability']
                     curiosity[option] += p * (1-p) / (1+effect['support'])**.5
+            adviser = self.pathways.adviser if experts else None
+            context = adviser.prepare(item, scope, previous, inferred) if adviser else None
+            repetitions = (self.intentions.effects.repetition(item['stream'], location)
+                           if adviser and explorer and not item.get('goal') else None)
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
                                            history=history, curiosity=curiosity,
                                            direction=getattr(explorer, 'direction', None), resources=resources,
                                            inquiry=inquiry, regulation=allocation if experts else None,
-                                           intention=intention)
+                                           intention=intention, adviser=adviser, context=context,
+                                           active=bool(experts and experts.mode == 'active'),
+                                           repeats_by_effect=repetitions)
             if experts:
                 answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)
                 action, routing, pending_trial = experts.observer.rank(
@@ -276,6 +283,12 @@ class LiveDecisions:
                 selected['sequence_input'] = sequence
                 selected['sequence_checks'] = [(p.rule, p.value) for p in working.get('sequence_proposals', ())]
             chosen = plan[action]
+            if adviser:
+                routes = sum('path' in row['advice'] for row in plan.values())
+                selected['advice'] = chosen['advice']
+                # Avoid duplicating cue lists in the public alternatives.
+                for row in plan.values():
+                    row.pop('advice')
             selected['world'] = dict(recent=chosen['recent'], mean=chosen['mean'], value=chosen['immediate'])
             if chosen['prior_error'] is not None:
                 selected['world']['prior_error'] = chosen['prior_error']
@@ -400,6 +413,15 @@ class LiveDecisions:
                        memory=dict(ages=memory['ages'], focus=memory['focus'], expired=memory['expired'],
                                    extended=memory['extended'],
                                    keys=memory['keys'], effect=memory['effect']))
+        if options and adviser:
+            # Record only executed actions, never an imagined continuation.
+            decision_state['context_tail'] = [*context['history'][-63:], [context['scene'], action]]
+            note = selected['advice']
+            receipt['deliberation'] = dict(task=note['task'][:12], span=note['selected'],
+                depth=len(context['history']), routes=routes,
+                length=len(note.get('path', ())), adjustment=note['adjustment'],
+                seen=note['seen'], changed=note['changed'],
+                repeat=(repetitions or {}).get(action, 0.))
         if options and intention:
             receipt['intention'] = intention_report
         if selected.get('proposal'):
@@ -540,6 +562,8 @@ class LiveDecisions:
 
             learned_skill = episode = None
             if options:
+                if intrinsic and not (trace.get('advice') or {}).get('goal'):
+                    self.pathways.adviser.settle(trace.get('advice'), action, reward, tick, 1.)
                 episode = self.episodes.resolve(ident, terminal, trace, action, reward, success, tick)
                 if terminal:
                     learned_skill = episode['learned_skill']

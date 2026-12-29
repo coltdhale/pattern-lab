@@ -282,6 +282,10 @@ class Student:
         item = await self.engine.submit(**inputs)
         await self.engine.queue.join()
         if any(e['type'] == 'processing_error' for e in self.events):
+            failure = self.engine.failed_observation
+            self.engine.failed_observation = None
+            if failure and failure[0] == item['id']:
+                raise failure[1]
             raise RuntimeError('Observation failed')
         d = next(e for e in self.events if e['type'] == 'live_decision')
         if self.episodic:
@@ -303,6 +307,8 @@ class Student:
                     rule=evidence.get('rule') if isinstance(evidence, dict) else None,
                     active=active[:100], resources=d['resources'], memory=len(d['memory']['ages']),
                     skill=d['skill'], count=stats(self.engine))
+        if d.get('deliberation'):
+            result['deliberation'] = d['deliberation']
         if d.get('intention'):
             result['intention'] = d['intention']
         if experts:
@@ -534,6 +540,7 @@ async def run():
                 if msg.get('summary'):
                     result['summary'] = experts.status()
                     result['summary']['intentions'] = engine.decisions.intentions.summary()
+                    result['summary']['windows'] = engine.pathways.adviser.summary()
             case 'specialists' if experts:
                 result = dict(summary=experts.status(), latest=experts.events(),
                               records=experts.catalogue(msg.get('after', 0), limit=16))

@@ -32,6 +32,20 @@ For a newly discovered specialist, KEV saves the forecast with its direct vote o
 
 Visible physical effects can become detectors for subsequent actions. Predicted effects appear only in the advice for the action being considered. Imported predictions about future firings have separate reliability records by teaching packet and context. Each forecast is compared with the local estimate when the observation arrives. Duplicate copies of one packet share the same reliability record.
 
+## Choosing a history length and exploring action sequences
+
+The context adviser runs on decisions with an action menu when specialists are enabled. Central KEV owns the menu choice. In shadow mode the adviser records its forecasts with zero score adjustment. In active mode its forecast contribution is bounded by 0.15. It cannot dispatch an action or create another resident.
+
+Each stream and goal has its own comparison. A reset or scope change starts a fresh history. All forecasts share an action prior, the current scene and up to 24 observed symbols. The adviser samples executed scene and action pairs from the preceding 2, 8, 24 and 64 steps. It retains recent steps densely and samples older ones by lag, including the oldest distinct cue. Identical cues in the same lag band count once. A window enters comparisons once the history exceeds the preceding width. These are upper limits, so an eight-step forecast can use five available steps.
+
+The chosen action's forecasts freeze before feedback. In free play the target is the existing intrinsic reward for observed effects. In goal-directed episodes it is the signed completion with the usual shared terminal weight. A window needs at least three units of weight, a positive paired gain over the adjacent shorter window and both recent and accumulated gains over the current scene baseline sufficient to cover a small length cost. The cheapest competitive window wins ties. The oldest supported cue also gets a separate comparison with that cue omitted. This measures predictive information. It cannot prove a causal contribution or recover a beginning beyond 64 steps.
+
+KEV tracks how often the next observation changes after the same control in the same scene. During free play, repeated unchanged observations or repeated identical local effects reduce the exploration bonus by up to 35 percent. Time and other actors can change a scene, and an apparently idle step can have delayed effects. Waiting remains available.
+
+For goals the adviser also runs three generations of at most twelve candidate sequences, up to eight controls long, on the planner's existing graph. It keeps strong candidates, crosses prefixes with other suffixes and mutates later controls. Each rollout follows the most supported successor, weights future completion by transition probability and stops at unknown or repeated states. After three units of evidence and positive recent and accumulated gain against ordinary completion forecasts, search can influence the first control. The remaining sequence is a proposal. Only the action KEV actually chose receives evidence. The forecast comparison cannot establish that following an entire proposed sequence would succeed.
+
+The dashboard shows the latest menu decision's history, route count, change frequency and score adjustment. In `specialists.windows`, positive spans report mean squared error reduction against the current scene baseline and `paired` reports the reduction against the shorter window. Span -1 compares sequence search with the planner. Other negative spans represent the oldest cue omission for the corresponding width. The journal's `deliberation` field identifies the task by a short digest. The task scores persist while inactive scene and cue records expire after 8,192 decisions.
+
 ## Operator migration
 
 The branch itself changes no running container. The following commands are for a later operator cutover. Run **one** of the first two commands from the repository root. Both stop the agents pair, require clean exits, capture separate verified archives and create a fresh volume for the unified fork.
