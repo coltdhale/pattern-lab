@@ -9,6 +9,7 @@ import json
 import math
 
 from .episodic import EpisodicMemory
+from .sensorimotor import Sensorimotor, Step
 
 
 def fields(symbols):
@@ -43,6 +44,20 @@ class Prerequisites:
         self.enables = defaultdict(Counter)
         self.changes = Counter()
         self.ends = defaultdict(list)
+        self.senses = 'off'
+        self.physical = Sensorimotor(self.operation_history)
+
+    def operation_history(self, action):
+        """Stream only prior observations up to the current planning cursor."""
+        for ident, sensors, a, b, menu in self.db.execute('''
+                SELECT t.source,a.sensors,a.symbols,b.symbols,ma.actions FROM episode_transitions t
+                JOIN episode_observations a ON a.id=t.source
+                JOIN episode_observations b ON b.id=t.target AND a.stream=b.stream
+                JOIN episode_menus ma ON ma.id=a.id JOIN episode_menus mb ON mb.id=b.id
+                WHERE t.action=? AND t.rowid<=? AND a.stream='playground' ''', (action, self.cursor)):
+            values = json.loads(sensors) or ()
+            if len(values) >= 2 and action in json.loads(menu):
+                yield ident, values, fields(json.loads(a)), fields(json.loads(b))
 
     def update(self):
         # Old observations are joined to *existing* feedback, never to labels
@@ -58,14 +73,15 @@ class Prerequisites:
                 WHERE e.id>? ORDER BY e.id''', (self.last_ending,)):
             self.last_ending = ident
             self.ends[stream, scope].append((ident, action, success, fields(json.loads(raw))))
+        oldest = self.db.execute('SELECT coalesce(max(rowid),0) FROM episode_transitions').fetchone()[0] - self.physical.capacity
         for row in self.db.execute('''
                 SELECT t.rowid,a.stream,t.action,a.symbols,b.symbols,a.sensors,b.sensors,
-                       ma.actions,mb.actions FROM episode_transitions t
+                       ma.actions,mb.actions,t.source,t.target FROM episode_transitions t
                 JOIN episode_observations a ON a.id=t.source
                 JOIN episode_observations b ON b.id=t.target AND a.stream=b.stream
                 LEFT JOIN episode_menus ma ON ma.id=a.id LEFT JOIN episode_menus mb ON mb.id=b.id
                 WHERE t.rowid>? ORDER BY t.rowid''', (self.cursor,)):
-            self.cursor, stream, action, a, b, x, y, old_menu, new_menu = row
+            self.cursor, stream, action, a, b, x, y, old_menu, new_menu, source, target_id = row
             old, new = fields(json.loads(a)), fields(json.loads(b))
             self.totals[stream, action] += 1
             self.roles.update((stream, role) for role in old)
@@ -80,13 +96,20 @@ class Prerequisites:
                             self.copies[key] += 1
                             if len(self.examples[key]) < 2:
                                 self.examples[key].add(value)
-            origin, target = tuple((json.loads(x) or [])[:2]), tuple((json.loads(y) or [])[:2])
+            before, after = tuple(json.loads(x) or ()), tuple(json.loads(y) or ())
+            origin, target = before[:2], after[:2]
             if len(origin) == len(target) == 2:
                 self.edges[stream, origin][action][target] += 1
+                prior = frozenset(json.loads(old_menu)) if old_menu else frozenset()
+                following = frozenset(json.loads(new_menu)) if new_menu else frozenset()
+                if (self.senses != 'off' and stream == 'playground' and self.cursor > oldest
+                        and prior and following and action in prior):
+                    self.physical.record(Step(source, target_id, action, before, after,
+                                              old, new, prior, following))
                 if self.discover and old_menu:
-                    self.offers[stream, origin].update(set(json.loads(old_menu)))
+                    self.offers[stream, origin].update(prior)
                 if origin == target and old_menu and new_menu:
-                    for enabled in set(json.loads(new_menu)) - set(json.loads(old_menu)):
+                    for enabled in following - prior:
                         self.enables[stream, enabled][action] += 1
 
     def opportunity(self, item, budget=64):
@@ -96,13 +119,35 @@ class Prerequisites:
         self.update()
         stream, menu = item['stream'], item['actions']
         origin = tuple(item['sensors'][:2])
+        best = None
+        if stream == 'playground' and self.senses == 'active':
+            # A forecast can remain worth testing many decisions after an
+            # assignment ended. Compare it with ordinary local exploration.
+            routes = {}
+            def route_to(site):
+                if site not in routes:
+                    routes[site] = self.path(stream, origin, site, menu, budget, predictions=True)
+                return routes[site]
+            marks = fields(item['symbols'])
+            tried = set()
+            for (s, operation, src, dest), count in self.copies.most_common():
+                if (s != stream or count < 3 or (operation, dest) in tried
+                        or len(self.examples[s, operation, src, dest]) < 2):
+                    continue
+                tried.add((operation, dest))
+                if self.totals[s, operation] - count < 3:
+                    continue
+                tip = self.physical.question(item, marks, operation, src, dest, route_to)
+                if tip and (best is None or tip['bonus'] > best['bonus']):
+                    best = tip
+                if len(tried) >= 4:
+                    break
         local = self.edges.get((stream, origin), {})
         least = min((sum(local.get(a, {}).values()) for a in menu), default=0)
         if not least:
-            return None  # unexplored options already within reach
+            return best
         queue = deque([(origin, None, 0, 1.)])
         visited = {origin}
-        best = None
         while queue:
             point, first, hops, confidence = queue.popleft()
             key = stream, point
@@ -202,6 +247,34 @@ class Prerequisites:
                 return ident, (x, y), stamp
         return None
 
+    def transfer(self, stream, dest, sensory, cue=None):
+        transfers = []
+        # First identify the operand on *all* observed changes. A task cue
+        # can agree with the operand during successful trials and be absent
+        # from all incidental trials. Fitting a condition to just that subset
+        # must never let the cue outrank a more explanatory source.
+        active = sensory and self.senses == 'active'
+        support = {}
+        if active:
+            for (s, action, src, d), n in self.copies.items():
+                if s == stream and d == dest and len(self.examples[s,action,src,d]) >= 2:
+                    support[action] = max(support.get(action, (0, False)), (n, src != cue))
+        for (s, action, src, d), n in self.copies.items():
+            if s != stream or d != dest or len(self.examples[s,action,src,d]) < 2:
+                continue
+            if active and (n, src != cue) != support[action]:
+                continue
+            chance = n/self.totals[s,action]
+            # Preserve a reproducible operation after many failed attempts
+            # only when a checked condition still predicts its effect.
+            if chance <= .5 and active:
+                split = self.physical.transfer(action, src, d)
+                if split:
+                    chance = split.likely
+            if chance > .5:
+                transfers.append((chance, action, src))
+        return max(transfers, default=(1., None, dest))
+
     def predict(self, item, stamp, budget=64):
         """Propose one completion estimate and its chain of supporting evidence."""
         if not item.get('goal') or len(item.get('sensors') or []) < 2:
@@ -211,6 +284,31 @@ class Prerequisites:
         scope = json.dumps([item['goal'], 'actions'])
         frame = fields(item['symbols'])
         origin = tuple(item['sensors'][:2])
+        sensory = self.senses != 'off' and stream == 'playground'
+        routes = {}
+
+        def route_to(site):
+            if site not in routes:
+                routes[site] = self.path(stream, origin, site, menu, budget, predictions=True)
+            return routes[site]
+
+        def consider(plan, value, operation, role, dest):
+            # Keep the prerequisite in view during the trip. Otherwise each
+            # step taken to test an alternative immediately triggers a return
+            # to the unchanged obstruction. Coordinates change during travel.
+            split = self.physical.transfer(operation, role, dest) if sensory and operation else None
+            if not split or (plan['stage'] == 'recall' and split.test[1] < 2):
+                return plan
+            candidate = dict(plan, value=value)
+            self.physical.assess(item, frame, candidate, split, operation, route_to)
+            if 'sensation' not in candidate:
+                return plan
+            if self.senses == 'active':
+                if candidate['stage'] == 'investigate':
+                    candidate.pop('age', None)
+                return candidate
+            return dict(plan, sensation=candidate['sensation'])
+
         ends = self.ends.get((stream, scope), [])[-256:]
         proposals = []
         for terminal in sorted({a for _, a, success, _ in ends if success}):
@@ -256,42 +354,39 @@ class Prerequisites:
                 if frame[source] == frame.get(dest):
                     continue
                 drift = volatility(dest)
-                missing.append((drift, dest, frame[source]))
+                missing.append((drift, dest, frame[source], source))
             else:
                 evidence = examples[-1][0]
                 if not missing and terminal in menu:
                     proposals.append(dict(actions=[terminal], evidence=evidence, destination=origin,
                                           terminal=evidence, value=value, support=support, stage='bound',
                                           effects=[['terminal']], condition=['terminal']))
-                for drift, dest, required in sorted(missing):
-                    transfers = [(n/self.totals[s,a], a, src) for (s,a,src,d),n in self.copies.items()
-                                 if s == stream and d == dest and len(self.examples[s,a,src,d]) >= 2
-                                 and 2*n > self.totals[s,a]]
-                    # A mere coincidence on a small minority of moves is
-                    # insufficient evidence that the action copies a value.
-                    probability, op, role = max(transfers, default=(1., None, dest))
+                for drift, dest, required, cue in sorted(missing):
+                    probability, op, role = self.transfer(stream, dest, sensory, cue)
                     if frame.get(role) == required:
                         if op not in menu:
                             continue
-                        proposals.append(dict(actions=[op], evidence=evidence, destination=origin,
-                                              terminal=evidence, value=value*probability,
-                                              support=support, stage='transfer',
-                                              effects=[['field', dest, required]],
-                                              condition=['field', dest, required]))
+                        plan = dict(actions=[op], evidence=evidence, destination=origin,
+                                    terminal=evidence, value=value*probability,
+                                    support=support, stage='transfer',
+                                    effects=[['field', dest, required]],
+                                    condition=['field', dest, required])
+                        proposals.append(consider(plan, value, op, role, dest))
                         break
                     found = self.sighting(stream, role, required, origin, item.get('reset_context'))
                     if not found:
                         continue
                     ident, pos, at = found
-                    path = self.path(stream, origin, pos, menu, budget, predictions=True)
+                    path = route_to(pos)
                     if path:
                         actions, reliability, effects = path
-                        proposals.append(dict(actions=actions, evidence=ident, destination=pos,
-                                              age=round(stamp-at, 4), terminal=evidence,
-                                              value=value*probability*reliability,
-                                              effects=effects, condition=['position', *pos],
-                                              prerequisite=['field', role, required],
-                                              support=support, stage='recall'))
+                        plan = dict(actions=actions, evidence=ident, destination=pos,
+                                    age=round(stamp-at, 4), terminal=evidence,
+                                    value=value*probability*reliability,
+                                    effects=effects, condition=['position', *pos],
+                                    prerequisite=['field', role, required],
+                                    support=support, stage='recall')
+                        proposals.append(consider(plan, value*reliability, op, role, dest))
                         break
             for proposal in proposals[start:]:
                 # Describe the discovered role bindings, including ones which

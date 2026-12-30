@@ -1,7 +1,20 @@
-"""Optional physical energy model for disposable playground experiments."""
+"""Physical energy model. Only the world knows the loads and the laws of motion."""
 
 
 import random
+
+
+def readings(state, extended=True):
+    """Raw sensations in stable order, sampled before the next action.
+
+    Only the garden has a unit-capacity store. Preserve the original
+    observation in the independent, control and reversal experiments.
+    """
+    values = [state['energy']]
+    if extended and state.get('mode') == 'garden':
+        work = state.get('effort')
+        values.extend([state['digestive'], work['progress'] if work else 0.])
+    return values
 
 
 def install(world, elapsed=0, restricted=True, mode=None, load_seed=None, recovery=None, held=None):

@@ -36,7 +36,7 @@ done
 for project in "${projects[@]}"; do
     archive="pre-$project-$stamp"
     python3 -B ops/lineage.py capture "$archive" --project "$project"
-    echo "Saved $project in data/childhood/checkpoints/$archive"
+    echo "Saved $project in ${KEV_VAULT:-data/childhood/checkpoints}/$archive"
 done
 for project in "${projects[@]}"; do
     docker compose -p "$project" build resident

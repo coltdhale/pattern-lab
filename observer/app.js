@@ -129,10 +129,72 @@ function showFarm(world){
   set('harvest',num(farm.harvests-farm.failures)+' successful harvests in '+num(farm.harvests)+' attempts'+
      (last?' · Last crop was '+last.stage+' after '+num(last.age)+' choices'+(last.away?' with time away.':'.'):' · No crops collected yet.'));
 }
+const channelName=i=>['X','Y','Light','Energy','Fullness','Effort'][i]||'Input '+(i+1);
+function questionText(tip){
+  const x=tip.experiment;
+  return 'Test '+tip.option+' with '+channelName(x.channel)+' '+(x.high?'≥ ':'< ')+
+         (100*x.cutoff).toFixed(1)+'% · '+num(tip.trials)+' of the last '+num(x.compared)+' attempts there';
+}
+function showReadings(world){
+  const projection=world.reading_forecasts;
+  $('sensePanel').hidden=!projection;
+  if(!projection)return;
+  const percent=x=>(100*x).toFixed(1)+'%';
+  const description=name=>({still:'unchanged',mean:'past drift',action:'action history'}[name]||
+    'trend over '+name+(name==='1'?' step':' steps'));
+  set('senseStamp','Before '+world.action+' · Decision #'+num(projection.decision));
+  const bars=$('senseBars'), rows=$('senseEstimates');
+  bars.replaceChildren();rows.replaceChildren();
+  projection.values.forEach((value,i)=>{
+    const name=channelName(i);
+    if(i>=3){
+      const card=make('div'), meter=make('meter');
+      meter.value=value;meter.setAttribute('aria-label',name);
+      card.append(make('label',name),make('b',percent(value)),meter);
+      bars.append(card);
+    }
+    const row=make('tr');
+    row.append(make('th',name),make('td',percent(value)));
+    for(const horizon of projection.forecasts){
+      const [method,estimate]=horizon[i];
+      const cell=make('td',percent(estimate));
+      cell.title=description(method);
+      row.append(cell);
+    }
+    rows.append(row);
+  });
+  const model=world.sensation;
+  set('senseCondition',model?[
+    (data.senses==='shadow'?'Shadow estimate':'Estimate')+' for '+model.operation,
+    percent(model.chance)+' chance of the expected transfer',
+    channelName(model.channel)+' '+(model.high?'≥ ':'< ')+
+      percent(model.cutoff)+' in the more successful group',
+    num(model.checked)+' checks',
+    model.alternative?'Alternative · '+model.alternative:''
+  ].filter(Boolean).join(' · '):world.experiment?questionText(world.experiment):'');
+  const methods=projection.forecasts.map(row=>row[3]&&description(row[3][0])).filter(Boolean);
+  set('senseMethods','Horizons count future playground choices. '+
+    (methods.length?'Energy estimates use '+methods.join(' / ')+'.':''));
+  const scores=$('senseScores'), audit=data.learning?.senses;
+  scores.replaceChildren();
+  for(const lag of [1,4,16,64]){
+    const record=(lag===1?audit?.channels:audit?.longer?.[lag])?.[3];
+    if(!record?.count)continue;
+    const row=make('tr');
+    const gain=record.persistence>0?1-record.error/record.persistence:null;
+    row.append(make('th','+'+lag),make('td',num(record.count)),
+      make('td',(record.error/record.count).toFixed(6)),
+      make('td',(record.persistence/record.count).toFixed(6)),
+      make('td',gain===null?'—':(gain>0?'+':'')+percent(gain)));
+    scores.append(row);
+  }
+  $('senseAudit').hidden=!scores.children.length;
+}
 function study(world,network){
   const physical=world.body;
   $('bodyPanel').hidden=!physical;
   if(physical){
+    showReadings(world);
     const condition=physical.restricted?'restricted':'control';
     set('bodyMode','Evaluator · '+(physical.mode==='garden'?'garden · '+condition:physical.mode||condition));
     set('workTotals',physical.mode==='garden'?
@@ -180,6 +242,13 @@ function study(world,network){
       const model={none:'No earlier examples',action:'Action alone',visible:'Current observations'}[inquiry.method]
         || 'Up to '+inquiry.method+' earlier steps';
       set('studyModel',model+' · Prior error reduction '+inquiry.advantage.toFixed(5));
+      const future=inquiry.prospective;
+      set('studyFuture',future?num(future.options)+' controls compared · '+
+        (future.support?num(future.support)+' completed sequences for '+world.action+
+          ' · Expected continuation '+future.future.toFixed(3)+
+          ' · Influence '+(100*future.trust).toFixed(1)+'%'+
+          Object.entries(future.paths).map(([kind,val])=>' · '+kind+' '+val.toFixed(3)).join(''):
+          'No completed sequence for this control yet'):'');
       const yieldReport=world.yield_forecast;
       set('studyYield',yieldReport?'Last harvest · '+
         (yieldReport.predicted===null?'No yield forecast':yieldReport.predicted.toFixed(2)+' predicted')+
@@ -343,6 +412,20 @@ function learningWindow(d){
   }
   if(unified)card('Garden yield',num(m.produce)+' produce collected',
     num(m.ripe_harvests)+' harvest actions in '+num(m.ripe_choices)+' choices with ripe crops');
+  if(m.senses){
+    const s=m.senses,e=s.channels[3];
+    card('Sensory comparisons',num(s.conditions)+' forecasts',
+         num(s.followed)+' choices matched '+num(s.alternatives)+' alternatives · '+d.senses);
+    if(e?.count)card('Energy · next reading',num(e.count)+' checks',
+        'Mean squared error '+(e.error/e.count).toFixed(6)+' · Unchanged '+(e.persistence/e.count).toFixed(6));
+    const v=s.outcomes;
+    if(v){
+      card('With senses since #'+num(v.start),num(v.delivered)+' / '+num(v.requests)+' deliveries',
+           num(v.lifted)+' / '+num(v.attempts)+' lifts · Zero energy on '+num(v.depleted)+' / '+num(v.choices)+' choices');
+      card('Self-directed comparisons',num(v.tested)+' tests of a less familiar condition',
+           num(v.followed)+' choices matched '+num(v.questions)+' suggested steps');
+    }
+  }
   const study=m.self_study;
   if(study?.opportunities){
     const o=study.opportunities, a=study.activity;
@@ -391,6 +474,10 @@ function update(){
   if(data.limits?.database)$('storage').title='Database cap per learner · '+num(data.limits.database/1048576)+' MiB';
   const dbSpace=d.limits?Math.floor((d.limits.database-c.bytes)/1048576)+' MiB free · ':'';
   set('saved',dbSpace+(d.saved?'Saved '+time(d.saved)+' UTC':'First cycle in progress'));
+  const io=d.storage;
+  set('saveCost',io?.size?(io.written/1048576).toFixed(1)+' MiB written in '+io.seconds.toFixed(1)+'s':'');
+  if(io?.size)$('saveCost').title='Current journal · '+(io.journal/1048576).toFixed(1)+
+    ' MiB · '+io.segments+' archived · Snapshot '+(io.size/1048576).toFixed(1)+' MiB';
   set('born','Since '+date(d.born));set('updated','Last signal '+time(d.updated)+' UTC');
   for(const k of ['Room','Timing','Lesson','Chat','Delivery'])score(k);
   set('inventory',num(c.associations)+' association records · '+num(c.candidates)+' unconfirmed rules · '+num(c.archived)+' archived pathways');
@@ -449,9 +536,10 @@ function explain(e){
   box.replaceChildren();
   if(e.opportunity){
     const t=e.opportunity;
-    box.append(make('label','Exploration suggestion'));
-    box.append(make('p',t.first+' · '+(t.followed?'matched choice':'different choice')+
-      ' · '+num(t.hops)+' steps toward a previous option · '+t.option+' ('+num(t.trials)+' past tries there)'));
+    box.append(make('label',t.experiment?'Self-directed comparison':'Exploration suggestion'));
+    box.append(make('p',t.first+' · '+(t.followed?'matched choice':'different choice')+' · '+
+      (t.experiment?questionText(t):
+       num(t.hops)+' steps toward a previous option · '+t.option+' ('+num(t.trials)+' past tries there)')));
   }
   if(e.route?.first){
     const r=e.route;

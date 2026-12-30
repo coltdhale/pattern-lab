@@ -107,7 +107,7 @@ class Playground:
             actions.append('consume')
         return actions + ['review', 'wait']
 
-    def observation(self):
+    def observation(self, *, extended=True):
         s = self.s
         tile = s['tile']
         x, y = tile % WIDTH, tile // WIDTH
@@ -130,7 +130,7 @@ class Playground:
             symbols.append('book/' + s['library']['current'])
         sensors = [x/(WIDTH-1),y/(HEIGHT-1),float(s['light'])]
         if 'body' in s:
-            sensors.append(s['body']['energy'])
+            sensors.extend(body.readings(s['body'], extended))
         inputs = dict(stream='playground', sensors=sensors,
                       symbols=symbols, image='\n'.join(map(''.join, grid)), actions=self.menu())
         request = s.get('request')

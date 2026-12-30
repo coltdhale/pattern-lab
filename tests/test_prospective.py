@@ -60,6 +60,24 @@ class Continuations(unittest.TestCase):
         self.model.reset()
         self.assertEqual(self.observe()['support'], 0)
 
+    def test_short_task_can_teach_and_one_terminal_counts_only_once(self):
+        for _ in range(2):
+            self.observe()
+            self.observe(reward=-1., terminal=True)
+        self.assertEqual(self.event(1)['value'], -1.)
+        self.assertNotIn('value', self.event(2))
+        self.assertEqual(self.observe()['support'], 2)
+        self.observe(reward=.25)
+        self.observe(reward=1., terminal=True)
+        self.assertEqual(self.event(5)['steps'], 2)
+        self.assertAlmostEqual(self.event(5)['value'], (.25+.9)/1.9)
+        self.assertEqual(self.event(6)['value'], 1.)
+        self.assertNotIn('value', self.event(7))
+        self.assertEqual(self.db.execute('SELECT trials FROM prospective_quality').fetchone(), (1,))
+        self.observe(reward=-1., terminal=True)
+        self.assertNotIn('value', self.event(7))
+        self.assertEqual(self.db.execute('SELECT trials FROM prospective_quality').fetchone(), (1,))
+
     def test_no_adjustment_in_shadow_or_after_recent_regression(self):
         self.db.execute("INSERT INTO prospective_quality VALUES ('free', 10, 1., .1)")
         for active, recent, expected in [(False,.1,0.), (True,-.1,0.), (True,.1,.05)]:

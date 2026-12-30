@@ -23,10 +23,18 @@ def witnessed(condition, item):
     if kind == 'position':
         sensors = item.get('sensors') or []
         return list(sensors[:2]) == args if len(sensors) >= 2 else None
+    if kind == 'direction':
+        index, start, positive = args
+        readings = item.get('sensors') or []
+        if index >= len(readings):
+            return None
+        return readings[index] > start if positive else readings[index] < start
     if kind == 'field':
-        role, wanted = args
+        role, wanted, *polarity = args
         observed = fields(item.get('symbols'))
-        return observed[role] == wanted if role in observed else None
+        if role not in observed:
+            return None
+        return (observed[role] == wanted) == (not polarity or polarity[0])
     return None  # terminal decisions are graded by actual feedback
 
 

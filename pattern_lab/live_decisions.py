@@ -248,7 +248,9 @@ class LiveDecisions:
             objectives = {}
             if delayed and delayed.mode != 'off' and item.get('sensors') and item.get('timing'):
                 study = delayed.study
-                proposals = study.prepare(item, getattr(explorer, 'inferred', ()), budget, active=delayed.mode == 'active')
+                proposals = study.prepare(item, getattr(explorer, 'inferred', ()), budget,
+                                          active=delayed.mode == 'active',
+                                          readings=getattr(explorer, 'senses', 'off') != 'off')
                 if delayed.mode == 'active':
                     objectives = proposals
                     if curiosity:

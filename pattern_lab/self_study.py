@@ -185,12 +185,15 @@ class SelfStudy:
         self.db.execute('DELETE FROM study_focus')
         self.db.execute('INSERT OR IGNORE INTO study_break VALUES(1)')
 
-    def prepare(self, item, inferred, budget, active=False):
+    def prepare(self, item, inferred, budget, active=False, readings=False):
         self.site = anchor(item)
         self.stamp = item['timing']['active']
         self.exposure = self.windows.observe(self.site, item['actions'], self.stamp, item['tick'])
         self.scene = [identity(s)[:16] for s in sorted(set(item.get('symbols') or ()) - set(inferred))[:24]]
         self.scene.append(self.site)
+        if readings:
+            self.scene.extend(identity(['level', i, min(15, int(x*16))])[:16]
+                              for i,x in enumerate(item.get('sensors') or ()))
         self.history = []
         self.routes = {}
         self.variants = 0

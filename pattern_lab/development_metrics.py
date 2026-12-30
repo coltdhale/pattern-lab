@@ -48,6 +48,65 @@ def grade(metrics, family, success, context, moves):
         group['dropped'] = group['moves']
 
 
+def record_senses(metrics, world, event, inputs):
+    """Grade frozen estimates against subsequent physical observations only."""
+    world.pop('reading_forecasts', None)
+    world.pop('sensation', None)
+    world.pop('experiment', None)
+    rows = event.get('reading_forecasts')
+    if not rows or inputs.get('reset_context'):
+        metrics.pop('pending_readings', None)
+    if not rows:
+        return
+    values = inputs['sensors']
+    audit = metrics.setdefault('senses', dict(conditions=0, alternatives=0, followed=0, channels={}))
+    history = metrics.setdefault('pending_readings', [])
+    for slot, lag in enumerate((1, 4, 16, 64)):
+        if len(history) < lag:
+            break
+        start_values, estimates = history[-lag]
+        channels = (audit['channels'] if lag == 1 else
+                    audit.setdefault('longer', {}).setdefault(str(lag), {}))
+        for i, ((method, predicted), start, actual) in enumerate(zip(estimates[slot], start_values, values)):
+            channel = channels.setdefault(str(i), dict(
+                count=0, persistence=0., error=0., changed=0, methods={}))
+            channel['count'] += 1
+            channel['persistence'] += (start-actual)**2
+            channel['error'] += (predicted-actual)**2
+            channel['changed'] += int(start != actual)
+            channel['methods'][method] = channel['methods'].get(method, 0)+1
+    history.append([values[:8], rows])
+    del history[:-64]
+    world['reading_forecasts'] = dict(values=values[:8], forecasts=rows, decision=event['id'])
+    totals = audit.setdefault('outcomes', dict(start=event.get('number'), choices=0, depleted=0,
+        attempts=0, lifted=0, requests=0, delivered=0, questions=0, followed=0, tested=0))
+    totals['choices'] += 1
+    if len(values) > 3:
+        totals['depleted'] += int(values[3] == 0)
+    if event.get('action') == 'take':
+        totals['attempts'] += 1
+        totals['lifted'] += int(bool(event.get('effect')))
+    if event.get('success') is not None:
+        totals['requests'] += 1
+        totals['delivered'] += int(event['success'])
+    tip = event.get('opportunity', {})
+    if 'experiment' in tip:
+        world['experiment'] = tip
+        totals['questions'] += 1
+        totals['followed'] += int(tip['followed'])
+        test = tip['experiment']
+        value = values[test['channel']]
+        totals['tested'] += int(tip['option'] == event['action']
+                                and (value >= test['cutoff']) == test['high'])
+    info = event.get('route', {}).get('sensation')
+    if info:
+        world['sensation'] = info
+        audit['conditions'] += 1
+        if info['alternative'] is not None:
+            audit['alternatives'] += 1
+            audit['followed'] += int(info['alternative'] == event['action'])
+
+
 def record(state, event, inputs, elapsed):
     metrics = meter(state)
     metrics['decisions'] += 1
@@ -70,6 +129,7 @@ def record(state, event, inputs, elapsed):
         metrics.pop('fact', None)
         return
     world = state['playground']
+    record_senses(metrics, world, event, inputs)
     effect = event.get('effect')
     study = event.get('study')
     if study:

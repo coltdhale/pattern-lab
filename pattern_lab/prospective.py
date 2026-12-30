@@ -3,8 +3,6 @@ import json
 import math
 from collections import defaultdict
 
-
-
 class Prospective:
     horizon = 8
 
@@ -122,8 +120,19 @@ class Prospective:
             data['terminal'] = True
             self.db.execute('UPDATE prospective_steps SET effect=? WHERE decision=?',
                             (json.dumps(data),decision))
-        if len(trail) > self.horizon:
-            self._grade(list(reversed(trail)))
+        # With a fixed eight-step wait, short tasks never contributed a
+        # single outcome. Close all outstanding windows on a real terminal.
+        # They share one new observation, hence at most one trust update.
+        if terminal or len(trail) > self.horizon:
+            ordered = list(reversed(trail))
+            count = len(ordered)-1 if terminal else 1
+            gains = [self._grade(ordered[i:]) for i in range(count)]
+            supported = [g for g in gains if g is not None]
+            if supported:
+                gain = sum(supported)/len(supported)
+                self.db.execute("""INSERT INTO prospective_quality VALUES(?,1,?,?)
+                    ON CONFLICT(scope) DO UPDATE SET trials=trials+1,gain=gain+excluded.gain,
+                    recent=.95*recent+excluded.recent""", (self.scope,gain,.05*gain))
         self.db.execute('DELETE FROM prospective_steps WHERE decision <= (SELECT decision FROM prospective_steps ORDER BY decision DESC LIMIT 1 OFFSET 2048)')
 
     def _grade(self, trail):
@@ -138,13 +147,10 @@ class Prospective:
         available = set(after)
         if mode == 'return':
             available.update(json.loads(future[revisit][4]))
-        event.update(value=value, mode=mode, before=sorted(before), next=sorted(available),
+        event.update(value=value, steps=len(future), mode=mode, before=sorted(before), next=sorted(available),
                      opened=len(available-before), lost=len(before-available))
         self.db.execute('UPDATE prospective_steps SET effect=? WHERE decision=?',
                         (json.dumps(event),decision))
         view = json.loads(forecast)
         if view['support'] >= 2:
-            gain = (view['base']-value)**2 - (view['estimate']-value)**2
-            self.db.execute("""INSERT INTO prospective_quality VALUES(?,1,?,?)
-                ON CONFLICT(scope) DO UPDATE SET trials=trials+1,gain=gain+excluded.gain,
-                recent=.95*recent+excluded.recent""", (scope,gain,.05*gain))
+            return (view['base']-value)**2 - (view['estimate']-value)**2

@@ -44,7 +44,7 @@
     <section><button id="sizeHelp" title="What counts toward network size?">Network size <span>?</span></button><strong id="size">—</strong><small id="net">Definitions since start</small></section>
     <section><label>Visible links</label><strong id="edges">—</strong><small id="depth">Recorded links</small></section>
     <section><label>Decisions</label><strong id="decisions">—</strong><small id="since">Including classroom</small></section>
-    <section><label>Learner database</label><strong id="storage">—</strong><small id="saved">Checkpoint pending</small></section>
+    <section><label>Learner database</label><strong id="storage">—</strong><small id="saved">Checkpoint pending</small><small id="saveCost"></small></section>
   </div>
   <section id="practice">
     <div class="stages" aria-label="Current activity">
@@ -92,15 +92,38 @@
     </div>
   </section>
   <section id="bodyPanel" hidden>
-    <div class="line sectionhead"><h2>Physical state</h2><span class="tag" id="bodyMode"></span></div>
-    <div class="pad"><strong id="bodyEnergy"></strong><p id="bodyDigestion"></p><p id="bodyAction"></p><small id="workTotals"></small></div>
+    <div class="line sectionhead"><h2>Body &amp; senses</h2><span class="tag" id="bodyMode"></span></div>
+    <div class="pad">
+      <div id="sensePanel" hidden>
+        <label id="senseStamp"></label>
+        <div id="senseBars"></div>
+        <p id="senseCondition"></p>
+        <details><summary>Forecasts by time horizon</summary>
+          <table aria-label="Percentage readings now and after future playground choices">
+            <thead><tr><th>Sense</th><th>Now</th><th>+1</th><th>+4</th><th>+16</th><th>+64</th></tr></thead>
+            <tbody id="senseEstimates"></tbody>
+          </table>
+          <small id="senseMethods"></small>
+          <div id="senseAudit" hidden>
+            <label>Energy forecast accuracy</label>
+            <table aria-label="Mean squared errors for energy predictions">
+              <thead><tr><th>Steps</th><th>Checks</th><th>Forecast</th><th>Unchanged</th><th>Gain</th></tr></thead>
+              <tbody id="senseScores"></tbody>
+            </table>
+            <small>Lower error is better. Positive gain means the forecast beat using the last reading.</small>
+          </div>
+        </details>
+      </div>
+      <label>Simulator after action</label>
+      <strong id="bodyEnergy"></strong><p id="bodyDigestion"></p><p id="bodyAction"></p><small id="workTotals"></small>
+    </div>
   </section>
   <section id="delayedPanel" hidden>
     <div class="line sectionhead"><h2>Delayed changes</h2><span class="tag" id="delayedMode"></span></div>
     <div class="pad"><p id="priorChanges"></p><div id="delayScores"></div>
       <div id="studyPanel" hidden>
         <div class="line"><h2>Self-directed study</h2><span class="tag" id="studyState"></span></div>
-        <p id="studyRoute"></p><p id="studyModel"></p><p id="studyYield"></p>
+        <p id="studyRoute"></p><p id="studyModel"></p><p id="studyFuture"></p><p id="studyYield"></p>
         <p id="studyQuestions"></p>
         <details id="studyReview"><summary>Usefulness of earlier experience</summary>
           <p id="studyPreference"></p><div id="studyEvidence"></div>

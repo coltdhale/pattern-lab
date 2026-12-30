@@ -5,6 +5,17 @@ from pattern_lab.episodic import EpisodicMemory
 
 
 class EpisodicMemoryTests(unittest.TestCase):
+    def test_prediction_pools_the_same_destination_despite_sensor_drift(self):
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        memory = EpisodicMemory(db)
+        for i in range(12):
+            memory.record(2*i, dict(stream='s', sensors=[0,0,i/12]), i)
+            memory.record(2*i+1, dict(stream='s', sensors=[0,1,i/12]), i+1)
+            memory.link(2*i,'hidden' if i<8 else 'go',2*i+1)
+        item = dict(stream='s', sensors=[0,0,.7], actions=['go'])
+        self.assertEqual(memory.predict(item, budget=1), [('go', '[0, 1]', 4)])
+
     def test_cross_role_retrieval_is_prior_experience_and_survives_restore(self):
         db = sqlite3.connect(':memory:')
         memory = EpisodicMemory(db)

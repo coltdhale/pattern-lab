@@ -15,8 +15,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pattern_lab.isolation import MAX_MEMORY, MAX_REPORT, MAX_CHECKPOINT, MAX_JOURNAL, read_length
+from pattern_lab.journal import assemble
 
-VAULT = ROOT / 'data' / 'childhood' / 'checkpoints'
+VAULT = Path(os.environ.get('KEV_VAULT', ROOT / 'data' / 'childhood' / 'checkpoints')).resolve()
 
 
 def label(name):
@@ -59,14 +60,16 @@ def capture(name, project=None, source=None):
         raise FileExistsError(dest)
     work = Path(tempfile.mkdtemp(dir=VAULT))
     try:
-        for filename in ('current.kev', 'actions.jsonl'):
+        def fetch(filename):
             target = work / filename
             if source:
                 shutil.copyfile(source / filename, target)
             else:
                 # Docker cp also works on a cleanly stopped container.
                 compose('cp', 'resident:/data/'+filename, str(target), project=project)
+        fetch('current.kev')
         state = inspect(work / 'current.kev')
+        assemble(work, fetch)
         # A rollback can reuse decision numbers. Keep journal history up to
         # the latest occurrence matching both the checkpoint and its time.
         seen = 0
@@ -184,7 +187,7 @@ def specialists(name, image=None, ident=None, after=0):
 def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False,
           seconds=None, probes=None, seed=0, omit_history_symbol=None, load_seed=None,
           recovery_from=None, observed_farm=False, hold_material=None, sampled=False,
-          mixture=None, teacher=(), teaching='both', skills=16, unplug=(), plug=()):
+          mixture=None, teacher=(), teaching='both', skills=16, unplug=(), plug=(), senses=None):
     if (teacher or unplug or plug) and mixture not in ('active', 'shadow'):
         raise ValueError('Select active or shadow routing to change specialists')
     if len(teacher) > 16 or not 1 <= skills <= 128:
@@ -235,6 +238,8 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
         teachers = stage_teachers(stack, command, teacher)
         if mixture:
             command += ['-e', 'KEV_MIXTURE=' + mixture]
+        if senses:
+            command += ['-e', 'KEV_SENSES=' + senses]
         if omit:
             if not history or not re.fullmatch('[a-zA-Z0-9_-]{1,32}/[a-zA-Z0-9_-]{1,32}', omit):
                 raise ValueError('Mask one historical role/value on a history-enabled copy')
@@ -450,6 +455,8 @@ def main():
     run.add_argument('--variant',choices=['reference','context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'],default='reference')
     run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
     run.add_argument('--observed-farm',action='store_true',help='Present physical harvest effects without signed credit or site IDs')
+    run.add_argument('--senses', choices=['off','shadow','active'],
+                     help='Use original readings, extended readings with shadow plans, or active plans')
     run.add_argument('--body', choices=['restricted', 'control', 'independent', 'reversal'], help='Enable the experimental body')
     run.add_argument('--hold-material',choices=['ration','pellet'],help='Give all matched copies an initial consumption opportunity')
     run.add_argument('--load-seed',type=int,help='Use shuffled loads and timed physical effort in body trials')

@@ -206,3 +206,26 @@ button:hover,select:hover{background-color:#332109;border-color:#ac762b}
 #contextScores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:12px 0}
 #contextScores>div{border-left:2px solid var(--gold);padding-left:12px;line-height:1.6}
 #contextScores b{display:block;font:14px var(--mono);margin:4px 0}
+
+#bodyPanel .sectionhead{flex-wrap:wrap}
+#bodyPanel,#delayedPanel{margin:16px 0}
+#bodyPanel .pad,#delayedPanel .pad{font-size:14px;overflow-wrap:anywhere;line-height:1.65}
+#sensePanel{border-bottom:1px solid var(--edge);padding-bottom:14px;margin-bottom:12px}
+#senseBars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:13px 0}
+#senseBars b{display:block;color:var(--sun);font:600 clamp(16px,2vw,24px) var(--mono);margin:4px 0}
+#senseBars meter{display:block;width:100%;height:10px;accent-color:var(--amber)}
+#senseBars meter::-webkit-meter-bar{background:var(--border);border:none}
+#senseBars meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,var(--gold),var(--sun))}
+#sensePanel summary,#studyReview summary{cursor:pointer;color:var(--mint);margin:8px 0}
+#sensePanel table{width:100%;max-width:720px;font:13px var(--mono);border-collapse:collapse;margin:10px 0}
+#sensePanel th,#sensePanel td{padding:6px 2px;border-bottom:1px solid var(--border);text-align:right}
+#sensePanel th:first-child{text-align:left}
+#sensePanel td:nth-child(2){color:var(--sun)}
+#studyPanel{padding-top:12px;margin-top:12px;border-top:1px solid var(--border)}
+#studyFuture{color:var(--blue)}
+@media(max-width:540px){
+  #bodyPanel .pad{padding:12px}
+  #senseBars{gap:10px}
+  #sensePanel table{font-size:clamp(9px,2.6vw,12px)}
+  #sensePanel th,#sensePanel td{padding:6px 0}
+}

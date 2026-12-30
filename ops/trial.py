@@ -112,12 +112,15 @@ class Trial(resident.Residence):
             physical = world['body']
             material = world['hand'] or resident.Playground(world).at_hand()
             # Observer-only denominators. The worker sees its ordinary menu.
+            garden = physical.get('mode') == 'garden'
+            available = (world['farm']['food'] >= 1 and physical['digestive'] <= .75
+                         if garden else physical['portions'].get(material, 0) > 0)
             self.opportunity = dict(
                 elapsed=physical['at']-physical['start'],
                 early=physical['energy'] >= max(physical['loads'].values()),
                 available=('consume' in inputs['actions'] and len(inputs['actions']) > 1 and
-                           physical['portions'].get(material, 0) > 0),
-                effective=physical['nutrition'].get(material, 0) > 0)
+                           available),
+                effective=available if garden else physical['nutrition'].get(material, 0) > 0)
         return super().observe(topic, inputs, describe, evaluate)
 
     def report(self, event, inputs):
@@ -175,7 +178,7 @@ def summarize():
                 if event.get('route',{}).get('contrast'):
                     counts['contrast_proposals'] += 1
                 if state['playground'].get('body'):
-                    energy = event['observation']['sensors'][-1]
+                    energy = event['observation']['sensors'][3]
                     diagnostic = event['physics']
                     phase = periods[int(diagnostic['elapsed'] >= 900)]
                     phase['choices'] += 1
@@ -253,7 +256,8 @@ def summarize():
         lifted = sum(phase['lifted'] for phase in periods)
         body_counts = dict(body_counts, completed_lifts=lifted, lifts_per_hour=3600*lifted/elapsed,
                            before_900=periods[0], after_900=periods[1])
-    provenance = dict(image=options.image_id, supervisor=sha256(Path(__file__).read_bytes()).hexdigest(),
+    provenance = dict(image=options.image_id, senses=state.get('senses','off'),
+                      supervisor=sha256(Path(__file__).read_bytes()).hexdigest(),
                       parent=options.digest, history=options.history, sampled=sampled)
     return dict(provenance=provenance, observed_farm=bool(farm and farm.get('observed_only')),
                 specialists=state.get('specialists'), teachers=transfers, learning=state.get('learning'),

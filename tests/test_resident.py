@@ -50,6 +50,20 @@ class Development(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 resident.Residence({'active': 0}, worker, speed)
 
+    def test_disk_latency_cannot_advance_the_body_clock(self):
+        worker = unittest.mock.Mock(initial={})
+        with patch.object(time, 'monotonic', return_value=30.) as clock:
+            session = resident.Residence({'active': 15.}, worker, speed=4)
+            clock.return_value += 1
+            def write(*_, **kwargs):
+                clock.return_value += 20
+                return 4096
+            with patch.object(resident, 'checkpoint', side_effect=write):
+                session.save()
+            self.assertEqual(session.active(), 19.)
+            self.assertEqual(session.state['active'], session.active())
+            self.assertEqual(session.count['bytes'], 4096)
+
     def test_clock_only_counts_within_stream_and_keeps_prior_estimate(self):
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)

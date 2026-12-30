@@ -78,9 +78,13 @@ class Exploration:
         db.execute('CREATE TABLE IF NOT EXISTS play_frames (id INTEGER PRIMARY KEY, nodes TEXT, action TEXT)')
         self.pending = None
         self.opportunity = None
+        self.senses = 'off'
 
-    @staticmethod
-    def context(item):
+    def context(self, item):
+        if self.senses != 'off' and item.get('sensors'):
+            # Fine readings stay available to the sensory learner. Otherwise
+            # each small change creates an entirely new exploration history.
+            return json.dumps([min(15, int(x*16)) for x in item['sensors']])
         return json.dumps(item.get('sensors') or item.get('symbols') or item.get('image'))
 
     @staticmethod
@@ -231,6 +235,7 @@ class Student:
 
     async def decide(self, inputs, stamp):
         self.stamp = stamp
+        self.explorer.delayed.senses = self.explorer.senses
         original = inputs
         recalled = []
         trace = None
@@ -244,6 +249,7 @@ class Student:
             if self.prospective:
                 routes = []
                 if self.prerequisites:
+                    self.prerequisites.senses = self.explorer.senses
                     proposal = self.prerequisites.predict(inputs, stamp[0])
                     if self.prerequisites.discover and not inputs.get('goal') and inputs.get('stream') == 'playground':
                         self.explorer.opportunity = self.prerequisites.opportunity(inputs)
@@ -265,8 +271,15 @@ class Student:
             for row in recalled:
                 additions.extend('remembered/' + symbol for symbol in row['symbols'][:12])
                 if row['sensors']:
-                    additions.extend('remembered-sensor/' + str(i) + '/' + str(value)
-                                     for i, value in enumerate(row['sensors'][:3]))
+                    readings = row['sensors']
+                    if self.explorer.senses != 'off':
+                        # Keep a compact copy of every physical reading in a
+                        # recalled episode, including changing internal ones.
+                        additions.extend(f'remembered-level/{i}/{min(15,int(value*16))}'
+                                         for i,value in enumerate(readings[:8]))
+                    else:
+                        additions.extend('remembered-sensor/' + str(i) + '/' + str(value)
+                                         for i, value in enumerate(readings[:3]))
                 for transition in row['transitions']:
                     additions.extend('previous-transition/' + transition['action'] + '/' + symbol
                                      for symbol in transition['symbols'][:4])
@@ -311,6 +324,8 @@ class Student:
                     skill=d['skill'], count=stats(self.engine))
         if item['stream'] == 'playground' and self.explorer.delayed.mode != 'off':
             result['study'] = self.explorer.delayed.study.report
+            if self.explorer.delayed.preview is not None:
+                result['reading_forecasts'] = self.explorer.delayed.preview
         if d.get('deliberation'):
             result['deliberation'] = d['deliberation']
         if d.get('intention'):
@@ -530,6 +545,10 @@ async def run():
         match msg['op']:
             case 'observe':
                 memory = student.explorer.delayed
+                senses = msg.get('senses', 'off')
+                if senses not in ('off','shadow','active'):
+                    raise ValueError('Invalid sensing mode')
+                student.explorer.senses = senses
                 mode = msg.get('recall_mode', 'off')
                 if mode not in ('off', 'shadow', 'active'):
                     raise ValueError('Invalid recall mode')

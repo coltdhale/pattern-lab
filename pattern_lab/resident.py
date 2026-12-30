@@ -21,6 +21,8 @@ from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
 from . import body, farm, development_metrics
+from .journal import MAX_SEGMENTS, rollover
+from .checkpoint_store import SnapshotWriter, align, staging_file
 from .expert_library import HEADS, PACKET_BYTES
 
 HOME = Path('/data')
@@ -137,14 +139,49 @@ def check_inquiry(result, menu):
         raise ValueError('Invalid inquiry answer')
 
 
-def check_decision(result, menu):
+def check_readings(result, menu, sensors):
+    if 'reading_forecasts' in result:
+        rows = result['reading_forecasts']
+        if (not menu or 'study' not in result or not isinstance(rows, list) or len(rows) != 4
+                or any(not isinstance(row, list) or not 1 <= len(row) <= 8
+                       or len(row) != len(rows[0]) or sensors and len(row) != min(8, len(sensors))
+                       for row in rows)
+                or any(not isinstance(pair, list) or len(pair) != 2
+                       or pair[0] not in ('still','mean','action','1','4','16')
+                       or type(pair[1]) not in (float,int) or not 0 <= pair[1] <= 1
+                       for row in rows for pair in row)):
+            raise ValueError('Invalid sensory forecast')
+    route = result.get('route', {})
+    if not isinstance(route, dict):
+        raise ValueError('Invalid route')
+    if 'sensation' not in route:
+        return
+    info = route['sensation']
+    if (not menu or not isinstance(info, dict) or set(info) != {
+            'channel','cutoff','high','matched','advancing','trials','checked',
+            'gain','operation','chance','alternative'}
+            or not isinstance(info['operation'], str) or not info['operation'].isprintable()
+            or not 0 < len(info['operation']) <= 512
+            or info['alternative'] is not None and info['alternative'] not in menu
+            or any(type(info[k]) is not int for k in ('channel','trials','checked'))
+            or not 0 <= info['channel'] < (len(sensors) if sensors else 64)
+            or not 3 <= info['checked'] <= info['trials'] < 2**53
+            or any(type(info[k]) is not bool for k in ('high','matched','advancing'))
+            or any(type(info[k]) not in (int,float) or not 0 <= info[k] <= 1
+                   for k in ('cutoff','gain','chance'))
+            or sensors and ((sensors[info['channel']] >= info['cutoff']) == info['high']) != info['matched']):
+        raise ValueError('Invalid sensory condition')
+
+
+def check_decision(result, menu, sensors=None):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    optional = {'study','deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
+    optional = {'study','reading_forecasts','deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
     if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'routing_trial' in result or 'signal_forecasts' in result:
         check_specialist_activity(result,menu)
+    check_readings(result, menu, sensors)
     if 'study' in result:
         study = result['study']
         if (not menu or not isinstance(study, dict)
@@ -246,9 +283,26 @@ def check_decision(result, menu):
         tip = result['opportunity']
         if (not isinstance(tip, dict) or not menu or tip.get('first') not in menu
                 or 'recall' not in result or 'route' in result
+                or set(tip) - {'experiment'} != {'first','option','hops','trials','bonus','followed'}
+                or not isinstance(tip['option'], str) or not tip['option'].isprintable()
+                or not 0 < len(tip['option']) <= 512
+                or type(tip['trials']) is not int or tip['trials'] < 0
+                or type(tip['hops']) is not int or not 1 <= tip['hops'] <= 65
+                or type(tip['bonus']) not in (float, int)
                 or type(tip.get('followed')) is not bool or tip['followed'] != (tip['first']==result['action'])
                 or not 0 < tip['bonus'] <= 1):
             raise ValueError('Invalid exploration evidence')
+        if 'experiment' in tip:
+            experiment = tip['experiment']
+            if (not isinstance(experiment, dict)
+                    or set(experiment) != {'channel','cutoff','high','compared','checked'}
+                    or any(type(experiment[k]) is not int for k in ('channel','compared','checked'))
+                    or not 0 <= experiment['channel'] < (len(sensors) if sensors else 64)
+                    or type(experiment['high']) is not bool
+                    or type(experiment['cutoff']) not in (int,float) or not 0 <= experiment['cutoff'] <= 1
+                    or not 16 <= experiment['compared'] <= 256 or experiment['checked'] < 3
+                    or tip['trials'] * 2 >= experiment['compared']):
+                raise ValueError('Invalid experimental comparison')
     action = result['action']
     if not isinstance(action, str) or not action.isprintable() or len(action) > 512:
         raise ValueError('Invalid action')
@@ -373,16 +427,19 @@ def blank(variant):
                  decisions=initial['decisions']))
 
 
-def checkpoint(state, image):
+def checkpoint(state, image, *, incremental=False, metrics=None):
     # Metadata and learner always refer to the same completed cycle.
     path = HOME / 'current.kev'
+    previous = HOME / 'previous.kev'
+    spare = HOME / 'retired'
     temp = HOME / 'staging'
     meta = encoded(state)
     if len(meta)>MAX_REPORT:
         raise ValueError('Oversize checkpoint metadata')
     try:
-        with temp.open('wb') as f:
-            send(f, meta)
+        with staging_file(temp, spare) as file:
+            f = SnapshotWriter(file)
+            send(f, align(meta) if incremental else meta)
             if hasattr(image, 'save_to'):
                 size = image.save_to(f)
             else:
@@ -390,21 +447,25 @@ def checkpoint(state, image):
                     raise ValueError('Oversize database')
                 send(f, image)
                 size = len(image)
-            os.fsync(f.fileno())
+            f.finish()
     except BaseException:
         temp.unlink(missing_ok=True)
         raise
     if path.exists():
+        if incremental and previous.exists():
+            os.link(previous, spare)
         link = HOME / 'prior'
         link.unlink(missing_ok=True)
         os.link(path, link)
-        link.replace(HOME / 'previous.kev')
+        link.replace(previous)
     temp.replace(path)
     fd = os.open(HOME, os.O_DIRECTORY)
     try:
         os.fsync(fd)
     finally:
         os.close(fd)
+    if metrics is not None:
+        metrics.update(size=path.stat().st_size, written=f.written, reused=bool(f.existing))
     return size
 
 
@@ -506,6 +567,8 @@ def fork(source, parent, digest, variant=None, farm_world=False, teachers=(), te
     # A fork begins its own prospective measurement window. Historical
     # scores and the parent's archived window remain available separately.
     state.pop('learning', None)
+    for key in ('reading_forecasts', 'sensation', 'experiment'):
+        state.get('playground', {}).pop(key, None)
     if farm_world or teachers:
         state.setdefault('mixture_mode','active')
         state.pop('specialists', None)
@@ -547,6 +610,8 @@ class Residence:
         self.revision = 0
         self.count = worker.initial
         self.last_graph = None
+        self.journal_segments = 0
+        self.storage = {}
 
     def stop(self, *_):
         self.stopping = True
@@ -559,7 +624,9 @@ class Residence:
             self.state['active'] = round(self.active(), 6)
         record = dict(self.state, status=status, updated=time.time(), count=self.count, speed=self.speed,
                       revision=self.revision, network=self.network,
-                      limits=dict(database=MAX_MEMORY, graph=MAX_GRAPH),
+                      storage=self.storage,
+                      limits=dict(database=MAX_MEMORY, graph=MAX_GRAPH, journal=MAX_JOURNAL,
+                                  journal_segments=self.journal_segments),
                       graph_bytes=len(self.last_graph or b''))
         write(FEED/'live.json', encoded(record))
 
@@ -616,9 +683,10 @@ class Residence:
         development_metrics.meter(self.state)
         started = time.monotonic()
         result = self.worker.call('observe', input=inputs, stamp=stamp,
-                                  recall_mode=self.state.get('recall_mode', 'off'))
+                                  recall_mode=self.state.get('recall_mode', 'off'),
+                                  senses=self.state.get('senses', 'off'))
         latency = time.monotonic()-started
-        action = check_decision(result, inputs.get('actions'))
+        action = check_decision(result, inputs.get('actions'), inputs.get('sensors'))
         if 'reasoning' in result:
             # JSON consumers can reorder numeric-looking action keys.
             actions = list(result['votes'])
@@ -640,6 +708,7 @@ class Residence:
                     event['delayed'] = self.state['playground']['delayed']
                     self.state['playground']['study'] = result['study']
                 if physical and physical.get('mode') == 'garden':
+                    self.state['playground']['readings'] = inputs['sensors'][3:]
                     event['physical'] = {key: physical[key] for key in
                         ('energy','digestive','servings','attempts','delayed','completed')}
                 event.update(effect=self.state['playground']['effect'],
@@ -811,7 +880,7 @@ class Residence:
     def explore(self, world):
         s = world.s
         world.advance(self.active() - s['epoch'])
-        inputs = world.observation()
+        inputs = world.observation(extended=self.state.get('senses', 'off') != 'off')
         experiment = self.state.get('variant') in ('context', 'elapsed', 'adaptive', 'delayed', 'delayed-relational')
         if experiment and s.get('request'):
             inputs['symbols'].append('remaining/'+str(s['request']['due']-s['steps']))
@@ -889,8 +958,18 @@ class Residence:
             self.lesson(rng)
 
     def save(self):
+        # The body and delayed predictions use simulated awake time. Disk
+        # speed must not change digestion or turn a save into a long rest.
+        started = time.monotonic()
         self.state.update(saved=time.time(), active=self.active())
-        self.count['bytes'] = checkpoint(self.state, self.worker)
+        self.count['bytes'] = checkpoint(self.state, self.worker, incremental=True, metrics=self.storage)
+        rollover(HOME, self.state, self.journal_segments)
+        duration = time.monotonic() - started
+        self.started += duration
+        log = HOME/'actions.jsonl'
+        self.storage.update(seconds=round(duration, 3),
+                            journal=log.stat().st_size if log.exists() else 0,
+                            segments=len(list(HOME.glob('actions-*.jsonl'))))
 
     def run(self):
         self.assignments = []
@@ -933,6 +1012,12 @@ def supervise():
     try:
         with (HOME/'current.kev').open('rb') as image:
             state = read_metadata(image)
+            senses = os.environ.get('KEV_SENSES', 'inherit')
+            if senses == 'inherit':
+                senses = state.get('senses', 'off')
+            if senses not in ('active', 'shadow', 'off'):
+                raise ValueError('Unknown KEV_SENSES setting')
+            state['senses'] = senses
             mode = os.environ.get('KEV_MIXTURE', 'inherit')
             if mode == 'inherit':
                 mode = state.get('mixture_mode', 'off')
@@ -946,9 +1031,12 @@ def supervise():
             state.pop('mixture_mode', None)
             state.pop('specialists', None)
         session = Residence(state, worker, speed)
+        session.journal_segments = int(os.environ.get('KEV_JOURNAL_SEGMENTS', '0'))
+        if not 0 <= session.journal_segments <= MAX_SEGMENTS:
+            raise ValueError('Invalid KEV_JOURNAL_SEGMENTS limit')
         signal.signal(signal.SIGTERM, session.stop)
         signal.signal(signal.SIGINT, session.stop)
-        journal(dict(at=time.time(), topic='Start', cycle=state['cycle'], speed=speed))
+        journal(dict(at=time.time(), topic='Start', cycle=state['cycle'], speed=speed, senses=senses))
         session.run()
         worker.close()
         journal(dict(at=time.time(), topic='Stop', cycle=state['cycle']))

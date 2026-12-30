@@ -21,6 +21,7 @@ class EpisodicMemory:
             CREATE TABLE IF NOT EXISTS episode_transitions (
                 source INTEGER, action TEXT, target INTEGER,
                 PRIMARY KEY(source, action, target));
+            CREATE INDEX IF NOT EXISTS episodes_by_action ON episode_transitions(action);
         ''')
 
     @staticmethod
@@ -102,19 +103,24 @@ class EpisodicMemory:
         if not sensors:
             return []
         # Compare only shared spatial channels. Other readings vary over time.
-        query = """SELECT t.action, b.sensors, count(*) AS support
+        actions = observation.get('actions') or []
+        if len(sensors)<2 or not actions:
+            return []
+        # A continuously changing reading must not fragment support for
+        # the same destination or crowd legal controls out of the shortlist.
+        marks = ','.join('?' for _ in actions)
+        query = f"""SELECT t.action, json_extract(b.sensors,'$[0]') AS x,
+                          json_extract(b.sensors,'$[1]') AS y, count(*) AS support
                    FROM episode_transitions t
                    JOIN episode_observations a ON t.source=a.id
                    JOIN episode_observations b ON t.target=b.id
                    WHERE a.stream=? AND json_extract(a.sensors,'$[0]')=?
                    AND json_extract(a.sensors,'$[1]')=?
-                   GROUP BY t.action, b.sensors ORDER BY support DESC,t.action,b.sensors LIMIT ?"""
-        if len(sensors)<2:
-            return []
-        return [(action, str(json.loads(target)[:2]), support)
-                for action,target,support in self.db.execute(query,
-                    (observation.get('stream'),*sensors[:2],budget))
-                if action in observation.get('actions',[]) and json.loads(target)]
+                   AND t.action IN ({marks}) AND json_array_length(b.sensors)>=2
+                   GROUP BY t.action, x, y ORDER BY support DESC,t.action,x,y LIMIT ?"""
+        return [(action, str([x,y]), support)
+                for action,x,y,support in self.db.execute(query,
+                    (observation.get('stream'),*sensors[:2],*actions,budget))]
 
     def routes(self, item, limit=64):
         """Join observed movements to previous cross-role sightings, one step at a time."""

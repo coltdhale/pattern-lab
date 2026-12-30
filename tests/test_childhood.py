@@ -15,7 +15,7 @@ from pattern_lab.playground import Playground, create, REQUEST_MOVES
 from pattern_lab.resident_worker import Student, Exploration
 
 if sys.platform == 'linux':
-    from pattern_lab import resident
+    from pattern_lab import resident, journal
     from ops import lineage, import_library
 
 
@@ -60,6 +60,53 @@ class Archives(unittest.TestCase):
                 lineage.verify('trial')
             with self.assertRaises(ValueError):
                 lineage.label('../overlap')
+
+    def test_segments_survive_capture_and_a_concurrent_append(self):
+        with TemporaryDirectory() as folder, patch.object(resident, 'HOME', Path(folder)), \
+                patch.object(lineage, 'VAULT', Path(folder)/'vault'), \
+                patch.object(journal, 'ROLLOVER', 1), \
+                patch.object(journal.shutil, 'disk_usage', return_value=unittest.mock.Mock(free=2**36)):
+            path = Path(folder)
+            for number in range(1, 4):
+                resident.journal(dict(number=number, at=number))
+                state = dict(resident.initial_state(), saved=number, events=number)
+                resident.checkpoint(state, b'SQLite format 3\0')
+                journal.rollover(path, state, 2)
+            self.assertEqual(len(list(path.glob('actions-*.jsonl'))), 2)
+            resident.journal(dict(number=4, at=4))
+            lineage.capture('trial', source=path)
+            self.assertEqual(lineage.verify('trial')['decisions'], 3)
+            log = lineage.VAULT/'trial'/'actions.jsonl'
+            self.assertEqual([json.loads(s)['number'] for s in log.read_text().splitlines()], [1,2,3])
+            sealed = next(path.glob('actions-*.jsonl'))
+            sealed.write_bytes(b'!' + sealed.read_bytes()[1:])
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                lineage.capture('corrupt', source=path)
+            self.assertFalse((lineage.VAULT/'corrupt').exists())
+
+    def test_interrupted_rollover_leaves_a_complete_live_log(self):
+        with TemporaryDirectory() as folder, patch.object(resident, 'HOME', Path(folder)), \
+                patch.object(journal, 'ROLLOVER', 1), \
+                patch.object(journal.shutil, 'disk_usage', return_value=unittest.mock.Mock(free=2**36)):
+            path = Path(folder)
+            state = dict(saved=1, events=1)
+            resident.journal(dict(number=1))
+            journal.rollover(path, state, 0)
+            self.assertFalse(list(path.glob('actions-*.jsonl')))
+            with patch.object(journal, '_sync', side_effect=OSError), self.assertRaises(OSError):
+                journal.rollover(path, state, 2)
+            resident.journal(dict(number=2))
+            sealed = next(path.glob('actions-*.jsonl'))
+            self.assertEqual(json.loads(sealed.read_text()), dict(number=1))
+            self.assertEqual(len((path/'actions.jsonl').read_text().splitlines()), 2)
+
+    def test_segment_links_cannot_choose_a_path(self):
+        with TemporaryDirectory() as folder:
+            def fetch(name):
+                self.assertEqual(name, 'actions.jsonl')
+                (Path(folder)/name).write_text('{"topic":"Segment","previous":"../other","bytes":1}\n')
+            with self.assertRaisesRegex(ValueError, 'header'):
+                journal.assemble(Path(folder), fetch)
 
     def test_offline_import_rejects_unverified_edition(self):
         with TemporaryDirectory() as folder:
