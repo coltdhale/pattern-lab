@@ -7,6 +7,7 @@ from .live_context import Episodes
 from .live_intentions import Intentions, anchor
 from .live_features import identity
 from .live_world import LiveWorld
+from .purpose import purpose
 from .prerequisites import apply_forecast
 from .sequence_rules import Prediction
 from .investigation import Imagination, snapshot, learn_answer
@@ -256,6 +257,7 @@ class LiveDecisions:
                     if curiosity:
                         for control, exposure in study.exposure.items():
                             curiosity[control] /= (1 + exposure)**.5
+            research = getattr(explorer, 'research', None)
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
@@ -265,7 +267,7 @@ class LiveDecisions:
                                            intention=intention, adviser=adviser, context=context,
                                            active=bool(experts and experts.mode == 'active'),
                                            repeats_by_effect=repetitions, study_objectives=objectives,
-                                           prospective=study.future if study else None,
+                                           prospective=study.future if study else None, research=research,
                                            recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
                 answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)
@@ -302,6 +304,8 @@ class LiveDecisions:
                 selected['sequence_input'] = sequence
                 selected['sequence_checks'] = [(p.rule, p.value) for p in working.get('sequence_proposals', ())]
             chosen = plan[action]
+            if research:
+                audit = purpose(item, action, plan, study, behavior, routing, intention, proposal)
             if adviser:
                 routes = sum('path' in row['advice'] for row in plan.values())
                 selected['advice'] = chosen['advice']
@@ -432,6 +436,9 @@ class LiveDecisions:
                        memory=dict(ages=memory['ages'], focus=memory['focus'], expired=memory['expired'],
                                    extended=memory['extended'],
                                    keys=memory['keys'], effect=memory['effect']))
+        if options and research:
+            receipt['research'] = research.commit(action, plan)
+            receipt['purpose'] = audit
         if options and adviser:
             # Record only executed actions, never an imagined continuation.
             decision_state['context_tail'] = [*context['history'][-63:], [context['scene'], action]]

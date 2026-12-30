@@ -133,6 +133,7 @@ class Trial(resident.Residence):
             event['assigned_case'] = len(probes.results)
             probes.record(self.state['playground'], event, inputs)
         resident.journal(dict(event, observation=inputs))
+        event.pop('audit', None)
         self.state['recent'] = (self.state['recent'] + [event])[-36:]
 
     def save(self):
@@ -256,7 +257,8 @@ def summarize():
         lifted = sum(phase['lifted'] for phase in periods)
         body_counts = dict(body_counts, completed_lifts=lifted, lifts_per_hour=3600*lifted/elapsed,
                            before_900=periods[0], after_900=periods[1])
-    provenance = dict(image=options.image_id, senses=state.get('senses','off'),
+    provenance = dict(image=options.image_id, research=state.get('research_mode','off'),
+                      clock=state.get('clock','wall'), senses=state.get('senses','off'),
                       supervisor=sha256(Path(__file__).read_bytes()).hexdigest(),
                       parent=options.digest, history=options.history, sampled=sampled)
     return dict(provenance=provenance, observed_farm=bool(farm and farm.get('observed_only')),

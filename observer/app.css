@@ -229,3 +229,25 @@ button:hover,select:hover{background-color:#332109;border-color:#ac762b}
   #sensePanel table{font-size:clamp(9px,2.6vw,12px)}
   #sensePanel th,#sensePanel td{padding:6px 0}
 }
+#purposePanel{margin:16px 0}
+#purposePanel .sectionhead{flex-wrap:wrap}
+#purposePanel .pad{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#purposePanel p{color:var(--muted);margin:5px 0}
+#purposePanel .goalGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:14px}
+#purposePanel summary{cursor:pointer;color:var(--mint);padding:8px 0}
+#purposePanel details{border-top:1px solid var(--border)}
+#purposePanel table{width:100%;max-width:750px;margin:12px 0;font:13px var(--mono);border-collapse:collapse}
+#purposePanel th,#purposePanel td{padding:6px 3px;text-align:right;border-bottom:1px solid var(--border)}
+#purposePanel th:first-child{text-align:left}
+#purposePanel .pivotal,#goalTarget{color:var(--mint)}
+#goalShare>div{display:grid;grid-template-columns:10.6em 1fr 4em 4.5em;text-align:right;gap:6px;align-items:center;font:12px/1.8 var(--mono)}
+#goalShare span{text-align:left;font-family:system-ui,sans-serif}
+#goalShare meter{width:100%;min-width:0;accent-color:var(--mint)}
+#goalShare meter::-webkit-meter-optimum-value{background:#ed9d38}
+@media(max-width:750px){
+  #purposePanel .goalGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #purposePanel .pad{padding:12px}
+  #purposePanel table{font-size:11px}
+  #goalShare>div{grid-template-columns:10em minmax(0,1fr) 3.7em 4em;font-size:11px}
+  #purposePanel .line{flex-wrap:wrap}
+}

@@ -10,6 +10,8 @@ import sys
 from .associations import Associations
 from .isolation import confine, encoded, receive, send, MAX_MEMORY
 from .live import LiveEngine
+from .research import Research
+from .replicas import rehearse
 from .delayed_recall import DelayedRecall
 from .live_arithmetic import freeze
 from .network_view import projection, stats
@@ -79,6 +81,7 @@ class Exploration:
         self.pending = None
         self.opportunity = None
         self.senses = 'off'
+        self.research = None
 
     def context(self, item):
         if self.senses != 'off' and item.get('sensors'):
@@ -167,6 +170,7 @@ class Exploration:
 
 class Student:
     def __init__(self, db, variant='reference', *, discover=False, mixture='off'):
+        self.configuration = dict(variant=variant, discover=discover, mixture=mixture)
         self.events = []
 
         async def publish(event):
@@ -223,6 +227,23 @@ class Student:
                 if self.open_task is not None:
                     self.start = min(self.start, self.open_task - 1)
 
+    def set_research(self, mode):
+        if mode not in ('active','shadow','off'):
+            raise ValueError('Unknown research mode')
+        if mode != 'off' and self.explorer.research is None:
+            self.explorer.research = Research(self.db, mode)
+        if self.explorer.research:
+            self.explorer.research.mode = mode
+            if mode == 'off':
+                self.explorer.research.central['gap'] = True
+                self.explorer.research.save()
+                self.explorer.research = None
+        elif not getattr(self, 'checked_gap', False):
+            # A period with research disabled can cross a checkpoint.
+            self.checked_gap = True
+            if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_memory'").fetchone():
+                self.db.execute("UPDATE research_memory SET body=json_set(body,'$.gap',1) WHERE role='central'")
+
     def save_focus(self):
         prior = self.engine.pathways.recent.get('playground')
         # Exclude transient Firing objects, text proposals and routing scratch.
@@ -237,6 +258,8 @@ class Student:
         self.stamp = stamp
         self.explorer.delayed.senses = self.explorer.senses
         original = inputs
+        if self.explorer.research and inputs.get('stream') == 'playground':
+            self.explorer.research.begin(inputs)
         recalled = []
         trace = None
         self.explorer.inferred = set()
@@ -326,6 +349,8 @@ class Student:
             result['study'] = self.explorer.delayed.study.report
             if self.explorer.delayed.preview is not None:
                 result['reading_forecasts'] = self.explorer.delayed.preview
+        if d.get('research'):
+            result.update(research=d['research'], purpose=d['purpose'])
         if d.get('deliberation'):
             result['deliberation'] = d['deliberation']
         if d.get('intention'):
@@ -442,6 +467,8 @@ class Student:
             reward = round((1 / math.sqrt(encounters) if encounters else 0) - .1, 5)
             await self.engine.feedback(*self.last, reward, intrinsic=True)
         self.last = None
+        if self.explorer.research:
+            self.explorer.research.observe(effect, reward, success)
         reply = dict(reward=reward, encounters=encounters, forecast=forecast)
         if self.explorer.delayed.mode != 'off':
             with self.db:
@@ -460,13 +487,15 @@ class Student:
         return dict(pairs=recurring + pathways.dream(limit=2-recurring),
                     recurring=recurring, alternative=bool(alternative))
 
-    def snapshot(self, sink=None):
+    def persist(self):
         with self.db:
             if self.direction:
                 self.direction.save()
             self.engine.sensory.checkpoint()
             self.engine.text_stream.save(self.db)
             self.explorer.delayed.save()
+            if self.explorer.research:
+                self.explorer.research.save()
             self.save_focus()
             self.db.execute('INSERT OR REPLACE INTO resident_state VALUES (1,?,?)',
                             (json.dumps(self.engine.decisions.rng.getstate()), self.engine.pathways.cursor))
@@ -483,6 +512,9 @@ class Student:
             if self.engine.pathways.experts:
                 self.engine.pathways.experts.returns.retire()
         self.compact()
+
+    def snapshot(self, sink=None):
+        self.persist()
         if sink is not None:
             self.database_bytes = stats(self.engine)['bytes']
             send_database(self.db, sink)
@@ -549,6 +581,7 @@ async def run():
                 if senses not in ('off','shadow','active'):
                     raise ValueError('Invalid sensing mode')
                 student.explorer.senses = senses
+                student.set_research(msg.get('research', 'off'))
                 mode = msg.get('recall_mode', 'off')
                 if mode not in ('off', 'shadow', 'active'):
                     raise ValueError('Invalid recall mode')
@@ -599,7 +632,22 @@ async def run():
                 send(sink, payload)
                 continue
             case 'save':
-                student.snapshot(sink)
+                student.persist()
+                research = student.explorer.research
+                if research:
+                    try:
+                        await rehearse(student)
+                    except (ArithmeticError, ValueError, RuntimeError, KeyError, sqlite3.Error,
+                            IndexError, TypeError, AssertionError) as error:
+                        # A simulated trajectory can be unsupported. Keep the
+                        # real checkpoint intact and surface the failure.
+                        state = research.central
+                        state['failures'] = state.get('failures', 0)+1
+                        state['last_failure'] = type(error).__name__
+                    with db:
+                        research.save()
+                student.database_bytes = stats(engine)['bytes']
+                send_database(db, sink)
                 continue
             case 'exit':
                 return

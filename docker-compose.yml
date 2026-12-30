@@ -3,6 +3,9 @@ services:
     profiles: [resident]
     environment:
       KEV_MIXTURE: ${KEV_MIXTURE:-inherit}
+      KEV_CLOCK: ${KEV_CLOCK:-inherit}
+      KEV_RESEARCH: ${KEV_RESEARCH:-inherit}
+      KEV_BUILD: ${KEV_BUILD:-unknown}
       KEV_SENSES: ${KEV_SENSES:-inherit}
       KEV_JOURNAL_SEGMENTS: ${KEV_JOURNAL_SEGMENTS:-8}
       KEV_SPEED: ${KEV_SPEED:-4}

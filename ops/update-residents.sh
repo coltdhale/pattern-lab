@@ -11,7 +11,9 @@ esac
 stamp=$(date -u +%Y%m%d%H%M%S)
 pair="${KEV_PAIR:-}"
 if [[ -z "$pair" ]]; then
-    if docker volume inspect kev-unified_lifetime >/dev/null 2>&1; then
+    if [[ -n "$(docker compose -p kev-generation2 ps --all --quiet resident)" ]]; then
+        pair=generation2
+    elif docker volume inspect kev-unified_lifetime >/dev/null 2>&1; then
         pair=unified
     elif docker volume inspect kev-agents_lifetime >/dev/null 2>&1; then
         pair=agents
@@ -19,19 +21,25 @@ if [[ -z "$pair" ]]; then
         pair=zero
     fi
 fi
+files=(-f docker-compose.yml)
+export KEV_BUILD="${KEV_BUILD:-$(git rev-parse HEAD)}"
 case "$pair" in
+    generation2)
+        projects=(kev-generation2)
+        files+=(-f docker-compose.generation2.yml)
+        ;;
     unified) projects=(kev-unified) ;;
     agents|zero) projects=("kev-$pair" "kev-$pair-farm") ;;
     *) echo "Unknown KEV_PAIR" >&2; exit 2 ;;
 esac
 for project in "${projects[@]}"; do
-    if [[ -z "$(docker compose -p "$project" ps --all --quiet resident)" ]]; then
+    if [[ -z "$(docker compose "${files[@]}" -p "$project" ps --all --quiet resident)" ]]; then
         echo "Missing resident for $project. No containers stopped." >&2
         exit 1
     fi
 done
 for project in "${projects[@]}"; do
-    docker compose -p "$project" stop --timeout 150 resident
+    docker compose "${files[@]}" -p "$project" stop --timeout 150 resident
 done
 for project in "${projects[@]}"; do
     archive="pre-$project-$stamp"
@@ -39,12 +47,13 @@ for project in "${projects[@]}"; do
     echo "Saved $project in ${KEV_VAULT:-data/childhood/checkpoints}/$archive"
 done
 for project in "${projects[@]}"; do
-    docker compose -p "$project" build resident
+    docker compose "${files[@]}" -p "$project" build resident
 done
 for project in "${projects[@]}"; do
-    docker compose -p "$project" up -d --no-build --force-recreate --no-deps resident
+    docker compose "${files[@]}" -p "$project" up -d --no-build --force-recreate --no-deps resident
 done
-if [[ $pair == unified ]]; then
+if [[ $pair == unified || $pair == generation2 ]]; then
+    export KEV_LIVE_PROJECT="${projects[0]}"
     docker compose -p kev -f docker-compose.yml -f docker-compose.unified.yml up -d --build --no-deps observer
 else
 docker compose -p kev -f docker-compose.yml -f docker-compose.farm.yml \

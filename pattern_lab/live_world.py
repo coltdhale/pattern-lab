@@ -264,7 +264,7 @@ class LiveWorld:
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
              intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
-             recall_objectives=False, study_objectives=None, prospective=None):
+             recall_objectives=False, study_objectives=None, prospective=None, research=None):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
@@ -414,7 +414,8 @@ class LiveWorld:
                 # Credit only the part of the bonus that survives the discount.
                 without = score - dream['bonus']
                 dream['bonus'] -= repeat_cost - self._repeat_cost(without, immediate, repeats)
-            scores[action] = dict(score=score - repeat_cost, repeats=repeats, repeat_cost=repeat_cost,
+            scores[action] = dict(bonus=bonus, priority=opportunity*priority,
+                                  score=score - repeat_cost, repeats=repeats, repeat_cost=repeat_cost,
                                   exploration_scale=opportunity,
                                   state_visits=visits,
                                   completion=completion, completion_samples=len(finishes),
@@ -458,6 +459,8 @@ class LiveWorld:
             adviser.advise(context, scores, graph, state, budget, active, repeats_by_effect or {})
         if prospective:
             prospective.adjust(scores)
+        if research:
+            research.adjust(scores)
         highest = max(entry['score'] for entry in scores.values())
         chosen = rng.choice([action for action in actions if scores[action]['score'] == highest])
         chosen = self._probe(chosen, scores, behavior, rng)

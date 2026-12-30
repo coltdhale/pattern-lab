@@ -17,6 +17,7 @@ import time
 
 from .isolation import (encoded, send, receive, read_length, send_length, MAX_MEMORY, MAX_REPORT, MAX_GRAPH,
                         MAX_JOURNAL)
+from .purpose import check_purpose, context_sample
 from .world import RoomWorld, RoomCondition
 from .playground import Playground, create, room
 from .library import Library
@@ -176,7 +177,9 @@ def check_readings(result, menu, sensors):
 def check_decision(result, menu, sensors=None):
     required = {'action','active','count','id','memory','reason','resources','rule',
                 'score','skill','strategy','timing','votes'}
-    optional = {'study','reading_forecasts','deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
+    if 'research' in result or 'purpose' in result:
+        check_purpose(result, menu)
+    optional = {'research','purpose','study','reading_forecasts','deliberation','anticipation','opportunity','intention','inquiry','mixture','reasoning','routing_trial','signal_forecasts'}
     if set(result) - optional not in (required, required | {'recall'}, required | {'recall','route'}):
         raise ValueError('Unrecognized worker message')
     if 'routing_trial' in result or 'signal_forecasts' in result:
@@ -399,7 +402,7 @@ def initial_state():
                 baseline=None, created=0, removed=0)
 
 
-def blank(variant):
+def blank(variant, garden_body=None, load_seed=0, recall_mode=None):
     """Create a new resident only on an unused volume, without opening a seed."""
     if any(p.name != 'owner' for p in HOME.iterdir()):
         raise FileExistsError('Blank start requires an empty lifetime volume')
@@ -419,6 +422,15 @@ def blank(variant):
     if variant == 'delayed-relational':
         farm.install(world, 0.)
         state['with_farm'] = True
+    if garden_body:
+        if variant != 'relational':
+            raise ValueError('Blank garden requires the relational learner')
+        farm.install(world, 0.)
+        world['farm']['observed_only'] = True
+        state['with_farm'] = True
+        body.garden(world, 0., garden_body, load_seed)
+    if recall_mode:
+        state['recall_mode'] = recall_mode
     state.update(variant=variant, playground=world, room_number=0, saved=state['born'],
                  discovery=dict(forecasts=0, agreements=0, opportunities=0, explored=0,
                                 first={}, initial_definitions=definitions, initial_decisions=initial['decisions']))
@@ -601,9 +613,12 @@ class Residence:
         if not 0 < speed <= 16:
             raise ValueError('Expected a finite simulation speed in (0, 16]')
         self.speed = speed
+        self.step_clock = state.get('clock') == 'step'
+        self.next_view = self.next_summary = 0.
         self.state, self.worker = state, worker
         self.started = time.monotonic()
         self.pace_anchor = None
+        self.next_step = self.started
         self.offset = state['active']
         self.stopping = False
         self.known = None
@@ -617,6 +632,8 @@ class Residence:
         self.stopping = True
 
     def active(self):
+        if self.step_clock:
+            return self.offset
         return self.offset + (time.monotonic() - self.started) * self.speed
 
     def publish(self, status='running'):
@@ -628,6 +645,9 @@ class Residence:
                       limits=dict(database=MAX_MEMORY, graph=MAX_GRAPH, journal=MAX_JOURNAL,
                                   journal_segments=self.journal_segments),
                       graph_bytes=len(self.last_graph or b''))
+        if 'learning' in record:
+            record['learning'] = dict(record['learning'])
+            record['learning'].pop('pending_readings', None)
         write(FEED/'live.json', encoded(record))
 
     def refresh_graph(self):
@@ -671,6 +691,14 @@ class Residence:
             started = time.monotonic()
             self.worker.call('consolidate')
             development_metrics.replay_cost(self.state, time.monotonic()-started)
+        if self.step_clock:
+            # Keep the intended observation interval even on an overloaded
+            # host. Extra CPU or storage latency never ages the body.
+            self.offset += max(0., delay)
+            # Account for short checkpoint pauses in the pacing budget.
+            # Bound any catch-up after a long save or a slow decision.
+            self.next_step = max(self.next_step + max(0.,delay)/self.speed, time.monotonic()-.5)
+            until = self.next_step
         while not self.stopping and time.monotonic() < until:
             if self.worker.child.poll() is not None:
                 raise RuntimeError('Learner exited during rest')
@@ -680,11 +708,14 @@ class Residence:
         if self.speed > 1:
             self.pace_anchor = time.monotonic()
         stamp = [self.active(), time.time()]
+        before = (context_sample(self.state['playground']) if topic == 'Playground'
+                  and self.state.get('research_mode', 'off') != 'off' else None)
         development_metrics.meter(self.state)
         started = time.monotonic()
         result = self.worker.call('observe', input=inputs, stamp=stamp,
                                   recall_mode=self.state.get('recall_mode', 'off'),
-                                  senses=self.state.get('senses', 'off'))
+                                  senses=self.state.get('senses', 'off'),
+                                  research=self.state.get('research_mode', 'off'))
         latency = time.monotonic()-started
         action = check_decision(result, inputs.get('actions'), inputs.get('sensors'))
         if 'reasoning' in result:
@@ -743,20 +774,32 @@ class Residence:
                         counters['first'].setdefault(key, self.state['playground']['steps'])
         if self.state.get('mixture_mode') in ('active','shadow'):
             started = time.monotonic()
-            idle = self.worker.call('consolidate', summary=True)
+            summary = not self.step_clock or started >= self.next_summary
+            idle = self.worker.call('consolidate', summary=summary)
+            if summary:
+                self.next_summary = started + .75
             development_metrics.replay_cost(self.state, time.monotonic()-started)
-            self.state['specialists'] = idle['summary']
+            if summary:
+                self.state['specialists'] = idle['summary']
             if idle['created']:
                 event['discovered_specialist'] = idle['created']
         development_metrics.record(self.state, event, inputs, latency)
+        if before is not None:
+            event['audit'] = dict(before=before, after=context_sample(self.state['playground']),
+                                  decision_ms=round(1000*latency,3))
         self.report(event, inputs)
         return event
 
     def report(self, event, inputs):
         journal(dict(event, observation=inputs))
+        # Evaluator-only state stays in the private durable journal.
+        event.pop('audit', None)
         self.state['recent'] = (self.state['recent'] + [event])[-36:]
-        self.refresh_graph()
-        self.publish()
+        now = time.monotonic()
+        if not self.step_clock or now >= self.next_view:
+            self.next_view = now + .5
+            self.refresh_graph()
+            self.publish()
 
     def room(self, rng):
         world = RoomWorld(width=7, mode='movement')
@@ -985,6 +1028,7 @@ class Residence:
         world = Playground(self.state['playground'], Library())
         self.refresh_graph()
         self.publish()
+        self.next_step = time.monotonic()
         while not self.stopping:
             reserve = 2*1024**3 + self.count.get('bytes',0)
             if shutil.disk_usage(HOME).free < reserve or (HOME/'actions.jsonl').stat().st_size > MAX_JOURNAL:
@@ -995,6 +1039,8 @@ class Residence:
                                       ('listen', 'practice', 'read', 'talk')):
                 self.save()
                 self.publish()
+        if self.step_clock:
+            self.refresh_graph()
         self.save()
         self.publish('stopped')
 
@@ -1012,6 +1058,18 @@ def supervise():
     try:
         with (HOME/'current.kev').open('rb') as image:
             state = read_metadata(image)
+            clock = os.environ.get('KEV_CLOCK', 'inherit')
+            if clock == 'inherit':
+                clock = state.get('clock','wall')
+            if clock not in ('step','wall'):
+                raise ValueError('Unknown KEV_CLOCK setting')
+            state['clock'] = clock
+            research = os.environ.get('KEV_RESEARCH', 'inherit')
+            if research == 'inherit':
+                research = state.get('research_mode', 'off')
+            if research not in ('off','active','shadow'):
+                raise ValueError('Unknown KEV_RESEARCH setting')
+            state['research_mode'] = research
             senses = os.environ.get('KEV_SENSES', 'inherit')
             if senses == 'inherit':
                 senses = state.get('senses', 'off')
@@ -1036,7 +1094,8 @@ def supervise():
             raise ValueError('Invalid KEV_JOURNAL_SEGMENTS limit')
         signal.signal(signal.SIGTERM, session.stop)
         signal.signal(signal.SIGINT, session.stop)
-        journal(dict(at=time.time(), topic='Start', cycle=state['cycle'], speed=speed, senses=senses))
+        journal(dict(at=time.time(), topic='Start', cycle=state['cycle'], speed=speed, senses=senses,
+                     research=research, mixture=mode, clock=clock, revision=os.environ.get('KEV_BUILD','unknown')))
         session.run()
         worker.close()
         journal(dict(at=time.time(), topic='Stop', cycle=state['cycle']))
@@ -1072,7 +1131,7 @@ def main():
             fork(sys.stdin.buffer, args.parent, args.digest, args.variant, args.farm_world, args.teacher, args.teaching, args.skills,
                  args.garden_body, args.load_seed, args.recall_mode)
         elif args.command == 'blank':
-            blank(args.variant)
+            blank(args.variant, args.garden_body, args.load_seed, args.recall_mode)
         elif args.command == 'seed':
             if (HOME/'current.kev').exists():
                 raise SystemExit('A resident already exists')

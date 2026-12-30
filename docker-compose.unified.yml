@@ -5,4 +5,4 @@ services:
 volumes:
   unified_feed:
     external: true
-    name: kev-unified_telemetry
+    name: ${KEV_LIVE_PROJECT:-kev-unified}_telemetry

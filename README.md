@@ -349,24 +349,23 @@ The [classic room comparison](experiments/classic-room-comparison.json) includes
 
 The [current directive](docs/motivated-learning-directive.md) covers skill discovery, competing explanations, investigations and imagined consequences. The [evaluation](docs/specialist-review.md) covers tests, limitations and proposed changes.
 
-To update both existing residents from the local checkout, run the following from the repository root.
+The unified resident operates the playground and garden with one learner. The [sensing guide](docs/sensing.md) explains what KEV observes, how alternatives reach the chooser and how to read the comparisons. To update an existing unified installation from the repository root, run
 
 ```sh
-bash ops/update-residents.sh active
+KEV_PAIR=generation2 KEV_VAULT=/mnt/data/kev-lifetimes bash ops/update-residents.sh active
 ```
 
-After migration the helper defaults to `kev-unified`. For an older installation where the `kev-agents_lifetime` volume exists the helper updates `kev-agents` and `kev-agents-farm`. Older installations default to the `kev-zero` pair. Set `KEV_PAIR=agents` or `KEV_PAIR=zero` to select explicitly. Updating a paused pair starts it and points the viewer at it.
+The helper selects `kev-generation2` when that resident exists. Otherwise it checks for `kev-unified`. For an older installation where the `kev-agents_lifetime` volume exists the helper updates `kev-agents` and `kev-agents-farm`. Older installations default to the `kev-zero` pair. Set `KEV_PAIR=agents` or `KEV_PAIR=zero` to select explicitly. Updating a paused pair starts it and points the viewer at it.
 
-The helper stops both workers, captures each checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds both images, recreates the workers on their original volumes and refreshes the read-only observatory. A failed capture or build stops the script. Use `shadow` to record forecasts while withholding their direct control of choices or `off` to disable specialist computation. Both preserve learned data. To pause the current pair without updating, run the following commands.
+The helper stops the selected resident, captures its checkpoint and journal under `data/childhood/checkpoints/pre-<project>-<timestamp>`, builds the image, restores the original volume and refreshes the read-only observatory. Set `KEV_VAULT` to a private directory on a larger drive to keep the archives there. A failed capture or build stops the script. The positional argument selects specialist computation. Use `shadow` to withhold specialist advice from choices or `off` to disable it. The separate `KEV_SENSES` setting defaults to the saved mode. To pause the unified resident without updating, run
 
 ```sh
-docker compose -p kev-agents stop --timeout 150 resident
-docker compose -p kev-agents-farm stop --timeout 150 resident
+COMPOSE_PROFILES=resident docker compose -p kev-generation2 stop --timeout 150 resident
 ```
 
-The clock defaults to **4×**. Override it with `KEV_SPEED=1 bash ops/update-residents.sh active`. Each resident can grow its SQLite database to **5 GiB**. Checkpoints, the separate journal and backup archives also need disk space. Keep enough room for the previous, current and staged saves. The live container memory ceiling is 12 GiB per resident to allow a large database and its temporary restoration copy.
+Generation 2 targets **10×** simulated time. The original unified project defaults to **4×**. Override it with `KEV_SPEED=1 bash ops/update-residents.sh active`. Each resident can grow its SQLite database to **5 GiB**. Keep disk space for three complete snapshots, the separate journal and private backups. The live container memory ceiling is **14 GiB** per resident for a large database and its temporary restoration copy.
 
-In **Agents**, the moving playground and network globe follow the same feed. **Trace inputs** isolates the current decision or a pinned specialist. Blue dashed links show consultations. Mint links show a nonzero share in an active forecast. Purple links identify predictions about later firings. The Observer row shows whether advice changed the action. Select a specialist depth to compare how many exist with how many recently received weight. **Follow KEV** returns to the whole network. **Overview** shows lifetime outcomes. The [observatory guide](docs/observatory.md#reading-a-decision) explains the counts and controls. The [three roles](docs/specialist-review.md#three-kevs-one-action) share one learner and a single action channel.
+In **Agents**, the moving playground and network globe follow the same feed. **Trace inputs** isolates the current decision or a pinned specialist. Blue dashed links show consultations. Mint links show a nonzero share in an active forecast. Purple links identify predictions about later firings. The Observer row shows whether advice changed the action. Select a specialist depth to compare how many exist with how many recently received weight. **Follow KEV** returns to the whole network. **Overview** shows lifetime outcomes. The [observatory guide](docs/observatory.md#reading-a-decision) explains the counts and controls. The original [three roles](docs/specialist-review.md#three-kevs-one-action) remain in the planner. The [research advisers](docs/sensing.md) have separate experience stores and a single central action channel.
 
 ### Private skill transfer
 

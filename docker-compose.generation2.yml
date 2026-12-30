@@ -1,0 +1,10 @@
+# A separate Compose project owns the new lifetime. Never attach the old volume.
+services:
+  resident:
+    environment:
+      KEV_RESEARCH: ${KEV_RESEARCH:-active}
+      KEV_SENSES: ${KEV_SENSES:-active}
+      KEV_MIXTURE: ${KEV_MIXTURE:-active}
+      KEV_CLOCK: step
+      KEV_SPEED: ${KEV_SPEED:-10}
+      KEV_JOURNAL_SEGMENTS: ${KEV_JOURNAL_SEGMENTS:-16}

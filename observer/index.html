@@ -54,6 +54,35 @@
     </div>
     <div id="task">Waiting for activity</div>
   </section>
+  <section id="purposePanel" hidden>
+    <div class="line sectionhead"><h2>What is Kev trying to do?</h2><span id="goalStamp" class="tag"></span></div>
+    <div class="pad">
+      <div class="goalGrid">
+        <div>
+          <label id="goalKind"></label><strong id="goalTarget"></strong>
+          <p id="goalAction"></p><p id="goalReason"></p>
+        </div>
+        <div>
+          <div class="line"><label for="goalPeriod">Playground choices</label>
+            <select id="goalPeriod"><option value="window">Last 256</option><option value="all">Since tracking began</option></select>
+          </div>
+          <div id="goalShare"></div>
+        </div>
+      </div>
+      <details id="goalMath">
+        <summary>Compare the action scores</summary>
+        <p id="goalExplanation"></p>
+        <table><thead id="goalHead"></thead><tbody id="goalRows"></tbody></table>
+        <p>Each column adds up to the planner score before probes and specialist routing. A pivotal term would change the top rank if removed from all actions while holding everything else fixed. This comparison cannot tell us what another action would have achieved.</p>
+      </details>
+      <details id="researchPanel">
+        <summary>Central Kev and the three advisers</summary>
+        <p id="researchTask"></p><p id="researchIdea"></p><p id="researchCopies"></p>
+        <table><thead><tr><th>Method</th><th>Graded</th><th>Mean gain</th><th>Eligible</th></tr></thead><tbody id="researchRows"></tbody></table>
+        <p id="researchExplanation"></p>
+      </details>
+    </div>
+  </section>
   <section id="specialists" hidden>
     <div class="line sectionhead"><h2>Specialists</h2><span class="tag" id="specialistMode"></span></div>
     <div class="pad">

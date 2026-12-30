@@ -187,7 +187,7 @@ def specialists(name, image=None, ident=None, after=0):
 def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None, history=False,
           seconds=None, probes=None, seed=0, omit_history_symbol=None, load_seed=None,
           recovery_from=None, observed_farm=False, hold_material=None, sampled=False,
-          mixture=None, teacher=(), teaching='both', skills=16, unplug=(), plug=(), senses=None):
+          mixture=None, teacher=(), teaching='both', skills=16, unplug=(), plug=(), senses=None, research=None):
     if (teacher or unplug or plug) and mixture not in ('active', 'shadow'):
         raise ValueError('Select active or shadow routing to change specialists')
     if len(teacher) > 16 or not 1 <= skills <= 128:
@@ -238,6 +238,8 @@ def trial(name, steps, variant, save_as=None, image=None, farm=False, body=None,
         teachers = stage_teachers(stack, command, teacher)
         if mixture:
             command += ['-e', 'KEV_MIXTURE=' + mixture]
+        if research:
+            command += ['-e', 'KEV_RESEARCH=' + research]
         if senses:
             command += ['-e', 'KEV_SENSES=' + senses]
         if omit:
@@ -455,6 +457,7 @@ def main():
     run.add_argument('--variant',choices=['reference','context','elapsed','adaptive','delayed','delayed-relational','recall','prospective','intent','masked','relational','withheld'],default='reference')
     run.add_argument('--farm',action='store_true',help='Start a matched copy at the garden beds')
     run.add_argument('--observed-farm',action='store_true',help='Present physical harvest effects without signed credit or site IDs')
+    run.add_argument('--research', choices=['off','shadow','active'])
     run.add_argument('--senses', choices=['off','shadow','active'],
                      help='Use original readings, extended readings with shadow plans, or active plans')
     run.add_argument('--body', choices=['restricted', 'control', 'independent', 'reversal'], help='Enable the experimental body')

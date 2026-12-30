@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 
 from .playground import DIRECTIONS, room
+from . import purpose
 
 
 def meter(state):
@@ -130,6 +131,7 @@ def record(state, event, inputs, elapsed):
         return
     world = state['playground']
     record_senses(metrics, world, event, inputs)
+    purpose.record(metrics, event, inputs)
     effect = event.get('effect')
     study = event.get('study')
     if study:

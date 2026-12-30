@@ -56,7 +56,7 @@ function clock(){
   const stale=dt>16 || offline;
   const now=held||data.status!=='running'||stale?0:dt;
   const speed=data.speed||1;
-  set('awake',duration(data.active+now*speed));
+  set('awake',duration(data.active+(data.clock==='step'?0:now*speed)));
   set('clock',(data.status==='running'?speed+'× simulation · ':'')+date(data.updated+now)+' · '+time(data.updated+now)+' UTC');
   if(held){status('Held');return}
   if(data.status!=='running'){status('Stopped');notice('The resident is stopped. Showing the last saved view.');return}
@@ -142,7 +142,7 @@ function showReadings(world){
   const percent=x=>(100*x).toFixed(1)+'%';
   const description=name=>({still:'unchanged',mean:'past drift',action:'action history'}[name]||
     'trend over '+name+(name==='1'?' step':' steps'));
-  set('senseStamp','Before '+world.action+' · Decision #'+num(projection.decision));
+  set('senseStamp','Before '+world.action+' · Learner decision #'+num(projection.decision));
   const bars=$('senseBars'), rows=$('senseEstimates');
   bars.replaceChildren();rows.replaceChildren();
   projection.values.forEach((value,i)=>{
@@ -440,15 +440,90 @@ function learningWindow(d){
   set('runNote','Only outcomes since this window began appear here. Lifetime scores include earlier experience.'+
     (m.unclassified?' '+num(m.unclassified)+' deliveries had no recorded starting distance.':''));
 }
+const goalNames={assignment:'Assignment open',question:'Self-study route',deferred:'Question deferred',
+  prediction:'Other prediction',exploration:'Open exploration'};
+const scoreTerms={utility:'Expected utility',exploration:'Exploration',progress:'Progress',bonus:'Skill and replay',
+  priority:'Prediction priority',repeat:'Repeat cost',intention:'Plan',context:'Context',
+  other:'Continuation and other',research:'Research'};
+function showPurpose(d){
+  const g=d.learning?.purpose;
+  $('purposePanel').hidden=!g||d.research_mode==='off';
+  if($('purposePanel').hidden)return;
+  const {purpose:p,action,number,research:r,wanted,recipient,goal,votes,opportunity}=g.latest;
+  const test=p.experiment+' at '+(g.sites[p.target]||'a remembered location');
+  const titles={assignment:wanted&&recipient?'Deliver the '+wanted+' to '+recipient:goal,
+    question:'Try '+test,deferred:'Postponed · '+test,
+    prediction:'Predict the effect of '+p.objective,exploration:opportunity?'Exploring an opportunity':'No recorded target'};
+  set('goalStamp','Playground · Event #'+num(number));
+  set('goalKind',goalNames[p.category]);
+  set('goalTarget',titles[p.category]);
+  const route=p.route?(p.route===action?' · Matched the route':' · Route suggested '+p.route):
+    p.category==='assignment'?' · No recorded route':'';
+  const matched=opportunity?' · Matched a suggested step toward '+opportunity.option:'';
+  set('goalAction','Chose '+action+route+matched);
+  set('goalReason',p.via==='routing'?'A specialist trial changed the selection.':
+    p.via==='probe'?'A probe checked another option.':
+    p.ties>1?'The planner broke a tie between '+p.ties+' actions.':
+    p.pivotal.length?'Pivotal terms · '+p.pivotal.map(k=>scoreTerms[k]).join(' · '):
+    'No single term strictly reversed the ranking.');
+  const all=$('goalPeriod').value==='all', n=all?g.total:g.recent.length;
+  const share=$('goalShare');share.replaceChildren();
+  for(const [key,title] of Object.entries(goalNames)){
+    const count=(all?g.counts:g.window)[key]||0, fraction=count/n;
+    const bar=make('meter'),row=make('div');
+    bar.value=fraction;bar.setAttribute('aria-label',title);
+    row.append(make('span',title),bar,make('b',(100*fraction).toFixed(1)+'%'),make('small',num(count)));
+    share.append(row);
+  }
+  const rival=Object.keys(votes).filter(a=>a!==action).sort((a,b)=>votes[b]-votes[a])[0];
+  const options=rival?[action,rival]:[action];
+  const header=make('tr');
+  header.append(make('th','Term'),...options.map(a=>make('th',a)));
+  $('goalHead').replaceChildren(header);
+  const rows=$('goalRows');rows.replaceChildren();
+  for(const [i,key] of [...g.terms,'total'].entries()){
+    const row=make('tr');
+    row.classList.toggle('pivotal',p.pivotal.includes(key));
+    row.append(make('th',scoreTerms[key]||'Total'),...options.map(a=>make('td',
+      (key==='total'?votes[a]:p.parts[a][i]).toFixed(4))));
+    rows.append(row);
+  }
+  set('goalExplanation','Chosen action'+(rival?' and its highest-scoring alternative':'')+
+    '. Gold marks pivotal terms. Free play gives 1/√n − 0.1 for the nth encounter with an effect, or −0.1 without an effect. Assignments give −0.01 per unfinished step, then +1 or −1.');
+  const names=['Observer','Experimental','Creative'];
+  set('researchTask','Central assigned the method comparison to '+r.lead+' Kev. Current methods · '+
+    names.map((name,i)=>name+' / '+r.methods[i]).join(' · '));
+  set('researchIdea',r.idea?'Creative proposed '+r.idea.action+' by '+r.idea.method+
+    '. Novelty score '+r.idea.novelty.toFixed(3)+'.':'No new creative proposal on this choice.');
+  set('researchCopies',num(r.replicas)+' temporary copies · '+num(r.imagined)+' simulated steps · '+
+    num(r.discoveries)+' candidate forecasts · '+num(r.failures)+' simulation errors'+
+    (r.capacity?' · Copying paused at the memory limit':''));
+  const methods=$('researchRows');methods.replaceChildren();
+  for(const [name,[trials,total]] of Object.entries(r.gains).sort()){
+    const row=make('tr');
+    row.append(make('th',name.replace('/',' / ')),make('td',num(trials)),
+      make('td',(total/trials).toFixed(4)),make('td',r.accepted.includes(name)?'Yes':'—'));
+    methods.append(row);
+  }
+  if(!methods.childElementCount){
+    const row=make('tr'),cell=make('td','Waiting for the first graded forecast');
+    cell.colSpan=4;row.append(cell);methods.append(row);
+  }
+  set('researchExplanation','Mode · '+d.research_mode+'. Mean gain is the reduction in squared prediction error against Central on real '+
+    (goal?'assignment outcomes.':'four-step returns.')+' Eligibility requires five grades and positive recent and cumulative gain.');
+}
+$('goalPeriod').onchange=()=>{if(data)showPurpose(data)};
+
 function update(){
   const d=data,n=d.network,c=d.count;
   learningWindow(d);
+  showPurpose(d);
   showSpecialists(d.specialists,d.recent.at(-1));
   const p=d.promotion||d.discovery;
   $('planner').hidden=!p;
   $('milestones').hidden=!d.discovery;
   if(d.discovery){
-    set('plannerMode',d.lineage?.at(-1)?.observed_farm?'Unified · Main + garden':farmView?'Fresh start · Farm':'Fresh start · Main');
+    set('plannerMode',d.lineage?.at(-1)?.observed_farm?'Unified · Main + garden':farmView?'Fresh start · Farm':d.with_farm?'Fresh start · Main + garden':'Fresh start · Main');
     set('plannerHistory','Started with '+num(p.initial_definitions)+' learned definitions and '+num(p.initial_decisions)+' decisions. Milestones show playground steps.');
     set('plannerUse',num(p.explored)+' of '+num(p.opportunities)+' exploration suggestions matched KEV’s choice · '+
       num(p.agreements)+' of '+num(p.forecasts)+' completion forecasts matched.');
