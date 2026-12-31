@@ -276,6 +276,7 @@ class LiveDecisions:
                                            active=bool(experts and experts.mode == 'active'),
                                            repeats_by_effect=repetitions, study_objectives=objectives,
                                            prospective=study.future if study else None, research=research,
+                                           body=getattr(explorer, 'body', None),
                                            exposure=exposure, tip=tip if exposure is not None else None,
                                            recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
@@ -294,6 +295,8 @@ class LiveDecisions:
                 if delayed and delayed.mode != 'off' and item.get('sensors'):
                     delayed.track(item, action, plan[action], state, matches, budget)
                 explorer.record(item, action)
+                if getattr(explorer, 'body', None):
+                    explorer.body.commit(action, plan)
                 self.intentions.effects.issue(item, location, action, effects[action])
             selected = estimates[action]
             if experts:

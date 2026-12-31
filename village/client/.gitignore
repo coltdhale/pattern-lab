@@ -1,0 +1,10 @@
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/obj/
+/Player/
+/Build/
+/Builds/
+*.csproj
+*.sln

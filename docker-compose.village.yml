@@ -1,0 +1,7 @@
+services:
+  resident:
+    environment:
+      KEV_VILLAGE: /bridge
+      KEV_EMBODIMENT: "${KEV_EMBODIMENT:-active}"
+    volumes:
+      - "${KEV_VILLAGE_RUN:-/home/chale/kev-unity/run}:/bridge:rw"

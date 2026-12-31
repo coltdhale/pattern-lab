@@ -11,6 +11,7 @@ from .associations import Associations
 from .isolation import confine, encoded, receive, send, MAX_MEMORY
 from .live import LiveEngine
 from .research import Research
+from .embodiment import BodyMind, embodied, context as body_context
 from .replicas import rehearse
 from .delayed_recall import DelayedRecall
 from .live_arithmetic import freeze
@@ -82,8 +83,11 @@ class Exploration:
         self.opportunity = None
         self.senses = 'off'
         self.research = None
+        self.body = None
 
     def context(self, item):
+        if embodied(item):
+            return body_context(item['sensors'])
         if self.senses != 'off' and item.get('sensors'):
             # Fine readings stay available to the sensory learner. Otherwise
             # each small change creates an entirely new exploration history.
@@ -199,6 +203,8 @@ class Student:
         self.mask_route = variant in ('masked','withheld')
         self.prerequisites = Prerequisites(db, discover=discover) if variant in ('relational','withheld') else None
         self.episode_previous = {}
+        self.body = None
+        self.body_mode = 'off'
         self.explorer = Exploration(db,self.direction)
         self.explorer.delayed = DelayedRecall(db)
         self.engine.decisions.exploration['playground'] = self.explorer
@@ -261,6 +267,12 @@ class Student:
         self.stamp = stamp
         self.explorer.delayed.senses = self.explorer.senses
         original = inputs
+        self.explorer.body = None
+        if self.body_mode != 'off' and embodied(inputs):
+            if self.body is None:
+                self.body = BodyMind(self.db)
+            self.explorer.body = self.body
+            self.body.begin(inputs, self.body_mode)
         if self.explorer.research and inputs.get('stream') == 'playground':
             self.explorer.research.begin(inputs)
         recalled = []
@@ -436,7 +448,7 @@ class Student:
             self.engine.decisions.episodes.resume()
         self.last = None
 
-    async def experience(self, effect, task=False, success=None, consequence=None):
+    async def experience(self, effect, task=False, success=None, consequence=None, after=None):
         """Separate free exploration from externally verified outcomes."""
         if not self.last or self.last[0] != 'playground':
             raise ValueError('Missing exploration decision')
@@ -454,6 +466,7 @@ class Student:
                 self.explorer.delayed.study.settle(self.last[1], effect)
             frame['decision']['effects'] = self.engine.decisions.intentions.effect(self.last[1], effect)
         decision = self.last[1]
+        agency = None
         encounters = 0
         if effect is not None:
             with self.db:
@@ -468,11 +481,15 @@ class Student:
                 self.open_task = None
         else:
             reward = round((1 / math.sqrt(encounters) if encounters else 0) - .1, 5)
+            if self.explorer.body is not None:
+                reward, agency = self.explorer.body.confirm(after, reward)
             await self.engine.feedback(*self.last, reward, intrinsic=True)
         self.last = None
         if self.explorer.research:
             self.explorer.research.observe(effect, reward, success)
         reply = dict(reward=reward, encounters=encounters, forecast=forecast)
+        if agency:
+            reply['agency'] = agency
         if self.explorer.delayed.mode != 'off':
             with self.db:
                 self.explorer.delayed.study.future.observe(decision, effect, reward, task and success is not None)
@@ -499,6 +516,8 @@ class Student:
             self.explorer.delayed.save()
             if self.explorer.research:
                 self.explorer.research.save()
+            if self.body is not None:
+                self.body.save(self.db)
             self.save_focus()
             self.db.execute('INSERT OR REPLACE INTO resident_state VALUES (1,?,?)',
                             (json.dumps(self.engine.decisions.rng.getstate()), self.engine.pathways.cursor))
@@ -584,6 +603,9 @@ async def run():
                 if senses not in ('off','shadow','active'):
                     raise ValueError('Invalid sensing mode')
                 student.explorer.senses = senses
+                student.body_mode = msg.get('body_mode', 'off')
+                if student.body_mode not in ('active', 'shadow', 'off'):
+                    raise ValueError('Invalid embodiment mode')
                 student.set_research(msg.get('research', 'off'))
                 mode = msg.get('recall_mode', 'off')
                 if mode not in ('off', 'shadow', 'active'):
@@ -595,7 +617,7 @@ async def run():
                 result = await student.decide(msg['input'], msg['stamp'])
             case 'experience':
                 result = await student.experience(msg['effect'], msg.get('task',False), msg.get('success'),
-                                                  msg.get('consequence'))
+                                                  msg.get('consequence'), msg.get('after'))
             case 'remember':
                 if student.episodic is None:
                     raise ValueError('Episodic import requires the recall variant')

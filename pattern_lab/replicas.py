@@ -10,6 +10,7 @@ from contextlib import AsyncExitStack, closing
 import sqlite3
 
 from .live_intentions import anchor
+from .embodiment import embodied
 from .research import append, DISCOUNT, DEPTH
 
 
@@ -22,6 +23,10 @@ def distance(source, target):
 def design(research):
     cases = defaultdict(lambda: defaultdict(list))
     for before, action, effect, after in research.models['experimental'].frames:
+        # Never pair a previous world's action with a different body schema.
+        physical = getattr(research, 'scope', None)=='embodied'
+        if embodied(before)!=physical or embodied(after)!=physical:
+            continue
         cases[anchor(before)[:16]][action].append((before, effect, after))
     # Central asks about an untested creative recombination first. Require a
     # matching observed action at the starting position in the world model.
@@ -56,7 +61,12 @@ async def lifetime(child, cases, scene, initial, stamp):
         decision = await child.decide(inputs, [v+2*(step+1) for v in stamp])
         action = decision['action']
         _, effect, following = min(reversed(controls[action]), key=lambda r:distance(scene, r[0]))
-        outcome = await child.experience(effect)
+        if embodied(scene):
+            # Only the private replica sees the archived successor. Its own
+            # estimates, objectives and scores die with the in-memory copy.
+            outcome = await child.experience(effect, after=following['sensors'])
+        else:
+            outcome = await child.experience(effect)
         path.append((site,action,outcome['reward']))
         scene = following
         await asyncio.sleep(0)
@@ -110,6 +120,8 @@ async def rehearse(student):
             child = type(student)(db, **student.configuration)
             child.explorer.senses = student.explorer.senses
             child.explorer.delayed.mode = student.explorer.delayed.mode
+            if embodied(scene):
+                child.body_mode = student.body_mode
             child.set_research(research.mode)
             await child.engine.start()
             stack.push_async_callback(child.engine.stop)

@@ -27,6 +27,16 @@ case "$pair" in
     generation2)
         projects=(kev-generation2)
         files+=(-f docker-compose.generation2.yml)
+        # Keep an existing body attached across future rebuilds, including
+        # installations that use a custom host path for the private socket.
+        current=$(docker compose -p kev-generation2 ps --all --quiet resident)
+        if [[ -n "$current" ]]; then
+            bridge=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/bridge"}}{{.Source}}{{end}}{{end}}' "$current")
+            if [[ -n "$bridge" ]]; then
+                export KEV_VILLAGE_RUN="$bridge"
+                files+=(-f docker-compose.village.yml)
+            fi
+        fi
         ;;
     unified) projects=(kev-unified) ;;
     agents|zero) projects=("kev-$pair" "kev-$pair-farm") ;;

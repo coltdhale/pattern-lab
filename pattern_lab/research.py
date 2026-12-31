@@ -9,6 +9,7 @@ import math
 
 from .live_features import identity
 from .live_intentions import anchor
+from .embodiment import embodied
 
 
 ROLES = ('observer', 'experimental', 'creative')
@@ -218,7 +219,7 @@ class Research:
         if self.task and self.pending and not self.pending[0]['task']:
             self.flush(False)
         self.reset_next = False
-        self.scope = 'assigned' if self.task else 'free'
+        self.scope = 'assigned' if self.task else ('embodied' if embodied(inputs) else 'free')
         # Central chooses which researcher compares competing methods this
         # turn. Each of the other researchers runs its own current champion.
         workload = self.jobs.setdefault(self.scope, {})
@@ -230,6 +231,15 @@ class Research:
             return quality(evidence) + math.sqrt(math.log(2+sum(allocated.values()))/
                                                  (1+allocated.get(role, 0)))
         self.lead = max(ROLES, key=priority)
+        if self.scope == 'embodied':
+            # Reserve occasional comparison time even when a single researcher
+            # has accumulated a large advantage over the others.
+            ages = self.central.setdefault('body_wait', dict.fromkeys(ROLES, 0))
+            oldest = max(ROLES, key=ages.get)
+            if ages[oldest] >= 9:
+                self.lead = oldest
+            for role in ROLES:
+                ages[role] = 0 if role == self.lead else ages[role]+1
         allocated[self.lead] = allocated.get(self.lead, 0)+1
         self.predictions = {}
         self.idea = None
@@ -276,7 +286,7 @@ class Research:
     def commit(self, action, plan):
         if self.idea and not self.task and self.idea['action'] != action:
             append(self.central.setdefault('questions', []), [self.site,self.idea['action'],action], 64)
-        self.issued = dict(task=self.task, site=self.site, action=action,
+        self.issued = dict(task=self.task, scope=self.scope, site=self.site, action=action,
                            history=list(self.history), base=self.base[action], lead=self.lead,
                            predictions={k:f[action] for k,f in self.predictions.items() if action in f})
         return dict(lead=self.lead, rehearsal=self.central.pop('rehearsal', None), base=self.base[action], predicted=self.issued['predictions'],
@@ -325,7 +335,7 @@ class Research:
             self.pending.clear()
             return
         del self.pending[:len(rows)]
-        scope = 'assigned' if terminal else 'free'
+        scope = 'assigned' if terminal else rows[0].get('scope','free')
         # One terminal gives at most one unit of evidence to each method.
         gains = defaultdict(list)
         jobs = defaultdict(list)

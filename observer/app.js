@@ -57,11 +57,11 @@ function clock(){
   const now=held||data.status!=='running'||stale?0:dt;
   const speed=data.speed||1;
   set('awake',duration(data.active+(data.clock==='step'?0:now*speed)));
-  set('clock',(data.status==='running'?speed+'× simulation · ':'')+date(data.updated+now)+' · '+time(data.updated+now)+' UTC');
+  set('clock',(data.village?.adopted?'Unity · ':data.status==='running'?speed+'× simulation · ':'')+date(data.updated+now)+' · '+time(data.updated+now)+' UTC');
   if(held){status('Held');return}
   if(data.status!=='running'){status('Stopped');notice('The resident is stopped. Showing the last saved view.');return}
   if(stale){status('Stale');notice('No recent heartbeat. This is the last known state.');return}
-  status('Live',true);notice('');
+  status(data.village?.adopted&&!data.village.connected?'Waiting for Unity':'Live',true);notice('');
 }
 function score(name){
   const s=data.scores[name];
@@ -446,7 +446,8 @@ const scoreTerms={utility:'Expected utility',exploration:'Exploration',progress:
   priority:'Prediction priority',repeat:'Repeat cost',intention:'Plan',context:'Context',
   other:'Continuation and other',research:'Research'};
 function showPurpose(d){
-  const g=d.learning?.purpose;
+  const village=d.village?.adopted;
+  const g=village?d.village.purpose:d.learning?.purpose;
   $('purposePanel').hidden=!g||d.research_mode==='off';
   if($('purposePanel').hidden)return;
   const {purpose:p,action,number,research:r,wanted,recipient,goal,votes,opportunity}=g.latest;
@@ -454,7 +455,7 @@ function showPurpose(d){
   const titles={assignment:wanted&&recipient?'Deliver the '+wanted+' to '+recipient:goal,
     question:'Try '+test,deferred:'Postponed · '+test,
     prediction:'Predict the effect of '+p.objective,exploration:opportunity?'Exploring an opportunity':'No recorded target'};
-  set('goalStamp','Playground · Event #'+num(number));
+  set('goalStamp',(village?'Unity · Confirmed event #':'Playground · Event #')+num(number));
   set('goalKind',goalNames[p.category]);
   set('goalTarget',titles[p.category]);
   const route=p.route?(p.route===action?' · Matched the route':' · Route suggested '+p.route):
@@ -489,7 +490,8 @@ function showPurpose(d){
     rows.append(row);
   }
   set('goalExplanation','Chosen action'+(rival?' and its highest-scoring alternative':'')+
-    '. Gold marks pivotal terms. Free play gives 1/√n − 0.1 for the nth encounter with an effect, or −0.1 without an effect. Assignments give −0.01 per unfinished step, then +1 or −1.');
+    (village?'. Gold marks pivotal terms. The body adviser contributes to Continuation and other in active mode. The body objective above is a proposal. These scores describe Central’s decision.':
+    '. Gold marks pivotal terms. Free play gives 1/√n − 0.1 for the nth encounter with an effect, or −0.1 without an effect. Assignments give −0.01 per unfinished step, then +1 or −1.'));
   const names=['Observer','Experimental','Creative'];
   set('researchTask','Central assigned the method comparison to '+r.lead+' Kev. Current methods · '+
     names.map((name,i)=>name+' / '+r.methods[i]).join(' · '));
@@ -514,8 +516,80 @@ function showPurpose(d){
 }
 $('goalPeriod').onchange=()=>{if(data)showPurpose(data)};
 
+const bodyGoals={explore:'Explore',probe:'Try a control',control:'Check the alternative',
+  replicate:'Repeat the probe',return:'Revisit a location',charge:'Recover energy',strain:'Reduce strain',
+  hunger:'Reduce hunger',thirst:'Reduce thirst',temperature:'Reduce thermal stress'};
+function showAgency(v){
+  const a=v.agency;
+  const pct=x=>(100*x).toFixed(2)+'%';
+  const pairs=map=>Object.entries(map).sort((a,b)=>b[1]-a[1]).map(([k,n])=>(bodyGoals[k]||k)+' '+num(n)).join(' · ');
+  set('vReceipts','Protocol '+(v.protocol||2)+' · '+num(v.retries||0)+' retry sends · '+num(v.breaks||0)+
+    ' continuity breaks'+(v.monitored?' · Below 5% energy on '+pct(v.depleted/v.monitored)+' of '+num(v.monitored)+' monitored actions':''));
+  $('vAgency').hidden=!a;
+  if(!a)return;
+  set('vAim',bodyGoals[a.goal]+' · '+a.mode);
+  set('vSuggestion','Suggested '+a.suggestion+' · Central chose '+a.action+' · '+
+    (a.mode==='shadow'?'Advisory score withheld':('Score '+signed(a.vote)+' · '+(a.pivotal?'Changed the top rank':'No strict reversal'))));
+  set('vPair',a.probe?a.probe+' vs '+a.control+' · '+a.test:'No open comparison');
+  set('vEvidence',(a.probe?a.result+' · Expected difference '+signed(a.contrast)+' · Age '+num(a.age)+(a.route?' · '+a.route+' steps back':'')+' · ':'')+
+    num(a.matched)+' consistent · '+num(a.refuted)+' inconsistent · '+num(a.expired)+' expired');
+  set('vPrediction',pct(a.forecast)+' → '+pct(a.actual));
+  set('vRecall','Started at '+pct(a.before)+' · '+num(a.samples)+' prior samples for '+a.action+' · '+num(a.shifts)+' motor model resets');
+  set('vObjectives','Body proposals on confirmed actions · '+pairs(a.objectives)+' · '+num(a.reversals)+' strict rank reversals');
+  set('vOrgans',v.protocol===3?v.organs.map((x,i)=>['Load','Strain','Hunger','Thirst','Thermal stress','Touch'][i]+' '+pct(x)).join(' · '):
+    'The connected client supplies energy and contact. Independent organ readings require protocol 3.');
+  set('vViews','Time window '+a.window+' · '+num(a.spatial)+' local samples · '+num(a.comparable)+' comparable contexts · '+
+    num(a.tracks)+' inferred out of view · '+num(a.returns)+' possible reappearances');
+  set('vLeads',v.leads?'Research leads · '+pairs(v.leads):'');
+  set('vErrors',a.evaluated?'Mean squared error on normalized physical effects · '+(a.error/a.evaluated).toFixed(5)+
+    ' vs '+(a.baseline/a.evaluated).toFixed(5)+' for the running motor mean · '+num(a.evaluated)+' forecasts':'Waiting for repeat motor samples');
+  const horizons=Object.entries(v.horizons||{}).map(([lag,h])=>lag+' steps · '+pct(Math.sqrt(h.error/h.n))+
+    ' vs '+pct(Math.sqrt(h.baseline/h.n))+' ('+num(h.n)+')');
+  set('vHorizons',horizons.length?'Energy RMSE vs unchanged energy · '+horizons.join(' / '):'No delayed energy forecasts available');
+  set('vRules',num(a.generated)+' equations fitted · '+num(a.comparisons)+' predictions using qualified rules'+
+    (a.comparisons?' · Mean squared error reduction '+(a.gain/a.comparisons).toFixed(6):'')+
+    (a.matched+a.refuted?' · Replication gain vs equal effects '+(a.contrastGain/(a.matched+a.refuted)).toFixed(5):''));
+  set('vEquation',a.formula?'Estimated Δenergy × 32 for '+a.action+' ≈ '+a.formula:'Using the motor mean until an energy equation qualifies.');
+}
+
+function showVillage(d){
+  const v=d.village;
+  document.body.classList.toggle('unityBody',!!v?.adopted);
+  $('villagePanel').hidden=!v;
+  if(!v)return;
+  const channels=Object.entries(v.motors||{});
+  const pct=x=>Math.round(100*x)+'%';
+  set('vStatus',!v.adopted?(v.connected?(d.playground?.request?'Finishing current task':'Confirming first action'):'Bridge ready'):
+      v.connected?'Unity connected':'Unity disconnected');
+  $('vMetrics').hidden=!v.adopted;
+  $('vDetails').hidden=!v.adopted||!channels.length;
+  if(!v.adopted){
+    set('vBody','The existing world runs until Unity confirms the first action. Open the sensory client and press F2 to connect.');
+    set('vLearning','');
+    return;
+  }
+  showAgency(v);
+  set('vEnergy',pct(v.energy));set('vWeather',pct(v.daylight)+' daylight · '+pct(v.rain)+' rain');
+  set('vSeen',num(v.seen));set('vTracks',num(v.remembered)+' held · '+num(v.reacquired)+' reacquired');
+  set('vApplied',num(v.applied));set('vIssued',num(v.issued)+' sent · '+num(v.unconfirmed)+' unconfirmed');
+  set('vDelivered',num(v.deliveries));set('vUses',num(v.advances)+(v.advances===1?' advance · ':' advances · ')+num(v.attempts)+(v.attempts===1?' use':' uses'));
+  set('vMotor',v.motor);set('vSpeed',Math.round(v.latency)+' ms per request · '+num(v.connections)+(v.connections===1?' session':' sessions'));
+  const level=i=>pct(Math.max(...v.ears.slice(i,i+3)));
+  set('vBody',(v.connected?'':'Waiting for the laptop. Last frame '+date(v.lastFrame)+' '+time(v.lastFrame)+' UTC · ')+
+    v.sensor+' · Sound peaks L '+level(0)+' / R '+level(3)+' · Holding '+v.inventory+' · Last reward '+signed(v.reward));
+  set('vLearning',num(channels.length)+' of 9 controls tried · '+
+    (v.forecasts?num(v.hits)+' of '+num(v.forecasts)+' effects predicted correctly':'Waiting for repeat observations')+
+    ' · The tracker estimates occluded objects independently of KEV’s memory.');
+  const rows=$('vChannels');rows.replaceChildren();
+  for(const [name,count] of channels.sort()){
+    const row=make('div');
+    row.append(make('b',name),make('span',num(count)+' executed'),make('span',pct(count/v.applied)+' of actions'));
+    rows.append(row);
+  }
+}
 function update(){
   const d=data,n=d.network,c=d.count;
+  showVillage(d);
   learningWindow(d);
   showPurpose(d);
   showSpecialists(d.specialists,d.recent.at(-1));
@@ -561,7 +635,7 @@ function update(){
   set('pulse',t?.interval===null?'Awaiting pulse':t?(t.success?'Matched':'Missed'):'—');
   set('timedetail',t?.choice?'Last pair · KEV chose '+t.choice+'. Expected '+t.answer+'.':'Same signal twice. Only the delay changes.');
   const event=d.recent.at(-1);
-  if(d.playground){playView.show(d.playground);study(d.playground,n)}
+  if(d.playground&&!d.village?.adopted){playView.show(d.playground);study(d.playground,n)}
   $('world').hidden=event?.topic!=='Room';
   if(d.room && !$('world').hidden) room(d.room);
   if($('countHelp').open)explainSize();
@@ -569,7 +643,7 @@ function update(){
     for(const topic in activities){
       $('stage'+topic).classList.toggle('current',topic===event.topic);
     }
-    set('task',event.goal==='delivery'?'KEV chose a request. A correct delivery earns credit for the actions leading up to it.':activities[event.topic]);
+    set('task',event.goal==='delivery'?'KEV chose a request. A correct delivery earns credit for the actions leading up to it.':event.topic==='Village'?'The resident chooses one anonymous motor channel.':activities[event.topic]);
     explain(event);
   }
   globe.observe(d);renderLog();chart();clock();agentView.refresh();

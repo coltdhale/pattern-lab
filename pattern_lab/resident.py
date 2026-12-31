@@ -645,6 +645,8 @@ class Residence:
                       limits=dict(database=MAX_MEMORY, graph=MAX_GRAPH, journal=MAX_JOURNAL,
                                   journal_segments=self.journal_segments),
                       graph_bytes=len(self.last_graph or b''))
+        record.pop('wiring', None)
+        record['build'] = os.environ.get('KEV_BUILD', 'unknown')
         if 'learning' in record:
             record['learning'] = dict(record['learning'])
             record['learning'].pop('pending_readings', None)
@@ -713,6 +715,7 @@ class Residence:
         development_metrics.meter(self.state)
         started = time.monotonic()
         result = self.worker.call('observe', input=inputs, stamp=stamp,
+                                  body_mode=os.environ.get('KEV_EMBODIMENT','active') if topic=='Village' else 'off',
                                   recall_mode=self.state.get('recall_mode', 'off'),
                                   senses=self.state.get('senses', 'off'),
                                   research=self.state.get('research_mode', 'off'))
@@ -795,6 +798,9 @@ class Residence:
         # Evaluator-only state stays in the private durable journal.
         event.pop('audit', None)
         self.state['recent'] = (self.state['recent'] + [event])[-36:]
+        if event['topic'] == 'Village':
+            # Publish on the bridge cadence after sending the command.
+            return
         now = time.monotonic()
         if not self.step_clock or now >= self.next_view:
             self.next_view = now + .5
@@ -1023,9 +1029,16 @@ class Residence:
         if 'playground' not in self.state:
             self.state['playground'] = dict(create(), epoch=self.active(), discoveries=0)
             self.state['room_number'] = self.state['cycle']
-        if self.state.get('with_farm'):
+        if self.state.get('with_farm') and not self.state.get('village', {}).get('adopted'):
             farm.install(self.state['playground'], self.active()-self.state['playground']['epoch'])
-        world = Playground(self.state['playground'], Library())
+        village = None
+        if os.environ.get('KEV_VILLAGE'):
+            from .village import Village
+            village = Village(self, os.environ['KEV_VILLAGE'])
+        adopted = self.state.get('village', {}).get('adopted')
+        if adopted and not village:
+            raise RuntimeError('Unity body requires its local bridge mount')
+        world = None if adopted else Playground(self.state['playground'], Library())
         self.refresh_graph()
         self.publish()
         self.next_step = time.monotonic()
@@ -1033,12 +1046,17 @@ class Residence:
             reserve = 2*1024**3 + self.count.get('bytes',0)
             if shutil.disk_usage(HOME).free < reserve or (HOME/'actions.jsonl').stat().st_size > MAX_JOURNAL:
                 raise RuntimeError('Storage reserve reached')
+            if village and village.pump():
+                continue
             self.explore(world)
             self.state['cycle'] += 1
             if not self.stopping and (world.s['steps'] % 12 == 0 or world.s['action'] in
                                       ('listen', 'practice', 'read', 'talk')):
                 self.save()
                 self.publish()
+        if village:
+            village.close()
+            self.state['village']['connected'] = False
         if self.step_clock:
             self.refresh_graph()
         self.save()

@@ -251,3 +251,24 @@ button:hover,select:hover{background-color:#332109;border-color:#ac762b}
   #goalShare>div{grid-template-columns:10em minmax(0,1fr) 3.7em 4em;font-size:11px}
   #purposePanel .line{flex-wrap:wrap}
 }
+
+/* The dashboard follows the active body. Keep its previous lifetime in history. */
+.unityBody :is(#habitat,#practice,#bodyPanel,#delayedPanel,#farm,#planner,#study,#time,#direction,#runWindow){display:none!important}
+.unityBody :is(#map,#growth){grid-column:1/-1}
+#villagePanel{margin-top:16px;background:linear-gradient(110deg,#1d140a,#100a04)}
+#villagePanel .sectionhead{flex-wrap:wrap;min-height:46px;padding-block:11px}
+#vStatus,#vEnergy,#vMotor,#vChannels b{color:var(--mint)}
+#vMetrics:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(194px,100%),1fr));gap:14px;padding:15px 20px 2px}
+#vMetrics strong{font:600 23px var(--mono)}
+#vInfo{padding:12px 20px;color:var(--muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#vInfo p{margin:0}
+#vDetails summary{cursor:pointer;color:var(--gold);margin-top:6px}
+#vChannels>div{display:grid;grid-template-columns:1fr 2fr 3fr 1.5fr;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);font:12px var(--mono)}
+@media(max-width:530px){#vMetrics:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#vAgency:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin:14px 0;padding:16px 0;border-block:1px solid var(--border)}
+#vAgency strong{display:block;font:600 17px var(--mono);margin:5px 0;color:var(--mint)}
+#vAgency details{grid-column:1/-1}
+#vAgency summary{color:var(--gold);cursor:pointer}
+#vAgency code{color:var(--mint);white-space:pre-wrap}
+#vAgency details p{margin-top:5px}

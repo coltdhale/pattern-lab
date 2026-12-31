@@ -265,7 +265,7 @@ class LiveWorld:
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
              intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
              recall_objectives=False, study_objectives=None, prospective=None, research=None,
-             exposure=None, tip=None):
+             exposure=None, tip=None, body=None):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
@@ -468,6 +468,8 @@ class LiveWorld:
             adviser.advise(context, scores, graph, state, budget, active, repeats_by_effect or {})
         if prospective:
             prospective.adjust(scores)
+        if body:
+            body.adjust(scores)
         if research:
             research.adjust(scores)
         highest = max(entry['score'] for entry in scores.values())

@@ -47,6 +47,36 @@
     <section><label>Decisions</label><strong id="decisions">—</strong><small id="since">Including classroom</small></section>
     <section><label>Learner database</label><strong id="storage">—</strong><small id="saved">Checkpoint pending</small><small id="saveCost"></small></section>
   </div>
+  <section id="villagePanel" hidden>
+    <div class="line sectionhead"><h2>Willow Vale</h2><span class="tag" id="vStatus"></span></div>
+    <div id="vMetrics" hidden>
+      <div><label>Energy</label><strong id="vEnergy"></strong><small id="vWeather"></small></div>
+      <div><label>Visible landmarks</label><strong id="vSeen"></strong><small id="vTracks"></small></div>
+      <div><label>Executed</label><strong id="vApplied"></strong><small id="vIssued"></small></div>
+      <div><label>Deliveries</label><strong id="vDelivered"></strong><small id="vUses"></small></div>
+      <div><label>Latest motor</label><strong id="vMotor"></strong><small id="vSpeed"></small></div>
+    </div>
+    <div class="pad" id="vInfo">
+      <p id="vBody"></p>
+      <p id="vLearning"></p>
+      <p id="vReceipts"></p>
+      <div id="vAgency" hidden>
+        <div><label>Body adviser</label><strong id="vAim"></strong><p id="vSuggestion"></p></div>
+        <div><label>Physical comparison</label><strong id="vPair"></strong><p id="vEvidence"></p></div>
+        <div><label>Predicted → observed energy</label><strong id="vPrediction"></strong><p id="vRecall"></p></div>
+        <details>
+          <summary>Objectives, senses and prediction errors</summary>
+          <p id="vObjectives"></p><p id="vOrgans"></p><p id="vViews"></p><p id="vLeads"></p>
+          <p id="vErrors"></p><p id="vHorizons"></p>
+          <p id="vRules"></p><code id="vEquation"></code>
+        </details>
+      </div>
+      <details id="vDetails" hidden>
+        <summary>Commands executed by channel</summary><div id="vChannels"></div>
+        <small>Channel names stay fixed across sessions. Only confirmed commands count here.</small>
+      </details>
+    </div>
+  </section>
   <section id="practice">
     <div class="stages" aria-label="Current activity">
       <b>KEV chose</b>
@@ -64,7 +94,7 @@
           <p id="goalAction"></p><p id="goalReason"></p>
         </div>
         <div>
-          <div class="line"><label for="goalPeriod">Playground choices</label>
+          <div class="line"><label for="goalPeriod">Recorded choices</label>
             <select id="goalPeriod"><option value="window">Last 256</option><option value="all">Since tracking began</option></select>
           </div>
           <div id="goalShare"></div>
@@ -295,7 +325,7 @@
   </div>
   <section id="log">
     <div class="line sectionhead"><h2>Activity journal</h2><div class="spacer"></div>
-      <select id="topic" aria-label="Filter activity"><option value="">All activity</option><option>Playground</option><option>Library</option><option>Chat</option><option>Room</option><option>Timing</option><option>Lesson</option><option>Review</option></select>
+      <select id="topic" aria-label="Filter activity"><option value="">All activity</option><option>Village</option><option>Playground</option><option>Library</option><option>Chat</option><option>Room</option><option>Timing</option><option>Lesson</option><option>Review</option></select>
       <button id="download">Save view ↓</button>
     </div>
     <div id="rows"></div>
