@@ -272,3 +272,9 @@ button:hover,select:hover{background-color:#332109;border-color:#ac762b}
 #vAgency summary{color:var(--gold);cursor:pointer}
 #vAgency code{color:var(--mint);white-space:pre-wrap}
 #vAgency details p{margin-top:5px}
+
+#vAgency .sourceScroll{overflow-x:auto}
+#vAgency table{width:100%;text-align:right;font:12px var(--mono);border-collapse:collapse}
+#vAgency :is(th,td){padding:5px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+#vAgency :is(th,td):first-child{text-align:left}
+#vAgency th{color:var(--gold)}

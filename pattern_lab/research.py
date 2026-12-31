@@ -10,14 +10,13 @@ import math
 from .live_features import identity
 from .live_intentions import anchor
 from .embodiment import embodied
+from .central import DISCOUNT, HORIZON as DEPTH
 
 
 ROLES = ('observer', 'experimental', 'creative')
 METHODS = {'observer': ('local', 'short', 'long'),
            'experimental': ('sample', 'branch', 'replica'),
            'creative': ('analogy', 'reverse', 'splice')}
-DISCOUNT = .9
-DEPTH = 4
 
 
 def clip(x):
@@ -231,15 +230,6 @@ class Research:
             return quality(evidence) + math.sqrt(math.log(2+sum(allocated.values()))/
                                                  (1+allocated.get(role, 0)))
         self.lead = max(ROLES, key=priority)
-        if self.scope == 'embodied':
-            # Reserve occasional comparison time even when a single researcher
-            # has accumulated a large advantage over the others.
-            ages = self.central.setdefault('body_wait', dict.fromkeys(ROLES, 0))
-            oldest = max(ROLES, key=ages.get)
-            if ages[oldest] >= 9:
-                self.lead = oldest
-            for role in ROLES:
-                ages[role] = 0 if role == self.lead else ages[role]+1
         allocated[self.lead] = allocated.get(self.lead, 0)+1
         self.predictions = {}
         self.idea = None
@@ -265,12 +255,14 @@ class Research:
                     forecasts = model.predict(*args)
                 self.predictions[role+'/'+method] = forecasts
 
-    def adjust(self, scores):
-        """Single bounded vote, with the original tie break and probes intact."""
+    def prepare(self, scores):
         self.base = {a:clip(row['completion'] if self.task else
                            row['value']/sum(DISCOUNT**i for i in range(DEPTH)))
                      for a,row in scores.items()}
         self.original = {a:row['score'] for a,row in scores.items()}
+
+    def adjust(self, scores):
+        self.prepare(scores)
         accepted = self.merge.get(self.scope, {})
         for action, row in scores.items():
             vote = weight = 0.

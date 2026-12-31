@@ -191,12 +191,14 @@ class LiveDecisions:
             samples, outcomes, behavior = self.episodes.recent(
                 scope, state, options, visible, depth, menu, matches, history, budget)
             explorer = self.exploration.get(item['stream'])
+            body = getattr(explorer,'body',None)
+            centralized = bool(body and body.active)
             proposal = getattr(explorer, 'completion_proposal', None)
             if proposal:
                 apply_forecast(proposal, completions)
             if item.get('reset_context'):
                 self.intentions.reset(item['stream'])
-            intention = self.intentions.prepare(item, scope, proposal, budget)
+            intention = None if centralized else self.intentions.prepare(item, scope, proposal, budget)
             if explorer:
                 location = anchor(item)
                 effects = self.intentions.effects.forecast(item, location)
@@ -234,7 +236,7 @@ class LiveDecisions:
                         inquiry_result['resolution'] = question['value']
                         inquiry_result['resolution_support'] = sum(r['share'] for r in question['offers'])
                 imagination.arbitrate(inquiry, forecasts)
-            curiosity = explorer.bonuses(item, options) if explorer else None
+            curiosity = explorer.bonuses(item, options) if explorer and not centralized else None
             if curiosity and not item.get('goal'):
                 for option, effect in effects.items():
                     # Prefer informative uncertainty, diminishing with exposure.
@@ -276,11 +278,23 @@ class LiveDecisions:
                                            active=bool(experts and experts.mode == 'active'),
                                            repeats_by_effect=repetitions, study_objectives=objectives,
                                            prospective=study.future if study else None, research=research,
-                                           body=getattr(explorer, 'body', None),
+                                           forecast_only=centralized,
                                            exposure=exposure, tip=tip if exposure is not None else None,
                                            recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
                 answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)
+            if body:
+                choice = body.central.consider(plan,self.rng,active=centralized,research=research,
+                    specialists=forecasts if experts and experts.mode=='active' else None,
+                    prospective=study.future if study else None)
+                if centralized:
+                    action = choice
+            if experts and centralized:
+                # The specialist forecasts were already considered. Do not
+                # run an independent routing experiment on the same choice.
+                routing = dict(central=action,proposed=action,source='',expert=None,
+                               probability=0.,advantage=0.,evidence=0.,changed=False,status='shadow')
+            elif experts:
                 action, routing, pending_trial = experts.observer.rank(
                     frame, scope, action, plan, forecasts, allocation, self.world.utility,
                     experts.mode == 'active', previous.get('trial') if parent else None,
@@ -295,8 +309,8 @@ class LiveDecisions:
                 if delayed and delayed.mode != 'off' and item.get('sensors'):
                     delayed.track(item, action, plan[action], state, matches, budget)
                 explorer.record(item, action)
-                if getattr(explorer, 'body', None):
-                    explorer.body.commit(action, plan)
+                if body:
+                    body.central.issue(action)
                 self.intentions.effects.issue(item, location, action, effects[action])
             selected = estimates[action]
             if experts:
@@ -491,7 +505,9 @@ class LiveDecisions:
                 decision_state['numeric_outputs'].update(experts.outputs(next_expert['trace']))
                 decision_state['specialists'].extend(experts.fired(next_expert['trace']))
                 receipt['mixture']['forecasts'].update(experts.public(next_expert['trace'])['forecasts'])
-            if experts.mode == 'active' and (not routing or routing['changed']):
+            used = (options and centralized and
+                    body.central.issued['trust'].get('specialists',0.)>0)
+            if experts.mode == 'active' and (used or not routing or routing['changed']):
                 decision_state['expert_firings'] = list(dict.fromkeys(
                     r['id'] for f in receipt['mixture']['forecasts'].values()
                     for r in f['specialists'] if r['influence'] > 0))

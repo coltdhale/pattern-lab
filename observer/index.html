@@ -54,18 +54,19 @@
       <div><label>Visible landmarks</label><strong id="vSeen"></strong><small id="vTracks"></small></div>
       <div><label>Executed</label><strong id="vApplied"></strong><small id="vIssued"></small></div>
       <div><label>Deliveries</label><strong id="vDelivered"></strong><small id="vUses"></small></div>
-      <div><label>Latest motor</label><strong id="vMotor"></strong><small id="vSpeed"></small></div>
+      <div><label>Latest motor issued</label><strong id="vMotor"></strong><small id="vSpeed"></small></div>
     </div>
     <div class="pad" id="vInfo">
       <p id="vBody"></p>
       <p id="vLearning"></p>
       <p id="vReceipts"></p>
       <div id="vAgency" hidden>
-        <div><label>Body adviser</label><strong id="vAim"></strong><p id="vSuggestion"></p></div>
-        <div><label>Physical comparison</label><strong id="vPair"></strong><p id="vEvidence"></p></div>
+        <div><label>Central · confirmed choice</label><strong id="vAim"></strong><p id="vSuggestion"></p></div>
+        <div><label>Event and raw reward</label><strong id="vPair"></strong><p id="vEvidence"></p></div>
         <div><label>Predicted → observed energy</label><strong id="vPrediction"></strong><p id="vRecall"></p></div>
         <details>
-          <summary>Objectives, senses and prediction errors</summary>
+          <summary>Forecasts, influence and prediction errors</summary>
+          <div class="sourceScroll"><table><thead><tr><th>Source</th><th>Forecast</th><th>Share</th><th>Without</th><th>Gain to date</th></tr></thead><tbody id="vSources"></tbody></table></div>
           <p id="vObjectives"></p><p id="vOrgans"></p><p id="vViews"></p><p id="vLeads"></p>
           <p id="vErrors"></p><p id="vHorizons"></p>
           <p id="vRules"></p><code id="vEquation"></code>

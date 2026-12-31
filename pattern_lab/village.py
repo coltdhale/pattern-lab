@@ -130,21 +130,21 @@ def senses(frame, pose=(0.,0.,0.,0.)):
 
 
 def physical_effect(prev, frame):
-    # A stationary motor may have a real effect. Exclude answers, inventory
-    # strings and passive changes in scenery from novelty credit.
-    effects = []
-    for key,old,new in zip(('charge','load','strain','hunger','thirst','thermal','touch'),
-                           [prev['energy'],*organs(prev)], [frame['energy'],*organs(frame)]):
-        if abs(new-old)>=.0005:
-            effects.append(key+('+' if new>old else '-'))
+    # Internal levels are readings, never reward labels. Keep the original
+    # event vocabulary for familiar transitions. An event can be delayed
+    # relative to the motor that started it (e.g. landing during a pause).
+    if round(organs(prev)[0]*8) != round(organs(frame)[0]*8):
+        return ['load', round(organs(frame)[0]*8)]
     if frame['contact']:
-        effects.append('contact')
+        return ['contact']
     motion = [round(x*10) for x in frame['flow']]
     if any(motion):
-        effects.extend(['motion', *motion])
+        return ['motion', *motion]
     if prev['grounded'] != frame['grounded']:
-        effects.extend(['ground', frame['grounded']])
-    return effects or None
+        return ['ground', frame['grounded']]
+    if frame['protocol']==3 and round(organs(prev)[5]*8) != round(organs(frame)[5]*8):
+        return ['touch',round(organs(frame)[5]*8)]
+    return None
 
 
 def frozen(frame):
@@ -166,32 +166,34 @@ def command(frame, seq, motor):
     return result
 
 
-OBJECTIVES = ('charge','strain','hunger','thirst','temperature','explore','return','probe','control','replicate')
-
-
 def check_agency(report, action):
     # Data crossing back out of the isolated learner is untrusted.
-    counts = ('route','age','matched','refuted','expired','reversals','window','spatial','comparable',
-              'samples','tracks','returns','shifts','generated','comparisons','evaluated')
-    fields = ('error','baseline','gain','vote','actual','before','forecast','contrast','contrastGain')
+    from .purpose import KEYS
+    names = KEYS | {'place','similar','history','recent/4','recent/16','recent/64',
+                    'effects','world','immediate','context','specialists','recall',
+                    'imagination','answer','continuation'}
+    counts = ('matches','alternatives','span','graded','censored','samples','tracks','returns',
+              'shifts','generated','comparisons','evaluated')
+    fields = ('loss','baseline','physicalLoss','physicalBaseline','gain','uncertainty')
+    estimates = ('estimate','prior','passive','before','forecast','actual')
     if (not isinstance(report,dict) or set(report) != {
-            *counts,*fields,'mode','goal','action','suggestion','request','probe','control',
-            'test','formula','pivotal','objectives','result'}
-            or report['action'] != action or report['suggestion'] not in MENU
-            or any(report[k] not in (*MENU,None) for k in ('probe','control','request'))
-            or report['mode'] not in ('active','shadow') or report['goal'] not in OBJECTIVES
-            or report['result'] not in ('pending','consistent','inconsistent','none')
-            or report['test'] not in ('','charge','stride','turn','contact','ground','load',
-                                       'touch','hunger','thirst','temperature','strain')
-            or type(report['pivotal']) is not bool
+            *counts,*fields,*estimates,'mode','action','formula','sources','otherReward'}
+            or report['action'] != action or report['mode'] not in ('active','shadow')
             or not isinstance(report['formula'],str)
             or not re.fullmatch(r'[a-z0-9. +*/()-]{0,110}',report['formula'])
             or any(type(report[k]) is not int or not 0<=report[k]<2**53 for k in counts)
+            or report['alternatives']>report['matches']
+            or (not number(report['otherReward'],-1,1) if report['alternatives'] else report['otherReward'] is not None)
             or any(not number(report[k],-1.e16,1.e16) for k in fields)
-            or not isinstance(report['objectives'],dict)
-            or any(k not in OBJECTIVES or type(n) is not int or not 0<=n<2**53
-                   for k,n in report['objectives'].items())):
-        raise ValueError('Invalid body evidence')
+            or any(not number(report[k],-1,1) for k in estimates)
+            or not isinstance(report['sources'],list) or len(report['sources'])>len(names)
+            or any(not isinstance(r,list) or len(r)!=5 or not isinstance(r[0],str)
+                   or r[0] not in names or not number(r[1],-1,1) or not number(r[2],0,1)
+                   or not number(r[3],-1,1) or not number(r[4],-1.e16,1.e16)
+                   for r in report['sources'])
+            or len(set(r[0] for r in report['sources']))!=len(report['sources'])
+            or sum(r[2] for r in report['sources'])>1.000001):
+        raise ValueError('Invalid central evidence')
 
 
 def score_charge(private, log, forecasts, before, actual):
@@ -360,7 +362,8 @@ class Village:
             c['hits'] = c.get('hits', 0)+int(predicted)
         if self.session.step_clock:
             self.session.offset += .18
-        c.update(reward=round(reward,4), lastApplied=seq, energy=frame['energy'],
+        c.update(reward=round(reward,5), lastApplied=seq, energy=frame['energy'],
+                 lastEffect=effect, confirmedAction=action, confirmedEvent=self.session.state['recent'][-1]['number'],
                  organs=organs(frame), protocol=frame['protocol'], drift=self.pose[3],
                  receiptMs=round((time.monotonic()-start)*1000,1))
         last = self.session.state['recent'][-1]
@@ -377,6 +380,8 @@ class Village:
             lead = last['research']['lead']
             leads = c.setdefault('leads',{})
             leads[lead] = leads.get(lead,0)+1
+        else:
+            c.pop('purpose',None)
         self.reset = False
         journal(dict(topic='Village feedback', at=time.time(), forEvent=last['number'], forDecision=last['id'],
                      sequence=seq, revision=frame.get('revision'), agency=agency, energy=frame['energy'],

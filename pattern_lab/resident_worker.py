@@ -11,7 +11,7 @@ from .associations import Associations
 from .isolation import confine, encoded, receive, send, MAX_MEMORY
 from .live import LiveEngine
 from .research import Research
-from .embodiment import BodyMind, embodied, context as body_context
+from .embodiment import BodyMemory, embodied, context as body_context
 from .replicas import rehearse
 from .delayed_recall import DelayedRecall
 from .live_arithmetic import freeze
@@ -268,11 +268,20 @@ class Student:
         self.explorer.delayed.senses = self.explorer.senses
         original = inputs
         self.explorer.body = None
-        if self.body_mode != 'off' and embodied(inputs):
+        if self.body_mode != 'off' and embodied(inputs) and not inputs.get('goal'):
             if self.body is None:
-                self.body = BodyMind(self.db)
+                self.body = BodyMemory(self.db)
             self.explorer.body = self.body
             self.body.begin(inputs, self.body_mode)
+        elif embodied(inputs):
+            # A later return to this controller must not complete a horizon
+            # across an interval it did not observe, including a restart.
+            if self.body:
+                self.body.d['mode'] = 'off'
+            elif not getattr(self,'body_gap',False):
+                self.body_gap = True
+                if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='body_memory'").fetchone():
+                    self.db.execute("UPDATE body_memory SET body=json_set(body,'$.mode','off') WHERE id=1")
         if self.explorer.research and inputs.get('stream') == 'playground':
             self.explorer.research.begin(inputs)
         recalled = []
@@ -414,7 +423,8 @@ class Student:
                 alternatives=branches, weights=d['effort']['weights'],
                 associations=len(d.get('associations', ())))
             result['active'] = list(dict.fromkeys(fired + active))[:100]
-        if self.direction and item['stream']=='playground' and self.explorer.pending:
+        if (self.direction and item['stream']=='playground' and self.explorer.pending
+                and not (self.explorer.body and self.explorer.body.active)):
             candidates = self.direction.context.issued[d['action']]
             _, previous = self.explorer.pending
             result['anticipation'] = dict(
@@ -482,7 +492,7 @@ class Student:
         else:
             reward = round((1 / math.sqrt(encounters) if encounters else 0) - .1, 5)
             if self.explorer.body is not None:
-                reward, agency = self.explorer.body.confirm(after, reward)
+                agency = self.explorer.body.confirm(after, reward)
             await self.engine.feedback(*self.last, reward, intrinsic=True)
         self.last = None
         if self.explorer.research:
@@ -494,7 +504,7 @@ class Student:
             with self.db:
                 self.explorer.delayed.study.future.observe(decision, effect, reward, task and success is not None)
             reply['delayed'] = self.explorer.delayed.summary()
-        if self.direction:
+        if self.direction and not (self.explorer.body and self.explorer.body.active):
             reply['forecast'] = self.direction.feedback(action, effect, forecast, reward, task, success,
                                                           self.engine.decisions.episodes.discount,consequence)
             reply['controller'] = self.direction.summary()

@@ -8,7 +8,7 @@ from .research import ROLES, METHODS
 
 TERMS = ('utility','exploration','progress','bonus','priority','repeat','intention',
          'context','other','research')
-CATEGORIES = ('assignment','question','deferred','prediction','exploration')
+CATEGORIES = ('assignment','question','deferred','prediction','exploration','evaluation','uncertainty')
 KEYS = {r+'/'+m for r in ROLES for m in METHODS[r]}
 
 
@@ -23,10 +23,16 @@ def purpose(item, action, plan, study, behavior, routing, intention, proposal):
         parts[key] = [round(x, 7) for x in terms]
     selected = plan[action]
     objective = selected.get('objective')
-    focus = study.focus if study and not item.get('goal') else None
+    central = selected.get('central',False)
+    focus = study.focus if study and not central and not item.get('goal') else None
     question = focus['key'] if focus else None
     attempt = bool(question and action in study.routes and study.source == 'pursuit')
-    if item.get('goal'):
+    if central:
+        # Describe the actual ranking, without inventing a goal for Kev.
+        high = max(r['score']-r['exploration'] for r in plan.values())
+        category = ('uncertainty' if selected['score']-selected['exploration']+1e-7<high
+                    else 'evaluation')
+    elif item.get('goal'):
         category = 'assignment'
     elif attempt:
         category = 'question'
@@ -48,7 +54,7 @@ def purpose(item, action, plan, study, behavior, routing, intention, proposal):
                    for a in rivals):
                 pivotal.append(term)
     route = intention['action'] if intention else None
-    if not route and proposal and not proposal.get('masked') and proposal.get('actions'):
+    if not central and not route and proposal and not proposal.get('masked') and proposal.get('actions'):
         route = proposal['actions'][0]
     ties = sum(row['score'] == selected['score'] for row in plan.values())
     return dict(category=category, via=via, ties=ties, route=route, parts=parts, pivotal=pivotal,

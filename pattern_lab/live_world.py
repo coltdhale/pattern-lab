@@ -265,13 +265,13 @@ class LiveWorld:
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
              intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
              recall_objectives=False, study_objectives=None, prospective=None, research=None,
-             exposure=None, tip=None, body=None):
+             exposure=None, tip=None, forecast_only=False):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
         moves = self.simulate(scope, state, actions, budget, work, capture=graph)
         transfers = self._transfer(scope, state, actions, matches or {}, moves, budget, work)
-        alternative = self.db.execute("""SELECT a.action,a.origin,a.estimate,d.action FROM live_alternatives a
+        alternative = None if forecast_only else self.db.execute("""SELECT a.action,a.origin,a.estimate,d.action FROM live_alternatives a
             JOIN live_decisions d ON d.id=a.origin
             WHERE a.scope=? AND a.state=? AND d.tick >=
             (SELECT tick FROM live_decisions ORDER BY id DESC LIMIT 1) - ?""",
@@ -283,7 +283,7 @@ class LiveWorld:
         skills = {}
         sources = {state: 1.}
         sources.update({t['state']: t['strength'] for t in transfers.values()})
-        for source, strength in sources.items():
+        for source, strength in (() if forecast_only else sources.items()):
             for ident, action, successor, child, hits, misses in self.skills(scope, source, budget):
                 if source != state and action not in transfers:
                     continue
@@ -365,6 +365,20 @@ class LiveWorld:
             finishes = (outcomes or {}).get(action, ())
             completion = (sum(finishes) + likelihood) / (1 + len(finishes))
             utility = self.utility(value, completion, comparable)
+            if forecast_only:
+                # Preserve predictions for learning and audit. No legacy
+                # preference terms, random probes or routes in this path.
+                row = scores[action] = dict(
+                    recent=move.get('recent',0.), mean=move.get('mean',0.), immediate=immediate,
+                    prior_error=move.get('error') if confidence else None, transfer=transfer,
+                    value=value, rollout=rollout, planning_work=work[0]/(32*32),
+                    completion=completion, completion_samples=len(finishes), compares_completion=comparable,
+                    skill=None, dream=None, objective=None, score=0., exploration=0.,
+                    progress=0., bonus=0., priority=0., repeat_cost=0.)
+                if inquiry:
+                    row.update(recall_base=recall_base, recalled=recalled, blind_return=blind_return,
+                               simple_return=simple_return, informed_return=informed_return, imagined_return=imagined_return)
+                continue
             # A consistent, observed terminal loss leaves little to discover.
             # Retain some uncertainty, including for an action last tried long ago.
             opportunity = uncertainty * (1 + min(0., move.get('terminal') or 0.))
@@ -451,6 +465,12 @@ class LiveWorld:
             if suggestion and suggestion['dream'] and original and suggestion['utility'] <= original['utility']:
                 suggestion['score'] -= suggestion['dream']['bonus']
                 suggestion.update(dream=None, alternative_from=None)
+        if forecast_only:
+            if adviser:
+                adviser.advise(context, scores, graph, state, budget, False, repeats_by_effect or {})
+            if research:
+                research.prepare(scores)
+            return None, scores
         if direction is not None:
             direction.adjust(scores, scope, resources)
         if intention and intention['action'] in scores:
@@ -468,8 +488,6 @@ class LiveWorld:
             adviser.advise(context, scores, graph, state, budget, active, repeats_by_effect or {})
         if prospective:
             prospective.adjust(scores)
-        if body:
-            body.adjust(scores)
         if research:
             research.adjust(scores)
         highest = max(entry['score'] for entry in scores.values())

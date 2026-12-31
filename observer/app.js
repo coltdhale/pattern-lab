@@ -441,7 +441,7 @@ function learningWindow(d){
     (m.unclassified?' '+num(m.unclassified)+' deliveries had no recorded starting distance.':''));
 }
 const goalNames={assignment:'Assignment open',question:'Self-study route',deferred:'Question deferred',
-  prediction:'Other prediction',exploration:'Open exploration'};
+  prediction:'Other prediction',exploration:'Open exploration',evaluation:'Top return or tie',uncertainty:'Uncertainty decisive'};
 const scoreTerms={utility:'Expected utility',exploration:'Exploration',progress:'Progress',bonus:'Skill and replay',
   priority:'Prediction priority',repeat:'Repeat cost',intention:'Plan',context:'Context',
   other:'Continuation and other',research:'Research'};
@@ -454,13 +454,15 @@ function showPurpose(d){
   const test=p.experiment+' at '+(g.sites[p.target]||'a remembered location');
   const titles={assignment:wanted&&recipient?'Deliver the '+wanted+' to '+recipient:goal,
     question:'Try '+test,deferred:'Postponed · '+test,
+    evaluation:'Selected a highest estimated return',uncertainty:'Uncertainty changed the leading control',
     prediction:'Predict the effect of '+p.objective,exploration:opportunity?'Exploring an opportunity':'No recorded target'};
   set('goalStamp',(village?'Unity · Confirmed event #':'Playground · Event #')+num(number));
   set('goalKind',goalNames[p.category]);
   set('goalTarget',titles[p.category]);
   const route=p.route?(p.route===action?' · Matched the route':' · Route suggested '+p.route):
     p.category==='assignment'?' · No recorded route':'';
-  const matched=opportunity?' · Matched a suggested step toward '+opportunity.option:'';
+  const central=['evaluation','uncertainty'].includes(p.category);
+  const matched=opportunity&&!central?' · Matched a suggested step toward '+opportunity.option:'';
   set('goalAction','Chose '+action+route+matched);
   set('goalReason',p.via==='routing'?'A specialist trial changed the selection.':
     p.via==='probe'?'A probe checked another option.':
@@ -470,6 +472,7 @@ function showPurpose(d){
   const all=$('goalPeriod').value==='all', n=all?g.total:g.recent.length;
   const share=$('goalShare');share.replaceChildren();
   for(const [key,title] of Object.entries(goalNames)){
+    if(['evaluation','uncertainty'].includes(key)&&!g.counts[key])continue;
     const count=(all?g.counts:g.window)[key]||0, fraction=count/n;
     const bar=make('meter'),row=make('div');
     bar.value=fraction;bar.setAttribute('aria-label',title);
@@ -490,7 +493,8 @@ function showPurpose(d){
     rows.append(row);
   }
   set('goalExplanation','Chosen action'+(rival?' and its highest-scoring alternative':'')+
-    (village?'. Gold marks pivotal terms. The body adviser contributes to Continuation and other in active mode. The body objective above is a proposal. These scores describe Central’s decision.':
+    (central?'. Utility is the estimate with the research family withheld. Research is the difference after including it. Exploration is one uncertainty allowance.':
+    village?'. These are the original planner scores.':
     '. Gold marks pivotal terms. Free play gives 1/√n − 0.1 for the nth encounter with an effect, or −0.1 without an effect. Assignments give −0.01 per unfinished step, then +1 or −1.'));
   const names=['Observer','Experimental','Creative'];
   set('researchTask','Central assigned the method comparison to '+r.lead+' Kev. Current methods · '+
@@ -511,45 +515,54 @@ function showPurpose(d){
     const row=make('tr'),cell=make('td','Waiting for the first graded forecast');
     cell.colSpan=4;row.append(cell);methods.append(row);
   }
-  set('researchExplanation','Mode · '+d.research_mode+'. Mean gain is the reduction in squared prediction error against Central on real '+
+  set('researchExplanation',central?
+    'The research table compares methods against the world forecast. The forecast shares above show the influence Central actually used.':
+    'Mode · '+d.research_mode+'. Mean gain is the reduction in squared prediction error against Central on real '+
     (goal?'assignment outcomes.':'four-step returns.')+' Eligibility requires five grades and positive recent and cumulative gain.');
 }
 $('goalPeriod').onchange=()=>{if(data)showPurpose(data)};
 
-const bodyGoals={explore:'Explore',probe:'Try a control',control:'Check the alternative',
-  replicate:'Repeat the probe',return:'Revisit a location',charge:'Recover energy',strain:'Reduce strain',
-  hunger:'Reduce hunger',thirst:'Reduce thirst',temperature:'Reduce thermal stress'};
 function showAgency(v){
   const a=v.agency;
   const pct=x=>(100*x).toFixed(2)+'%';
-  const pairs=map=>Object.entries(map).sort((a,b)=>b[1]-a[1]).map(([k,n])=>(bodyGoals[k]||k)+' '+num(n)).join(' · ');
+  const fixed=x=>x.toFixed(5);
   set('vReceipts','Protocol '+(v.protocol||2)+' · '+num(v.retries||0)+' retry sends · '+num(v.breaks||0)+
     ' continuity breaks'+(v.monitored?' · Below 5% energy on '+pct(v.depleted/v.monitored)+' of '+num(v.monitored)+' monitored actions':''));
-  $('vAgency').hidden=!a;
-  if(!a)return;
-  set('vAim',bodyGoals[a.goal]+' · '+a.mode);
-  set('vSuggestion','Suggested '+a.suggestion+' · Central chose '+a.action+' · '+
-    (a.mode==='shadow'?'Advisory score withheld':('Score '+signed(a.vote)+' · '+(a.pivotal?'Changed the top rank':'No strict reversal'))));
-  set('vPair',a.probe?a.probe+' vs '+a.control+' · '+a.test:'No open comparison');
-  set('vEvidence',(a.probe?a.result+' · Expected difference '+signed(a.contrast)+' · Age '+num(a.age)+(a.route?' · '+a.route+' steps back':'')+' · ':'')+
-    num(a.matched)+' consistent · '+num(a.refuted)+' inconsistent · '+num(a.expired)+' expired');
+  $('vAgency').hidden=!a||!Array.isArray(a.sources);
+  if($('vAgency').hidden)return;
+  set('vAim',a.action+' · #'+num(v.confirmedEvent)+' · '+a.mode);
+  set('vSuggestion',(a.mode==='shadow'?'Withheld estimate ':'Four-step estimate ')+fixed(a.estimate)+
+    ' + uncertainty '+fixed(a.uncertainty)+' · Baseline '+fixed(a.prior));
+  const effect=v.lastEffect?.[0]==='ground'?(v.lastEffect[1]?'Landed':'Airborne'):
+    v.lastEffect?.join(' ')||'No discrete effect';
+  set('vPair',effect+' · '+signed(v.reward));
+  set('vEvidence','Expected before choosing a motor '+fixed(a.passive)+' · '+(a.matches?
+    num(a.matches)+' comparable records · '+num(a.span)+' prior controls matched':'No matched controls yet. Using the overall mean.')+
+    (a.alternatives?' · Other controls averaged '+fixed(a.otherReward)+' across '+num(a.alternatives)+' observations.':''));
   set('vPrediction',pct(a.forecast)+' → '+pct(a.actual));
   set('vRecall','Started at '+pct(a.before)+' · '+num(a.samples)+' prior samples for '+a.action+' · '+num(a.shifts)+' motor model resets');
-  set('vObjectives','Body proposals on confirmed actions · '+pairs(a.objectives)+' · '+num(a.reversals)+' strict rank reversals');
+  const sources=$('vSources');
+  sources.replaceChildren();
+  for(const [key,estimate,weight,without,gain] of [...a.sources].sort((x,y)=>y[2]-x[2])){
+    const row=make('tr');
+    row.append(make('td',key),make('td',fixed(estimate)),make('td',pct(weight)),make('td',fixed(without)),make('td',fixed(gain)));
+    sources.append(row);
+  }
+  set('vObjectives','Each forecast predicts the discounted mean reward over four confirmed actions. Without shows the estimate with that source removed. Positive gain means lower cumulative squared error with the source included. Unused weight stays with the baseline.');
   set('vOrgans',v.protocol===3?v.organs.map((x,i)=>['Load','Strain','Hunger','Thirst','Thermal stress','Touch'][i]+' '+pct(x)).join(' · '):
     'The connected client supplies energy and contact. Independent organ readings require protocol 3.');
-  set('vViews','Time window '+a.window+' · '+num(a.spatial)+' local samples · '+num(a.comparable)+' comparable contexts · '+
-    num(a.tracks)+' inferred out of view · '+num(a.returns)+' possible reappearances');
-  set('vLeads',v.leads?'Research leads · '+pairs(v.leads):'');
-  set('vErrors',a.evaluated?'Mean squared error on normalized physical effects · '+(a.error/a.evaluated).toFixed(5)+
-    ' vs '+(a.baseline/a.evaluated).toFixed(5)+' for the running motor mean · '+num(a.evaluated)+' forecasts':'Waiting for repeat motor samples');
+  set('vViews',num(a.tracks)+' inferred out of view · '+num(a.returns)+' possible reappearances · '+num(a.censored)+' incomplete returns excluded');
+  set('vLeads',v.leads?'Research leads · '+Object.entries(v.leads).map(([k,n])=>k+' '+num(n)).join(' · '):'');
+  set('vErrors',(a.graded?'Return MSE '+fixed(a.loss/a.graded)+' vs '+fixed(a.baseline/a.graded)+' without the current action · '+
+    num(a.graded)+' complete horizons':'Waiting for the first complete horizon')+
+    (a.evaluated?' · Physical prediction MSE '+fixed(a.physicalLoss/a.evaluated)+' vs '+fixed(a.physicalBaseline/a.evaluated)+' for motor means':''));
   const horizons=Object.entries(v.horizons||{}).map(([lag,h])=>lag+' steps · '+pct(Math.sqrt(h.error/h.n))+
     ' vs '+pct(Math.sqrt(h.baseline/h.n))+' ('+num(h.n)+')');
   set('vHorizons',horizons.length?'Energy RMSE vs unchanged energy · '+horizons.join(' / '):'No delayed energy forecasts available');
   set('vRules',num(a.generated)+' equations fitted · '+num(a.comparisons)+' predictions using qualified rules'+
-    (a.comparisons?' · Mean squared error reduction '+(a.gain/a.comparisons).toFixed(6):'')+
-    (a.matched+a.refuted?' · Replication gain vs equal effects '+(a.contrastGain/(a.matched+a.refuted)).toFixed(5):''));
-  set('vEquation',a.formula?'Estimated Δenergy × 32 for '+a.action+' ≈ '+a.formula:'Using the motor mean until an energy equation qualifies.');
+    (a.comparisons?' · Mean squared error reduction '+(a.gain/a.comparisons).toFixed(6):''));
+  set('vEquation',a.formula?'Estimated Δenergy × 32 for '+a.action+' ≈ '+a.formula:
+    a.samples?'Using this motor’s mean energy change.':'No previous sample for this motor. Predicting unchanged energy.');
 }
 
 function showVillage(d){
@@ -576,7 +589,7 @@ function showVillage(d){
   set('vMotor',v.motor);set('vSpeed',Math.round(v.latency)+' ms per request · '+num(v.connections)+(v.connections===1?' session':' sessions'));
   const level=i=>pct(Math.max(...v.ears.slice(i,i+3)));
   set('vBody',(v.connected?'':'Waiting for the laptop. Last frame '+date(v.lastFrame)+' '+time(v.lastFrame)+' UTC · ')+
-    v.sensor+' · Sound peaks L '+level(0)+' / R '+level(3)+' · Holding '+v.inventory+' · Last reward '+signed(v.reward));
+    v.sensor+' · Sound peaks L '+level(0)+' / R '+level(3)+' · Holding '+v.inventory+' · Last confirmed '+(v.confirmedAction||'command')+' · Reward '+signed(v.reward));
   set('vLearning',num(channels.length)+' of 9 controls tried · '+
     (v.forecasts?num(v.hits)+' of '+num(v.forecasts)+' effects predicted correctly':'Waiting for repeat observations')+
     ' · The tracker estimates occluded objects independently of KEV’s memory.');
