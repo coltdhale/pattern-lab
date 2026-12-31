@@ -1,0 +1,12 @@
+*
+!*.py
+!scenarios/
+scenarios/*
+!scenarios/fixtures.tsv
+!scenarios/catalog.csv
+!nextlab/
+nextlab/*
+!nextlab/*.py
+nextlab/qualification.py
+nextlab/reserved.py
+nextlab/spec.py

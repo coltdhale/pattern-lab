@@ -210,11 +210,19 @@ class SelfStudy:
         # Assignments change the purpose of a trip, not the path taken.
         broken = self.boundary
         rows = self.db.execute('SELECT decision,site,action,stamp,boundary,error,token FROM study_log ORDER BY decision DESC LIMIT 1024')
+        visits, stalls = Counter(), Counter()
+        self.local_visits = visits, stalls
         edges = defaultdict(Counter)
         errors = defaultdict(list)
         later = self.site
         recent = not self.boundary
         for age, (decision, site, action, stamp, boundary, error, token) in enumerate(rows, 1):
+            if site == self.site and recent:
+                visits[action] += 1
+                # A repeated no-effect attempt at the same position should
+                # relinquish its lead. Successful steps remain available.
+                if age <= 16 and site == later and token == 'null':
+                    stalls[action] += 1
             if recent and age <= 64 and site == self.site:
                 delay = int(max(0., self.stamp-stamp)).bit_length()
                 self.history.append((age, identity([action, token, delay])[:20]))

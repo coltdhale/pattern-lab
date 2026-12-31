@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEV · Equation lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/agents.css"><link rel="stylesheet" href="/equations.css">
+<script defer src="/equations.js"></script>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8v24m0-12L30 6M8 20l22 14M8 20h17" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><circle cx="8" cy="8" r="3"/><circle cx="8" cy="32" r="3"/><circle cx="8" cy="20" r="4"/><circle cx="30" cy="6" r="4"/><circle cx="30" cy="34" r="4"/></g></svg>KEV</div>
+  <span class="title">Observatory</span>
+  <nav id="views" aria-label="Observatory views">
+    <a href="/#overview">Overview</a><a href="/#agents">Agents</a><a href="/equations/" aria-current="page">Equations</a>
+  </nav><div class="spacer"></div><span id="heartbeat" role="status">Connecting</span>
+</div></header>
+<main class="shell lab">
+<div class="flex introLab"><div><div class="over" id="labType">UCEE / Equation search</div>
+<h1>Equation lab</h1></div><button id="saveRun" disabled>Export snapshot ↓</button></div>
+<div id="warning" role="status">Waiting for the first complete generation…</div>
+<div id="report" hidden>
+<div class="stats">
+<div><div>Best simulation score</div><strong id="best"></strong><small id="gain"></small></div>
+<div><div>Consistent passes</div><strong id="consistent"></strong><small id="consistentNote"></small></div>
+<div><div>Fresh replay</div><strong id="replay"></strong><small id="replayNote"></small></div>
+<div><div>Generation</div><strong id="generation"></strong><small id="duration"></small></div>
+<div><div>Equations evaluated</div><strong id="attempts"></strong><small id="batch"></small></div>
+</div>
+<p class="note"><b>Simulation only.</b> <span id="scope">Each ID requires its original scenario and transfer task.</span> Live Kev runs independently.</p>
+<div class="split">
+<section class="box"><div class="flex"><h2>Search history</h2><span class="micro" id="range"></span></div>
+<div class="key"><span>Best retained</span><span>Generation mean</span><span>Fresh replay</span></div>
+<svg id="history" viewBox="0 0 600 197" role="img" aria-label="Pass counts by generation"></svg>
+</section>
+<section class="box formulaBox"><div class="flex"><h2>Leading equation</h2><span id="badge"></span></div>
+<div id="expression"></div>
+<div class="flex"><span id="identifier" class="micro"></span><button id="saveEquation">Save equation ↓</button></div>
+<details><summary>How selection works</summary><p id="method"></p>
+<p>The lowest score wins among permitted actions. Search and execution both cost resources. The replay uses fresh seeds and changes conditions such as proof length, noise and available observations. No equation can alter the grader or deploy itself.</p></details>
+</section>
+</div>
+<section class="box collection" id="discovery" hidden>
+<div class="flex"><h2>Guided evolution</h2><span class="micro" id="policy"></span></div>
+<div id="searchMetrics"></div>
+<p id="migration"></p>
+<details><summary>What guides the next generation?</summary>
+<p id="operatorNote"></p><p>Each skill has a parent pool. The optimizer tracks the cases gained and lost after each change. It also keeps formulas with different combinations of strengths. The final qualification exercises stay outside the worker.</p></details>
+</section>
+<section class="box collection" id="dimensions" hidden>
+<div class="flex"><h2>18 evaluation dimensions</h2><span class="micro">UCEE · Part XIV</span></div>
+<div id="components"></div>
+<p id="purchases"></p>
+<div class="flex">
+<p>Select a dimension to inspect its cases. Both counts require every step to pass.</p>
+<div class="key measure"><span>Primary</span><span>Shifted replay</span></div>
+</div>
+<div id="axes"></div>
+<details><summary>What does a pass require?</summary>
+<p>Every ID pairs an original simulation with a challenge drawn from one evaluation dimension. <span id="extraRule"></span> Breadth combines three challenges. Some sensory and source checks also require deciding whether to pay for a second observation. Each ID earns one point only if all its steps pass on all three seeds. The component scores overlap.</p>
+<p>The formula sees features such as past errors, validation performance and cost. The grader holds back the final outcomes. Some simulations still use scripted cues, and the environment enforces permissions. Full human-reviewed scenarios remain ungraded.</p>
+</details></section>
+<section class="box collection" id="systemTrial">
+<div class="flex"><h2 id="trialHeading">Delivery shifts</h2><span class="micro" id="trialTag"></span></div>
+<p id="trialNote"></p>
+<div id="trialMetrics"></div>
+<details id="deliveryDetails"><summary>What happens during a shift?</summary>
+<p>Each decision changes the remaining energy and the backlog. Orders have different values, costs and deadlines. Delivery outcomes arrive later, and the more reliable delivery lane changes mid-shift. The leader and the original v7 formula receive the same arrivals, energy refills and potential outcomes.</p>
+<p>Once a formula passes every fixed check, 12 practice shifts break ties. The separate comparison above has no effect on selection. Higher delivered value is better. This simulation is isolated from live Kev.</p>
+<p>In the first independent study, archived formula a14f3a5c7e9b averaged 76.60 delivered value versus 76.88 for v7 across 128 matched shifts. Both averaged 12.03 deliveries.</p>
+</details></section>
+<section class="box collection" id="results">
+<div class="flex"><h2>Scenario results</h2><span id="stamp" class="micro"></span></div>
+<div class="filterbar">
+<input type="search" id="query" placeholder="Find an ID or capability" aria-label="Search scenarios">
+<select id="group" aria-label="Category"><option value="">All categories</option></select>
+<select id="axis" aria-label="Evaluation dimension"><option value="">All dimensions</option></select>
+<select id="outcome" aria-label="Result"><option value="">All results</option><option value="failed">Failed</option><option value="passed">Passed</option><option value="scenarioFailures">Original failures</option><option value="challengeFailures">Transfer failures</option><option value="purchaseFailures">Evidence failures</option><option value="extensionFailures" hidden>Additional exercise failures</option><option value="contrastFailures" hidden>Reversal failures</option><option value="unstable">Repeat failures</option><option value="replay">Replay failures</option><option value="hard">Hard constraints</option></select>
+<button id="clear">Clear filters</button></div>
+<div class="split cases"><div>
+<div class="flex"><span id="count" class="micro"></span><div class="key squares"><span>Passed</span><span>Failed</span><span>Unstable</span></div></div>
+<div id="grid" aria-label="Choose a scenario"></div>
+<div class="flex underneath"><span id="hint">Select a square to inspect the decision</span><button id="nextFailed">Next failure →</button></div>
+</div><div id="detail">
+<div class="flex"><span class="micro" id="code"></span><span id="result"></span></div>
+<h3 id="capability"></h3>
+<div class="micro" id="fixture"></div>
+<p id="reason"></p><p id="repetitions"></p><p id="setup"></p><p id="change"></p>
+<details id="target"><summary>Full scenario and evidence standard</summary><p id="criterion"></p><p id="evidence"></p><p id="control"></p></details>
+<h4>Simulation trace</h4><div id="trace"></div>
+</div></div>
+</section>
+<section class="box collection">
+<div class="flex"><h2>Saved equations</h2><select id="archiveView" aria-label="Saved equation list"><option value="records">All record holders</option><option value="top">Current top eight</option></select></div>
+<p>Each record belongs to a single formula. Earlier records stay in the archive when a new one takes the lead. A saved equation can be replayed separately from the resident.</p>
+<div id="saved"></div></section>
+<div class="flex footer"><span id="version"></span><a href="/#overview">Return to Kev ↑</a></div>
+</div></main></body></html>

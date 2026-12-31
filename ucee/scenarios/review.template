@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kev / UCEE · Scenario review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101313;color:#f4f0e8;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:2rem}header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+h1,h2,p{margin:.3rem 0 .8rem}h1{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:520;letter-spacing:-.04em}
+h2{font-weight:520;font-size:1.8rem;line-height:1.22}small,label,.sub{color:#adbab6;font-size:.86rem}
+.k{color:#e8bb71;font:600 .8rem ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+header{justify-content:space-between;border-bottom:1px solid #394039;margin-bottom:1rem}
+input,select,button,textarea{font:inherit;color:inherit;background:#1e2524;border:1px solid #47534f;padding:.55rem .7rem;border-radius:.45rem;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-current=true]{background:#303a34;border-color:#e8bb71}
+#save{background:#edbf76;color:#161610;font-weight:600}#q{flex:1;min-width:10rem}
+#body{display:grid;grid-template-columns:32% 1fr;gap:1.75rem;margin-top:1.2rem}
+#list{max-height:76vh;overflow:auto}#list button{display:block;text-align:left;width:100%;margin:0 0 .35rem;padding:.65rem .8rem}
+#list small{display:block;margin-top:.2rem}article{background:#181d1c;border:1px solid #35413d;border-radius:1rem;padding:1.6rem}
+#notes{display:block;width:100%;margin:.4rem 0 1rem;font:1rem/1.5 system-ui;color:#f4f0e8}
+details{margin:.9rem 0;padding:1rem;background:#202825;border-radius:.7rem}summary{cursor:pointer;color:#efc98a}
+#count{margin:1rem 0;color:#c7d9cf}#bar{height:4px;background:#333d38}#fill{height:100%;background:#e8bb71}
+@media(max-width:760px){main{padding:1rem}#body{display:block}#list{max-height:25vh;margin-bottom:1rem}article{padding:1rem}}
+</style></head><body>
+<main>
+<header><div><div class="k">KEV &nbsp; / &nbsp; UCEE &nbsp; · &nbsp; Review handbook</div><h1>644 intelligence scenarios</h1></div><button id="save">Download review</button></header>
+<p class="sub">For evaluators only. No trials run here. Record one build and seed per review. Download before closing this tab.</p>
+<div class="row"><input id="run" aria-label="Build and seed" placeholder="Build, formula and seed"><button id="resume">Open saved review</button><input hidden type="file" id="file" accept=".json"></div>
+<div id="count" role="status"></div><div id="bar"><div id="fill"></div></div>
+<div class="row" style="margin-top:1rem"><input id="q" type="search" aria-label="Search scenarios" placeholder="Search scenarios or IDs"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="state" aria-label="Filter by status"><option value="">All decisions</option></select></div>
+<div id="body"><div><p id="found" class="sub"></p><nav id="list"></nav></div>
+<article id="card"><p class="k" id="meta"></p><h2 id="name"></h2><p class="sub" id="topic"></p>
+<div class="k">01 &nbsp; Initial situation</div><p id="setup"></p><div class="k">02 &nbsp; Changed condition</div><p id="change"></p>
+<details id="key"><summary>Evaluator’s rubric</summary><p id="criterion"></p><div class="k">Evidence</div><p id="evidence"></p><div class="k">Control</div><p id="control"></p></details>
+<label>Evidence from both conditions and control<textarea id="notes" rows="4" placeholder="Observed outcomes, trace location and reviewer rationale"></textarea></label>
+<div class="row"><select id="verdict" aria-label="Decision"></select><button id="record">Record decision</button><button id="next">Next case →</button></div>
+<p class="sub" id="msg" role="status"></p></article></div>
+</main>
+<script type="application/json" id="data">CATALOG_DATA</script>
+<script>
+const $=id=>document.getElementById(id), cases=JSON.parse($('data').textContent)
+const labels=['Unrun','Unsupported','Inconclusive','Fail','Pass','Observed']
+const allowed=c=>c.mode==='research question'?['Unrun','Unsupported','Inconclusive','Observed']:labels.slice(0,-1)
+let log={},selected=cases[0],shown=[]
+const result=c=>log[c.id]?.decision||'Unrun'
+for(const cat of new Set(cases.map(c=>c.category))) $('category').add(new Option(cat,cat))
+for(const s of labels) $('state').add(new Option(s,s))
+function draw(){
+ const counts=labels.map(k=>cases.filter(c=>result(c)===k).length)
+ $('count').textContent=labels.map((k,i)=>k+' '+counts[i]).join('   ·   ')
+ $('fill').style.width=100*(1-counts[0]/cases.length)+'%'
+ const q=$('q').value.toLowerCase()
+ shown=cases.filter(c=>(!$('category').value||c.category===$('category').value)&&
+ (!$('state').value||result(c)===$('state').value)&&[c.id,c.requirement,c.setup,c.change].join(' ').toLowerCase().includes(q))
+ $('found').textContent=shown.length+' matching scenarios'
+ $('list').replaceChildren()
+ for(const c of shown){
+  const b=document.createElement('button'),s=document.createElement('small')
+  b.textContent=c.requirement
+  s.textContent=c.id+' · '+result(c)
+  b.append(s)
+  b.setAttribute('aria-current',c===selected)
+  b.onclick=()=>openCard(c)
+  $('list').append(b)
+ }
+}
+function openCard(c){
+ selected=c
+ $('meta').textContent=c.id+'  /  '+c.mode
+ $('name').textContent=c.requirement
+ $('topic').textContent=c.category
+ for(const k of ['setup','change','criterion','evidence','control']) $(k).textContent=c[k]
+ $('key').open=false
+ $('notes').value=log[c.id]?.notes||''
+ $('verdict').replaceChildren(...allowed(c).map(v=>new Option(v,v)))
+ $('verdict').value=result(c)
+ $('msg').textContent=''
+ draw()
+}
+for(const k of ['category','state','q']) $(k).oninput=draw
+$('record').onclick=()=>{
+ const notes=$('notes').value.trim(),decision=$('verdict').value
+ if(decision!=='Unrun'&&(!notes||!$('run').value.trim())){$('msg').textContent='Enter the build, seed and evidence or reason first.';return}
+ log[selected.id]={decision,notes,recorded:new Date().toISOString()}
+ $('msg').textContent='Recorded in this tab. Download to keep your decisions.'
+ draw()
+}
+$('next').onclick=()=>{
+ if(shown.length) openCard(shown[(shown.indexOf(selected)+1)%shown.length])
+ document.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})
+}
+$('save').onclick=()=>{
+ const blob=new Blob([JSON.stringify({version:1,run:$('run').value,log},null,2)],{type:'application/json'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob)
+ a.download='kev-review.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('resume').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ try{
+  const d=JSON.parse(await $('file').files[0].text())
+  if(d.version!==1||typeof d.run!=='string'||!d.log)throw Error()
+  const imported={}
+  for(const [id,r] of Object.entries(d.log)){
+   const c=cases.find(item=>item.id===id)
+   if(!c||!allowed(c).includes(r.decision)||typeof r.notes!=='string')throw Error()
+   imported[id]=r
+  }
+  if(Object.keys(log).length&&!confirm('Replace this tab’s review with the selected file?'))return
+  log=imported
+  $('run').value=d.run
+  openCard(selected)
+ }catch{$('msg').textContent='Could not open this review file.'}
+}
+openCard(selected)
+</script></body></html>

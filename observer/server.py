@@ -14,6 +14,11 @@ FILES = {'/neural-globe.html': ('neural-globe.html','text/html; charset=utf-8'),
          '/neural.js': ('neural.js','text/javascript; charset=utf-8'),
          '/studio.js': ('studio.js','text/javascript; charset=utf-8'),
          '/': ('index.html', 'text/html; charset=utf-8'),
+         '/equations': ('equations.html','text/html; charset=utf-8'),
+         '/equations/': ('equations.html','text/html; charset=utf-8'),
+         '/equations.css': ('equations.css','text/css; charset=utf-8'),
+         '/equations.js': ('equations.js','text/javascript; charset=utf-8'),
+         '/equations/live.json': ('/equations/public.json','application/json'),
          '/returns/': ('returns.html','text/html; charset=utf-8'),
          '/returns.js': ('returns.js','text/javascript; charset=utf-8'),
          '/returns.json': ('returns.json','application/json'),
@@ -134,7 +139,7 @@ class Viewer(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header('Content-Type', kind)
-        if path.endswith('/live.json'):
+        if path.endswith('/live.json') or path == '/equations/public.json':
             self.send_header('X-Observer-Millis', str(time.time_ns() // 1_000_000))
         if kind == 'application/json' and len(data) >= 16384:
             self.send_header('Vary', 'Accept-Encoding')

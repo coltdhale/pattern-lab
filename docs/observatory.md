@@ -1,5 +1,7 @@
 # Watching KEV grow
 
+The [Equation lab](http://127.0.0.1:8014/equations/) shows the isolated formula search, repeatability, all 644 simulated checks and saved equations. Select one of the 18 [evaluation dimensions](../ucee/TRANSFER.md) to inspect original, transfer, evidence, reversal and additional exercise failures. The [guided search](../ucee/nextlab/README.md) uses specialist pools. Its shifted selection score feeds back into ranking. Fresh replays are diagnostic only. The [runner guide](../ucee/LIVE.md) explains how to replay a formula.
+
 Open [the observatory on the host](http://127.0.0.1:8014/). It follows one learner over time. The viewer works without a login on the local port, so keep access private. Closing the page, selecting a graph node or pressing **Hold view** leaves KEV running. **Save view** downloads the visible session data and graph. The private learning database stays on the host.
 
 ## Single resident

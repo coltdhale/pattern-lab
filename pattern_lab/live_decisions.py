@@ -258,6 +258,14 @@ class LiveDecisions:
                         for control, exposure in study.exposure.items():
                             curiosity[control] /= (1 + exposure)**.5
             research = getattr(explorer, 'research', None)
+            # Exact states include changing sensations and recalled symbols.
+            # Pool exposure at the observed location so drift cannot renew the
+            # entire exploration allowance on every step. Keep directed
+            # experiments separate from the novelty of their first control.
+            exposure = None
+            tip = getattr(explorer, 'opportunity', None)
+            if study and delayed.mode == 'active' and getattr(explorer, 'senses', 'off') == 'active':
+                exposure = study.local_visits
             action, plan = self.world.plan(scope, state, options, local_credit,
                                            self.rng, continuation, matches, samples, behavior,
                                            budget=budget, completions=completions, outcomes=outcomes,
@@ -268,6 +276,7 @@ class LiveDecisions:
                                            active=bool(experts and experts.mode == 'active'),
                                            repeats_by_effect=repetitions, study_objectives=objectives,
                                            prospective=study.future if study else None, research=research,
+                                           exposure=exposure, tip=tip if exposure is not None else None,
                                            recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
                 answers = experts.inquiries.resolve(scope, situation, plan, forecasts, allocation)

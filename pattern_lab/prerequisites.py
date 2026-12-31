@@ -44,6 +44,7 @@ class Prerequisites:
         self.enables = defaultdict(Counter)
         self.changes = Counter()
         self.ends = defaultdict(list)
+        self.witnesses = defaultdict(lambda: deque(maxlen=32))
         self.senses = 'off'
         self.physical = Sensorimotor(self.operation_history)
 
@@ -72,7 +73,10 @@ class Prerequisites:
                 FROM episode_endings e JOIN episode_observations o ON e.id=o.id
                 WHERE e.id>? ORDER BY e.id''', (self.last_ending,)):
             self.last_ending = ident
-            self.ends[stream, scope].append((ident, action, success, fields(json.loads(raw))))
+            ending = (ident, action, success, fields(json.loads(raw)))
+            self.ends[stream, scope].append(ending)
+            if success:
+                self.witnesses[stream, scope].append(ending)
         oldest = self.db.execute('SELECT coalesce(max(rowid),0) FROM episode_transitions').fetchone()[0] - self.physical.capacity
         for row in self.db.execute('''
                 SELECT t.rowid,a.stream,t.action,a.symbols,b.symbols,a.sensors,b.sensors,
@@ -112,6 +116,65 @@ class Prerequisites:
                     for enabled in following - prior:
                         self.enables[stream, enabled][action] += 1
 
+    def endings(self, stream, scope):
+        """Keep a bounded sample of demonstrations during long failure runs.
+
+        Include failures with the same terminal control as retained examples.
+        Unrelated timeouts cannot erase the evidence or hide contradictions.
+        """
+        recent = self.ends[stream, scope][-256:]
+        if self.senses != 'active' or stream != 'playground' or not recent:
+            return recent
+        older = [r for r in self.witnesses[stream,scope] if r[0] < recent[0][0]]
+        if not older:
+            return recent
+        controls = {r[1] for r in older}
+        failures = [r for r in self.ends[stream,scope] if older[0][0] <= r[0] < recent[0][0]
+                    and not r[2] and r[1] in controls]
+        return sorted(older + failures[-256:]) + recent
+
+    def unresolved(self, item, marks, route_to):
+        """Revisit a blocked operation from a demonstrated multi-example goal.
+
+        Infer the needed direction from a checked predictor. No channel,
+        direction, activity or target level is intrinsically preferable.
+        """
+        if item.get('reset_context') or not self.physical.steps:
+            return
+        stream = item['stream']
+        values = tuple(item['sensors'])
+        previous = self.physical.steps[-1].after
+        best = None
+        for (owner, scope), wins in self.witnesses.items():
+            if owner != stream or len(wins) < 2:
+                continue
+            examples = [row[3] for row in wins if row[1] == wins[-1][1]]
+            for left, right in sorted(set.intersection(*(pairs(f) for f in examples))):
+                if len({f[left] for f in examples}) < 2:
+                    continue
+                cue, dest = sorted((left,right), key=lambda k:
+                    (self.changes[stream,k]/max(1,self.roles[stream,k]), k))
+                _, op, source = self.transfer(stream, dest, True, cue)
+                if not op:
+                    continue
+                split = self.physical.transfer(op, source, dest)
+                if not split:
+                    continue
+                _, i, cutoff, high = split.test
+                if i < 2 or i >= len(values) or (values[i] >= cutoff) == high:
+                    continue
+                if i < len(previous) and (values[i]-previous[i])*(1 if high else -1) > 0:
+                    continue
+                plan = self.physical.alternative((values, marks, item['actions']), split.test, route_to)
+                if not plan:
+                    continue
+                probability, controls = plan[:2]
+                gain = (split.likely-split.unlikely)*math.sqrt(probability)
+                if gain > 0 and controls and (not best or gain > best['bonus']):
+                    best = dict(first=controls[0], option=op, hops=len(controls),
+                                trials=split.support, bonus=gain)
+        return best
+
     def opportunity(self, item, budget=64):
         """Look for an observed, less tried option elsewhere during free exploration."""
         if not self.discover or item.get('goal') or len(item.get('sensors') or []) < 2:
@@ -129,6 +192,7 @@ class Prerequisites:
                     routes[site] = self.path(stream, origin, site, menu, budget, predictions=True)
                 return routes[site]
             marks = fields(item['symbols'])
+            best = self.unresolved(item, marks, route_to)
             tried = set()
             for (s, operation, src, dest), count in self.copies.most_common():
                 if (s != stream or count < 3 or (operation, dest) in tried
@@ -309,7 +373,7 @@ class Prerequisites:
                 return candidate
             return dict(plan, sensation=candidate['sensation'])
 
-        ends = self.ends.get((stream, scope), [])[-256:]
+        ends = self.endings(stream, scope)
         proposals = []
         for terminal in sorted({a for _, a, success, _ in ends if success}):
             examples = [(i, f) for i, a, ok, f in ends if a == terminal and ok]

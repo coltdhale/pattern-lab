@@ -184,3 +184,5 @@ body:not(.agents) .agentsOnly,.agents main>.metrics,.agents #practice,.agents #p
 
 #agentSummary #agentEarned,#council b,#council small{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:640px){#agentSummary #agentCount{font-size:clamp(14px,4.6vw,20px)}}
+@media(max-width:940px){.bar .title{display:none}#views a{padding-inline:9px}}
+@media(max-width:775px){.bar{flex-wrap:wrap;height:auto;padding:10px 0}#views{order:5;width:100%;margin:0}#views a{flex:1;text-align:center}}

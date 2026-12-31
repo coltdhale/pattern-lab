@@ -34,14 +34,56 @@ services:
       API_KEY: ${API_KEY:-}
     ports: ["127.0.0.1:8014:8000"]
     networks: [view]
-    volumes: [telemetry:/feed:ro]
+    volumes: [telemetry:/feed:ro, "${KEV_EQUATIONS_VOLUME:-discovery}:/equations:ro"]
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     pids_limit: 32
-    mem_limit: 96m
+    mem_limit: 160m
     cpus: 0.25
     restart: unless-stopped
+  equation-discovery:
+    profiles: [equations]
+    build:
+      context: ./ucee
+      dockerfile: Dockerfile.discovery
+    network_mode: none
+    init: true
+    read_only: true
+    volumes: [discovery:/lab/results/nextlab]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 16
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 2.0
+    ulimits:
+      fsize: 16777216
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import pathlib,time,sys; d=pathlib.Path('results/nextlab'); sys.exit((d/'stopped').exists() or time.time()-(d/'public.json').stat().st_mtime>450)"]
+      start_period: 420s
+      interval: 20s
+      timeout: 5s
+      retries: 2
+    logging:
+      options: {max-size: "2m", max-file: "2"}
+  equation-search:
+    profiles: [equations-legacy]
+    build: ./ucee
+    network_mode: none
+    init: true
+    read_only: true
+    volumes: [equations:/store]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 10
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 0.6
+    restart: unless-stopped
+    logging:
+      options: {max-size: "1m", max-file: "2"}
   classroom:
     profiles: [lessons]
     build: .
@@ -113,3 +155,5 @@ volumes:
   telemetry:
   pattern-data:
   classroom-data:
+  discovery:
+  equations:

@@ -264,7 +264,8 @@ class LiveWorld:
              samples=None, behavior=None, *, budget=None, completions=None, outcomes=None, history=(), curiosity=None,
              direction=None, resources=None, inquiry=None, regulation=None, use_inquiry=False,
              intention=None, adviser=None, context=None, active=False, repeats_by_effect=None,
-             recall_objectives=False, study_objectives=None, prospective=None, research=None):
+             recall_objectives=False, study_objectives=None, prospective=None, research=None,
+             exposure=None, tip=None):
         budget = budget or self.budget
         work = [0]
         graph = {} if adviser else None
@@ -376,6 +377,14 @@ class LiveWorld:
                 # Repeating an effective action creates zero pressure.
                 extra = opportunity * behavior['pressure'] / math.sqrt(1 + behavior['exposure'].get(action, 0))
                 exploration += extra
+            if exposure is not None:
+                visits_here, stalls = exposure
+                pooled = visits_here[action]
+                # Only attenuate undirected search. Preserve pressure against
+                # habits and the value of reaching an informative opportunity.
+                exploration = extra + (exploration-extra)/math.sqrt(1+max(0, pooled-seen))
+                if tip and action == tip['first']:
+                    exploration += opportunity*tip['bonus']/math.sqrt(1+stalls[action])
             progress = max(0., move.get('progress', 0.))
             skill = skills.get(action)
             # Skills and imagined alternatives can guide exploration until real evidence arrives.

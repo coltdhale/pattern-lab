@@ -114,7 +114,10 @@ class Exploration:
         bonuses = {a: (math.sqrt(trials / (1 + local.get(a, 0))) +
                     1 / math.sqrt(1 + general.get(a, 0))) / math.sqrt(1 + recent.get(a, 0))
                    + gains.get(a, 0.) for a in options}
-        if self.opportunity:
+        # Active study scores the tip separately from local novelty.
+        if self.opportunity and not (self.senses == 'active' and
+                                     getattr(self, 'delayed', None) and self.delayed.mode == 'active'
+                                     and item.get('sensors') and item.get('timing')):
             bonuses[self.opportunity['first']] += self.opportunity['bonus']
         return bonuses
 
