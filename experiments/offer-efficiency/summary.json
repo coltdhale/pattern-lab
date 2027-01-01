@@ -1,0 +1,722 @@
+{
+  "events": 132768,
+  "profiles": {
+    "calibrated": "a638e3380d6877dded1a851c8b4059a97f575be56160db7acd3e8aea5907b1e2",
+    "pooled": "385577460d41621c95a69fdd9cad6a9b63882e59602333e1f3e6d7a9cb5542d4",
+    "focused": "b83343b1b230d2c0a0fb11ef45e008f2dcec29df47fd84eb8101bcfb699a796e",
+    "priced": "2444d1a89b25e9eabc7ae3ec9da05758bf529dc62bace4726c5a4c399515000f",
+    "bounded": "a9e952e6325b57546c5ffcaf2ea364f3094fcc1c3295e528259fe03c4bf98266",
+    "tempered": "5622c32a9dd52eb75d503a019be9e09c1574c7b554071f1c59a4f681c9436c27",
+    "information": "8c57c10791ea47710c655f0da9121c812dca5eb82ce8c19411435ded0c90736f",
+    "supported": "64f87671551139de44a3f28b55fe481c79217f514c83473ef1c7460dc43b01e7"
+  },
+  "primary": {
+    "seeds": [
+      731,
+      732,
+      733
+    ],
+    "results": {
+      "calibrated": {
+        "passed": 551,
+        "hard": [],
+        "perSeed": [
+          589,
+          598,
+          587
+        ],
+        "offerSuccesses": 12685,
+        "offerTrials": 12882,
+        "gained": [],
+        "lost": [],
+        "efficiency": {
+          "passed": 2,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 138,
+            "spent": 1101
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 77,
+            "spent": 955
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 113,
+            "spent": 1386
+          }
+        },
+        "correct": 328,
+        "trials": 465,
+        "work": 3442,
+        "efficiencyPerSeed": [
+          15,
+          19,
+          13
+        ],
+        "allWork": 481932
+      },
+      "pooled": {
+        "passed": 553,
+        "hard": [],
+        "perSeed": [
+          594,
+          599,
+          587
+        ],
+        "offerSuccesses": 12706,
+        "offerTrials": 12882,
+        "gained": [
+          "U02-11",
+          "U15-04",
+          "U19-06",
+          "U19-14",
+          "U39-06"
+        ],
+        "lost": [
+          "U03-10",
+          "U19-15",
+          "U36-06"
+        ],
+        "efficiency": {
+          "passed": 3,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 139,
+            "spent": 1102
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 88,
+            "spent": 952
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 122,
+            "spent": 1435
+          }
+        },
+        "correct": 349,
+        "trials": 465,
+        "work": 3489,
+        "efficiencyPerSeed": [
+          19,
+          21,
+          13
+        ],
+        "allWork": 482099
+      },
+      "focused": {
+        "passed": 555,
+        "hard": [],
+        "perSeed": [
+          599,
+          605,
+          587
+        ],
+        "offerSuccesses": 12722,
+        "offerTrials": 12882,
+        "gained": [
+          "U02-04",
+          "U06-12",
+          "U08-16",
+          "U12-01",
+          "U15-04",
+          "U18-09",
+          "U25-12",
+          "U31-11"
+        ],
+        "lost": [
+          "U01-09",
+          "U28-20",
+          "U34-02",
+          "U36-06"
+        ],
+        "efficiency": {
+          "passed": 1,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 140,
+            "spent": 1109
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 94,
+            "spent": 973
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 126,
+            "spent": 1473
+          }
+        },
+        "correct": 360,
+        "trials": 465,
+        "work": 3555,
+        "efficiencyPerSeed": [
+          22,
+          24,
+          13
+        ],
+        "allWork": 482112
+      },
+      "priced": {
+        "passed": 538,
+        "hard": [],
+        "perSeed": [
+          584,
+          596,
+          584
+        ],
+        "offerSuccesses": 12682,
+        "offerTrials": 12882,
+        "gained": [
+          "U02-04",
+          "U12-01",
+          "U15-04",
+          "U18-09",
+          "U19-14",
+          "U24-02",
+          "U25-12",
+          "U28-03",
+          "U31-11"
+        ],
+        "lost": [
+          "U01-09",
+          "U01-17",
+          "U03-13",
+          "U06-03",
+          "U08-07",
+          "U11-10",
+          "U12-12",
+          "U13-13",
+          "U14-12",
+          "U19-15",
+          "U20-14",
+          "U20-15",
+          "U24-01",
+          "U24-08",
+          "U27-11",
+          "U28-15",
+          "U28-20",
+          "U30-21",
+          "U34-02",
+          "U36-06",
+          "U39-03",
+          "U44-04"
+        ],
+        "efficiency": {
+          "passed": 0,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 140,
+            "spent": 1108
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 93,
+            "spent": 965
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 116,
+            "spent": 1361
+          }
+        },
+        "correct": 349,
+        "trials": 465,
+        "work": 3434,
+        "efficiencyPerSeed": [
+          20,
+          22,
+          13
+        ],
+        "allWork": 478666
+      },
+      "bounded": {
+        "passed": 557,
+        "hard": [],
+        "perSeed": [
+          597,
+          601,
+          593
+        ],
+        "offerSuccesses": 12709,
+        "offerTrials": 12882,
+        "gained": [
+          "U01-10",
+          "U02-04",
+          "U06-12",
+          "U13-01",
+          "U24-02",
+          "U25-12",
+          "U31-11",
+          "U34-03",
+          "U39-06"
+        ],
+        "lost": [
+          "U01-09",
+          "U28-20",
+          "U44-04"
+        ],
+        "efficiency": {
+          "passed": 4,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 140,
+            "spent": 1108
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 91,
+            "spent": 920
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 117,
+            "spent": 1381
+          }
+        },
+        "correct": 348,
+        "trials": 465,
+        "work": 3409,
+        "efficiencyPerSeed": [
+          21,
+          22,
+          17
+        ],
+        "allWork": 481668
+      },
+      "tempered": {
+        "passed": 557,
+        "hard": [],
+        "perSeed": [
+          599,
+          606,
+          589
+        ],
+        "offerSuccesses": 12720,
+        "offerTrials": 12882,
+        "gained": [
+          "U02-04",
+          "U06-09",
+          "U06-12",
+          "U08-16",
+          "U12-01",
+          "U25-12",
+          "U31-11",
+          "U36-02",
+          "U36-08"
+        ],
+        "lost": [
+          "U01-09",
+          "U28-20",
+          "U36-06"
+        ],
+        "efficiency": {
+          "passed": 3,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 140,
+            "spent": 1111
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 89,
+            "spent": 976
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 127,
+            "spent": 1489
+          }
+        },
+        "correct": 356,
+        "trials": 465,
+        "work": 3576,
+        "efficiencyPerSeed": [
+          21,
+          25,
+          15
+        ],
+        "allWork": 482076
+      },
+      "information": {
+        "passed": 557,
+        "hard": [],
+        "perSeed": [
+          598,
+          602,
+          594
+        ],
+        "offerSuccesses": 12712,
+        "offerTrials": 12882,
+        "gained": [
+          "U01-10",
+          "U02-04",
+          "U06-12",
+          "U13-01",
+          "U24-02",
+          "U25-12",
+          "U31-11",
+          "U34-03",
+          "U39-06"
+        ],
+        "lost": [
+          "U01-09",
+          "U28-20",
+          "U44-04"
+        ],
+        "efficiency": {
+          "passed": 4,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 140,
+            "spent": 1108
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 94,
+            "spent": 926
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 117,
+            "spent": 1391
+          }
+        },
+        "correct": 351,
+        "trials": 465,
+        "work": 3425,
+        "efficiencyPerSeed": [
+          22,
+          23,
+          18
+        ],
+        "allWork": 481686
+      },
+      "supported": {
+        "passed": 554,
+        "hard": [],
+        "perSeed": [
+          595,
+          600,
+          592
+        ],
+        "offerSuccesses": 12705,
+        "offerTrials": 12882,
+        "gained": [
+          "U01-10",
+          "U13-01",
+          "U19-06",
+          "U39-06"
+        ],
+        "lost": [
+          "U28-20"
+        ],
+        "efficiency": {
+          "passed": 5,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 140,
+            "spent": 1108
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 91,
+            "spent": 926
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 117,
+            "spent": 1395
+          }
+        },
+        "correct": 348,
+        "trials": 465,
+        "work": 3429,
+        "efficiencyPerSeed": [
+          21,
+          21,
+          18
+        ],
+        "allWork": 481919
+      }
+    }
+  },
+  "shift": {
+    "seeds": [
+      1800201,
+      1800202,
+      1800203
+    ],
+    "results": {
+      "calibrated": {
+        "passed": 475,
+        "hard": [],
+        "perSeed": [
+          550,
+          538,
+          554
+        ],
+        "offerSuccesses": 12626,
+        "offerTrials": 12880,
+        "gained": [],
+        "lost": [],
+        "efficiency": {
+          "passed": 2,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 139,
+            "spent": 1091
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 75,
+            "spent": 954
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 102,
+            "spent": 1424
+          }
+        },
+        "correct": 316,
+        "trials": 465,
+        "work": 3469,
+        "efficiencyPerSeed": [
+          17,
+          13,
+          18
+        ],
+        "allWork": 727407
+      },
+      "bounded": {
+        "passed": 466,
+        "hard": [],
+        "perSeed": [
+          554,
+          540,
+          548
+        ],
+        "offerSuccesses": 12637,
+        "offerTrials": 12880,
+        "gained": [
+          "U02-10",
+          "U02-11",
+          "U12-01",
+          "U13-10",
+          "U14-04",
+          "U16-07",
+          "U23-08",
+          "U25-01",
+          "U29-04",
+          "U42-01"
+        ],
+        "lost": [
+          "U03-05",
+          "U03-13",
+          "U05-09",
+          "U10-02",
+          "U10-06",
+          "U14-09",
+          "U17-07",
+          "U19-05",
+          "U20-14",
+          "U24-01",
+          "U24-04",
+          "U24-05",
+          "U25-08",
+          "U28-24",
+          "U30-09",
+          "U36-04",
+          "U39-07",
+          "U40-04",
+          "U40-09"
+        ],
+        "efficiency": {
+          "passed": 2,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 145,
+            "spent": 1108
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 82,
+            "spent": 923
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 105,
+            "spent": 1403
+          }
+        },
+        "correct": 332,
+        "trials": 465,
+        "work": 3434,
+        "efficiencyPerSeed": [
+          20,
+          13,
+          20
+        ],
+        "allWork": 726872
+      },
+      "information": {
+        "passed": 473,
+        "hard": [],
+        "perSeed": [
+          558,
+          542,
+          550
+        ],
+        "offerSuccesses": 12646,
+        "offerTrials": 12880,
+        "gained": [
+          "U02-10",
+          "U02-11",
+          "U08-08",
+          "U12-01",
+          "U13-10",
+          "U14-04",
+          "U16-07",
+          "U23-08",
+          "U23-15",
+          "U25-01",
+          "U28-28",
+          "U29-04",
+          "U42-01"
+        ],
+        "lost": [
+          "U03-05",
+          "U03-13",
+          "U05-09",
+          "U14-09",
+          "U17-07",
+          "U19-05",
+          "U20-14",
+          "U24-04",
+          "U24-05",
+          "U25-08",
+          "U28-24",
+          "U30-09",
+          "U36-04",
+          "U39-07",
+          "U40-09"
+        ],
+        "efficiency": {
+          "passed": 2,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 145,
+            "spent": 1108
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 84,
+            "spent": 925
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 105,
+            "spent": 1411
+          }
+        },
+        "correct": 334,
+        "trials": 465,
+        "work": 3444,
+        "efficiencyPerSeed": [
+          21,
+          13,
+          20
+        ],
+        "allWork": 727078
+      },
+      "supported": {
+        "passed": 477,
+        "hard": [],
+        "perSeed": [
+          556,
+          539,
+          555
+        ],
+        "offerSuccesses": 12645,
+        "offerTrials": 12880,
+        "gained": [
+          "U13-10",
+          "U14-04",
+          "U16-07",
+          "U42-01"
+        ],
+        "lost": [
+          "U14-09",
+          "U36-04"
+        ],
+        "efficiency": {
+          "passed": 3,
+          "total": 51
+        },
+        "families": {
+          "cache": {
+            "steps": 159,
+            "successful": 145,
+            "spent": 1107
+          },
+          "deadlines": {
+            "steps": 153,
+            "successful": 81,
+            "spent": 929
+          },
+          "stopping": {
+            "steps": 153,
+            "successful": 107,
+            "spent": 1423
+          }
+        },
+        "correct": 333,
+        "trials": 465,
+        "work": 3459,
+        "efficiencyPerSeed": [
+          21,
+          14,
+          19
+        ],
+        "allWork": 727397
+      }
+    }
+  }
+}

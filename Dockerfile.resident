@@ -2,7 +2,7 @@ FROM python:3.12-slim
 RUN mkdir /data /feed && chown 10001:10001 /data /feed
 WORKDIR /app
 COPY pattern_lab ./pattern_lab
-COPY experiments/offer-transfer/calibrated-profile.json /app/offer-seed.json
+COPY experiments/offer-efficiency/supported-profile.json /app/offer-seed.json
 COPY library ./library
 COPY examples/lessons/english-01.txt examples/lessons/english-01.txt
 USER 10001:10001

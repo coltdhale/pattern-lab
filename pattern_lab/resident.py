@@ -374,7 +374,7 @@ class Worker:
                 self.initial = worker_reply(receive(self.child.stdout, 4096))
                 if offer_seed is not None:
                     self.offer_status = self.initial.pop('offer_status')
-                    if self.offer_status not in ('installed','preserved'):
+                    if self.offer_status not in ('installed','preserved','extended'):
                         raise ValueError('Invalid offer seed receipt')
         except BaseException:
             self.close()

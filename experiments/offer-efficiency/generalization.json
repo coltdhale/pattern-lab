@@ -1,0 +1,68 @@
+{
+  "cache": {
+    "calibrated-profile": {
+      "correct": 1040,
+      "trials": 1200,
+      "work": 3447
+    },
+    "bounded-profile": {
+      "correct": 1070,
+      "trials": 1200,
+      "work": 3567
+    },
+    "information-profile": {
+      "correct": 1070,
+      "trials": 1200,
+      "work": 3567
+    },
+    "supported-profile": {
+      "correct": 1069,
+      "trials": 1200,
+      "work": 3562
+    }
+  },
+  "deadlines": {
+    "calibrated-profile": {
+      "correct": 666,
+      "trials": 1200,
+      "work": 1507
+    },
+    "bounded-profile": {
+      "correct": 659,
+      "trials": 1200,
+      "work": 1239
+    },
+    "information-profile": {
+      "correct": 661,
+      "trials": 1200,
+      "work": 1268
+    },
+    "supported-profile": {
+      "correct": 660,
+      "trials": 1200,
+      "work": 1279
+    }
+  },
+  "stopping": {
+    "calibrated-profile": {
+      "correct": 840,
+      "trials": 1200,
+      "work": 4890
+    },
+    "bounded-profile": {
+      "correct": 869,
+      "trials": 1200,
+      "work": 4971
+    },
+    "information-profile": {
+      "correct": 871,
+      "trials": 1200,
+      "work": 5019
+    },
+    "supported-profile": {
+      "correct": 872,
+      "trials": 1200,
+      "work": 5087
+    }
+  }
+}

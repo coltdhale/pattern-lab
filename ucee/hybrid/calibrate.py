@@ -77,10 +77,17 @@ def calibrate(model,samples):
         targets.append(.5*(reward+1))
         for column,x in zip(columns,features,strict=True):
             column.append(x)
+    model['trees'].extend(residual_trees(columns,logits,targets,rng))
+    validate(model)
+
+
+def residual_trees(columns,logits,targets,rng):
+    """Boost from a supplied estimate. Updates the caller's logits in place."""
     bins = [discretize(c) for c in columns]
+    trees = []
     for _ in range(16):
         preds = [1/(1+exp(-max(-40.,min(40.,v)))) for v in logits]
         grad = [y-p for y,p in zip(targets,preds)]
         hess = [p*(1-p) for p in preds]
-        model['trees'].append(fit_tree(bins,grad,hess,logits,rng))
-    validate(model)
+        trees.append(fit_tree(bins,grad,hess,logits,rng))
+    return trees

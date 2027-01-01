@@ -82,6 +82,18 @@ def comparable(rows, context, previous):
     return [],0
 
 
+def renew_uncertainty(records, action, allowance):
+    """Reopen a comparison as its last confirmed trial leaves working history.
+
+    A model's per-action cases only age when that action is tried. The
+    action-independent receipt window keeps dormant controls from looking
+    permanently well measured. Spend at most the original uncertainty budget.
+    """
+    age = next((i for i,row in enumerate(reversed(records)) if row['action']==action),
+               len(records))
+    return max(allowance,min(1.,age/CAPACITY))
+
+
 class Central:
     def __init__(self, data):
         self.d = data
@@ -151,9 +163,11 @@ class Central:
             offers = self.proposals.get(a,{})
             trust = weights(offers,d['quality'])
             estimate = blend(self.prior,offers,trust)
-            support = sum(r['action']==a for r in records)
-            fraction = (self.investigations.allowance(a,offers) if self.investigations
-                        else 1/math.sqrt(1+support))
+            if self.investigations:
+                fraction = renew_uncertainty(records,a,self.investigations.allowance(a,offers))
+            else:
+                support = sum(r['action']==a for r in records)
+                fraction = 1/math.sqrt(1+support)
             uncertainty = math.sqrt(scale*math.log(2+len(records)))*fraction
             self.ranking[a] = dict(prior=self.prior, estimate=estimate, offers=offers,
                                    trust=trust, uncertainty=uncertainty, score=estimate+uncertainty)

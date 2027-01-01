@@ -79,6 +79,8 @@ def validate(model):
     if not isinstance(model,dict):
         raise ValueError('Invalid offer model')
     template = initial(model.get('mode'))
+    if 'budget' in model and model['mode']=='calibrated':
+        template['budget'] = None
     if (model.keys()!=template.keys() or model['schema']!=1 or model['fields']!=list(FIELDS)
             or type(model['observations']) is not int or model['observations']<0):
         raise ValueError('Invalid offer model schema')
@@ -93,6 +95,30 @@ def validate(model):
         raise ValueError('Too many calibration trees')
     for root in trees:
         check_tree(root, len(model['weights']), 5)
+    if 'budget' in template:
+        budget = model['budget']
+        if (not isinstance(budget,dict) or set(budget)-{'price','policy','support'}!={'version','trees','examples'}
+                or type(budget.get('price',0)) not in (int,float) or not 0<=budget.get('price',0)<=32
+                or budget['version']!=1 or type(budget['examples']) is not int or budget['examples']<1
+                or not isinstance(budget['trees'],list) or not 1<=len(budget['trees'])<=16):
+            raise ValueError('Invalid budget model')
+        if 'policy' in budget:
+            policy = budget['policy']
+            if ('price' in budget or type(policy) is not dict or set(policy)-{'information'}!={'scale','rate','limit'}
+                    or type(policy.get('information',False)) is not bool
+                    or any(type(policy[k]) not in (int,float) or not 0<=policy[k]<=bound
+                           for k,bound in [('scale',2),('rate',64),('limit',2)])):
+                raise ValueError('Invalid budget policy')
+        width = len(budget_inputs((0,[0.]*len(FIELDS)),[]))
+        for root in budget['trees']:
+            check_tree(root,width,5)
+        if 'support' in budget:
+            roots = budget['support']
+            if 'policy' not in budget or type(roots) is not list or not 1<=len(roots)<=16:
+                raise ValueError('Invalid support estimator')
+            size = len(context_features([[0.]*len(FIELDS)]))
+            for tree in roots:
+                check_tree(tree,size,5)
 
 
 def check_tree(node, width, depth):
@@ -112,15 +138,85 @@ def correction(node, inputs):
     return node
 
 
-def estimate(model, inputs):
+def log_odds(model, inputs):
     logit = math.sumprod(model['weights'],inputs) if hasattr(math,'sumprod') else math.fsum(
         w*x for w,x in zip(model['weights'],inputs,strict=True))
-    return math.tanh(.5*(logit+sum(correction(t,inputs) for t in model.get('trees',()))))
+    return logit+sum(correction(t,inputs) for t in model.get('trees',()))
 
 
-def learn(model, inputs, reward):
+def budget_inputs(option, alternatives):
+    """Pool two error estimates and compare available improvements with work."""
+    work,v = option
+    def pooled(x):
+        return .5*(x[0]+x[LOSS])
+    rivals = alternatives or [option]
+    cost = FIELDS.index('cost')
+    value = pooled(v)
+    best = min(pooled(x) for _,x in rivals)
+    cheaper = [pooled(x) for w,x in rivals if w<work]
+    expensive = [pooled(x) for w,x in rivals if w>work]
+    margin = best-value
+    noise = v[FIELDS.index('mismatch')]
+    return [
+        *v, work/(work+1), value, margin, margin/(abs(margin)+noise+.001),
+        min(cheaper,default=value)-value, min(expensive,default=value)-value,
+        v[cost]-min(x[cost] for _,x in rivals),
+        min(x[0] for _,x in rivals)-v[0], min(x[LOSS] for _,x in rivals)-v[LOSS],
+        sum(w<work for w,_ in rivals)/len(rivals),
+        sum(pooled(x)<value for _,x in rivals)/len(rivals),
+    ]
+
+
+def estimate(model, inputs, adjustment=0.):
+    return math.tanh(.5*(log_odds(model,inputs)+adjustment))
+
+
+def priced_value(prediction, cost, price):
+    """Expected success discounted for the fraction of capacity spent."""
+    if not price:
+        return prediction
+    return (1+prediction)*math.exp(-price*cost)-1
+
+
+def opportunity_charge(vectors):
+    """Shrink the whole menu's price when further evidence is valuable.
+
+    Use the same factor for every control. No option gets a positive bonus
+    for claiming information. Normalized work and information are compared
+    on the same scale, with a smooth transition around equal magnitudes.
+    """
+    work = max(v[FIELDS.index('cost')] for v in vectors)
+    information = max(v[FIELDS.index('information')] for v in vectors)
+    return work**2/(work**2+information**2) if information else 1.
+
+
+def context_features(vectors):
+    """Summarize evidence without names, order, work codes or menu size."""
+    out = []
+    for field in ('prediction','loss','mismatch','information','novelty','reuse','cosine','edge'):
+        values = [v[FIELDS.index(field)] for v in vectors]
+        mean = math.fsum(values)/len(values)
+        out.extend((mean,math.sqrt(math.fsum((x-mean)**2 for x in values)/len(values))))
+    return out
+
+
+def support_weight(trees, vectors):
+    """Interpolate back to the original predictor outside the practice distribution."""
+    if not trees:
+        return 1.
+    x = context_features(vectors)
+    return .5+.5*math.tanh(.5*sum(correction(t,x) for t in trees))
+
+
+def surplus(logit, adjustment, extra_cost, policy, charge=1.):
+    """A bounded work penalty cannot erase arbitrarily strong evidence."""
+    return (logit + policy['scale']*adjustment
+            - charge*min(policy['rate']*extra_cost,policy['limit']))
+
+
+def learn(model, inputs, reward, adjustment=0.):
     """Online logistic regression with a per-parameter AdaGrad step."""
-    residual = .5*(reward-estimate(model, inputs))
+    residual = .5*(reward-estimate(model, inputs,adjustment))
     weights, squares = model['weights'], model['squares']
     for i, value in enumerate(inputs):
         gradient = residual*value
@@ -151,6 +247,11 @@ class OfferLearner:
 
     def seed_once(self, model):
         if self.db.execute('SELECT 1 FROM offer_model WHERE id=1').fetchone():
+            # An additive correction is compatible only with the exact anchor
+            # it was fitted on. Preserve even a single intervening update.
+            if 'budget' in model and self.read()=={k:v for k,v in model.items() if k!='budget'}:
+                self.install(model)
+                return 'extended'
             return 'preserved'
         self.install(model)
         return 'installed'
@@ -158,22 +259,44 @@ class OfferLearner:
     def observe(self, trace, reward):
         if trace['mode'] in MODES and self.mode == trace['mode']:
             model = self.read()
-            learn(model, trace['inputs'], reward)
+            learn(model, trace['inputs'], reward,trace.get('adjustment',0.))
             self.install(model)
 
     def choose(self, offers, plan, rng):
         self.calls += 1
         model = self.read() if self.mode in MODES else None
+        price = model.get('budget',{}).get('price',0.) if model else 0.
+        policy = model.get('budget',{}).get('policy') if model else None
+        cost = FIELDS.index('cost')
+        floor = min(x[cost] for _,x in offers.values()) if policy else 0.
+        charge = (opportunity_charge([v for _,v in offers.values()])
+                  if policy and policy.get('information') else 1.)
+        support = (support_weight(model['budget'].get('support'),[v for _,v in offers.values()])
+                   if policy else 1.)
         for action,(work,vector) in offers.items():
+            adjustment = 0.
             if model:
-                others = [v for a,(_,v) in offers.items() if a!=action]
-                inputs = features(self.mode, vector, others)
-                prediction = estimate(model,inputs)
+                others = [row for a,row in offers.items() if a!=action]
+                inputs = features(self.mode, vector, [v for _,v in others])
+                if 'budget' in model:
+                    budget = budget_inputs((work,vector),others)
+                    adjustment = sum(correction(t,budget) for t in model['budget']['trees'])
+                if policy:
+                    base = log_odds(model,inputs)
+                    adjustment *= support
+                    utility = math.tanh(.5*surplus(base,adjustment,vector[cost]-floor,policy,charge*support))
+                    adjustment *= policy['scale']
+                    prediction = math.tanh(.5*(base+adjustment))
+                else:
+                    prediction = estimate(model,inputs,adjustment)
             else:
                 prediction, inputs = 1-2*vector[LOSS], []
             row = plan[action]
-            row.update(score=prediction,utility=prediction,exploration=0.,research=0.,
-                       offer=dict(mode=self.mode,inputs=inputs,work=work,estimate=prediction))
+            if not policy:
+                utility = priced_value(prediction,vector[cost],price)
+            row.update(score=utility,utility=utility,exploration=0.,research=0.,
+                       offer=dict(mode=self.mode,inputs=inputs,work=work,estimate=prediction,
+                                  adjustment=adjustment))
         def rank(a):
             return plan[a]['score'], -offers[a][0]
         best = max(map(rank,offers))
