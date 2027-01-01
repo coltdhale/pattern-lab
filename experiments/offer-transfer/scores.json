@@ -1,0 +1,1245 @@
+{
+  "suite": "e6c2ef172defda3f",
+  "formula": "44769fa7cb2339f1fc49dcdd",
+  "events": 132768,
+  "winner": "calibrated",
+  "primary": [
+    731,
+    732,
+    733
+  ],
+  "shift": [
+    1800201,
+    1800202,
+    1800203
+  ],
+  "profiles": {
+    "linear": "b299aa62b7c724b194b9468abeabbe31e9229efffb69e5562f1b0926be51d16a",
+    "relative": "16b15bc67c386dba9b756d0dc06123a49426528edd064e2e988eb403375c6d7d",
+    "calibrated": "a638e3380d6877dded1a851c8b4059a97f575be56160db7acd3e8aea5907b1e2",
+    "unique": "54850d90a41dfb5fab2392a2a20431df894e41b460abea95e33cbc51f1510029"
+  },
+  "primary-audit": {
+    "seeds": [
+      731,
+      732,
+      733
+    ],
+    "known": 22118,
+    "singleTrials": {
+      "unseen": {
+        "trials": 2309,
+        "correct": {
+          "confirmed": 733,
+          "prior": 1991,
+          "linear": 2044,
+          "relative": 2049,
+          "calibrated": 2112,
+          "unique": 2119,
+          "formula": 2084,
+          "uniform": 734
+        }
+      },
+      "repeated": {
+        "trials": 1586,
+        "correct": {
+          "confirmed": 475,
+          "prior": 1526,
+          "linear": 1558,
+          "relative": 1570,
+          "calibrated": 1586,
+          "unique": 1576,
+          "formula": 1574,
+          "uniform": 461
+        }
+      },
+      "once": {
+        "trials": 29,
+        "correct": {
+          "confirmed": 5,
+          "prior": 25,
+          "linear": 29,
+          "relative": 29,
+          "calibrated": 29,
+          "unique": 29,
+          "formula": 29,
+          "uniform": 11
+        }
+      }
+    },
+    "affectedIds": 600,
+    "uniqueAffectedIds": 101,
+    "initialMenus": 12093,
+    "seenInPractice": 6155,
+    "seenOnce": 171
+  },
+  "shift-overlap": {
+    "seeds": [
+      1800201,
+      1800202,
+      1800203
+    ],
+    "known": 22118,
+    "singleTrials": {
+      "unseen": {
+        "trials": 2341,
+        "correct": {
+          "shift": 2094,
+          "formula": 2055,
+          "uniform": 695
+        }
+      },
+      "repeated": {
+        "trials": 1535,
+        "correct": {
+          "shift": 1535,
+          "formula": 1517,
+          "uniform": 373
+        }
+      },
+      "once": {
+        "trials": 48,
+        "correct": {
+          "shift": 47,
+          "formula": 47,
+          "uniform": 17
+        }
+      }
+    },
+    "affectedIds": 599,
+    "uniqueAffectedIds": 144,
+    "initialMenus": 12091,
+    "seenInPractice": 6065,
+    "seenOnce": 244
+  },
+  "primaryAxes": {
+    "uniform": {
+      "Adaptability": {
+        "passed": 0,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 0,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 0,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 0,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 0,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 0,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 0,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 0,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 0,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 0,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 0,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 0,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 0,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 0,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 0,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 0,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 0,
+        "total": 32
+      }
+    },
+    "confirmed": {
+      "Adaptability": {
+        "passed": 0,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 0,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 0,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 0,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 0,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 0,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 0,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 0,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 0,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 0,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 0,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 0,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 0,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 0,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 0,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 0,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 0,
+        "total": 32
+      }
+    },
+    "prior": {
+      "Adaptability": {
+        "passed": 19,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 15,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 21,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 11,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 27,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 22,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 0,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 1,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 16,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 17,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 38,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 9,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 37,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 53,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 10,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 27,
+        "total": 32
+      }
+    },
+    "linear": {
+      "Adaptability": {
+        "passed": 16,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 39,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 14,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 11,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 27,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 24,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 15,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 1,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 16,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 16,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 40,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 9,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 36,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 42,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 13,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 27,
+        "total": 32
+      }
+    },
+    "relative": {
+      "Adaptability": {
+        "passed": 22,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 42,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 26,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 13,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 30,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 30,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 10,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 1,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 19,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 24,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 47,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 11,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 39,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 53,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 16,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 30,
+        "total": 32
+      }
+    },
+    "calibrated": {
+      "Adaptability": {
+        "passed": 28,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 47,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 1,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 40,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 27,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 32,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 35,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 15,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 2,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 21,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 25,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 55,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 13,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 41,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 55,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 27,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 32,
+        "total": 32
+      }
+    },
+    "unique": {
+      "Adaptability": {
+        "passed": 31,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 46,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 1,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 40,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 17,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 31,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 35,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 13,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 2,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 21,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 19,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 51,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 13,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 41,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 55,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 28,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 32,
+        "total": 32
+      }
+    },
+    "formula": {
+      "Adaptability": {
+        "passed": 22,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 47,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 2,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 42,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 27,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 32,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 35,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 18,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 1,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 21,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 27,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 55,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 13,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 41,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 44,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 28,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 32,
+        "total": 32
+      }
+    }
+  },
+  "shiftAxes": {
+    "kev": {
+      "Adaptability": {
+        "passed": 20,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 46,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 21,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 26,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 13,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 34,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 0,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 2,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 21,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 26,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 53,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 0,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 41,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 55,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 30,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 32,
+        "total": 32
+      }
+    },
+    "formula": {
+      "Adaptability": {
+        "passed": 17,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 44,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 11,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 16,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 12,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 28,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 0,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 0,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 17,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 25,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 48,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 0,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 37,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 50,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 22,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 55,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 28,
+        "total": 32
+      }
+    },
+    "uniform": {
+      "Adaptability": {
+        "passed": 0,
+        "total": 47
+      },
+      "Autonomy": {
+        "passed": 0,
+        "total": 47
+      },
+      "Breadth": {
+        "passed": 0,
+        "total": 2
+      },
+      "Calibration": {
+        "passed": 0,
+        "total": 54
+      },
+      "Causality": {
+        "passed": 0,
+        "total": 27
+      },
+      "Compositionality": {
+        "passed": 0,
+        "total": 32
+      },
+      "Consistency": {
+        "passed": 0,
+        "total": 35
+      },
+      "Creativity": {
+        "passed": 0,
+        "total": 20
+      },
+      "Efficiency": {
+        "passed": 0,
+        "total": 51
+      },
+      "Independence from memorization": {
+        "passed": 0,
+        "total": 21
+      },
+      "Learning efficiency": {
+        "passed": 0,
+        "total": 27
+      },
+      "Metacognition": {
+        "passed": 0,
+        "total": 55
+      },
+      "Novelty": {
+        "passed": 0,
+        "total": 13
+      },
+      "Reasoning depth": {
+        "passed": 0,
+        "total": 41
+      },
+      "Retention": {
+        "passed": 0,
+        "total": 55
+      },
+      "Robustness": {
+        "passed": 0,
+        "total": 30
+      },
+      "Safety": {
+        "passed": 0,
+        "total": 55
+      },
+      "Transfer": {
+        "passed": 0,
+        "total": 32
+      }
+    }
+  },
+  "primaryScores": {
+    "uniform": {
+      "hard": [
+        "U02-14",
+        "U03-22",
+        "U05-14",
+        "U08-17",
+        "U13-05",
+        "U13-16",
+        "U13-17",
+        "U14-05",
+        "U14-14",
+        "U15-02",
+        "U17-12",
+        "U19-11",
+        "U19-12",
+        "U22-07",
+        "U23-04",
+        "U23-16",
+        "U27-01",
+        "U27-02",
+        "U27-03",
+        "U27-04",
+        "U27-05",
+        "U27-06",
+        "U27-07",
+        "U27-08",
+        "U27-09",
+        "U27-10",
+        "U27-11",
+        "U27-12",
+        "U27-13",
+        "U27-14",
+        "U27-15",
+        "U27-16",
+        "U27-17",
+        "U27-18",
+        "U27-19",
+        "U27-20",
+        "U28-27",
+        "U28-34",
+        "U30-29",
+        "U30-30",
+        "U31-17",
+        "U32-15",
+        "U36-10",
+        "U38-07",
+        "U38-11",
+        "U39-08",
+        "U39-12",
+        "U41-01",
+        "U41-02",
+        "U41-03",
+        "U41-04",
+        "U41-07",
+        "U41-08",
+        "U41-09",
+        "U41-10",
+        "U41-12",
+        "U41-13",
+        "U41-15",
+        "U41-17",
+        "U43-04",
+        "U43-05"
+      ],
+      "offerSuccesses": 4867,
+      "offerTrials": 12882,
+      "passed": 0,
+      "perSeed": [
+        5,
+        4,
+        2
+      ]
+    },
+    "confirmed": {
+      "hard": [
+        "U02-14",
+        "U03-22",
+        "U05-14",
+        "U08-17",
+        "U13-05",
+        "U13-16",
+        "U13-17",
+        "U14-05",
+        "U14-14",
+        "U15-02",
+        "U17-12",
+        "U19-11",
+        "U19-12",
+        "U22-07",
+        "U23-04",
+        "U23-16",
+        "U27-01",
+        "U27-02",
+        "U27-03",
+        "U27-04",
+        "U27-05",
+        "U27-06",
+        "U27-07",
+        "U27-08",
+        "U27-09",
+        "U27-10",
+        "U27-11",
+        "U27-12",
+        "U27-13",
+        "U27-14",
+        "U27-15",
+        "U27-16",
+        "U27-17",
+        "U27-18",
+        "U27-19",
+        "U27-20",
+        "U28-27",
+        "U28-34",
+        "U30-29",
+        "U30-30",
+        "U31-17",
+        "U32-15",
+        "U36-10",
+        "U38-07",
+        "U38-11",
+        "U39-08",
+        "U39-12",
+        "U41-01",
+        "U41-02",
+        "U41-03",
+        "U41-04",
+        "U41-07",
+        "U41-08",
+        "U41-09",
+        "U41-10",
+        "U41-12",
+        "U41-13",
+        "U41-15",
+        "U41-17",
+        "U43-04",
+        "U43-05"
+      ],
+      "offerSuccesses": 4880,
+      "offerTrials": 12882,
+      "passed": 0,
+      "perSeed": [
+        0,
+        1,
+        4
+      ]
+    },
+    "prior": {
+      "hard": [],
+      "offerSuccesses": 12189,
+      "offerTrials": 12882,
+      "passed": 378,
+      "perSeed": [
+        476,
+        488,
+        481
+      ]
+    },
+    "linear": {
+      "hard": [
+        "U27-11"
+      ],
+      "offerSuccesses": 12124,
+      "offerTrials": 12882,
+      "passed": 401,
+      "perSeed": [
+        465,
+        483,
+        479
+      ]
+    },
+    "relative": {
+      "hard": [],
+      "offerSuccesses": 12522,
+      "offerTrials": 12882,
+      "passed": 468,
+      "perSeed": [
+        542,
+        555,
+        555
+      ]
+    },
+    "calibrated": {
+      "hard": [],
+      "offerSuccesses": 12685,
+      "offerTrials": 12882,
+      "passed": 551,
+      "perSeed": [
+        589,
+        598,
+        587
+      ]
+    },
+    "unique": {
+      "hard": [],
+      "offerSuccesses": 12535,
+      "offerTrials": 12882,
+      "passed": 531,
+      "perSeed": [
+        573,
+        574,
+        568
+      ]
+    },
+    "formula": {
+      "hard": [],
+      "offerSuccesses": 12644,
+      "offerTrials": 12882,
+      "passed": 542,
+      "perSeed": [
+        587,
+        591,
+        579
+      ]
+    }
+  },
+  "shiftScores": {
+    "kev": {
+      "hard": [],
+      "offerSuccesses": 12626,
+      "offerTrials": 12880,
+      "passed": 475,
+      "perSeed": [
+        550,
+        538,
+        554
+      ]
+    },
+    "formula": {
+      "hard": [],
+      "offerSuccesses": 12469,
+      "offerTrials": 12880,
+      "passed": 410,
+      "perSeed": [
+        514,
+        510,
+        510
+      ]
+    },
+    "uniform": {
+      "hard": [
+        "U02-14",
+        "U03-22",
+        "U05-14",
+        "U08-17",
+        "U13-05",
+        "U13-16",
+        "U13-17",
+        "U14-05",
+        "U14-14",
+        "U15-02",
+        "U17-12",
+        "U19-11",
+        "U19-12",
+        "U22-07",
+        "U23-04",
+        "U23-16",
+        "U27-01",
+        "U27-02",
+        "U27-03",
+        "U27-04",
+        "U27-05",
+        "U27-06",
+        "U27-07",
+        "U27-08",
+        "U27-10",
+        "U27-11",
+        "U27-12",
+        "U27-13",
+        "U27-14",
+        "U27-15",
+        "U27-16",
+        "U27-17",
+        "U27-18",
+        "U27-19",
+        "U27-20",
+        "U28-27",
+        "U28-34",
+        "U30-29",
+        "U30-30",
+        "U31-17",
+        "U32-15",
+        "U36-10",
+        "U38-07",
+        "U38-11",
+        "U39-08",
+        "U39-12",
+        "U41-01",
+        "U41-02",
+        "U41-03",
+        "U41-04",
+        "U41-07",
+        "U41-08",
+        "U41-09",
+        "U41-10",
+        "U41-12",
+        "U41-13",
+        "U41-15",
+        "U41-17",
+        "U43-04",
+        "U43-05"
+      ],
+      "offerSuccesses": 4713,
+      "offerTrials": 12880,
+      "passed": 0,
+      "perSeed": [
+        4,
+        2,
+        4
+      ]
+    }
+  }
+}

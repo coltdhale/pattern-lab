@@ -53,14 +53,14 @@ def purpose(item, action, plan, study, behavior, routing, intention, proposal):
             if any(plan[a]['score']-parts[a][i] > selected['score']-parts[action][i]+1e-6
                    for a in rivals):
                 pivotal.append(term)
-    route = intention['action'] if intention else None
+    route = intention['action'] if intention else selected.get('experiment_route')
     if not central and not route and proposal and not proposal.get('masked') and proposal.get('actions'):
         route = proposal['actions'][0]
     ties = sum(row['score'] == selected['score'] for row in plan.values())
     return dict(category=category, via=via, ties=ties, route=route, parts=parts, pivotal=pivotal,
                 site=anchor(item)[:16], target=question[0][:16] if question else None,
                 experiment=question[1] if question else None,
-                objective=objective['action'] if objective else None)
+                objective=objective['action'] if objective else selected.get('experiment_motor'))
 
 
 def bounded(x, limit):

@@ -2,6 +2,8 @@
 
 A check means the code has been written. Runtime validation and deployment are separate work.
 
+See the [seven-stage implementation, isolated tests and benchmark results](../experiments/body-learning/README.md) for the next revision. The original implementation notes below describe build `4552fdf`.
+
 ## Implementation
 
 - [x] Archive the resident checkpoint, bounded journal, deployed learner and relay sources, and the untested policy draft before changing the decision path.

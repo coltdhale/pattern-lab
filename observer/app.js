@@ -459,6 +459,10 @@ function showPurpose(d){
   set('goalStamp',(village?'Unity · Confirmed event #':'Playground · Event #')+num(number));
   set('goalKind',goalNames[p.category]);
   set('goalTarget',titles[p.category]);
+  const q=village&&d.village.agency?.inquiry;
+  if(q?.target&&d.village.confirmedEvent===number&&d.village.agency.mode==='active'){
+    set('goalTarget','Reproduce effect '+q.target.slice(0,8)+' using '+q.motor+' · '+q.status);
+  }
   const route=p.route?(p.route===action?' · Matched the route':' · Route suggested '+p.route):
     p.category==='assignment'?' · No recorded route':'';
   const central=['evaluation','uncertainty'].includes(p.category);
@@ -495,7 +499,7 @@ function showPurpose(d){
   set('goalExplanation','Chosen action'+(rival?' and its highest-scoring alternative':'')+
     (central?'. Utility is the estimate with the research family withheld. Research is the difference after including it. Exploration is one uncertainty allowance.':
     village?'. These are the original planner scores.':
-    '. Gold marks pivotal terms. Free play gives 1/√n − 0.1 for the nth encounter with an effect, or −0.1 without an effect. Assignments give −0.01 per unfinished step, then +1 or −1.'));
+    '. Gold marks pivotal terms. Free play gives 1/√n − 0.1 for the nth encounter with an effect, averaged across simultaneous effects, or −0.1 without an effect. Assignments give −0.01 per unfinished step, then +1 or −1.'));
   const names=['Observer','Experimental','Creative'];
   set('researchTask','Central assigned the method comparison to '+r.lead+' Kev. Current methods · '+
     names.map((name,i)=>name+' / '+r.methods[i]).join(' · '));
@@ -533,6 +537,13 @@ function showAgency(v){
   set('vAim',a.action+' · #'+num(v.confirmedEvent)+' · '+a.mode);
   set('vSuggestion',(a.mode==='shadow'?'Withheld estimate ':'Four-step estimate ')+fixed(a.estimate)+
     ' + uncertainty '+fixed(a.uncertainty)+' · Baseline '+fixed(a.prior));
+  if(a.inquiry){
+    const q=a.inquiry;
+    const detail=q.route.length?' · Compared '+num(q.alternatives)+' first controls · Proposed '+q.route.join(' → '):'';
+    set('vSuggestion',$('vSuggestion').textContent+' · '+num(q.open)+' open questions · '+
+      num(q.resolved)+' resolved · '+num(q.skills)+' learned sequences'+
+      (q.credit?' · '+num(q.credit)+'-action return proposal':'')+detail);
+  }
   const effect=v.lastEffect?.[0]==='ground'?(v.lastEffect[1]?'Landed':'Airborne'):
     v.lastEffect?.join(' ')||'No discrete effect';
   set('vPair',effect+' · '+signed(v.reward));

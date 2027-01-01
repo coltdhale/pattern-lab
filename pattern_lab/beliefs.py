@@ -88,7 +88,7 @@ class Beliefs:
         found.extend(k for k, _ in counts.most_common(width))
         return list(dict.fromkeys(found))[:width]
 
-    def observe(self, frame, scope, previous, working, item, menu, effort):
+    def observe(self, frame, scope, previous, working, item, menu, effort, *, capability=None):
         self.sharing.clear()
         width = max(2, effort['budget']['recall'])
         # Current sensory features alone form the emission. Missing-channel
@@ -96,6 +96,8 @@ class Beliefs:
         terms = sorted({f.name for f in working.get('observed', working['selected']) if len(f.name) <= 256})
         observation = identity(terms)
         signature = identity([observation, working['memory']['keys'], sorted(menu)])
+        if capability:
+            signature = identity(['capabilities',capability,sorted(menu)])
         known = self.db.execute('SELECT id FROM belief_states WHERE scope=? AND signature=?',
                                 (scope,signature)).fetchone()
         old = (previous or {}).get('belief') if (previous or {}).get('scope') == scope else None

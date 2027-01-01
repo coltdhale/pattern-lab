@@ -344,8 +344,13 @@ def worker_reply(payload):
 
 
 class Worker:
-    def __init__(self, snapshot, variant="reference", *, discover=False, mixture='off'):
+    def __init__(self, snapshot, variant="reference", *, discover=False, mixture='off', offer_seed=None):
         flags = ['--discover'] if discover else []
+        self.offer_status = 'unchanged'
+        if offer_seed is not None:
+            if snapshot is None or not 0<len(offer_seed)<=131072:
+                raise ValueError('Invalid seed for restored offer model')
+            flags.append('--offer-seed')
         if mixture not in ('off', 'active', 'shadow'):
             raise ValueError('Unknown mixture mode')
         if mixture != 'off':
@@ -364,7 +369,13 @@ class Worker:
                     transfer_image(snapshot, self.child.stdin)
                 else:
                     send(self.child.stdin, b'' if snapshot is None else snapshot)
+                if offer_seed is not None:
+                    send(self.child.stdin,offer_seed)
                 self.initial = worker_reply(receive(self.child.stdout, 4096))
+                if offer_seed is not None:
+                    self.offer_status = self.initial.pop('offer_status')
+                    if self.offer_status not in ('installed','preserved'):
+                        raise ValueError('Invalid offer seed receipt')
         except BaseException:
             self.close()
             raise
@@ -1101,8 +1112,10 @@ def supervise():
                 raise ValueError('Unknown KEV_MIXTURE setting')
             if mode != 'off':
                 state['mixture_mode'] = mode
+            seed_path = os.environ.get('KEV_OFFER_SEED')
             worker = Worker(image, state.get('variant','reference'),
-                            discover='discovery' in state, mixture=mode)
+                            discover='discovery' in state, mixture=mode,
+                            offer_seed=Path(seed_path).read_bytes() if seed_path else None)
         if mode == 'off':
             state.pop('mixture_mode', None)
             state.pop('specialists', None)
@@ -1113,7 +1126,9 @@ def supervise():
         signal.signal(signal.SIGTERM, session.stop)
         signal.signal(signal.SIGINT, session.stop)
         journal(dict(at=time.time(), topic='Start', cycle=state['cycle'], speed=speed, senses=senses,
-                     research=research, mixture=mode, clock=clock, revision=os.environ.get('KEV_BUILD','unknown')))
+                     research=research, mixture=mode, clock=clock,
+                     offer_seed=worker.offer_status if seed_path else 'unchanged',
+                     revision=os.environ.get('KEV_BUILD','unknown')))
         session.run()
         worker.close()
         journal(dict(at=time.time(), topic='Stop', cycle=state['cycle']))

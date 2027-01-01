@@ -8,6 +8,7 @@ from .live_intentions import Intentions, anchor
 from .live_features import identity
 from .live_world import LiveWorld
 from .purpose import purpose
+from .offers import OfferLearner, decode
 from .prerequisites import apply_forecast
 from .sequence_rules import Prediction
 from .investigation import Imagination, snapshot, learn_answer
@@ -22,6 +23,7 @@ class LiveDecisions:
         self.intentions = Intentions(db, self.world.discount)
         self.exploration = {}
         self.rng = random.Random(0)
+        self.offers = OfferLearner(db)
         db.executescript("""
             CREATE TABLE IF NOT EXISTS live_decisions (
                 id INTEGER PRIMARY KEY, stream TEXT, scope TEXT, state TEXT,
@@ -108,6 +110,11 @@ class LiveDecisions:
 
     def choose(self, item, working, candidates, threshold, margin, last_sent, cooldown, now):
         options = item.get('actions') or []
+        explorer = self.exploration.get(item['stream'])
+        body = getattr(explorer,'body',None)
+        centralized = bool(body and body.active)
+        capability = body.state if centralized else None
+        offers = decode(item) if self.offers.mode != 'off' else None
         domain = 'actions' if options else working['domain']
         scope = json.dumps([item.get('goal'), domain])
         scene = [item.get(k) for k in ('image', 'text', 'symbols', 'sensors')] + [sorted(options)]
@@ -121,6 +128,10 @@ class LiveDecisions:
         history = []
         menu = identity(sorted(options))
         state = identity([visible, memory['keys']]) if memory['keys'] else visible
+        if capability:
+            # Keep the exact visible key for episodic recall. Reuse transition
+            # statistics under the currently predicted set of effects.
+            state = identity(['capabilities', capability, menu])
         behavior = None
         nodes = working['nodes']
         previous = working.pop('previous_decision', None)
@@ -153,7 +164,7 @@ class LiveDecisions:
                 frame['terms'].extend('prior/'+f['key'] for f in signal_history[-1]['forecasts']
                                       if f['p'] > f['base'] and 'expert/'+str(f['id']) in cues)
             allocation = experts.effort.allocate(scope, resources)
-            situation = experts.beliefs.observe(frame, scope, previous, working, item, options, allocation)
+            situation = experts.beliefs.observe(frame, scope, previous, working, item, options, allocation, capability=capability)
             frame['allocation'] = allocation
             frame['terms'].extend(allocation['signals'])
             if situation['surprised']:
@@ -190,9 +201,6 @@ class LiveDecisions:
             self.sequence_votes(scope, working, estimates, local_credit, completions)
             samples, outcomes, behavior = self.episodes.recent(
                 scope, state, options, visible, depth, menu, matches, history, budget)
-            explorer = self.exploration.get(item['stream'])
-            body = getattr(explorer,'body',None)
-            centralized = bool(body and body.active)
             proposal = getattr(explorer, 'completion_proposal', None)
             if proposal:
                 apply_forecast(proposal, completions)
@@ -278,7 +286,7 @@ class LiveDecisions:
                                            active=bool(experts and experts.mode == 'active'),
                                            repeats_by_effect=repetitions, study_objectives=objectives,
                                            prospective=study.future if study else None, research=research,
-                                           forecast_only=centralized,
+                                           forecast_only=centralized or bool(offers),
                                            exposure=exposure, tip=tip if exposure is not None else None,
                                            recall_objectives=bool(working.get('prospects') and not item.get('goal')))
             if experts:
@@ -289,9 +297,11 @@ class LiveDecisions:
                     prospective=study.future if study else None)
                 if centralized:
                     action = choice
-            if experts and centralized:
-                # The specialist forecasts were already considered. Do not
-                # run an independent routing experiment on the same choice.
+            if offers:
+                action = self.offers.choose(offers,plan,self.rng)
+            if experts and (centralized or offers):
+                # Keep routing in shadow when Central or an explicit offer
+                # comparison already owns this choice.
                 routing = dict(central=action,proposed=action,source='',expert=None,
                                probability=0.,advantage=0.,evidence=0.,changed=False,status='shadow')
             elif experts:
@@ -313,6 +323,8 @@ class LiveDecisions:
                     body.central.issue(action)
                 self.intentions.effects.issue(item, location, action, effects[action])
             selected = estimates[action]
+            if offers:
+                selected['offer'] = plan[action]['offer']
             if experts:
                 selected['mixture'] = forecasts[action]
                 selected['investigation'] = snapshot(situation, action, inquiry[action], plan[action], allocation,
@@ -346,7 +358,7 @@ class LiveDecisions:
             selected.update(completion=completions[action], dream=chosen['dream'],
                             planning_work=chosen['planning_work'], rollout=chosen['rollout'],
                             visible=visible, depth=depth, menu=menu)
-            strategy = 'planner'
+            strategy = 'offers' if offers else 'planner'
             reason = 'acted'
             winner = None
             skill = plan[action]['skill']
@@ -573,6 +585,8 @@ class LiveDecisions:
             if terminal:
                 self.intentions.finish(stream, scope, ident, reward if success is None else (1 if success else -1))
             trace = json.loads(evidence)
+            if 'offer' in trace and not intrinsic:
+                self.offers.observe(trace['offer'], reward)
             if self.pathways.experts:
                 experts = self.pathways.experts
                 mixture = trace.get('mixture')

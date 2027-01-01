@@ -11,6 +11,7 @@ from .associations import Associations
 from .isolation import confine, encoded, receive, send, MAX_MEMORY
 from .live import LiveEngine
 from .research import Research
+from .consequences import encounter
 from .embodiment import BodyMemory, embodied, context as body_context
 from .replicas import rehearse
 from .delayed_recall import DelayedRecall
@@ -335,7 +336,10 @@ class Student:
             cues = additions[:min(48, room)]
             cues.extend(route_features[:room-len(cues)])
             self.explorer.inferred = set(cues).difference(inputs['symbols'])
-            inputs = dict(inputs, symbols=list(inputs['symbols']) + cues)
+            # A typed offer menu has exactly one record per attribute and
+            # option. Recalled symbols must never masquerade as new readings.
+            if inputs.get('stream') != 'offers' or self.engine.decisions.offers.mode == 'off':
+                inputs = dict(inputs, symbols=list(inputs['symbols']) + cues)
         self.engine.sensory.can_expand = self.database_bytes < MAX_MEMORY * .75
         experts = self.engine.pathways.experts
         if experts:
@@ -477,12 +481,8 @@ class Student:
             frame['decision']['effects'] = self.engine.decisions.intentions.effect(self.last[1], effect)
         decision = self.last[1]
         agency = None
-        encounters = 0
-        if effect is not None:
-            with self.db:
-                encounters = self.db.execute("""INSERT INTO play_effects VALUES (?,1)
-                    ON CONFLICT(effect) DO UPDATE SET encounters=encounters+1 RETURNING encounters""",
-                    (json.dumps(effect),)).fetchone()[0]
+        with self.db:
+            encounters, intrinsic_reward = encounter(self.db, effect)
         if task:
             self.open_task = self.open_task or self.last[1]
             reward = -.01 if success is None else (1. if success else -1.)
@@ -490,9 +490,9 @@ class Student:
             if success is not None:
                 self.open_task = None
         else:
-            reward = round((1 / math.sqrt(encounters) if encounters else 0) - .1, 5)
+            reward = intrinsic_reward
             if self.explorer.body is not None:
-                agency = self.explorer.body.confirm(after, reward)
+                agency = self.explorer.body.confirm(after, reward, effect)
             await self.engine.feedback(*self.last, reward, intrinsic=True)
         self.last = None
         if self.explorer.research:
@@ -535,9 +535,11 @@ class Student:
             # the independent action journal outside this database.
             end = self.open_task-1 if self.open_task else self.db.execute(
                 'SELECT coalesce(max(id),0) FROM live_decisions').fetchone()[0]
+            # Preserve the exact offered comparison until an outstanding
+            # external rating has been applied, including across checkpoints.
             self.db.execute('''UPDATE live_decisions SET evidence=json_object(
                 'world',json_extract(evidence,'$.world'),'resources',json_extract(evidence,'$.resources'))
-                WHERE id>? AND id<=?''', (self.start, end))
+                WHERE id>? AND id<=? AND NOT (stream='offers' AND reward IS NULL)''', (self.start, end))
             self.start = end
             self.db.execute('DELETE FROM live_events WHERE id < (SELECT max(id)-256 FROM live_events)')
             retire_receipts(self.db, open_task=self.open_task)
@@ -597,13 +599,19 @@ async def run():
     configure_database(db)
     if sys.argv[1:] == ['index']:
         return index_memory(db, source, sink)
+    seed = json.loads(receive(source,131072)) if '--offer-seed' in sys.argv[2:] else None
     mixture = next((v.split('=',1)[1] for v in sys.argv[2:] if v.startswith('--mixture=')), 'off')
     student = Student(db, sys.argv[1] if len(sys.argv)>1 else 'reference',
                       discover='--discover' in sys.argv[2:], mixture=mixture)
     engine = student.engine
     experts = engine.pathways.experts
     await engine.start()
-    send(sink, encoded(stats(engine)))
+    initial = stats(engine)
+    if seed is not None:
+        # Never reset what this lifetime has learned on a subsequent restart.
+        with db:
+            initial['offer_status'] = engine.decisions.offers.seed_once(seed)
+    send(sink, encoded(initial))
     while True:
         msg = json.loads(receive(source, PACKET_BYTES + 1024 if experts else 8192))
         match msg['op']:

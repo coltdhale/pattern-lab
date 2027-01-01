@@ -97,6 +97,7 @@ class Central:
             # Keep generic estimates, invalidate locations in a broken frame.
             for row in d['history']:
                 row['site'] = None
+        self.investigations = None
         self.context = context
         self.controls, self.span = comparable(d['history'],context,d['previous'])
         self.prior = mean([r['target'] for r in self.controls or d['history']])
@@ -151,7 +152,9 @@ class Central:
             trust = weights(offers,d['quality'])
             estimate = blend(self.prior,offers,trust)
             support = sum(r['action']==a for r in records)
-            uncertainty = math.sqrt(scale*math.log(2+len(records))/(1+support))
+            fraction = (self.investigations.allowance(a,offers) if self.investigations
+                        else 1/math.sqrt(1+support))
+            uncertainty = math.sqrt(scale*math.log(2+len(records)))*fraction
             self.ranking[a] = dict(prior=self.prior, estimate=estimate, offers=offers,
                                    trust=trust, uncertainty=uncertainty, score=estimate+uncertainty)
         return self.ranking
@@ -213,6 +216,12 @@ class Central:
         for action, row in plan.items():
             self.offer(action,'world',row['value']/MASS)
             immediate(action,'immediate',row['immediate'])
+            if self.investigations:
+                value = self.investigations.temporal.proposal(action)
+                if value is not None:
+                    self.offer(action,'horizon',value)
+            if self.investigations and action in self.investigations.memory:
+                immediate(action,'cases',2*self.investigations.memory[action]['estimate']-1)
             if row.get('advice') and specialists:
                 advice = row['advice']
                 immediate(action,'context',advice['forecasts'].get(str(advice['selected']),advice['base']))
@@ -240,6 +249,10 @@ class Central:
             base = blend(self.prior,rest,weights(rest,self.d['quality']))
             row.update(score=r['score'],utility=base,exploration=r['uncertainty'],
                        research=r['estimate']-base,central=True)
+            if self.investigations and self.investigations.goal:
+                plan_path = self.investigations.paths.get(action,self.investigations.best)
+                row['experiment_route'] = plan_path[0]
+                row['experiment_motor'] = self.investigations.goal['motor']
             if research:
                 research.original[action] = base+r['uncertainty']
         high = max(r['score'] for r in scores.values())

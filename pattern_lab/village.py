@@ -10,6 +10,7 @@ import socket
 import time
 
 from .isolation import encoded
+from .consequences import quantize
 
 # Fixed for the lifetime of the body. The learner receives anonymous channels only.
 MOTORS = ((0,0,False,False), (1,0,False,False), (-1,0,False,False),
@@ -129,22 +130,24 @@ def senses(frame, pose=(0.,0.,0.,0.)):
     return dict(stream='playground', sensors=sensors, image=image, symbols=symbols, actions=list(MENU))
 
 
-def physical_effect(prev, frame):
-    # Internal levels are readings, never reward labels. Keep the original
-    # event vocabulary for familiar transitions. An event can be delayed
-    # relative to the motor that started it (e.g. landing during a pause).
-    if round(organs(prev)[0]*8) != round(organs(frame)[0]*8):
-        return ['load', round(organs(frame)[0]*8)]
+def physical_effect(prev, frame, jitter=None):
+    """Keep coincident consequences, including landings during motion."""
+    effects = []
+    if quantize(organs(prev)[0]*8) != quantize(organs(frame)[0]*8):
+        effects.append(['load', quantize(organs(frame)[0]*8)])
     if frame['contact']:
-        return ['contact']
-    motion = [round(x*10) for x in frame['flow']]
+        effects.append(['contact'])
+    motion = [quantize(x*10, jitter[i] if jitter is not None else None)
+              for i,x in enumerate(frame['flow'])]
     if any(motion):
-        return ['motion', *motion]
+        effects.append(['motion', *motion])
     if prev['grounded'] != frame['grounded']:
-        return ['ground', frame['grounded']]
-    if frame['protocol']==3 and round(organs(prev)[5]*8) != round(organs(frame)[5]*8):
-        return ['touch',round(organs(frame)[5]*8)]
-    return None
+        effects.append(['ground', frame['grounded']])
+    if frame['protocol']==3 and quantize(organs(prev)[5]*8) != quantize(organs(frame)[5]*8):
+        effects.append(['touch', quantize(organs(frame)[5]*8)])
+    if len(effects)>1:
+        return ['simultaneous', *effects]
+    return effects[0] if effects else None
 
 
 def frozen(frame):
@@ -171,13 +174,13 @@ def check_agency(report, action):
     from .purpose import KEYS
     names = KEYS | {'place','similar','history','recent/4','recent/16','recent/64',
                     'effects','world','immediate','context','specialists','recall',
-                    'imagination','answer','continuation'}
+                    'imagination','answer','continuation','cases','horizon'}
     counts = ('matches','alternatives','span','graded','censored','samples','tracks','returns',
               'shifts','generated','comparisons','evaluated')
     fields = ('loss','baseline','physicalLoss','physicalBaseline','gain','uncertainty')
     estimates = ('estimate','prior','passive','before','forecast','actual')
     if (not isinstance(report,dict) or set(report) != {
-            *counts,*fields,*estimates,'mode','action','formula','sources','otherReward'}
+            *counts,*fields,*estimates,'mode','action','formula','sources','otherReward','inquiry'}
             or report['action'] != action or report['mode'] not in ('active','shadow')
             or not isinstance(report['formula'],str)
             or not re.fullmatch(r'[a-z0-9. +*/()-]{0,110}',report['formula'])
@@ -194,6 +197,20 @@ def check_agency(report, action):
             or len(set(r[0] for r in report['sources']))!=len(report['sources'])
             or sum(r[2] for r in report['sources'])>1.000001):
         raise ValueError('Invalid central evidence')
+    q = report['inquiry']
+    counters = ('horizon','credit','alternatives','open','resolved','expired','skills')
+    if (not isinstance(q,dict) or set(q)!={*counters,'state','status','target','motor','route','recall'}
+            or q['status'] not in ('idle','pursuing','resolved','reconsidering','suspended','expired','abandoned')
+            or any(type(q[k]) is not int or not 0<=q[k]<2**53 for k in counters)
+            or q['credit'] not in (0,4,8,16,32) or q['horizon']>32 or q['alternatives']>len(MENU) or q['open']>16 or q['skills']>64
+            or any(q[k] is not None and (not isinstance(q[k],str) or not re.fullmatch('[0-9a-f]{16}',q[k]))
+                   for k in ('state','target'))
+            or q['motor'] not in (None,*MENU)
+            or not isinstance(q['route'],list) or len(q['route'])>32
+            or any(a not in MENU for a in q['route'])
+            or (q['recall'] is not None and (not isinstance(q['recall'],str)
+                or not re.fullmatch(r'[a-z0-9(),]{1,22}', q['recall'])))):
+        raise ValueError('Invalid investigation evidence')
 
 
 def score_charge(private, log, forecasts, before, actual):
@@ -304,6 +321,7 @@ class Village:
         self.private['continuous'] = False
         self.private.pop('frozen',None)
         self.private.pop('charge_predictions',None)
+        self.private.pop('jitter',None)
         self.pose[:] = [0.,0.,0.,0.]
         self.reset = True
         self.tracks = Tracks()
@@ -349,7 +367,8 @@ class Village:
         c['depleted'] = c.get('depleted',0)+int(frame['energy']<.05)
         c['monitored'] = c.get('monitored',0)+1
         c['recoveries'] = c.get('recoveries',0)+int(frame['energy']>prev['energy']+.0005)
-        effect = physical_effect(prev, frame)
+        jitter = self.private.setdefault('jitter',{}).setdefault(action,[[],[],[]])
+        effect = physical_effect(prev, frame, jitter)
         feedback = self.session.worker.call('experience', effect=effect, task=False,
                                             success=None, consequence=None,
                                             after=senses(frame,self.pose)['sensors'])

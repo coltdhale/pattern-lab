@@ -4,6 +4,7 @@ import math
 
 from . import body_equations as eq
 from . import central
+from .body_planning import Investigations
 
 
 def embodied(item):
@@ -67,6 +68,7 @@ class BodyMemory:
         row = db.execute('SELECT body FROM body_memory WHERE id=1').fetchone()
         self.d = json.loads(row[0]) if row else dict(models={}, tracks=[], returns=0,
                                                     physicalLoss=0., physicalBaseline=0., evaluated=0)
+        self.investigations = Investigations(self.d.setdefault('investigations',{}))
         self.central = central.Central(self.d.setdefault('central',central.initial()))
 
     def save(self, db):
@@ -82,7 +84,9 @@ class BodyMemory:
         self.x = eq.features(self.s)
         self.site = site(self.s)
         self.scene = self.s[10:34]
-        self.central.begin(context(self.s),reset)
+        self.state = self.investigations.begin(self.s,item['actions'],reset)
+        self.central.begin('capability/'+self.state if self.state else context(self.s),reset)
+        self.central.investigations = self.investigations
         self.tracks, self.returns = objects([] if reset else self.d['tracks'],item['symbols'],self.s)
         self.predictions = {}
         for a in item['actions']:
@@ -91,7 +95,7 @@ class BodyMemory:
             self.predictions[a] = response
             self.central.recall(a,self.site,lambda r:similarity(self.scene,r['scene']),response)
 
-    def confirm(self, after, reward):
+    def confirm(self, after, reward, effect=None):
         if not self.central.issued or not isinstance(after,list) or len(after)!=45 or any(
                 type(v) not in (int,float) or not 0<=v<=1 for v in after):
             raise ValueError('Missing body receipt')
@@ -103,6 +107,7 @@ class BodyMemory:
         prediction = self.predictions[a]
         y = eq.response(self.s,after)
         summary = self.central.confirm(reward,dict(site=self.site,scene=self.scene,response=y))
+        summary['inquiry'] = self.investigations.confirm(a,after,effect,reward)
         d['tracks'] = self.tracks
         d['returns'] += self.returns
         if prediction is not None:

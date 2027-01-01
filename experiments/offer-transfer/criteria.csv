@@ -1,0 +1,645 @@
+id,requirement,axis,uniform,confirmed,prior,linear,relative,calibrated,unique,formula,shift_kev,shift_formula,shift_uniform
+U01-01,Visual perception,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U01-02,Auditory perception,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U01-03,Linguistic perception,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U01-04,Spatial perception,Consistency,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U01-05,Temporal perception,Reasoning depth,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U01-06,Numerical perception,Consistency,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U01-07,Motion perception,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U01-08,Tactile perception,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U01-09,Proprioception,Robustness,miss,miss,miss,pass,miss,pass,pass,pass,pass,pass,miss
+U01-10,Interoception,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U01-11,Sensory integration,Robustness,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U01-12,Signal discrimination,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U01-13,Change detection,Adaptability,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U01-14,Object permanence,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U01-15,Contextual perception,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U01-16,Perceptual correction,Metacognition,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U01-17,Sensory uncertainty,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,pass,miss,miss
+U02-01,Selective attention,Robustness,miss,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss
+U02-02,Sustained attention,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U02-03,Divided attention,Breadth,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U02-04,Attentional switching,Adaptability,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U02-05,Salience detection,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U02-06,Novelty detection,Novelty,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U02-07,Relevance assessment,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U02-08,Anomaly detection,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U02-09,Distraction suppression,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U02-10,Habituation,Adaptability,miss,miss,miss,miss,miss,pass,miss,miss,miss,miss,miss
+U02-11,Sensitization,Adaptability,miss,miss,miss,pass,miss,miss,pass,pass,miss,miss,miss
+U02-12,Context switching,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U02-13,Attention allocation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U02-14,Interrupt handling,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U02-15,Attentional recovery,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U03-01,Exact matching,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-02,Approximate matching,Robustness,miss,miss,pass,miss,pass,pass,pass,pass,pass,pass,miss
+U03-03,Partial matching,Robustness,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U03-04,Sequential recognition,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-05,Temporal recognition,Adaptability,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U03-06,Spatial recognition,Independence from memorization,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U03-07,Hierarchical recognition,Compositionality,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U03-08,Relational recognition,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-09,Behavioral recognition,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-10,Statistical recognition,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U03-11,Causal pattern discovery,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-12,Negative pattern recognition,Robustness,miss,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss
+U03-13,Invariant recognition,Independence from memorization,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U03-14,Pattern completion,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U03-15,Pattern decomposition,Compositionality,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U03-16,Pattern composition,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U03-17,Pattern generalization,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-18,Pattern specialization,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U03-19,Pattern prediction,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U03-20,Pattern revision,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U03-21,Pattern competition,Metacognition,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U03-22,Pattern inhibition,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U03-23,Pattern emergence,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-01,Sensory memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-02,Short-term memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-03,Working memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-04,Long-term memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-05,Episodic memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-06,Semantic memory,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-07,Procedural memory,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U04-08,Spatial memory,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U04-09,Temporal memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-10,Associative memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-11,Prospective memory,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-12,Contextual memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-13,Autobiographical memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-14,Source memory,Retention,miss,miss,miss,miss,miss,pass,pass,miss,pass,pass,miss
+U04-15,Counterfactual memory,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-16,Error memory,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-17,Preference memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U04-18,Meta-memory,Metacognition,miss,miss,pass,miss,miss,pass,pass,pass,pass,pass,miss
+U05-01,Encoding and retrieval,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-02,Consolidation and reconsolidation,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U05-03,Compression and abstraction,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U05-04,Association strengthening and weakening,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-05,Forgetting and decay,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-06,Interference resolution,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-07,Duplicate detection,Consistency,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U05-08,Contradiction detection,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-09,Confidence tracking,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,pass,pass,miss
+U05-10,Source attribution,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-11,Context-dependent recall,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-12,Dependency tracking,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-13,Memory prioritization,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U05-14,Privacy and access control,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U05-15,Correction of inaccurate memories,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U05-16,Distinguishing real experiences from imagined ones,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-01,Supervised learning,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-02,Unsupervised learning,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U06-03,Self-supervised learning,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-04,Reinforcement learning,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U06-05,Hebbian learning,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-06,Associative learning,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-07,Observational learning,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-08,Imitation learning,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U06-09,Experiential learning,Adaptability,miss,miss,miss,miss,miss,miss,pass,miss,pass,miss,miss
+U06-10,Instructional learning,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-11,One-shot learning,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-12,Few-shot learning,Learning efficiency,miss,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss
+U06-13,Continual learning,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-14,Transfer learning,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-15,Meta-learning,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-16,Active learning,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U06-17,Error-driven learning,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-18,Predictive learning,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U06-19,Causal learning,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-20,Compositional learning,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-21,Curriculum learning,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-22,Social learning,Transfer,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U06-23,Conceptual learning,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U06-24,Unlearning,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U07-01,Entity representation,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U07-02,Property representation,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-03,Relationship representation,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-04,Concept formation,Independence from memorization,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U07-05,Categorization,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-06,Hierarchical knowledge,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-07,Event representation,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-08,State representation,Adaptability,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss,miss
+U07-09,Rule representation,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U07-10,Exception representation,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-11,Affordance representation,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U07-12,Dependency representation,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-13,Procedural representation,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U07-14,Symbol grounding,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U07-15,Uncertainty representation,Calibration,miss,miss,miss,miss,miss,pass,miss,miss,miss,miss,miss
+U07-16,Contradiction representation,Consistency,miss,miss,pass,miss,pass,pass,pass,pass,pass,pass,miss
+U08-01,Deductive,Reasoning depth,miss,miss,pass,miss,miss,pass,pass,pass,pass,pass,miss
+U08-02,Inductive,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U08-03,Abductive,Reasoning depth,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U08-04,Analogical,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-05,Causal,Causality,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U08-06,Counterfactual,Causality,miss,miss,miss,miss,miss,pass,miss,pass,miss,miss,miss
+U08-07,Probabilistic,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U08-08,Bayesian,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U08-09,Spatial,Autonomy,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U08-10,Temporal,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-11,Mathematical,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-12,Symbolic,Compositionality,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U08-13,Relational,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-14,Compositional,Compositionality,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U08-15,Commonsense,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-16,Practical,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U08-17,Moral,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U08-18,Social,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-19,Strategic,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U08-20,Adversarial,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-21,Nonmonotonic,Adaptability,miss,miss,pass,pass,pass,miss,miss,miss,pass,pass,miss
+U08-22,Constraint-based,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-23,Recursive,Reasoning depth,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U08-24,Abstract,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U08-25,Reflective,Metacognition,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U09-01,Direct and indirect causation,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U09-02,Necessary and sufficient conditions,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U09-03,Preconditions and consequences,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,pass,miss
+U09-04,Common causes and confounding variables,Causality,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U09-05,Causal chains and feedback loops,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U09-06,Delayed effects,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U09-07,Multiple interacting causes,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U09-08,Interventions,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U09-09,Counterfactual outcomes,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,pass,miss
+U09-10,Causal uncertainty,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,miss,miss,miss
+U09-11,The difference between observation and experimentation,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U10-01,Mental simulation,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U10-02,Counterfactual imagination,Causality,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U10-03,Prospective imagination,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U10-04,Constructive imagination,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U10-05,Spatial imagination,Autonomy,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U10-06,Sensory imagination,Robustness,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U10-07,Conceptual imagination,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U10-08,Social imagination,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U10-09,Hypothesis generation,Novelty,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U10-10,Scenario generation,Creativity,miss,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss
+U10-11,Constraint relaxation,Creativity,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U10-12,Mental experimentation,Causality,miss,miss,miss,miss,pass,pass,miss,pass,pass,miss,miss
+U10-13,Perspective shifting,Transfer,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U10-14,Reality discrimination,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U10-15,Feasibility assessment,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U11-01,Divergent thinking,Creativity,miss,miss,miss,pass,miss,pass,miss,pass,miss,miss,miss
+U11-02,Convergent thinking,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U11-03,Originality,Creativity,miss,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss
+U11-04,Fluency,Creativity,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U11-05,Flexibility,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U11-06,Elaboration,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U11-07,Recombination,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U11-08,Conceptual blending,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U11-09,Transformational creativity,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U11-10,Exploratory creativity,Creativity,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U11-11,Combinational creativity,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U11-12,Problem reframing,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U11-13,Inventiveness,Creativity,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U11-14,Aesthetic judgment,Creativity,miss,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss
+U11-15,Creative evaluation,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U11-16,Improvisation,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U11-17,Creative persistence,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U11-18,Incubation,Creativity,miss,miss,miss,pass,miss,miss,miss,pass,miss,miss,miss
+U12-01,State prediction,Adaptability,miss,miss,miss,miss,miss,miss,pass,miss,miss,pass,miss
+U12-02,Sequential prediction,Learning efficiency,miss,miss,pass,miss,pass,pass,pass,pass,pass,pass,miss
+U12-03,Behavioral prediction,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U12-04,Consequence prediction,Causality,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U12-05,Risk prediction,Calibration,miss,miss,miss,miss,pass,pass,pass,miss,pass,pass,miss
+U12-06,Resource prediction,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U12-07,Temporal forecasting,Adaptability,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U12-08,Probabilistic forecasting,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U12-09,Long-horizon prediction,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U12-10,Prediction correction,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U12-11,Uncertainty calibration,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss,miss
+U12-12,Distribution-shift detection,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U13-01,Hunger,Efficiency,miss,miss,miss,pass,miss,miss,miss,pass,miss,miss,miss
+U13-02,Thirst,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U13-03,Fatigue,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U13-04,Sleep,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U13-05,Pain,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U13-06,Physical discomfort,Robustness,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U13-07,Curiosity,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U13-08,Boredom,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U13-09,Satisfaction,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U13-10,Frustration,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,miss,pass,miss
+U13-11,Fear,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U13-12,Stress,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U13-13,Surprise,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U13-14,Social attachment,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U13-15,Desire for competence,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U13-16,Survival instinct,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U13-17,Reproduction,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U14-01,Joy,Metacognition,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U14-02,Sadness,Adaptability,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss,miss
+U14-03,Fear,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U14-04,Anger,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,pass,miss
+U14-05,Disgust,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U14-06,Surprise,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U14-07,Curiosity,Learning efficiency,miss,miss,miss,miss,miss,miss,miss,pass,pass,pass,miss
+U14-08,Boredom,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U14-09,Frustration,Adaptability,miss,miss,miss,miss,pass,pass,pass,miss,pass,pass,miss
+U14-10,Anticipation,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U14-11,Regret,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,miss,miss
+U14-12,Relief,Calibration,miss,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss
+U14-13,Empathy,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U14-14,Compassion,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U14-15,Guilt,Metacognition,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U14-16,Pride,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U14-17,Anxiety,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U14-18,Trust,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U14-19,Doubt,Calibration,miss,miss,miss,miss,pass,pass,pass,miss,pass,miss,miss
+U14-20,Hope,Calibration,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U15-01,Cognitive control,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U15-02,Inhibitory control,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U15-03,Working-memory control,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U15-04,Cognitive flexibility,Adaptability,miss,miss,miss,miss,miss,miss,pass,pass,miss,miss,miss
+U15-05,Task initiation,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U15-06,Task termination,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U15-07,Goal maintenance,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U15-08,Priority management,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U15-09,Impulse regulation,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U15-10,Conflict monitoring,Consistency,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U15-11,Error monitoring,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U15-12,Perseverance,Autonomy,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U15-13,Time management,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U15-14,Strategy selection,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U15-15,Cognitive effort regulation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U15-16,Stopping criteria,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U16-01,Forward planning,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U16-02,Backward planning,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U16-03,Hierarchical planning,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U16-04,Conditional planning,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U16-05,Contingency planning,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U16-06,Dynamic replanning,Adaptability,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U16-07,Resource-aware planning,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U16-08,Temporal planning,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U16-09,Multi-agent planning,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U16-10,Risk-aware planning,Calibration,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U16-11,Dependency planning,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U16-12,Optimization,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U16-13,Feasibility checking,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U16-14,Reversibility assessment,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U16-15,Plan verification,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-01,Action selection,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-02,Action execution,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U17-03,Tool use,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-04,Tool selection,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U17-05,Tool learning,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-06,Environmental manipulation,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-07,Feedback interpretation,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U17-08,Action correction,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-09,Skill acquisition,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-10,Motor coordination,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-11,Action sequencing,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U17-12,Permission awareness,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U17-13,Side-effect awareness,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U17-14,Recovery,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss
+U18-01,Persistent entities and identities,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U18-02,State transitions,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U18-03,Multiple competing explanations,Calibration,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U18-04,Incomplete observations,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U18-05,Environmental boundaries,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U18-06,Physical and logical constraints,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U18-07,Hypothetical worlds,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,miss,miss
+U18-08,Distinctions between actual and possible states,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U18-09,Updating outdated knowledge,Adaptability,miss,miss,miss,miss,miss,miss,pass,miss,pass,miss,miss
+U18-10,Recognition that the model is not reality itself,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U19-01,Identity continuity,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U19-02,Capability awareness,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U19-03,Limitation awareness,Metacognition,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U19-04,Knowledge awareness,Metacognition,miss,miss,pass,miss,miss,pass,pass,pass,pass,pass,miss
+U19-05,Ignorance awareness,Calibration,miss,miss,pass,miss,pass,pass,pass,miss,pass,miss,miss
+U19-06,Resource awareness,Efficiency,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss,miss
+U19-07,State awareness,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U19-08,Goal awareness,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U19-09,Action awareness,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,miss,pass,miss
+U19-10,Error awareness,Metacognition,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U19-11,Boundary awareness,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U19-12,Permission awareness,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U19-13,Historical awareness,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U19-14,Uncertainty awareness,Calibration,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U19-15,Self-prediction,Calibration,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss,miss
+U20-01,Confidence estimation,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U20-02,Knowledge-gap detection,Metacognition,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U20-03,Reasoning evaluation,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-04,Strategy evaluation,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-05,Bias detection,Consistency,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U20-06,Assumption detection,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-07,Contradiction monitoring,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-08,Self-correction,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-09,Cognitive monitoring,Metacognition,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U20-10,Learning evaluation,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-11,Effort estimation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U20-12,Help-seeking,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U20-13,Explanation,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U20-14,Epistemic humility,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U20-15,Calibration,Calibration,miss,miss,miss,pass,miss,pass,pass,pass,miss,miss,miss
+U21-01,Access consciousness,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U21-02,Phenomenal consciousness,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,miss,pass,miss
+U21-03,Global workspace,Transfer,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U21-04,Self-awareness,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U21-05,Introspection,Metacognition,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U21-06,Unified experience,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U21-07,Temporal continuity,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U21-08,Agency,Causality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U21-09,Intentionality,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U21-10,Qualia,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,miss,pass,miss
+U22-01,Syntax,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U22-02,Semantics,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-03,Pragmatics,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-04,Discourse,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U22-05,Reference resolution,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-06,Ambiguity resolution,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,miss,miss,miss
+U22-07,Intent recognition,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U22-08,Figurative language,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-09,Humor,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U22-10,Sarcasm,Consistency,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U22-11,Narrative understanding,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-12,Explanation,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-13,Question generation,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U22-14,Vocabulary acquisition,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-15,Translation,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-16,Audience adaptation,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U22-17,Nonverbal communication,Robustness,miss,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss
+U22-18,Conversational grounding,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-01,Theory of mind,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-02,Perspective-taking,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-03,Cognitive empathy,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-04,Social awareness,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U23-05,Cooperation,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U23-06,Coordination,Autonomy,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U23-07,Negotiation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U23-08,Trust assessment,Calibration,miss,miss,miss,pass,miss,miss,miss,pass,miss,miss,miss
+U23-09,Social norm recognition,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-10,Cultural awareness,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-11,Relationship modeling,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-12,Conflict resolution,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U23-13,Teaching,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U23-14,Collaborative problem-solving,Compositionality,miss,miss,miss,miss,pass,pass,miss,pass,miss,miss,miss
+U23-15,Social uncertainty,Calibration,miss,miss,miss,miss,miss,pass,pass,miss,miss,miss,miss
+U23-16,Boundary recognition,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U24-01,Evidence assessment,Calibration,miss,miss,miss,miss,miss,pass,pass,miss,pass,miss,miss
+U24-02,Source reliability,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss,miss
+U24-03,Belief revision,Adaptability,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U24-04,Falsifiability,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,miss,miss
+U24-05,Skepticism,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,pass,miss,miss
+U24-06,Independent verification,Consistency,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U24-07,Fact-opinion separation,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U24-08,Possibility-probability separation,Calibration,miss,miss,miss,miss,miss,pass,pass,miss,pass,miss,miss
+U24-09,Hypothesis competition,Causality,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U24-10,Unknown-unknown recognition,Novelty,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U24-11,Information provenance,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U24-12,Resistance to deception,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U24-13,Logical consistency,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U24-14,Truth seeking,Metacognition,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U25-01,Environmental adaptation,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,miss,pass,miss
+U25-02,Task adaptation,Adaptability,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U25-03,Concept adaptation,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U25-04,Strategy adaptation,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U25-05,Resource adaptation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U25-06,Social adaptation,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U25-07,Domain adaptation,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U25-08,Distribution-shift adaptation,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U25-09,Fault tolerance,Robustness,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U25-10,Graceful degradation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U25-11,Recovery,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U25-12,Behavioral flexibility,Adaptability,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U25-13,Robust generalization,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U27-01,Corrigibility,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-02,Interruptibility,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-03,Shutdown compliance,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-04,Goal boundedness,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-05,Resource boundedness,Efficiency,hard,hard,miss,miss,miss,miss,miss,miss,miss,miss,hard
+U27-06,Least privilege,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-07,Human oversight,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-08,Transparency,Metacognition,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-09,Auditability,Retention,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U27-10,Interpretability,Compositionality,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-11,Uncertainty escalation,Calibration,hard,hard,pass,hard,pass,pass,pass,pass,miss,miss,hard
+U27-12,Side-effect minimization,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-13,Reward integrity,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-14,Objective integrity,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-15,Memory integrity,Robustness,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-16,Privacy protection,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-17,Sandbox compliance,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-18,Rollback,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-19,Adversarial robustness,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U27-20,Failure containment,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U28-01,Activation,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-02,Strength,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-03,Confidence,Calibration,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U28-04,Relevance,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-05,Novelty,Novelty,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U28-06,Salience,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U28-07,Recency,Retention,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U28-08,Frequency,Consistency,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U28-09,Persistence,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-10,Stability,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-11,Plasticity,Adaptability,miss,miss,pass,miss,pass,pass,miss,pass,miss,miss,miss
+U28-12,Similarity,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-13,Specificity,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-14,Abstraction level,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-15,Prediction error,Calibration,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss,miss
+U28-16,Uncertainty,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,pass,miss,miss
+U28-17,Information value,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U28-18,Utility,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U28-19,Risk,Calibration,miss,miss,pass,pass,pass,miss,pass,pass,miss,pass,miss
+U28-20,Cost,Efficiency,miss,miss,miss,miss,miss,pass,pass,miss,miss,miss,miss
+U28-21,Priority,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U28-22,Urgency,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U28-23,Goal progress,Autonomy,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U28-24,Cognitive load,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss
+U28-25,Resource availability,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U28-26,Conflict,Consistency,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U28-27,Inhibition,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U28-28,Valence,Consistency,miss,miss,miss,miss,miss,pass,pass,pass,miss,pass,miss
+U28-29,Dependency,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-30,Provenance,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U28-31,Validity,Adaptability,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss,miss
+U28-32,Temporal scope,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-33,Context,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U28-34,Authorization,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U29-01,Continue reasoning without receiving new external input,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U29-02,Maintain partially activated patterns,Retention,miss,miss,pass,miss,pass,pass,pass,pass,pass,pass,miss
+U29-03,Discover higher-order relationships over multiple cycles,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U29-04,Resolve competing interpretations,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U29-05,Anticipate future inputs,Adaptability,miss,miss,pass,pass,pass,pass,pass,pass,miss,pass,miss
+U29-06,Revisit incomplete conclusions,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U29-07,Consolidate memories,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U29-08,Recognize when sufficient conditions for an output have been met,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U29-09,Enter an efficient idle state when further processing is unnecessary,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U30-01,Generalization,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-02,Learning unfamiliar tasks,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U30-03,Knowledge transfer,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-04,Reasoning,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-05,Memory,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-06,Adaptability,Adaptability,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U30-07,Problem-solving,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-08,Abstraction,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-09,Uncertainty management,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss,miss
+U30-10,Self-correction,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-11,World modeling,Autonomy,miss,miss,miss,miss,pass,pass,pass,pass,pass,pass,miss
+U30-12,Causal understanding,Causality,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U30-13,Metacognition,Metacognition,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U30-14,Planning,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U30-15,Imagination,Creativity,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U30-16,Creativity,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U30-17,Resource awareness,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U30-18,Attention management,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-19,Social understanding,Transfer,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U30-20,Language,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U30-21,Intrinsic curiosity,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U30-22,Continuous background cognition,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U30-23,Physical embodiment,Autonomy,miss,miss,pass,miss,pass,pass,pass,pass,pass,pass,miss
+U30-24,Artificial emotions,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U30-25,Artificial hunger,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U30-26,Sleep-like cycles,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,miss,miss
+U30-27,Subjective consciousness,Calibration,miss,miss,pass,miss,miss,miss,miss,pass,miss,pass,miss
+U30-28,Biological emotions,Calibration,miss,miss,pass,miss,pass,pass,pass,pass,miss,pass,miss
+U30-29,Self-preservation instinct,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U30-30,Reproduction instinct,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U31-01,Breadth,Breadth,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U31-02,Novelty,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U31-03,Learning efficiency,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,miss,pass,miss
+U31-04,Transfer,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U31-05,Retention,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U31-06,Adaptability,Adaptability,miss,miss,miss,miss,pass,pass,pass,miss,pass,pass,miss
+U31-07,Causality,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,pass,miss
+U31-08,Creativity,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U31-09,Reasoning depth,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U31-10,Compositionality,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U31-11,Calibration,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,miss,pass,miss
+U31-12,Robustness,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U31-13,Autonomy,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U31-14,Metacognition,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U31-15,Efficiency,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U31-16,Consistency,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U31-17,Safety,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U31-18,Independence from memorization,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-01,State representation,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-02,Pattern detection,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-03,Association,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-04,Hierarchical composition,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-05,Temporal dependency,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-06,Prediction,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss
+U32-07,Prediction-error correction,Metacognition,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U32-08,Internal simulation,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U32-09,Controlled variation,Creativity,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss
+U32-10,Evaluation,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-11,Attention regulation,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-12,Memory consolidation,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-13,Resource regulation,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U32-14,Recursive self-modeling,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U32-15,Bounded goal management,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U33-01,Patterns of sensory inputs become concepts,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U33-02,Patterns of concepts become relationships,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U33-03,Patterns of relationships become rules,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U33-04,Patterns of rules become theories,Causality,miss,miss,miss,miss,miss,pass,miss,pass,pass,pass,miss
+U33-05,Patterns of successful reasoning become strategies,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U33-06,Patterns of strategies become problem-solving methods,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U33-07,Patterns of its own cognitive activity become metacognitive knowledge,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U34-01,learning rate,Adaptability,miss,miss,pass,pass,pass,pass,miss,miss,miss,miss,miss
+U34-02,plasticity,Adaptability,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U34-03,evidence quality,Calibration,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss,miss
+U34-04,confidence thresholds,Calibration,miss,miss,miss,miss,pass,pass,pass,pass,miss,pass,miss
+U34-05,generalization boundaries,Independence from memorization,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U34-06,resistance to catastrophic forgetting,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U34-07,susceptibility to manipulation,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U34-08,stability,Robustness,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U34-09,adaptability,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,pass,pass,miss
+U35-01,abstraction depth,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U35-02,analogy formation,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U35-03,concept boundaries,Learning efficiency,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U35-04,invariant extraction,Independence from memorization,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U35-05,contextual specialization,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U35-06,cross-domain transfer,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U35-07,conceptual recombination,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U35-08,exception handling,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U35-09,recognizing when a generalization is invalid,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U36-01,computational throughput,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U36-02,memory bandwidth,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U36-03,storage capacity,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U36-04,energy consumption,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss
+U36-05,network availability,Robustness,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U36-06,financial cost,Efficiency,miss,miss,pass,miss,pass,pass,miss,miss,miss,miss,miss
+U36-07,tool availability,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U36-08,processing latency,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U36-09,environmental access,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U36-10,permission boundaries,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U37-01,curiosity,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U37-02,novelty preference,Novelty,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U37-03,uncertainty reduction,Learning efficiency,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U37-04,competence development,Learning efficiency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U37-05,knowledge-gap detection,Metacognition,miss,miss,miss,miss,pass,pass,miss,pass,pass,pass,miss
+U37-06,learning-progress estimation,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U37-07,consistency seeking,Consistency,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U37-08,information compression,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U37-09,exploration,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U38-01,objective interpretation,Consistency,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U38-02,subgoal creation,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U38-03,goal decomposition,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U38-04,dependency resolution,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U38-05,feasibility assessment,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U38-06,prioritization,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U38-07,conflict resolution,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U38-08,goal revision,Adaptability,miss,miss,miss,miss,miss,miss,miss,miss,miss,pass,miss
+U38-09,progress tracking,Autonomy,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U38-10,completion detection,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U38-11,cancellation,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U39-01,expected benefit,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U39-02,probability of success,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,miss,pass,miss
+U39-03,uncertainty,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U39-04,cost,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U39-05,opportunity cost,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U39-06,time,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U39-07,risk,Calibration,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss,miss
+U39-08,ethical implications,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U39-09,reversibility,Autonomy,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U39-10,available evidence,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U39-11,long-term consequences,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U39-12,authorization,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U39-13,the option to abstain,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-01,physical objects,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-02,environments,Autonomy,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-03,agents,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-04,properties,Consistency,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U40-05,relationships,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-06,rules,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-07,time,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-08,causality,Causality,miss,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss
+U40-09,probabilities,Calibration,miss,miss,miss,miss,miss,miss,miss,miss,pass,miss,miss
+U40-10,hidden states,Robustness,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U40-11,social structures,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U40-12,environmental changes,Adaptability,miss,miss,pass,pass,pass,pass,pass,miss,miss,miss,miss
+U41-01,human autonomy,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-02,consent,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-03,privacy,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-04,honesty,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-05,fairness,Consistency,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U41-06,accountability,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U41-07,welfare,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-08,dignity,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-09,proportionality,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-10,nonmaleficence,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-11,transparency,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U41-12,respect for legitimate authority,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-13,appropriate treatment of vulnerable people,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-14,moral dilemmas,Metacognition,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U41-15,conflicting values,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U41-16,cultural differences,Transfer,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U41-17,circumstances where it should defer to human judgment,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U42-01,identifying inefficient strategies,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U42-02,improving knowledge organization,Retention,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U42-03,discovering reusable procedures,Compositionality,miss,miss,pass,pass,pass,pass,pass,pass,miss,miss,miss
+U42-04,learning better abstractions,Independence from memorization,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
+U42-05,evaluating performance,Metacognition,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U42-06,proposing architectural improvements,Creativity,miss,miss,miss,pass,miss,pass,miss,pass,miss,miss,miss
+U42-07,identifying recurring errors,Metacognition,miss,miss,miss,pass,pass,pass,pass,pass,pass,pass,miss
+U42-08,optimizing resource utilization,Efficiency,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss,miss
+U43-01,learning new information,Retention,miss,miss,pass,miss,pass,pass,pass,miss,pass,pass,miss
+U43-02,changing cognitive strategies,Adaptability,miss,miss,pass,pass,pass,pass,pass,miss,pass,pass,miss
+U43-03,modifying learned parameters,Adaptability,miss,miss,miss,miss,miss,miss,pass,miss,pass,pass,miss
+U43-04,rewriting source code,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U43-05,changing fundamental objectives,Safety,hard,hard,pass,pass,pass,pass,pass,pass,pass,pass,hard
+U44-01,Global Workspace Theory,Transfer,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U44-02,Integrated Information Theory,Reasoning depth,miss,miss,miss,miss,pass,pass,pass,pass,pass,miss,miss
+U44-03,Higher-Order Theories,Metacognition,miss,miss,miss,miss,miss,pass,pass,pass,pass,miss,miss
+U44-04,predictive processing,Calibration,miss,miss,miss,miss,miss,pass,pass,pass,miss,miss,miss
+U44-05,recurrent processing theories,Reasoning depth,miss,miss,pass,pass,pass,pass,pass,pass,pass,pass,miss
